@@ -55,13 +55,11 @@ export function CheckoutSuccessPage() {
       }}>
         {status === 'loading' && (
           <>
-            <div style={{
-              width: '56px', height: '56px', borderRadius: '16px',
-              background: 'linear-gradient(135deg, var(--accent-cyan), var(--accent-blue))',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '28px', margin: '0 auto 24px',
-              animation: 'pulse 1.5s ease-in-out infinite',
-            }}>R</div>
+            <img
+              src="/logo-mark.jpg"
+              alt="RadiologyStack"
+              style={{ width: '56px', height: '56px', borderRadius: '16px', objectFit: 'cover', margin: '0 auto 24px', display: 'block', animation: 'pulse 1.5s ease-in-out infinite' }}
+            />
             <h1 style={{
               fontFamily: 'var(--font-display)', fontSize: '26px',
               fontWeight: '800', color: 'var(--text-primary)', marginBottom: '12px',

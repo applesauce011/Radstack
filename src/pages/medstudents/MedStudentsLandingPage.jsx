@@ -2,7 +2,9 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Navbar } from '../../components/layout/Navbar'
 import { usePageMeta } from '../../hooks/usePageMeta'
+import { JsonLd } from '../../components/seo/JsonLd'
 import { LIBRARY_GROUPS, getArticleCount } from '../../data/library'
+import { getMsqbQuestionCount } from '../../data/medstudents/questionBank'
 
 function StatPill({ value, label }) {
   return (
@@ -57,13 +59,24 @@ export function MedStudentsLandingPage() {
   const navigate = useNavigate()
 
   usePageMeta({
-    title: 'RadiologyStack for Med Students — Free Radiology Library for Clerkships & USMLE',
-    description: 'Free radiology articles built for medical students: imaging physics, contrast safety, cross-sectional anatomy, ordering and communicating, and pre-rotation prep — for clerkships, shelf exams, and USMLE Step exams.',
+    title: `RadiologyStack for Med Students — ${getMsqbQuestionCount()}+ Shelf & Step 2 Questions + Free Library`,
+    description: `A shelf exam and USMLE Step 2 radiology question bank built for medical students, plus a free Library covering physics, contrast safety, cross-sectional anatomy, ordering, and pre-rotation prep for clerkships and Step exams.`,
     canonical: 'https://radiologystack.com/medstudents',
+    keywords: 'radiology for medical students, radiology shelf exam questions, USMLE Step 2 radiology practice questions, med student radiology question bank, radiology clerkship guide, radiology rotation guide',
+    twitterTitle: 'RadiologyStack for Med Students',
+    twitterDescription: 'Shelf exam and USMLE Step 2 radiology practice questions, plus a free Library. Built specifically for medical students.',
   })
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'RadiologyStack', item: 'https://radiologystack.com/' },
+          { '@type': 'ListItem', position: 2, name: 'For Medical Students', item: 'https://radiologystack.com/medstudents' },
+        ],
+      }} />
       <Navbar />
 
       {/* Hero */}
@@ -96,14 +109,14 @@ export function MedStudentsLandingPage() {
 
         <p style={{
           fontSize: '17px', color: 'var(--text-secondary)', lineHeight: '1.65',
-          maxWidth: '560px', margin: '0 auto 36px',
+          maxWidth: '580px', margin: '0 auto 36px',
         }}>
-          Free, plain-language radiology articles written for medical students — not residents. No login, no paywall, just what you actually need for the wards and the exam.
+          A shelf exam and USMLE Step 2 question bank built specifically for medical students, plus a free plain-language Library and cheat sheets for the wards. Scoped to clerkship-level radiology, at the depth you actually need for exams.
         </p>
 
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button
-            onClick={() => navigate('/medstudents/library')}
+            onClick={() => navigate('/medstudents/questions')}
             style={{
               padding: '14px 32px', borderRadius: 'var(--radius-md)',
               background: 'var(--accent-amber)', border: 'none',
@@ -113,10 +126,10 @@ export function MedStudentsLandingPage() {
               boxShadow: '0 0 24px rgba(245,158,11,0.25)',
             }}
           >
-            Browse the Library →
+            Try the Question Bank →
           </button>
           <button
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/medstudents/library')}
             style={{
               padding: '14px 32px', borderRadius: 'var(--radius-md)',
               background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
@@ -124,17 +137,26 @@ export function MedStudentsLandingPage() {
               cursor: 'pointer', fontFamily: 'var(--font-body)',
             }}
           >
-            I'm a resident →
+            Browse the Free Library →
           </button>
         </div>
+        <button
+          onClick={() => navigate('/')}
+          style={{
+            display: 'block', margin: '16px auto 0', background: 'none', border: 'none',
+            color: 'var(--text-muted)', fontSize: '13px', cursor: 'pointer', fontFamily: 'var(--font-body)',
+          }}
+        >
+          I'm a resident →
+        </button>
 
         <div style={{
           display: 'flex', gap: '48px', justifyContent: 'center',
           marginTop: '56px', flexWrap: 'wrap',
         }}>
-          <StatPill value={getArticleCount()} label="Free articles" />
-          <StatPill value={LIBRARY_GROUPS.length} label="Topic areas" />
-          <StatPill value="$0" label="To read any of it" />
+          <StatPill value={`${getMsqbQuestionCount()}+`} label="Practice questions" />
+          <StatPill value={getArticleCount()} label="Free Library articles" />
+          <StatPill value={LIBRARY_GROUPS.length} label="Library topic areas" />
         </div>
       </section>
 
@@ -173,28 +195,34 @@ export function MedStudentsLandingPage() {
             What's here
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '14px' }}>
-            The Library is live today. The rest is on the way.
+            Everything below is live today.
           </p>
         </div>
 
         <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
           <WhatsHereCard
+            title="Question Bank"
+            desc={`${getMsqbQuestionCount()}+ shelf exam and Step 2 questions by clerkship, with full explanations. Free preview, then $12 for 4 months of full access.`}
+            status="live"
+            onClick={() => navigate('/medstudents/questions')}
+          />
+          <WhatsHereCard
             title="Library"
-            desc={`${getArticleCount()} free articles on physics, safety, anatomy, ordering, and reports — written for med students.`}
+            desc={`${getArticleCount()} free articles on physics, safety, anatomy, ordering, and reports, written for med students. Always free.`}
             status="live"
             onClick={() => navigate('/medstudents/library')}
           />
           <WhatsHereCard
-            title="Question Bank"
-            desc="Organ-system practice questions for shelf exams and Step 2, with explanations."
-            status="soon"
-            onClick={() => navigate('/medstudents/questions')}
-          />
-          <WhatsHereCard
             title="Cheat Sheets"
             desc="High-yield, must-know quick-reference sheets for the wards."
-            status="soon"
+            status="live"
             onClick={() => navigate('/medstudents/cheat-sheets')}
+          />
+          <WhatsHereCard
+            title="How to Read a Study"
+            desc="A systematic search pattern for chest X-ray, CT, MSK, and spine. Free, no anatomy diagrams needed."
+            status="live"
+            onClick={() => navigate('/medstudents/how-to-read')}
           />
         </div>
       </section>

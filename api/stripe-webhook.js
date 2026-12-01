@@ -61,6 +61,8 @@ export default async function handler(req, res) {
         const session = event.data.object
         if (session.metadata?.type === 'group') {
           await handleGroupCheckoutCompleted(session)
+        } else if (session.metadata?.type === 'medstudent_qb') {
+          await handleMedStudentQbCheckoutCompleted(session)
         } else {
           await handleCheckoutCompleted(session)
         }
@@ -169,6 +171,43 @@ async function handleSubscriptionDeleted(subscription) {
     .eq('stripe_subscription_id', subscription.id)
 
   if (error) console.error('[webhook] subscription delete error:', error.message)
+}
+
+// ── Med-student question bank checkout ───────────────────────
+// Fully separate from handleCheckoutCompleted's resident `subscriptions`
+// upsert above — writes only to medstudent_qb_access, a brand-new table.
+// Time-limited access (not a permanent unlock): v1 is a single tier,
+// 4 months from purchase. Never touches `subscriptions` or `plan_type`.
+
+const MEDSTUDENT_QB_ACCESS_MONTHS = 4
+
+async function handleMedStudentQbCheckoutCompleted(session) {
+  const userId = session.metadata?.user_id
+  if (!userId) {
+    console.error('[webhook][medstudent_qb] checkout.session.completed missing user_id in metadata')
+    return
+  }
+
+  const now = new Date()
+  const expiresAt = new Date(now)
+  expiresAt.setMonth(expiresAt.getMonth() + MEDSTUDENT_QB_ACCESS_MONTHS)
+
+  const { error } = await supabaseAdmin
+    .from('medstudent_qb_access')
+    .upsert({
+      user_id:                    userId,
+      stripe_customer_id:         session.customer,
+      stripe_checkout_session_id: session.id,
+      purchased_at:                now.toISOString(),
+      expires_at:                  expiresAt.toISOString(),
+    }, { onConflict: 'user_id' })
+
+  if (error) {
+    console.error('[webhook][medstudent_qb] upsert error:', error.message)
+    throw error
+  }
+
+  console.log(`[webhook][medstudent_qb] access activated: user=${userId} expires=${expiresAt.toISOString()}`)
 }
 
 // ── Group checkout ────────────────────────────────────────────

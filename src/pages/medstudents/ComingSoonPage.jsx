@@ -3,13 +3,14 @@ import { useNavigate } from 'react-router-dom'
 import { Navbar } from '../../components/layout/Navbar'
 import { usePageMeta } from '../../hooks/usePageMeta'
 
-export function ComingSoonPage({ title, description, icon = '🚧' }) {
+export function ComingSoonPage({ title, description, icon = '🚧', keywords }) {
   const navigate = useNavigate()
 
   usePageMeta({
     title: `${title} — Coming Soon | RadiologyStack for Med Students`,
     description,
     canonical: `https://radiologystack.com${window.location.pathname}`,
+    keywords,
   })
 
   return (

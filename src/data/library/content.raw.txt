@@ -12,6 +12,8 @@ What actually happens between placing an order and a report appearing in the cha
 
 Every study follows the same chain. You place an order. It gets scheduled. Someone protocols it, meaning a radiologist or a trained technologist decides the exact acquisition: contrast or no contrast, which phases, which sequences, which body part and how much of it. A technologist acquires the images. They land in PACS. The study appears on a worklist. A radiologist reads it and dictates. The report is signed and posts to the chart. When a study is "taking forever," the delay is almost always at protocolling or at worklist priority, and both of those respond to a phone call in a way that refreshing the chart does not.
 
+[Image: radiology-workflow-chain.svg | The chain every study follows: order, protocol, acquire, read, report]
+
 - Radiologic technologist: acquires the images, owns positioning and image quality. The person to ask about repeating a view or why the study looks limited.
 - Resident or registrar: reads first in a teaching hospital, dictates a preliminary report.
 - Fellow: subspecialty trainee, often the one covering a specific service like neuro or body.
@@ -71,6 +73,8 @@ Under-reading:
 Complacency:
   - What happens: The finding is seen and misfiled as a normal variant
   - Classic example: Subtle lytic lesion dismissed as a nutrient foramen
+
+[Image: error-type-taxonomy.svg | Perceptual errors are never seen; cognitive errors are seen but misjudged]
 
 [EXAM TIP] The second finding is the one that gets missed. Whenever you find something, deliberately restart your search pattern from the beginning rather than moving to the report. This is the single highest-yield habit in this app.
 
@@ -167,6 +171,8 @@ Over 8 mm:
   - Low risk: Consider CT at 3 months, PET-CT, or tissue sampling
   - High risk: Consider CT at 3 months, PET-CT, or tissue sampling
 
+[Image: fleischner-nodule-decision-tree.svg | Fleischner 2017 follow-up for a single solid pulmonary nodule, by size]
+
 Fleischner 2017, subsolid nodules, single.
 
 Pure ground-glass, under 6 mm:
@@ -254,6 +260,8 @@ Westermark sign (https://radiopaedia.org/articles/westermark-sign-1):
   - What it indicates: Regional oligemia distal to a pulmonary embolus
 Meniscus sign (https://radiopaedia.org/articles/meniscus-sign-of-pleural-effusion-upright-chest-radiograph):
   - What it indicates: Pleural fluid tracking up the lateral chest wall
+
+[Image: classic-signs-chest-trio.svg | Three classic chest signs: silhouette, deep sulcus, and Kerley B lines]
 
 Abdomen and GI.
 
@@ -421,6 +429,8 @@ ECMO cannulae:
   - Correct position: Position depends on configuration
   - Common malposition and its consequence: Malposition compromises flow and is an emergency
 
+[Image: icu-line-tube-positions.svg | Where the ETT, central line, NG tube, and chest tube should sit]
+
 [CRITICAL] The nasogastric tube in the airway is the one that kills. A misplaced feeding tube that is used causes chemical pneumonitis and death, and it is a recognized never event in several health systems. Auscultation over the stomach does not confirm placement and never has. Confirm with a radiograph or an approved pH test before anything goes down the tube, and if the tube is not clearly below the diaphragm on the film, say so out loud rather than assuming somebody else checked.
 
 [NOTE] Two practical points about the endotracheal tube. Position moves with head position: the tip descends toward the carina with neck flexion and rises with extension, by a couple of centimeters in each direction, which is why the neutral neck qualifier matters. And a sudden loss of breath sounds on the left after a tube is manipulated is right main bronchus intubation until proven otherwise, which is a bedside diagnosis you can make before the film comes back.
@@ -491,7 +501,7 @@ The five radiographic densities and the Hounsfield scale, plus the specific HU n
 
 A radiograph can distinguish five densities and no more: air, fat, soft tissue and water, bone and calcium, and metal. Water and soft tissue are indistinguishable on a radiograph, which is why a pleural effusion and a consolidation both look white and why you often cannot tell them apart without a decubitus view, an ultrasound, or a CT. CT solves this by subdividing that same attenuation range across a scale of several thousand values. That subdivision is the whole reason CT exists.
 
-[Image: The imaging density ladder, from air to metal.]
+[Image: density-ladder.svg | The imaging density ladder, from air to metal]
 
 - Air (radiograph: Black, CT HU: -1000)
 - Fat (radiograph: Dark grey, CT HU: -120 to -50)
@@ -556,17 +566,17 @@ Liver:
 3. Bone window: ribs, spine, sternum, shoulder girdle, lytic or sclerotic lesions.
 4. Coronal and sagittal reformats: anything running craniocaudally, which is where axial-only reading fails.
 
-[Image: Soft tissue window: organs, vessels, and fluid collections resolve, but the lung and bones flatten out.]
+[Image: window-soft-tissue.svg | Soft tissue window: organs, vessels, and fluid collections resolve, but the lung and bones flatten out]
 
-[Image: Lung window: parenchyma and airways resolve, but soft tissue contrast is lost.]
+[Image: window-lung.svg | Lung window: parenchyma and airways resolve, but soft tissue contrast is lost]
 
-[Image: Bone window: cortex and trabecular detail resolve, at the cost of everything else.]
+[Image: window-bone.svg | Bone window: cortex and trabecular detail resolve, at the cost of everything else]
 
 [NOTE] The subdural window exists for one reason. A thin hyperdense subdural collection sitting against hyperdense skull is invisible on standard brain window because both saturate to white. Widening the window separates them. If a head CT is ordered for trauma and you look only at the standard brain window, this is the finding you will miss.
 
-[Image: Standard brain window: grey-white differentiation, ventricles, and mass effect.]
+[Image: window-brain-standard.svg | Standard brain window: grey-white differentiation, ventricles, and mass effect]
 
-[Image: Stroke window: the same slice, narrowed to accentuate early grey-white loss.]
+[Image: window-stroke.svg | Stroke window: the same slice, narrowed to accentuate early grey-white loss]
 
 Q: Why does my window keep resetting when I scroll to the next series?
 A: Each series carries its own default window from the protocol. Most PACS bind presets to keyboard shortcuts, and learning three of them on day one saves you hours over a rotation.
@@ -1030,6 +1040,8 @@ Students choose a study by pattern-matching to what they have seen ordered befor
 - What is the least invasive test that can answer it? Ultrasound before CT, CT before MRI, when both can answer.
 - Is there a reason this patient cannot have the obvious test? Pregnancy, renal function, prior contrast reaction, a pacemaker, weight limits, claustrophobia, hemodynamic instability.
 
+[Image: choosing-study-decision-ladder.svg | Choosing a study: the least invasive test that can answer the question]
+
 Radiograph:
   - Best at: Bone, lines and tubes, free air, pneumothorax, gross airspace disease
   - Weak or blind: Poor soft tissue contrast, everything superimposed
@@ -1140,6 +1152,8 @@ The ACR Appropriateness Criteria are evidence-based guidelines that rate imaging
 - 4 to 6: may be appropriate. Reasonable in some circumstances, panel consensus is weaker.
 - 7 to 9: usually appropriate. Benefits outweigh risks.
 - Each procedure also carries a Relative Radiation Level, shown as a symbol scale, with no symbol for studies with no ionizing radiation such as ultrasound and MRI, rising to the highest band for studies in the 30 to 100 mSv range.
+
+[Image: acr-rating-scale.svg | ACR Appropriateness Criteria rating scale, 1 to 9]
 
 The rating is not a rule and it is not a numeric prescription. It applies to the variant as written, and real patients often sit between variants. A rating of 5 does not mean "do not order," it means the panel did not reach strong consensus and the decision belongs to the clinical picture. Ratings also get revised, which is why you should cite the topic by name and describe the direction of the recommendation rather than quoting a number you read once.
 
@@ -1254,6 +1268,8 @@ Unexpected but not urgent:
   - Timeframe: Days, but must not be lost
   - Examples: Incidental findings needing follow-up, discrepancy with a prior report
 
+[Image: critical-results-escalation-flow.svg | Critical results: urgency tiers and the closed-loop callback]
+
 - The finding goes to a named person with responsibility for the patient, not to a ward phone or a general inbox.
 - The recipient reads it back or restates it.
 - The radiologist documents in the report who was told, by what method, and when.
@@ -1309,6 +1325,8 @@ Clinical correlation is advised:
 No acute abnormality:
   - Roughly means: Nothing needing action today. Not the same as normal
 
+[Image: certainty-ladder.svg | The certainty ladder: report phrases from most to least certain]
+
 "Clinical correlation is advised" is the most misread phrase in radiology, and it is not a brush-off. It means the imaging appearance has several possible causes that look identical, and the information that separates them is information you have and the radiologist does not. It is a request for the clinical detail that would let someone commit, which is often best answered by a phone call rather than by ignoring the line.
 
 [WARNING] If a report recommends a specific follow-up, that recommendation is now documented in the chart and the ordering clinician owns it. Failure to act on, communicate, or explicitly reject a documented imaging recommendation is one of the most common patterns in imaging-related litigation. Either arrange it, hand it over explicitly at transfer of care, or document why it is not being done.
@@ -1329,49 +1347,49 @@ A: Neither in isolation. That gap is exactly when you call. It is usually either
 ## Writing a radiology report
 The anatomy of a report from the other side of the dictaphone: what goes in each section, and why the impression is the part that actually matters.
 
-A report has a fixed anatomy for the same reason a SOAP note does: a reader under time pressure needs to find a given piece of information in the same place every time. Six sections, in order: clinical history, technique, comparison, findings, impression, and — when it applies — a documented communication. Writing a good report is mostly a discipline of putting the right thing in the right section, not a talent for prose.
+A report has a fixed anatomy for the same reason a SOAP note does: a reader under time pressure needs to find a given piece of information in the same place every time. Six sections, in order: clinical history, technique, comparison, findings, impression, and a documented communication when it applies. Writing a good report is mostly a discipline of putting the right thing in the right section, not a talent for prose.
 
-- Clinical history: what you were told, verbatim or close to it. This is usually thin — "abdominal pain," "fall," "?PE" — because the person who placed the order was busy and the electronic order form rewards brevity.
+- Clinical history: what you were told, verbatim or close to it. This is usually thin, something like "abdominal pain," "fall," or "?PE," because the person who placed the order was busy and the electronic order form rewards brevity.
 - Additional clinical history: what you found. Open the chart. Read the triage note, the most recent progress note, the vitals, the relevant labs. Add a second, more specific line under this heading that reflects what you actually learned, not just what was typed into the order.
 - This second line is not optional politeness. A report built on "abdominal pain" reads a normal appendix and a perforated one the same way. A report built on "24M, 18h of migratory RLQ pain, fever, WBC 14.8" is looking for something specific, and a reader can tell the difference.
 
-[EXAM TIP] You will not always find more in the chart. Sometimes the order really is all there is — a walk-in patient, an outside referral, a first presentation with no prior notes. That is fine; write the additional history you can honestly support, or state plainly that no further history was available. The expectation is that you looked, not that you always find something.
+[EXAM TIP] You won't always find more in the chart. Sometimes the order really is all there is: a walk-in patient, an outside referral, a first presentation with no prior notes. That's fine; write the additional history you can honestly support, or state plainly that no further history was available. The expectation is that you looked, not that you always find something.
 
-Technique states what was actually done, in enough detail that a reader can judge whether the study could answer the question at all. Name the study, note contrast use and, if given, the phase (non-contrast, arterial, portal venous, delayed), and flag anything non-standard — limited by motion, a reduced sequence for a patient who could not tolerate the full protocol, an exam extended to cover an unexpected finding. If the technique cannot answer the clinical question, say so here rather than letting the impression discover it.
+Technique states what was actually done, in enough detail that a reader can judge whether the study could answer the question at all. Name the study, note contrast use and, if given, the phase (non-contrast, arterial, portal venous, delayed), and flag anything non-standard: limited by motion, a reduced sequence for a patient who could not tolerate the full protocol, an exam extended to cover an unexpected finding. If the technique cannot answer the clinical question, say so here rather than letting the impression discover it.
 
 Comparison is the section students underrate the most, and the one that changes an impression the most. "New" and "unchanged" are two of the most clinically useful words a report can contain, and neither means anything without a comparison.
 
 - Prefer the most recent prior study of the same modality and, ideally, the same region.
-- If no same-region prior of the same modality exists, a partial view from a different study can still help — a prior CT abdomen includes the lung bases and can speak to a nodule seen on today's chest CT, even though it was not the primary study.
-- If no same-modality prior exists at all, a different modality can sometimes still answer part of the question — a prior MRI can show whether a lesion seen on today's CT is new, even though direct comparison across modalities has real limits.
-- State explicitly which study you compared to, by date and type. If you used a partial or cross-modality comparison, say so — "limited comparison with the lung bases on the prior abdominal CT" is a real, useful sentence. If nothing at all is available, write "no prior imaging available for comparison" rather than leaving the section blank; a blank section reads as an oversight, not as an absence.
+- If no same-region prior of the same modality exists, a partial view from a different study can still help. A prior CT abdomen includes the lung bases and can speak to a nodule seen on today's chest CT, even though it wasn't the primary study.
+- If no same-modality prior exists at all, a different modality can sometimes still answer part of the question. A prior MRI can show whether a lesion seen on today's CT is new, even though direct comparison across modalities has real limits.
+- State explicitly which study you compared to, by date and type. If you used a partial or cross-modality comparison, say so: "limited comparison with the lung bases on the prior abdominal CT" is a real, useful sentence. If nothing at all is available, write "no prior imaging available for comparison" rather than leaving the section blank, since a blank section reads as an oversight rather than a genuine absence of priors.
 
 Free-form findings:
   - What it looks like: A narrative paragraph, organ by organ only where it reads naturally
-  - Verdict: Fine — many attendings prefer it for a normal or simple study
+  - Verdict: Fine. Many attendings prefer it for a normal or simple study
 Structured, organ-by-organ findings:
   - What it looks like: A fixed heading per organ system, present or absent
-  - Verdict: Also fine — easier to audit for completeness, some institutions require it
+  - Verdict: Also fine. Easier to audit for completeness, some institutions require it
 Either, done badly:
   - What it looks like: An organ mentioned in two places with different descriptions, or never mentioned at all
-  - Verdict: Not fine — the format is a preference, internal consistency and completeness are not
+  - Verdict: Needs work. The format itself is a preference; internal consistency and completeness aren't
 
-The interpretation — sometimes called the impression — is the section almost everyone reads and the one students most often get wrong, because it is easy to write it as a summary of the findings section rather than as an actual interpretation. It is not a summary. It is the answer to the clinical question, in the radiologist's own clinical judgment, built from the findings but not identical to them.
+The interpretation, sometimes called the impression, is the section almost everyone reads and the one students most often get wrong, because it's easy to write it as a summary of the findings section rather than as an actual interpretation. A good impression is the answer to the clinical question, in the radiologist's own clinical judgment, built from the findings but not identical to them.
 
-- State the pertinent positives — the findings that actually bear on the clinical question, not every finding in the findings section repeated in the same order.
+- State the pertinent positives: the findings that actually bear on the clinical question, not every finding in the findings section repeated in the same order.
 - State the pertinent negatives explicitly. "No free air" in a patient worked up for possible perforation is doing real work; leaving it out because "it wasn't there" makes the reader wonder whether you looked.
 - Answer the clinical question directly, in the first line if you can. If the indication was "?appendicitis," the first line of the impression should make clear whether that's what this is.
 - Prioritize and number. The most urgent or most clinically relevant point goes first, incidental findings go last, and a reader skimming only the first line should still get the message that matters most.
 
   > Why this trips people up more than the findings section
-    Findings are mostly a description task: you are naming what is in front of you, and there is a right answer. Interpretation is a judgment task: you are deciding what matters and what it means for this patient, and there is often a range of reasonable answers. Students who have only ever been graded on accuracy find this genuinely disorienting the first few times, because the skill being tested is different. The fix is the same one that works for differential diagnoses generally: state your reasoning, not just your conclusion, so a reader can follow how you got there even if they would have weighted something differently.
+    Findings are mostly a description task: you are naming what is in front of you, and there is a right answer. Interpretation is a judgment task: you are deciding what matters and what it means for this patient, and there is often a range of reasonable answers. Students who have only ever been graded on accuracy find this genuinely disorienting the first few times, because the skill being tested is different. The fix is the one that works for differential diagnoses generally: write down your reasoning so a reader can follow how you got there, even if they would have weighted something differently.
 
-[CRITICAL] If a finding needs to be acted on urgently, a line in the impression is not enough — see "Critical results communication" in this section for what a documented callback actually requires. The short version: name who you told, how, and when, inside the report itself.
+[CRITICAL] If a finding needs to be acted on urgently, a line in the impression isn't enough. See "Critical results communication" in this section for what a documented callback actually requires. The short version: name who you told, how, and when, inside the report itself.
 
 Q: Do I need an Additional Clinical History line on every report, even a normal chest X-ray for a pre-op clearance?
-A: The habit of checking is what matters, not that every report grows a second history line. If the order already tells you everything relevant, there is nothing to add — but you should still have looked before deciding that.
+A: The habit of checking matters more than whether every report grows a second history line. If the order already tells you everything relevant, there's nothing to add, though you should still have looked before deciding that.
 Q: What if the findings and my own interpretation of them don't match what I expected from the history?
-A: Write what you see, not what you expected to see. The interpretation is where you reconcile the two — say the imaging doesn't support the leading clinical diagnosis, and say what it does support instead, rather than quietly bending the findings toward the expected answer.
+A: Write what you see rather than what you expected to see. The interpretation is where you reconcile the two: say the imaging doesn't support the leading clinical diagnosis, and say what it does support instead, rather than quietly bending the findings toward the expected answer.
 
 ======================================================================
 CROSS-SECTIONAL ANATOMY
@@ -1385,7 +1403,7 @@ The axial slices every clerkship expects you to be able to name cold.
 ## Cross-sectional anatomy
 How to orient yourself on any axial stack in a few seconds, and the landmark levels worth knowing by heart.
 
-The labeled slices live in the anatomy viewer. This module is the part the viewer cannot teach: how to find your position on a stack you have never seen, and which levels are worth committing to memory because everything else can be found from them. Cross-sectional anatomy is learned by scrolling, not by staring. A structure you cannot identify on one slice becomes obvious when you follow it up and down for ten slices and watch what it connects to.
+Each landmark level below is described in enough detail that you can find it the next time you're scrolling through a real stack: how to recognize your position on a study you've never seen, and which levels are worth committing to memory because everything else can be found from them. Cross-sectional anatomy is learned by scrolling, not by staring. A structure you cannot identify on one slice becomes obvious when you follow it up and down for ten slices and watch what it connects to.
 
 [EXAM TIP] Axial images are viewed as though you are standing at the foot of the bed looking up at the patient. The patient's left is on the right of your screen. Coronal images follow the same convention. This is the single most consequential orientation fact in imaging and it is where students make the error that matters most, because a side error follows a patient into the operating room.
 
@@ -1681,6 +1699,8 @@ Late afternoon:
   - What happens: Finalizing, handover to evening cover
   - What you should be doing: Ask your question now, when the list is short
 
+[Image: radiology-day-timeline.svg | The shape of a day on a radiology elective]
+
 - Worklist: the queue of studies waiting to be read, filtered by modality, priority, and section.
 - Readout or sign-out: the session where a trainee presents their reads to an attending, who reviews and signs. The core teaching event of the rotation.
 - Previewing: looking at a study and forming your own read before the resident opens it. The single highest-value thing a student does.
@@ -1718,6 +1738,8 @@ The handful of PACS actions you need on day one, and the etiquette that keeps yo
 - Link or sync two series so they scroll together. Essential for comparing with a prior.
 - Cine through a stack, and invert greyscale, which sometimes makes a subtle finding jump out.
 - Find the report pane and the prior reports.
+
+[Image: pacs-toolbar-actions.svg | The six PACS actions you need by day one]
 
 Hanging protocols are the layouts that decide which series appears in which pane when a study opens. They are configured per user and per study type, and when a study opens looking wrong it is usually the hanging protocol rather than the study. Ask someone to show you how yours are set on the first day, because fighting the layout on every case is a slow, invisible tax on your time.
 
@@ -1812,6 +1834,8 @@ The reading room is a small, quiet, high-concentration workspace with establishe
 - Do not be on your phone. In a dark quiet room, a lit screen is visible to everyone, and it is the most commonly cited negative on radiology evaluations.
 - Do not disappear without saying so. Say you are going to conference or to lunch and when you will be back.
 
+[Image: case-presentation-structure.svg | The order a case presentation on rounds should follow]
+
 [NOTE] When you are handed the mouse, do not start naming findings. Say what the study is, what the indication says, and whether there is a comparison, then run your search pattern out loud. "This is a frontal chest radiograph in a 60-year-old with shortness of breath, comparison from March. Adequate inspiration, slightly rotated to the right. Starting with the airway." That opening buys you time, shows a system, and is what the attending is actually assessing.
 
 The physical reality is worth stating: it is a lot of sitting, in a dark room, for a long day. Bring water. Take a walk at lunch and get outside, because your first week will otherwise leave you exhausted in a way that feels like you are doing badly when you are only sedentary. Sit up. Ask someone to show you how to adjust the chair and the monitor height.
@@ -1859,7 +1883,7 @@ The anatomy that gets asked in a reading room is not the anatomy you were tested
 4. Day 4: MSK. Carpals, elbow ossification, growth plates, ankle mortise.
 5. Day 5: review the normal studies again, without notes, naming structures out loud as you scroll.
 
-Do this against images rather than against an atlas diagram. Cross-sectional anatomy learned from a labeled drawing does not transfer well to a greyscale CT, because the shapes are the same and the contrast is completely different. The anatomy viewer in this app is built for this, and scrolling a normal study while naming structures is worth several times the same amount of time spent reading.
+Do this against real studies rather than only against an atlas diagram. Cross-sectional anatomy learned from a labeled drawing does not transfer well to a greyscale CT, because the shapes are the same and the contrast is completely different. Read the landmark levels in the Cross-Sectional Anatomy section to get the shapes into memory first, but scrolling a normal study while naming structures out loud is worth several times the same amount of time spent reading.
 
 Q: Where do I start if my anatomy has completely gone?
 A: Normal chest radiograph and normal CT head, in that order. They are the two highest-volume studies you will see, and they anchor almost everything else you will be asked in the first week.

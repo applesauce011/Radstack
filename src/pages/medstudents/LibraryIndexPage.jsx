@@ -2,6 +2,7 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Navbar } from '../../components/layout/Navbar'
 import { usePageMeta } from '../../hooks/usePageMeta'
+import { JsonLd } from '../../components/seo/JsonLd'
 import { LIBRARY_GROUPS, getArticleCount } from '../../data/library'
 import { LIBRARY_DISCLAIMER_FULL } from '../../data/library/disclaimer'
 
@@ -14,12 +15,24 @@ export function LibraryIndexPage() {
 
   usePageMeta({
     title: `Radiology Library for Med Students (${getArticleCount()} Free Articles) | RadiologyStack`,
-    description: 'Free radiology articles for medical students: imaging physics, contrast safety, cross-sectional anatomy, ordering and communicating, and pre-rotation prep — built for clerkships, shelf exams, and USMLE.',
+    description: 'Free radiology articles for medical students: imaging physics, contrast safety, cross-sectional anatomy, ordering and communicating, and pre-rotation prep, built for clerkships, shelf exams, and USMLE.',
     canonical: 'https://radiologystack.com/medstudents/library',
+    keywords: 'radiology library for medical students, free radiology articles, radiology clerkship guide, cross sectional anatomy for medical students, radiology physics for medical students, Fleischner criteria, ACR appropriateness criteria',
+    twitterTitle: `Radiology Library for Med Students (${getArticleCount()} Free Articles)`,
+    twitterDescription: 'Free radiology articles for clerkships, shelf exams, and USMLE. No login, no paywall.',
   })
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'RadiologyStack', item: 'https://radiologystack.com/' },
+          { '@type': 'ListItem', position: 2, name: 'For Medical Students', item: 'https://radiologystack.com/medstudents' },
+          { '@type': 'ListItem', position: 3, name: 'Library', item: 'https://radiologystack.com/medstudents/library' },
+        ],
+      }} />
       <Navbar />
 
       <section style={{ maxWidth: '900px', margin: '0 auto', padding: '56px 24px 24px' }}>
@@ -31,7 +44,7 @@ export function LibraryIndexPage() {
           The Library
         </h1>
         <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: '1.65' }}>
-          {getArticleCount()} free articles covering what every med student needs for clerkships, shelf exams, and USMLE — plus the deeper dives for anyone considering a radiology elective.
+          {getArticleCount()} free articles covering what every med student needs for clerkships, shelf exams, and USMLE, plus deeper dives for anyone considering a radiology elective.
         </p>
 
         <div style={{
@@ -83,7 +96,7 @@ export function LibraryIndexPage() {
                 <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '12px' }}>
                   {section.dek}
                 </p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '8px' }}>
                   {section.articles.map(article => (
                     <button
                       key={article.slug}

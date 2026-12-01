@@ -8,6 +8,14 @@ const variants = {
     border: 'none',
     fontWeight: '600',
   },
+  // Med-student section only — matches the amber accent used throughout
+  // /medstudents; never used on the resident side.
+  amber: {
+    background: 'var(--accent-amber)',
+    color: 'var(--bg-primary)',
+    border: 'none',
+    fontWeight: '600',
+  },
   secondary: {
     background: 'var(--bg-elevated)',
     color: 'var(--text-primary)',

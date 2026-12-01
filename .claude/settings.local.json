@@ -30,7 +30,14 @@
       "Bash(node -e \"require\\('esbuild'\\)\")",
       "Bash(echo \"EXIT:$?\")",
       "Bash(node --input-type=module -e ' *)",
-      "Bash(npx eslint *)"
+      "Bash(npx eslint *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(git fetch *)",
+      "Bash(git checkout *)",
+      "Bash(git pull *)",
+      "Bash(git merge *)"
     ]
   }
 }

@@ -4,6 +4,8 @@ import { supabase } from './lib/supabase'
 import { useAuthStore } from './store/authStore'
 import { useProgressStore } from './store/progressStore'
 import { useSubscriptionStore } from './store/subscriptionStore'
+import { useMedStudentAccessStore } from './store/medStudentAccessStore'
+import { peekAuthTrack } from './utils/medStudentCheckout'
 import { LandingPage } from './pages/LandingPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { DecksPage } from './pages/DecksPage'
@@ -24,6 +26,10 @@ import { MedStudentsLandingPage } from './pages/medstudents/MedStudentsLandingPa
 import { LibraryIndexPage } from './pages/medstudents/LibraryIndexPage'
 import { LibraryArticlePage } from './pages/medstudents/LibraryArticlePage'
 import { ComingSoonPage } from './pages/medstudents/ComingSoonPage'
+import { MedStudentQuestionBankPage } from './pages/medstudents/MedStudentQuestionBankPage'
+import { MedStudentCheatSheetsPage } from './pages/medstudents/MedStudentCheatSheetsPage'
+import { MedStudentPricingPage } from './pages/medstudents/MedStudentPricingPage'
+import { MedStudentHowToReadPage } from './pages/medstudents/MedStudentHowToReadPage'
 import { SUBSPECIALTIES } from './data/index'
 import { Analytics } from '@vercel/analytics/react'
 import { Footer } from './components/layout/Footer'
@@ -49,6 +55,12 @@ function FooterWithGuard() {
 function PromoBannerWithGuard() {
   const { pathname } = useLocation()
   if (pathname.startsWith('/medstudents')) return null
+  // A med student who clicked Sign In/Up from the med-student nav can land
+  // on these shared auth pages — the resident promo banner (discount code,
+  // "any plan" pricing) is confusing/irrelevant there, so suppress it only
+  // for that specific case. A resident's own /login or /register visit
+  // (no track flag set) is completely unaffected.
+  if ((pathname === '/login' || pathname === '/register') && peekAuthTrack() === 'medstudent') return null
   return <PromoBanner />
 }
 
@@ -102,14 +114,14 @@ function AppLoader() {
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: 'var(--bg-primary)', flexDirection: 'column', gap: '16px',
     }}>
-      <div style={{
-        width: '40px', height: '40px', borderRadius: '10px',
-        background: 'linear-gradient(135deg, var(--accent-cyan), var(--accent-blue))',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontSize: '20px', fontWeight: '800', color: '#fff',
-        fontFamily: 'var(--font-display)',
-        animation: 'pulse 1.5s ease-in-out infinite',
-      }}>R</div>
+      <img
+        src="/logo-mark.jpg"
+        alt="RadiologyStack"
+        style={{
+          width: '40px', height: '40px', borderRadius: '10px', objectFit: 'cover',
+          animation: 'pulse 1.5s ease-in-out infinite',
+        }}
+      />
       <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Loading…</div>
     </div>
   )
@@ -127,6 +139,10 @@ export default function App() {
         const { _resolveLoading } = useAuthStore.getState()
         const { loadForUser }                       = useProgressStore.getState()
         const { loadSubscription, clear: clearSub } = useSubscriptionStore.getState()
+        // Med-student question-bank access is loaded alongside, not inside,
+        // the resident subscription load — a fully independent store/table,
+        // so a resident subscriptionStore change can never affect this.
+        const { loadAccess: loadMsqbAccess, clear: clearMsqbAccess } = useMedStudentAccessStore.getState()
         const user = session?.user ?? null
 
         // ── Signed out ──────────────────────────────────────────
@@ -134,6 +150,7 @@ export default function App() {
           _resolveLoading(null)
           loadForUser(null)
           clearSub()
+          clearMsqbAccess()
           return
         }
 
@@ -141,6 +158,7 @@ export default function App() {
         if (event === 'INITIAL_SESSION' && !user) {
           _resolveLoading(null)
           clearSub()
+          clearMsqbAccess()
           return
         }
 
@@ -157,6 +175,7 @@ export default function App() {
             // Genuine new session — kick off data loads in background.
             loadForUser(user.id)
             loadSubscription(user.id)
+            loadMsqbAccess(user.id)
           } else {
             // Re-fire (tab focus / token edge case) — only sync if stale.
             const { isSynced } = useProgressStore.getState()
@@ -174,7 +193,10 @@ export default function App() {
           }
           // Re-check subscription expiry hourly too, not just at sign-in —
           // otherwise a long-lived open tab never notices a plan lapsing.
-          if (user) loadSubscription(user.id)
+          if (user) {
+            loadSubscription(user.id)
+            loadMsqbAccess(user.id)
+          }
           return
         }
 
@@ -231,25 +253,21 @@ export default function App() {
       <Route path="/admin"     element={<AdminPage />} />
 
       {/* Med-student track — a parallel section, no resident routes touched.
-          Nothing here is gated: Library is free, Question Bank/Cheat Sheets
-          are not built yet, so there's nothing to pay for or lock. */}
+          Library, Cheat Sheets, and How to Read stay fully free/ungated.
+          The Question Bank is the only paid feature — it gates at the
+          component level (free preview, then an inline paywall) rather
+          than a route guard here, and its progress dashboard lives inside
+          it as an internal tab (see MedStudentQuestionBankPage.jsx) rather
+          than a separate top-level route, since the dashboard only makes
+          sense in the context of that one paid feature. This route stays
+          open to anonymous visitors, same as every other med-student route. */}
       <Route path="/medstudents"                    element={<MedStudentsLandingPage />} />
       <Route path="/medstudents/library"            element={<LibraryIndexPage />} />
       <Route path="/medstudents/library/:slug"      element={<LibraryArticlePage />} />
-      <Route path="/medstudents/questions" element={
-        <ComingSoonPage
-          title="Question Bank"
-          description="Organ-system practice questions for shelf exams and USMLE Step 2, with full explanations. Coming soon."
-          icon="📝"
-        />
-      } />
-      <Route path="/medstudents/cheat-sheets" element={
-        <ComingSoonPage
-          title="Cheat Sheets"
-          description="High-yield, must-know quick-reference sheets for the wards. Coming soon."
-          icon="📋"
-        />
-      } />
+      <Route path="/medstudents/questions" element={<MedStudentQuestionBankPage />} />
+      <Route path="/medstudents/cheat-sheets" element={<MedStudentCheatSheetsPage />} />
+      <Route path="/medstudents/how-to-read" element={<MedStudentHowToReadPage />} />
+      <Route path="/medstudents/pricing" element={<MedStudentPricingPage />} />
 
       <Route path="*"          element={<Navigate to="/" replace />} />
     </Routes>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../../store/authStore'
+import { storeAuthTrack } from '../../utils/medStudentCheckout'
 
 function isPathActive(pathname, target) {
   return pathname === target || pathname.startsWith(target + '/')
@@ -111,13 +112,24 @@ export function Navbar() {
             border: `1.5px solid ${isMedStudent ? 'rgba(245,158,11,0.55)' : 'rgba(34,211,238,0.55)'}`,
           }}
         />
-        <span style={{
-          fontFamily: 'var(--font-display)', fontWeight: '700',
-          fontSize: '16px', letterSpacing: '-0.02em',
-          color: 'var(--text-primary)',
-        }}>
-          Radiology<span style={{ color: accent }}>Stack</span>
-        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.1 }}>
+          <span style={{
+            fontFamily: 'var(--font-display)', fontWeight: '700',
+            fontSize: '16px', letterSpacing: '-0.02em',
+            color: 'var(--text-primary)',
+          }}>
+            Radiology<span style={{ color: accent }}>Stack</span>
+          </span>
+          {isMedStudent && (
+            <span style={{
+              fontSize: '9px', fontWeight: '700', letterSpacing: '0.08em',
+              textTransform: 'uppercase', color: 'var(--accent-amber)',
+              marginTop: '2px',
+            }}>
+              Med Student
+            </span>
+          )}
+        </div>
       </button>
 
       {/* Desktop nav — hidden below the mobile breakpoint (see index.css) */}
@@ -127,6 +139,7 @@ export function Navbar() {
             <TopNavLink label="Library" active={isActive('/medstudents/library')} onClick={() => go('/medstudents/library')} accent={accent} />
             <TopNavLink label="Question Bank" active={isActive('/medstudents/questions')} onClick={() => go('/medstudents/questions')} accent={accent} />
             <TopNavLink label="Cheat Sheets" active={isActive('/medstudents/cheat-sheets')} onClick={() => go('/medstudents/cheat-sheets')} accent={accent} />
+            <TopNavLink label="How to Read" active={isActive('/medstudents/how-to-read')} onClick={() => go('/medstudents/how-to-read')} accent={accent} />
           </>
         ) : (
           <>
@@ -198,12 +211,14 @@ export function Navbar() {
                       {user?.email}
                     </div>
                   </div>
-                  <button type="button" onClick={() => go('/dashboard')} style={menuItemStyle}>
-                    Dashboard
+                  <button type="button" onClick={() => go(isMedStudent ? '/medstudents/questions' : '/dashboard')} style={menuItemStyle}>
+                    {isMedStudent ? 'Question Bank' : 'Dashboard'}
                   </button>
-                  <button type="button" onClick={() => go('/stats')} style={menuItemStyle}>
-                    My Stats
-                  </button>
+                  {!isMedStudent && (
+                    <button type="button" onClick={() => go('/stats')} style={menuItemStyle}>
+                      My Stats
+                    </button>
+                  )}
                   <button type="button" onClick={() => go('/settings')} style={menuItemStyle}>
                     Settings
                   </button>
@@ -220,11 +235,11 @@ export function Navbar() {
               </>
             )}
           </div>
-        ) : isMedStudent ? null : (
+        ) : (
           <div style={{ display: 'flex', gap: '8px', marginLeft: '8px' }}>
             <button
               type="button"
-              onClick={() => go('/login')}
+              onClick={() => { storeAuthTrack(isMedStudent ? 'medstudent' : 'resident'); go('/login') }}
               style={{
                 background: 'none', border: '1px solid var(--border-default)',
                 borderRadius: 'var(--radius-md)', padding: '8px 16px',
@@ -236,7 +251,7 @@ export function Navbar() {
             </button>
             <button
               type="button"
-              onClick={() => go('/register')}
+              onClick={() => { storeAuthTrack(isMedStudent ? 'medstudent' : 'resident'); go('/register') }}
               style={{
                 background: accent, border: 'none',
                 borderRadius: 'var(--radius-md)', padding: '8px 16px',
@@ -292,6 +307,9 @@ export function Navbar() {
                 <button type="button" onClick={() => go('/medstudents/cheat-sheets')} style={mobileMenuItemStyle}>
                   Cheat Sheets
                 </button>
+                <button type="button" onClick={() => go('/medstudents/how-to-read')} style={mobileMenuItemStyle}>
+                  How to Read
+                </button>
               </>
             ) : (
               <>
@@ -327,12 +345,14 @@ export function Navbar() {
                 <div style={{ padding: '8px 14px', fontSize: '12px', color: 'var(--text-muted)' }}>
                   Signed in as {user?.name}
                 </div>
-                <button type="button" onClick={() => go('/dashboard')} style={mobileMenuItemStyle}>
-                  Dashboard
+                <button type="button" onClick={() => go(isMedStudent ? '/medstudents/questions' : '/dashboard')} style={mobileMenuItemStyle}>
+                  {isMedStudent ? 'Question Bank' : 'Dashboard'}
                 </button>
-                <button type="button" onClick={() => go('/stats')} style={mobileMenuItemStyle}>
-                  My Stats
-                </button>
+                {!isMedStudent && (
+                  <button type="button" onClick={() => go('/stats')} style={mobileMenuItemStyle}>
+                    My Stats
+                  </button>
+                )}
                 <button type="button" onClick={() => go('/settings')} style={mobileMenuItemStyle}>
                   Settings
                 </button>
@@ -344,15 +364,15 @@ export function Navbar() {
                   Sign Out
                 </button>
               </>
-            ) : isMedStudent ? null : (
+            ) : (
               <>
                 <div style={{ borderTop: '1px solid var(--border-subtle)', margin: '6px 0' }} />
-                <button type="button" onClick={() => go('/login')} style={mobileMenuItemStyle}>
+                <button type="button" onClick={() => { storeAuthTrack(isMedStudent ? 'medstudent' : 'resident'); go('/login') }} style={mobileMenuItemStyle}>
                   Sign In
                 </button>
                 <button
                   type="button"
-                  onClick={() => go('/register')}
+                  onClick={() => { storeAuthTrack(isMedStudent ? 'medstudent' : 'resident'); go('/register') }}
                   style={{ ...mobileMenuItemStyle, color: accent, fontWeight: '600' }}
                 >
                   Sign Up
