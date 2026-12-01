@@ -83,9 +83,13 @@ function classifyChunk(rawChunk) {
     return { type: 'callout', variant, text }
   }
 
-  const imageMatch = trimmed[0].match(/^\[Image:\s*(.*)\]\s*$/)
+  // [Image: Caption] stays a placeholder (src: null) for full backward
+  // compatibility; [Image: path/to.svg | Caption] carries a real asset path —
+  // src is resolved relative to /medstudents/library/diagrams/ by ImageBlock.
+  const imageMatch = trimmed[0].match(/^\[Image:\s*(?:([^|]+)\|)?\s*(.*)\]\s*$/)
   if (imageMatch && trimmed.length === 1) {
-    return { type: 'image', caption: imageMatch[1] }
+    const src = imageMatch[1] ? imageMatch[1].trim() : null
+    return { type: 'image', src, caption: imageMatch[2] }
   }
 
   if (/^\s*>\s*/.test(chunk[0])) {
@@ -129,6 +133,13 @@ function parseBodyChunks(bodyLines) {
 }
 
 export function parseLibraryRaw(raw) {
+  // Normalize CRLF → LF up front. content.raw.txt has Windows line endings,
+  // and without this, parseDeflist's indented-field regex (`.*$` on an
+  // untrimmed line) silently fails to match on every line ending in a bare
+  // \r — JS's `.` excludes \r and `$` only tolerates a trailing `\n`, not
+  // `\r`. That turned every deflist's field lines into bogus empty "terms"
+  // (the literal "- label: ..." text rendered as its own broken card).
+  raw = raw.replace(/\r\n/g, '\n')
   const lines = raw.split('\n')
   const groups = []
   let currentGroup = null

@@ -28,6 +28,16 @@ const THEMES = {
     buttonColor: 'var(--bg-primary)',
     buttonGlow: '0 0 24px rgba(34,211,238,0.4)',
   },
+  // Med-student question bank only — matches the amber accent used
+  // throughout /medstudents, never used on the resident side.
+  amber: {
+    background: 'linear-gradient(135deg, rgba(245,158,11,0.16), rgba(16,185,129,0.08))',
+    border: '2px solid rgba(245,158,11,0.45)',
+    glow: '0 0 40px rgba(245,158,11,0.18)',
+    buttonBg: 'var(--accent-amber)',
+    buttonColor: 'var(--bg-primary)',
+    buttonGlow: '0 0 24px rgba(245,158,11,0.4)',
+  },
 }
 
 export function UnlockPrompt({

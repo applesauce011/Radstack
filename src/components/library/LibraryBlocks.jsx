@@ -124,6 +124,41 @@ function AsideBlock({ block }) {
 }
 
 function ImageBlock({ block }) {
+  if (block.src) {
+    return (
+      <figure style={{
+        border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)',
+        padding: '16px', marginBottom: '20px', background: 'var(--bg-card)',
+      }}>
+        {/* Diagrams are loaded as external <img> files, not inlined SVG, so
+            their internal var(--rs-fg)/var(--rs-muted) CSS variables (used by
+            the resident sheet-diagram convention they copy) can never resolve
+            against this page's actual theme — an <img>'s src is an opaque
+            image reference, and host CSS custom properties don't cross that
+            boundary. Every diagram's text always falls back to its hardcoded
+            dark fallback hex (#1b1f2a / #5b6475), which is illegible against
+            this site's dark background. Rather than hand-editing color
+            values across ~37 generated SVG files, the diagram sits on its
+            own light backing panel here so that dark fallback text reads
+            correctly, matching how these diagrams were actually designed. */}
+        <div style={{ background: '#f8f6f2', borderRadius: 'var(--radius-sm)', padding: '12px' }}>
+          <img
+            src={`/medstudents/library/diagrams/${block.src}`}
+            alt={block.caption}
+            loading="lazy"
+            style={{ display: 'block', width: '100%', height: 'auto' }}
+          />
+        </div>
+        <figcaption style={{
+          fontSize: '13px', color: 'var(--text-muted)', fontStyle: 'italic',
+          textAlign: 'center', marginTop: '10px',
+        }}>
+          {block.caption}
+        </figcaption>
+      </figure>
+    )
+  }
+
   return (
     <div style={{
       border: '1px dashed var(--border-default)', borderRadius: 'var(--radius-md)',

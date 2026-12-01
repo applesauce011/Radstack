@@ -2,10 +2,75 @@ import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../../store/authStore'
 import { useSubscriptionStore } from '../../store/subscriptionStore'
+import { useMedStudentAccessStore } from '../../store/medStudentAccessStore'
 import { supabase } from '../../lib/supabase'
 import { Button } from '../ui/Button'
 import { getPlanById } from '../../data/plans'
 import { peekPendingPlanId, clearPendingPlan, startCheckout } from '../../utils/checkout'
+import {
+  peekPendingMedStudentPurchase, clearPendingMedStudentPurchase,
+  peekAuthTrack, storeAuthTrack, clearAuthTrack, startMedStudentCheckout,
+} from '../../utils/medStudentCheckout'
+
+// Shared by both LoginPage and RegisterPage, right after a resident
+// pendingPlan is ruled out — handles the explicit "clicked Unlock" case
+// (mirrors the resident pendingPlan→startCheckout flow exactly) without
+// touching the resident pendingPlan branch at all. Returns true if it fully
+// handled navigation (including starting the Stripe redirect).
+async function attemptMedStudentPurchase(navigate) {
+  if (!peekPendingMedStudentPurchase()) return false
+  clearPendingMedStudentPurchase()
+  clearAuthTrack()
+  await useMedStudentAccessStore.getState().refresh()
+  if (useMedStudentAccessStore.getState().hasQbAccess) {
+    navigate('/medstudents/questions', { replace: true })
+    return true
+  }
+  try {
+    await startMedStudentCheckout()
+    return true // browser is navigating to Stripe Checkout
+  } catch (err) {
+    console.error('[auth] medstudent checkout error:', err)
+    navigate('/medstudents/questions', { replace: true })
+    return true
+  }
+}
+
+// Register-only fallback (no purchase intent, no pendingPlan): a brand-new
+// account owns nothing yet — Supabase signUp fails for an already-registered
+// confirmed email, so reaching here always means a genuinely new user.
+// There's no ownership to check, so just honor which track they signed up
+// from, same as before.
+function registerFallbackDestination() {
+  const track = peekAuthTrack()
+  clearAuthTrack()
+  return track === 'medstudent' ? '/medstudents/questions' : '/dashboard'
+}
+
+// Login-only fallback (no purchase intent, no pendingPlan): this is an
+// EXISTING account, which may already own resident access, med-student
+// access, both, or neither — regardless of which page's Sign In button they
+// happened to click, since both tracks share this same login page on the
+// same domain. Ownership always wins over the track hint, so a returning
+// med-student customer who signs in from the resident page (or a bookmark,
+// or any other generic entry point) still lands on their unlocked content
+// instead of bouncing through the resident dashboard's own redirect to
+// resident /pricing. The track hint only breaks a tie when they own both,
+// or picks the default landing page when they own neither.
+async function loginFallbackDestination() {
+  await Promise.all([
+    useSubscriptionStore.getState().refresh(),
+    useMedStudentAccessStore.getState().refresh(),
+  ])
+  const hasResident = useSubscriptionStore.getState().hasAccess
+  const hasMedStudent = useMedStudentAccessStore.getState().hasQbAccess
+  const track = peekAuthTrack()
+  clearAuthTrack()
+  if (hasResident && !hasMedStudent) return '/dashboard'
+  if (hasMedStudent && !hasResident) return '/medstudents/questions'
+  if (hasResident && hasMedStudent) return track === 'medstudent' ? '/medstudents/questions' : '/dashboard'
+  return track === 'medstudent' ? '/medstudents/questions' : '/dashboard'
+}
 
 // ── Shared sub-components ─────────────────────────────────────
 
@@ -75,13 +140,11 @@ function AuthShell({ children, title, subtitle }) {
         animation: 'fadeIn 0.3s ease',
       }}>
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <div style={{
-            width: '48px', height: '48px', borderRadius: '12px',
-            background: 'linear-gradient(135deg, var(--accent-cyan), var(--accent-blue))',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: '24px', fontWeight: '800', color: '#fff',
-            fontFamily: 'var(--font-display)', margin: '0 auto 16px',
-          }}>R</div>
+          <img
+            src="/logo-mark.jpg"
+            alt="RadiologyStack"
+            style={{ width: '48px', height: '48px', borderRadius: '12px', objectFit: 'cover', margin: '0 auto 16px', display: 'block' }}
+          />
           <h1 style={{
             fontFamily: 'var(--font-display)', fontSize: '24px',
             fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px',
@@ -90,6 +153,45 @@ function AuthShell({ children, title, subtitle }) {
         </div>
         {children}
       </div>
+    </div>
+  )
+}
+
+// A med student and a resident share this exact login/register form — the
+// only difference is which default landing page an ambiguous (no-ownership,
+// no-track-hint) login/signup gets routed to afterward. Every normal entry
+// point already sets that hint via storeAuthTrack() (the med-student nav,
+// the resident nav, the Unlock button, a pricing card), so this picker only
+// ever renders for the rare visitor who reached /login or /register with no
+// signal at all (e.g. a bookmark or a shared link straight to this page).
+// Resident is preselected since residents are the larger, default audience —
+// a resident in that situation clicks nothing extra; only a med student
+// needs the one click to correct it.
+function TrackPicker({ track, onSetTrack }) {
+  return (
+    <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
+      {[
+        { id: 'resident', label: "I'm a Resident", color: 'var(--accent-cyan)', dim: 'var(--accent-cyan-dim)' },
+        { id: 'medstudent', label: "I'm a Med Student", color: 'var(--accent-amber)', dim: 'var(--accent-amber-dim)' },
+      ].map(opt => {
+        const active = track === opt.id
+        return (
+          <button
+            key={opt.id}
+            type="button"
+            onClick={() => onSetTrack(opt.id)}
+            style={{
+              flex: 1, padding: '10px 12px', borderRadius: 'var(--radius-md)',
+              border: `2px solid ${active ? opt.color : 'var(--border-default)'}`,
+              background: active ? opt.dim : 'var(--bg-elevated)',
+              color: active ? opt.color : 'var(--text-secondary)',
+              fontSize: '13px', fontWeight: '600', cursor: 'pointer', fontFamily: 'var(--font-body)',
+            }}
+          >
+            {opt.label}
+          </button>
+        )
+      })}
     </div>
   )
 }
@@ -108,6 +210,10 @@ export function LoginPage() {
   const [rememberMe, setRememberMe] = useState(false)
   const [error,      setError]      = useState('')
   const [loading,    setLoading]    = useState(false)
+  // No track picker here — loginFallbackDestination() already routes a
+  // returning user by real ownership (subscriptions / medstudent_qb_access),
+  // not by a self-reported hint. The hint from which Sign In button the user
+  // clicked (set in Navbar) is still used as the tie-break/fallback.
 
   useEffect(() => {
     if (supportsCredentials()) {
@@ -172,7 +278,8 @@ export function LoginPage() {
           return
         }
       }
-      navigate('/dashboard', { replace: true })
+      if (await attemptMedStudentPurchase(navigate)) return
+      navigate(await loginFallbackDestination(), { replace: true })
     } else {
       setError(result.error)
       setLoading(false)
@@ -401,6 +508,13 @@ export function RegisterPage() {
   const [formError, setFormError] = useState('')
   const [loading,  setLoading]  = useState(false)
   const [needsConfirmation, setNeedsConfirmation] = useState(false)
+  const [track,    setTrack]    = useState(() => (peekAuthTrack() === 'medstudent' ? 'medstudent' : 'resident'))
+  // Shown on every plain sign-up, regardless of how they arrived — only
+  // suppressed for the resident-pricing-card flow (pendingPlan), where a
+  // "which are you" toggle would contradict the "you'll go straight to
+  // payment for the 12 Month plan" banner already shown below.
+  const showTrackPicker = !peekPendingPlanId()
+  const handleSetTrack = (t) => { setTrack(t); storeAuthTrack(t) }
 
   // Set when the user arrived here from a pricing card ("Get Access")
   // rather than a plain sign-up — lets us send them straight to
@@ -437,8 +551,10 @@ export function RegisterPage() {
           clearPendingPlan()
           navigate('/pricing', { replace: true })
         }
+      } else if (await attemptMedStudentPurchase(navigate)) {
+        // handled
       } else {
-        navigate('/dashboard', { replace: true })
+        navigate(registerFallbackDestination(), { replace: true })
       }
     } else {
       setFormError(result.error)
@@ -457,6 +573,8 @@ export function RegisterPage() {
             Click it to activate your account, then sign in
             {pendingPlan
               ? <> — we'll take you straight to payment for the <strong style={{ color: 'var(--text-primary)' }}>{pendingPlan.label}</strong> plan.</>
+              : peekPendingMedStudentPurchase()
+              ? <> — we'll take you straight to payment for the <strong style={{ color: 'var(--text-primary)' }}>Question Bank</strong>.</>
               : '.'}
           </p>
           <Button variant="primary" fullWidth onClick={() => navigate('/login')}>
@@ -469,6 +587,7 @@ export function RegisterPage() {
 
   return (
     <AuthShell title="Create your account" subtitle="Start tracking your radiology study progress">
+      {showTrackPicker && <TrackPicker track={track} onSetTrack={handleSetTrack} />}
       {pendingPlan && (
         <div style={{
           padding: '10px 14px', marginBottom: '20px', marginTop: '-8px',

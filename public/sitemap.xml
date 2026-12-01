@@ -111,6 +111,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://radiologystack.com/medstudents/questions</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://radiologystack.com/medstudents/cheat-sheets</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://radiologystack.com/medstudents/how-to-read</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://radiologystack.com/medstudents/pricing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://radiologystack.com/medstudents/library/how-radiology-works</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
