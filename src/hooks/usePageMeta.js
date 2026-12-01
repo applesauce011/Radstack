@@ -26,9 +26,9 @@ export function usePageMeta({ title, description, canonical, keywords, twitterTi
     if (keywords && keywordsEl) keywordsEl.setAttribute('content', keywords)
 
     const twitterTitleEl = document.querySelector('meta[name="twitter:title"]')
-    if (twitterTitleEl) twitterTitleEl.setAttribute('content', twitterTitle || title || twitterTitleEl.getAttribute('content'))
+    if (twitterTitle && twitterTitleEl) twitterTitleEl.setAttribute('content', twitterTitle)
 
     const twitterDescEl = document.querySelector('meta[name="twitter:description"]')
-    if (twitterDescEl) twitterDescEl.setAttribute('content', twitterDescription || description || twitterDescEl.getAttribute('content'))
+    if (twitterDescription && twitterDescEl) twitterDescEl.setAttribute('content', twitterDescription)
   }, [title, description, canonical, keywords, twitterTitle, twitterDescription])
 }
