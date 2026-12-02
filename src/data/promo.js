@@ -11,11 +11,11 @@
 
 export const ACTIVE_PROMO = {
   enabled: true,
-  code: 'BLACKFRIDAY2026',
-  label: 'Black Friday',
+  code: 'CYBERMONDAY2026',
+  label: 'Cyber Monday',
   percentOff: 40,
-  // Cyber Monday 2026, end of day Eastern time (UTC-5).
-  endsAt: '2026-12-01T04:59:59Z',
+  // Extended through Friday 2026-12-04, end of day Eastern time (UTC-5).
+  endsAt: '2026-12-05T04:59:59Z',
 }
 
 export function isPromoActive() {
