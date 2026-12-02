@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { Navbar } from '../components/layout/Navbar'
+import { OverviewSection, ExpiringSoonSection, UsersDirectorySection } from '../components/admin/AdminOverview'
+import { EmailTemplatesSection } from '../components/admin/AdminEmailTemplates'
 
 const FUNNEL_STEPS = [
   { key: 'pricing_page_viewed', label: 'Viewed Pricing' },
@@ -15,87 +17,6 @@ const EVENT_LABELS = {
   upgrade_banner_viewed: 'Upgrade Banner Views',
   session_complete_upgrade_cta_shown: 'Post-Session Upgrade CTAs Shown',
   session_complete_upgrade_clicked: 'Post-Session Upgrade Clicks',
-}
-
-const PLAN_LABELS = { '3month': '3-Month', '12month': '12-Month', '4year': '4-Year', lifetime: 'Lifetime' }
-const PLAN_COLORS = { '3month': 'var(--accent-blue)', '12month': 'var(--accent-cyan)', '4year': 'var(--accent-emerald)', lifetime: 'var(--accent-amber)' }
-
-function CodeRow({ row, onDeactivate }) {
-  const used = row.uses
-  const max  = row.max_uses
-  const expired = row.expires_at && new Date(row.expires_at) < new Date()
-  const exhausted = used >= max
-
-  const statusColor = !row.active || expired || exhausted
-    ? 'var(--text-muted)'
-    : 'var(--accent-emerald)'
-
-  const statusLabel = !row.active ? 'Deactivated' : expired ? 'Expired' : exhausted ? 'Used up' : 'Active'
-
-  return (
-    <div style={{
-      padding: '14px 16px',
-      background: 'var(--bg-elevated)',
-      border: '1px solid var(--border-subtle)',
-      borderRadius: 'var(--radius-md)',
-      display: 'flex', alignItems: 'center', gap: '12px',
-      flexWrap: 'wrap',
-      opacity: !row.active ? 0.5 : 1,
-    }}>
-      <div style={{ flex: '0 0 auto' }}>
-        <span style={{
-          fontFamily: 'var(--font-display)', fontSize: '15px',
-          fontWeight: '700', letterSpacing: '0.05em', color: 'var(--text-primary)',
-        }}>
-          {row.code}
-        </span>
-      </div>
-
-      <span style={{
-        padding: '2px 10px', borderRadius: '999px', fontSize: '12px',
-        fontWeight: '600', background: 'rgba(0,0,0,0.2)',
-        color: PLAN_COLORS[row.plan_type] || 'var(--text-secondary)',
-        border: `1px solid ${PLAN_COLORS[row.plan_type] || 'var(--border-subtle)'}30`,
-        whiteSpace: 'nowrap',
-      }}>
-        {PLAN_LABELS[row.plan_type] || row.plan_type}
-      </span>
-
-      <span style={{ fontSize: '13px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
-        {used}/{max} uses
-      </span>
-
-      {row.expires_at && (
-        <span style={{ fontSize: '12px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
-          Exp: {new Date(row.expires_at).toLocaleDateString()}
-        </span>
-      )}
-
-      {row.note && (
-        <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic', flex: 1, minWidth: '100px' }}>
-          {row.note}
-        </span>
-      )}
-
-      <span style={{ fontSize: '12px', fontWeight: '600', color: statusColor, whiteSpace: 'nowrap', marginLeft: 'auto' }}>
-        {statusLabel}
-      </span>
-
-      {row.active && !expired && !exhausted && (
-        <button
-          onClick={() => onDeactivate(row.code)}
-          style={{
-            padding: '4px 10px', borderRadius: 'var(--radius-sm)',
-            background: 'none', border: '1px solid var(--border-subtle)',
-            color: 'var(--accent-rose)', cursor: 'pointer', fontSize: '12px',
-            fontFamily: 'var(--font-body)',
-          }}
-        >
-          Deactivate
-        </button>
-      )}
-    </div>
-  )
 }
 
 function AnatomyUserRow({ row, onRevoke }) {
@@ -134,19 +55,6 @@ export function AdminPage() {
   const [authed, setAuthed]       = useState(false)
   const [authError, setAuthError] = useState(null)
 
-  // ── Promo codes state ─────────────────────────────────────
-  const [codes, setCodes]         = useState([])
-  const [loading, setLoading]     = useState(false)
-  const [error, setError]         = useState(null)
-  const [newCode, setNewCode]     = useState('')
-  const [newPlan, setNewPlan]     = useState('12month')
-  const [newMaxUses, setNewMaxUses] = useState(1)
-  const [newExpiry, setNewExpiry] = useState('')
-  const [newNote, setNewNote]     = useState('')
-  const [createLoading, setCreateLoading] = useState(false)
-  const [createError, setCreateError]     = useState(null)
-  const [createSuccess, setCreateSuccess] = useState(null)
-
   // ── Anatomy access state ──────────────────────────────────
   const [anatomyUsers, setAnatomyUsers]         = useState([])
   const [anatomyLoading, setAnatomyLoading]     = useState(false)
@@ -166,20 +74,25 @@ export function AdminPage() {
   const [groupLoading, setGroupLoading]         = useState(false)
   const [groupError, setGroupError]             = useState(null)
 
+  // ── Overview dashboard state ──────────────────────────────
+  const [overview, setOverview]                 = useState(null)
+  const [overviewLoading, setOverviewLoading]   = useState(false)
+  const [overviewError, setOverviewError]       = useState(null)
+
   const headers = { 'Content-Type': 'application/json', 'X-Admin-Secret': secret }
 
-  const loadCodes = useCallback(async () => {
-    setLoading(true)
-    setError(null)
+  const loadOverview = useCallback(async () => {
+    setOverviewLoading(true)
+    setOverviewError(null)
     try {
-      const res = await fetch('/api/admin-codes', { headers: { 'X-Admin-Secret': secret } })
+      const res = await fetch('/api/admin-overview', { headers: { 'X-Admin-Secret': secret } })
       const json = await res.json()
-      if (!res.ok) throw new Error(json.error || 'Failed to load codes')
-      setCodes(json.codes)
+      if (!res.ok) throw new Error(json.error || 'Failed to load overview')
+      setOverview(json)
     } catch (err) {
-      setError(err.message)
+      setOverviewError(err.message)
     } finally {
-      setLoading(false)
+      setOverviewLoading(false)
     }
   }, [secret])
 
@@ -231,16 +144,12 @@ export function AdminPage() {
   const handleLogin = async (e) => {
     e.preventDefault()
     setAuthError(null)
-    const res = await fetch('/api/admin-codes', { headers: { 'X-Admin-Secret': secret } })
+    const res = await fetch('/api/admin-anatomy', { headers: { 'X-Admin-Secret': secret } })
     if (res.status === 401) { setAuthError('Incorrect admin password.'); return }
     const json = await res.json()
     if (!res.ok) { setAuthError(json.error || 'Error'); return }
-    setCodes(json.codes)
+    setAnatomyUsers(json.users)
     setAuthed(true)
-    // Load anatomy users too
-    const aRes = await fetch('/api/admin-anatomy', { headers: { 'X-Admin-Secret': secret } })
-    const aJson = await aRes.json()
-    if (aRes.ok) setAnatomyUsers(aJson.users)
     // Load analytics
     const anRes = await fetch('/api/admin-analytics', { headers: { 'X-Admin-Secret': secret } })
     const anJson = await anRes.json()
@@ -249,48 +158,11 @@ export function AdminPage() {
     const grRes = await fetch('/api/admin-group', { headers: { 'X-Admin-Secret': secret } })
     const grJson = await grRes.json()
     if (grRes.ok) setGroupOrders(grJson.orders)
-  }
-
-  const handleCreate = async (e) => {
-    e.preventDefault()
-    setCreateError(null)
-    setCreateSuccess(null)
-    setCreateLoading(true)
-    try {
-      const res = await fetch('/api/admin-codes', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          code: newCode,
-          plan_type: newPlan,
-          max_uses: newMaxUses,
-          expires_at: newExpiry || null,
-          note: newNote || null,
-        }),
-      })
-      const json = await res.json()
-      if (!res.ok) throw new Error(json.error || 'Failed to create')
-      setCreateSuccess(json.code.code)
-      setNewCode('')
-      setNewNote('')
-      setNewExpiry('')
-      setNewMaxUses(1)
-      await loadCodes()
-    } catch (err) {
-      setCreateError(err.message)
-    } finally {
-      setCreateLoading(false)
-    }
-  }
-
-  const handleDeactivate = async (code) => {
-    if (!confirm(`Deactivate "${code}"? This cannot be undone.`)) return
-    await fetch('/api/admin-codes', {
-      method: 'DELETE',
-      headers,
-      body: JSON.stringify({ code }),
-    })
-    await loadCodes()
+    // Load overview dashboard
+    const ovRes = await fetch('/api/admin-overview', { headers: { 'X-Admin-Secret': secret } })
+    const ovJson = await ovRes.json()
+    if (ovRes.ok) setOverview(ovJson)
+    else setOverviewError(ovJson.error || 'Failed to load overview')
   }
 
   const handleGrantAnatomy = async (e) => {
@@ -378,7 +250,24 @@ export function AdminPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <Navbar />
-      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '40px 24px 80px' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '40px 24px 80px' }}>
+
+        {/* ── Section 0: Overview Dashboard ───────────────── */}
+        {overviewError && (
+          <div style={{ color: 'var(--accent-rose)', fontSize: '14px', marginBottom: '16px' }}>{overviewError}</div>
+        )}
+        {overviewLoading && !overview && (
+          <div style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '16px' }}>Loading overview…</div>
+        )}
+        {overview && (
+          <>
+            <OverviewSection overview={overview} onRefresh={loadOverview} />
+            <ExpiringSoonSection expiringSoon={overview.expiringSoon} onRefresh={loadOverview} />
+            <UsersDirectorySection users={overview.users} onRefresh={loadOverview} />
+          </>
+        )}
+
+        <EmailTemplatesSection />
 
         {/* ── Section 1: Anatomy Access ───────────────────── */}
         <h1 style={{
@@ -479,144 +368,7 @@ export function AdminPage() {
           ))}
         </div>
 
-        {/* ── Section 2: Promo Codes ──────────────────────── */}
-        <h1 style={{
-          fontFamily: 'var(--font-display)', fontSize: '26px',
-          fontWeight: '800', color: 'var(--text-primary)', marginBottom: '28px',
-          paddingTop: '12px', borderTop: '1px solid var(--border-subtle)',
-        }}>
-          Promo Codes
-        </h1>
-
-        {/* Create new code */}
-        <div style={{
-          background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-lg)', padding: '24px', marginBottom: '32px',
-        }}>
-          <h2 style={{
-            fontFamily: 'var(--font-display)', fontSize: '16px',
-            fontWeight: '700', color: 'var(--text-primary)', marginBottom: '20px',
-          }}>
-            Create New Code
-          </h2>
-          <form onSubmit={handleCreate}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '12px', marginBottom: '12px' }}>
-              <div>
-                <label style={labelStyle}>Code</label>
-                <input
-                  type="text"
-                  value={newCode}
-                  onChange={e => setNewCode(e.target.value.toUpperCase())}
-                  placeholder="e.g. FRIEND2024"
-                  required
-                  style={inputStyle}
-                />
-              </div>
-              <div>
-                <label style={labelStyle}>Plan</label>
-                <select value={newPlan} onChange={e => setNewPlan(e.target.value)} style={inputStyle}>
-                  <option value="3month">3-Month</option>
-                  <option value="12month">12-Month</option>
-                  <option value="4year">4-Year</option>
-                  <option value="lifetime">Lifetime</option>
-                </select>
-              </div>
-              <div>
-                <label style={labelStyle}>Max Uses</label>
-                <input
-                  type="number"
-                  value={newMaxUses}
-                  onChange={e => setNewMaxUses(parseInt(e.target.value) || 1)}
-                  min="1"
-                  max="9999"
-                  style={inputStyle}
-                />
-              </div>
-              <div>
-                <label style={labelStyle}>Expires (optional)</label>
-                <input
-                  type="date"
-                  value={newExpiry}
-                  onChange={e => setNewExpiry(e.target.value)}
-                  style={inputStyle}
-                />
-              </div>
-              <div style={{ gridColumn: '1 / -1' }}>
-                <label style={labelStyle}>Note (optional)</label>
-                <input
-                  type="text"
-                  value={newNote}
-                  onChange={e => setNewNote(e.target.value)}
-                  placeholder="e.g. For conference attendees, Dr. Smith"
-                  style={inputStyle}
-                />
-              </div>
-            </div>
-            {createError && (
-              <div style={{ fontSize: '13px', color: 'var(--accent-rose)', marginBottom: '12px' }}>{createError}</div>
-            )}
-            {createSuccess && (
-              <div style={{ fontSize: '13px', color: 'var(--accent-emerald)', marginBottom: '12px' }}>
-                Code <strong>{createSuccess}</strong> created successfully.
-              </div>
-            )}
-            <button
-              type="submit"
-              disabled={createLoading}
-              style={{
-                padding: '10px 24px', borderRadius: 'var(--radius-md)',
-                background: 'var(--accent-cyan)', border: 'none',
-                color: 'var(--bg-primary)', fontSize: '14px', fontWeight: '700',
-                cursor: createLoading ? 'wait' : 'pointer',
-                fontFamily: 'var(--font-display)',
-                opacity: createLoading ? 0.6 : 1,
-              }}
-            >
-              {createLoading ? 'Creating…' : 'Create Code →'}
-            </button>
-          </form>
-        </div>
-
-        {/* Existing codes */}
-        <div style={{
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          marginBottom: '12px',
-        }}>
-          <h2 style={{
-            fontFamily: 'var(--font-display)', fontSize: '16px',
-            fontWeight: '700', color: 'var(--text-primary)',
-          }}>
-            All Codes ({codes.length})
-          </h2>
-          <button
-            onClick={loadCodes}
-            style={{
-              background: 'none', border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-sm)', padding: '5px 12px',
-              color: 'var(--text-muted)', cursor: 'pointer', fontSize: '12px',
-              fontFamily: 'var(--font-body)',
-            }}
-          >
-            ↺ Refresh
-          </button>
-        </div>
-
-        {error && (
-          <div style={{ color: 'var(--accent-rose)', fontSize: '14px', marginBottom: '12px' }}>{error}</div>
-        )}
-        {loading && (
-          <div style={{ color: 'var(--text-muted)', fontSize: '14px' }}>Loading…</div>
-        )}
-        {!loading && codes.length === 0 && (
-          <div style={{ color: 'var(--text-muted)', fontSize: '14px' }}>No codes yet.</div>
-        )}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {codes.map(row => (
-            <CodeRow key={row.code} row={row} onDeactivate={handleDeactivate} />
-          ))}
-        </div>
-
-        {/* ── Section 3: Analytics ────────────────────────── */}
+        {/* ── Section 2: Analytics ────────────────────────── */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '48px', marginBottom: '12px', paddingTop: '12px', borderTop: '1px solid var(--border-subtle)' }}>
           <h1 style={{
             fontFamily: 'var(--font-display)', fontSize: '26px',
@@ -743,7 +495,7 @@ export function AdminPage() {
           </>
         )}
 
-        {/* ── Section 4: Group Orders ──────────────────────── */}
+        {/* ── Section 3: Group Orders ──────────────────────── */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '48px', marginBottom: '12px', paddingTop: '12px', borderTop: '1px solid var(--border-subtle)' }}>
           <h1 style={{
             fontFamily: 'var(--font-display)', fontSize: '26px',
@@ -846,11 +598,6 @@ export function AdminPage() {
       </div>
     </div>
   )
-}
-
-const labelStyle = {
-  display: 'block', fontSize: '12px', fontWeight: '600',
-  color: 'var(--text-muted)', marginBottom: '5px',
 }
 
 const inputStyle = {
