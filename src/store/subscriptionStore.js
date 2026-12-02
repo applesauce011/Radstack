@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { supabase } from '../lib/supabase'
+import { getDaysUntilExpiry, isExpiringSoon as computeExpiringSoon } from '../utils/subscriptionDates'
 
 // ─────────────────────────────────────────────────────────────
 // Subscription Store
@@ -43,13 +44,15 @@ export const useSubscriptionStore = create((set, get) => ({
   hasAccess:        false,  // true if user has an active paid subscription
   hasAnatomyAccess: false,  // true if user can study anatomy decks
   isExpired:        false,  // true if user subscribed before but their plan has lapsed
+  daysUntilExpiry:  null,   // whole days left on a non-lifetime plan, or null (lifetime/no plan)
+  isExpiringSoon:   false,  // true if active and lapsing within the next 7 days
   simulated:        false,  // true while a dev-only simulated state is active (see simulateExpired)
 
   // Called from App.jsx after auth resolves for a user.
   // Passing null clears state (used on logout).
   loadSubscription: async (userId) => {
     if (!userId) {
-      set({ subscription: null, isLoaded: true, hasAccess: false, hasAnatomyAccess: false, isExpired: false, simulated: false })
+      set({ subscription: null, isLoaded: true, hasAccess: false, hasAnatomyAccess: false, isExpired: false, daysUntilExpiry: null, isExpiringSoon: false, simulated: false })
       return
     }
 
@@ -61,7 +64,7 @@ export const useSubscriptionStore = create((set, get) => ({
 
     if (error) {
       console.error('[subscription] load error:', error.message)
-      set({ subscription: null, isLoaded: true, hasAccess: false, hasAnatomyAccess: false, isExpired: false, simulated: false })
+      set({ subscription: null, isLoaded: true, hasAccess: false, hasAnatomyAccess: false, isExpired: false, daysUntilExpiry: null, isExpiringSoon: false, simulated: false })
       return
     }
 
@@ -71,6 +74,8 @@ export const useSubscriptionStore = create((set, get) => ({
       hasAccess:        isAccessActive(data),
       hasAnatomyAccess: deriveAnatomyAccess(data),
       isExpired:        isExpiredAccess(data),
+      daysUntilExpiry:  getDaysUntilExpiry(data),
+      isExpiringSoon:   computeExpiringSoon(data),
       simulated:        false,
     })
   },
@@ -85,7 +90,7 @@ export const useSubscriptionStore = create((set, get) => ({
   },
 
   // Optimistic clear on logout (before async resolves)
-  clear: () => set({ subscription: null, isLoaded: false, hasAccess: false, hasAnatomyAccess: false, isExpired: false, simulated: false }),
+  clear: () => set({ subscription: null, isLoaded: false, hasAccess: false, hasAnatomyAccess: false, isExpired: false, daysUntilExpiry: null, isExpiringSoon: false, simulated: false }),
 
   // ── Dev-only testing helper (never used in production) ──────────────
   // Overrides local state only — never writes to Supabase — so you can
@@ -97,7 +102,24 @@ export const useSubscriptionStore = create((set, get) => ({
     const fakeSub = real
       ? { ...real, status: 'active', current_period_end: fakePast }
       : { user_id: null, status: 'active', plan_type: '3month', current_period_end: fakePast, has_anatomy_access: false }
-    set({ subscription: fakeSub, hasAccess: false, isExpired: true, hasAnatomyAccess: false, simulated: true })
+    set({ subscription: fakeSub, hasAccess: false, isExpired: true, hasAnatomyAccess: false, daysUntilExpiry: getDaysUntilExpiry(fakeSub), isExpiringSoon: false, simulated: true })
+  },
+  // Dev-only: simulate the plan lapsing in N days, to preview the expiring-soon banner.
+  simulateExpiringSoon: (daysLeft = 2) => {
+    const real = get().subscription
+    const fakeFuture = new Date(Date.now() + daysLeft * 24 * 60 * 60 * 1000).toISOString()
+    const fakeSub = real
+      ? { ...real, status: 'active', current_period_end: fakeFuture }
+      : { user_id: null, status: 'active', plan_type: '3month', current_period_end: fakeFuture, has_anatomy_access: false }
+    set({
+      subscription: fakeSub,
+      hasAccess: true,
+      isExpired: false,
+      hasAnatomyAccess: deriveAnatomyAccess(fakeSub),
+      daysUntilExpiry: getDaysUntilExpiry(fakeSub),
+      isExpiringSoon: computeExpiringSoon(fakeSub),
+      simulated: true,
+    })
   },
   restoreReal: () => get().refresh(),
 }))

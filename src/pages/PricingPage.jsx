@@ -14,6 +14,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { trackEvent } from '../utils/analytics'
 import { PRICING_SEEN_KEY } from '../utils/welcomeDiscount'
 import { isPromoActive } from '../data/promo'
+import { previewRenewalExpiry } from '../utils/subscriptionDates'
 
 const WELCOME_DISCOUNT_PERCENT = 20
 
@@ -121,8 +122,8 @@ export function PricingPage() {
             </div>
             <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
               {expiredStats?.flagged > 0
-                ? `You have ${expiredStats.flagged} flagged card${expiredStats.flagged !== 1 ? 's' : ''} and ${expiredStats.gotIt} completed. Resubscribe to pick up where you left off.`
-                : `You completed ${expiredStats?.gotIt ?? 0} card${expiredStats?.gotIt === 1 ? '' : 's'}. Resubscribe to continue studying all ${getPremiumCardCount()}+.`
+                ? `Nothing is lost — you still have ${expiredStats.flagged} flagged card${expiredStats.flagged !== 1 ? 's' : ''} and ${expiredStats.gotIt} completed waiting for you. Renew to pick up right where you left off.`
+                : `Nothing is lost — your ${expiredStats?.gotIt ?? 0} completed card${expiredStats?.gotIt === 1 ? '' : 's'} are saved. Renew to continue studying all ${getPremiumCardCount()}+.`
               }
             </div>
           </div>
@@ -335,21 +336,44 @@ export function PricingPage() {
         </div>
       </div>
 
-      <Modal isOpen={!!confirmPlan} onClose={() => setConfirmPlan(null)} title="You already have access">
-        <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.6', marginBottom: '16px' }}>
-          Your current plan is active
-          {subscription?.current_period_end && subscription.plan_type !== 'lifetime'
-            ? ` until ${formatDate(subscription.current_period_end)}`
-            : ''}
-          . Purchasing the <strong style={{ color: 'var(--text-primary)' }}>{confirmPlan?.label}</strong> plan will start a new payment.
-        </p>
-        <p style={{ color: 'var(--text-muted)', fontSize: '13px', marginBottom: '24px' }}>
-          Only continue if you mean to extend or switch your plan.
-        </p>
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <Button variant="secondary" onClick={() => setConfirmPlan(null)} fullWidth>Cancel</Button>
-          <Button variant="primary" onClick={handleConfirmPurchase} fullWidth>Continue to Payment</Button>
-        </div>
+      <Modal isOpen={!!confirmPlan} onClose={() => setConfirmPlan(null)} title="You already have premium access">
+        {subscription?.plan_type === 'lifetime' ? (
+          <>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.6', marginBottom: '24px' }}>
+              You already have permanent (lifetime) access — there's nothing more to unlock.
+              If you were trying to do something else, feel free to cancel.
+            </p>
+            <Button variant="secondary" onClick={() => setConfirmPlan(null)} fullWidth>Close</Button>
+          </>
+        ) : (
+          <>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.6', marginBottom: '16px' }}>
+              Your current plan is active
+              {subscription?.current_period_end ? ` until ${formatDate(subscription.current_period_end)}` : ''}
+              . Buying the <strong style={{ color: 'var(--text-primary)' }}>{confirmPlan?.label}</strong> plan now won't waste any time —
+              it stacks on top of what you already have left.
+            </p>
+            {confirmPlan && (
+              <div style={{
+                padding: '10px 14px', marginBottom: '16px',
+                background: 'rgba(34,211,238,0.08)', border: '1px solid rgba(34,211,238,0.25)',
+                borderRadius: 'var(--radius-md)', fontSize: '13px', color: 'var(--text-secondary)',
+              }}>
+                New access until{' '}
+                <strong style={{ color: 'var(--accent-cyan)' }}>
+                  {formatDate(previewRenewalExpiry(subscription, confirmPlan.id))}
+                </strong>
+              </div>
+            )}
+            <p style={{ color: 'var(--text-muted)', fontSize: '13px', marginBottom: '24px' }}>
+              Only continue if you mean to extend or switch your plan.
+            </p>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <Button variant="secondary" onClick={() => setConfirmPlan(null)} fullWidth>Cancel</Button>
+              <Button variant="primary" onClick={handleConfirmPurchase} fullWidth>Continue to Payment</Button>
+            </div>
+          </>
+        )}
       </Modal>
     </div>
   )

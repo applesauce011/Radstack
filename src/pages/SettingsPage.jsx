@@ -47,7 +47,7 @@ function FieldRow({ label, value, hint }) {
 export function SettingsPage() {
   const navigate = useNavigate()
   const { user } = useAuthStore()
-  const { subscription, hasAccess } = useSubscriptionStore()
+  const { subscription, hasAccess, isExpiringSoon, daysUntilExpiry } = useSubscriptionStore()
 
   // Password change state
   const [currentPassword, setCurrentPassword] = useState('')
@@ -216,14 +216,35 @@ export function SettingsPage() {
 
           {hasAccess && subscription?.current_period_end && subscription.plan_type !== 'lifetime' && (
             <div style={{
-              fontSize: '13px', color: 'var(--text-muted)', marginBottom: '20px',
-              padding: '10px 14px', background: 'var(--bg-elevated)',
-              border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)',
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
+              flexWrap: 'wrap', fontSize: '13px',
+              color: isExpiringSoon ? 'var(--accent-rose)' : 'var(--text-muted)',
+              marginBottom: '20px', padding: '10px 14px',
+              background: isExpiringSoon ? 'rgba(239,68,68,0.06)' : 'var(--bg-elevated)',
+              border: `1px solid ${isExpiringSoon ? 'rgba(239,68,68,0.25)' : 'var(--border-subtle)'}`,
+              borderRadius: 'var(--radius-md)',
             }}>
-              {subscription.status === 'canceled'
-                ? `Access expires on ${formatDate(subscription.current_period_end)}`
-                : `Access valid until ${formatDate(subscription.current_period_end)}`
-              }
+              <span>
+                {isExpiringSoon
+                  ? `⏳ Expires in ${Math.max(daysUntilExpiry, 0)} day${daysUntilExpiry === 1 ? '' : 's'} (${formatDate(subscription.current_period_end)})`
+                  : subscription.status === 'canceled'
+                    ? `Access expires on ${formatDate(subscription.current_period_end)}`
+                    : `Access valid until ${formatDate(subscription.current_period_end)}`
+                }
+              </span>
+              <button
+                onClick={() => navigate('/pricing')}
+                style={{
+                  padding: '6px 14px', borderRadius: 'var(--radius-md)',
+                  background: isExpiringSoon ? 'var(--accent-rose)' : 'var(--bg-card)',
+                  border: isExpiringSoon ? 'none' : '1px solid var(--border-default)',
+                  color: isExpiringSoon ? '#fff' : 'var(--text-primary)',
+                  fontSize: '13px', fontWeight: '700', cursor: 'pointer',
+                  fontFamily: 'var(--font-display)', whiteSpace: 'nowrap',
+                }}
+              >
+                Renew →
+              </button>
             </div>
           )}
 
