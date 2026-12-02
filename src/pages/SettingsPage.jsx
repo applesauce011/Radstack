@@ -45,71 +45,6 @@ function FieldRow({ label, value, hint }) {
   )
 }
 
-// Dev-only — never rendered in a production build. Lets you preview the
-// expiring-soon / expired subscription states locally (and on the Dashboard
-// banner, since it's the same global store) without waiting for a real plan
-// to lapse. Overrides local state only — never writes to Supabase.
-function DevExpiryToggle() {
-  const { simulated, simulateExpiringSoon, simulateExpired, restoreReal } = useSubscriptionStore()
-  const devButtonStyle = {
-    padding: '8px 14px', borderRadius: 'var(--radius-md)',
-    border: '1px dashed rgba(139,92,246,0.5)', background: 'rgba(139,92,246,0.08)',
-    color: '#A78BFA', fontSize: '12px', fontWeight: '600',
-    cursor: 'pointer', fontFamily: 'var(--font-body)',
-  }
-  return (
-    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '20px' }}>
-      <span style={{ fontSize: '12px', color: '#A78BFA', alignSelf: 'center' }}>🧪 Dev only:</span>
-      <button type="button" onClick={() => simulateExpiringSoon(2)} style={devButtonStyle}>
-        Preview "expires in 2 days"
-      </button>
-      <button type="button" onClick={() => simulateExpiringSoon(14)} style={devButtonStyle}>
-        Preview "expires in 2 weeks"
-      </button>
-      <button type="button" onClick={() => simulateExpired()} style={devButtonStyle}>
-        Preview "expired"
-      </button>
-      {simulated && (
-        <button type="button" onClick={() => restoreReal()} style={devButtonStyle}>
-          Exit preview (restore real state)
-        </button>
-      )}
-    </div>
-  )
-}
-
-// Dev-only — same pattern as DevExpiryToggle above, for the med-student
-// question bank's independent expires_at (no plan_type/lifetime concept,
-// so this is simpler — just expiring-soon / expired / exit).
-function DevQbExpiryToggle() {
-  const { simulated, simulateExpiringSoon, simulateExpired, restoreReal } = useMedStudentAccessStore()
-  const devButtonStyle = {
-    padding: '8px 14px', borderRadius: 'var(--radius-md)',
-    border: '1px dashed rgba(245,158,11,0.5)', background: 'rgba(245,158,11,0.08)',
-    color: 'var(--accent-amber)', fontSize: '12px', fontWeight: '600',
-    cursor: 'pointer', fontFamily: 'var(--font-body)',
-  }
-  return (
-    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '12px' }}>
-      <span style={{ fontSize: '12px', color: 'var(--accent-amber)', alignSelf: 'center' }}>🧪 Dev only (Question Bank):</span>
-      <button type="button" onClick={() => simulateExpiringSoon(2)} style={devButtonStyle}>
-        Preview "expires in 2 days"
-      </button>
-      <button type="button" onClick={() => simulateExpiringSoon(14)} style={devButtonStyle}>
-        Preview "expires in 2 weeks"
-      </button>
-      <button type="button" onClick={() => simulateExpired()} style={devButtonStyle}>
-        Preview "expired"
-      </button>
-      {simulated && (
-        <button type="button" onClick={() => restoreReal()} style={devButtonStyle}>
-          Exit preview (restore real state)
-        </button>
-      )}
-    </div>
-  )
-}
-
 export function SettingsPage() {
   const navigate = useNavigate()
   const { user } = useAuthStore()
@@ -404,8 +339,6 @@ export function SettingsPage() {
             </button>
           )}
 
-          {import.meta.env.DEV && <DevExpiryToggle />}
-          {import.meta.env.DEV && <DevQbExpiryToggle />}
         </Section>
 
         {/* Danger zone */}
