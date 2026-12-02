@@ -85,7 +85,7 @@ export function AdminPage() {
     setOverviewLoading(true)
     setOverviewError(null)
     try {
-      const res = await fetch('/api/admin-overview', { headers: { 'X-Admin-Secret': secret } })
+      const res = await fetch('/api/admin-analytics?view=overview', { headers: { 'X-Admin-Secret': secret } })
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || 'Failed to load overview')
       setOverview(json)
@@ -159,7 +159,7 @@ export function AdminPage() {
     const grJson = await grRes.json()
     if (grRes.ok) setGroupOrders(grJson.orders)
     // Load overview dashboard
-    const ovRes = await fetch('/api/admin-overview', { headers: { 'X-Admin-Secret': secret } })
+    const ovRes = await fetch('/api/admin-analytics?view=overview', { headers: { 'X-Admin-Secret': secret } })
     const ovJson = await ovRes.json()
     if (ovRes.ok) setOverview(ovJson)
     else setOverviewError(ovJson.error || 'Failed to load overview')
