@@ -140,15 +140,17 @@ export function MedStudentsLandingPage() {
             Browse the Free Library →
           </button>
         </div>
-        <button
-          onClick={() => navigate('/')}
+        <a
+          href="/"
+          onClick={(e) => { e.preventDefault(); navigate('/') }}
           style={{
             display: 'block', margin: '16px auto 0', background: 'none', border: 'none',
             color: 'var(--text-muted)', fontSize: '13px', cursor: 'pointer', fontFamily: 'var(--font-body)',
+            textDecoration: 'none', textAlign: 'center',
           }}
         >
           I'm a resident →
-        </button>
+        </a>
 
         <div style={{
           display: 'flex', gap: '48px', justifyContent: 'center',
