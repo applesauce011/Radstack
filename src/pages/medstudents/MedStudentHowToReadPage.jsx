@@ -5,6 +5,67 @@ import { JsonLd } from '../../components/seo/JsonLd'
 import { howToReadSheet } from '../../data/medstudents/cheatSheets'
 import { LIBRARY_DISCLAIMER_SHORT } from '../../data/library/disclaimer'
 
+function StepDetailList({ items }) {
+  return (
+    <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+      {items.map((item, i) => (
+        typeof item === 'string' ? (
+          <li key={i} style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-secondary)' }}>{item}</li>
+        ) : (
+          <li key={i} style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-secondary)' }}>
+            {item.text}
+            <ul style={{ margin: '4px 0 0', paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              {item.items.map((sub, j) => (
+                <li key={j} style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-secondary)' }}>{sub}</li>
+              ))}
+            </ul>
+          </li>
+        )
+      ))}
+    </ul>
+  )
+}
+
+function ModalityTable({ table }) {
+  return (
+    <div>
+      {table.title && (
+        <div style={{ fontSize: '12px', fontWeight: '700', color: 'var(--accent-amber)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          {table.title}
+        </div>
+      )}
+      <div style={{ overflowX: 'auto', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr style={{ background: 'var(--bg-elevated)' }}>
+              {table.columns.map((col, c) => (
+                <th key={c} style={{ textAlign: 'left', fontSize: '12px', fontWeight: '700', color: 'var(--text-primary)', padding: '8px 12px', borderBottom: '1px solid var(--border-subtle)' }}>
+                  {col}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, r) => (
+              <tr key={r} style={{ borderTop: r > 0 ? '1px solid var(--border-subtle)' : 'none' }}>
+                {row.map((cell, c) => (
+                  <td key={c} style={{
+                    fontSize: '13px', lineHeight: '1.5', padding: '8px 12px', verticalAlign: 'top',
+                    color: c === 0 ? 'var(--accent-amber)' : 'var(--text-secondary)',
+                    fontWeight: c === 0 ? '700' : '400', whiteSpace: c === 0 ? 'nowrap' : 'normal',
+                  }}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
 function ModalityContent({ modality }) {
   return (
     <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xl)', padding: '28px' }}>
@@ -27,6 +88,14 @@ function ModalityContent({ modality }) {
         {modality.intro}
       </p>
 
+      {modality.tables && modality.tables.length > 0 && (
+        <div style={{ marginBottom: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {modality.tables.map((table, i) => (
+            <ModalityTable key={i} table={table} />
+          ))}
+        </div>
+      )}
+
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         {modality.steps.map((step, i) => (
           <div key={i} style={{ display: 'flex', gap: '12px' }}>
@@ -42,9 +111,13 @@ function ModalityContent({ modality }) {
               <div style={{ fontSize: '14px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '3px' }}>
                 {step.title}
               </div>
-              <div style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-secondary)' }}>
-                {step.detail}
-              </div>
+              {Array.isArray(step.detail) ? (
+                <StepDetailList items={step.detail} />
+              ) : (
+                <div style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-secondary)' }}>
+                  {step.detail}
+                </div>
+              )}
             </div>
           </div>
         ))}
@@ -61,6 +134,29 @@ function ModalityContent({ modality }) {
               <span style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-primary)' }}>{pearl}</span>
             </div>
           ))}
+        </div>
+      )}
+
+      {modality.blindSpots && modality.blindSpots.length > 0 && (
+        <div style={{
+          marginTop: '20px', padding: '14px', borderRadius: 'var(--radius-md)',
+          background: 'var(--accent-rose-dim)', border: '1px solid rgba(244,63,94,0.25)',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: '700', color: 'var(--accent-rose)', marginBottom: '8px' }}>
+            <span>👁️</span>
+            <span>Blind spots</span>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            {modality.blindSpots.map((spot, i) => (
+              <span key={i} style={{
+                fontSize: '12px', fontWeight: '600', color: 'var(--text-primary)',
+                background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
+                padding: '4px 10px', borderRadius: '999px',
+              }}>
+                {spot}
+              </span>
+            ))}
+          </div>
         </div>
       )}
     </div>
