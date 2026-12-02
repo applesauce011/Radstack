@@ -32,23 +32,30 @@ function TopNavLink({ label, active, onClick, accent = 'var(--accent-cyan)' }) {
 // decision (resident vs. med student), not something visitors flip back and
 // forth on, so it shouldn't carry the same visual weight as the real nav
 // items. Label always names the OTHER track, i.e. where this link goes.
-function AudienceLink({ isMedStudent, onSelect, destinationAccent, style }) {
+//
+// Real <a href> (not a button) on purpose: this is the only link between the
+// resident site and /medstudents that appears on every single page, so it's
+// the main crawl path search engines use to discover and credit the
+// med-student section. A button with an onClick-only navigate() renders with
+// no href for crawlers to follow; the anchor still goes through SPA routing
+// via preventDefault + onSelect, it just also carries a real, followable URL.
+function AudienceLink({ isMedStudent, destination, onSelect, destinationAccent, style }) {
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(!isMedStudent)}
+    <a
+      href={destination}
+      onClick={(e) => { e.preventDefault(); onSelect(!isMedStudent) }}
       style={{
         background: 'none', border: 'none', cursor: 'pointer',
         fontSize: '13px', fontFamily: 'var(--font-body)',
         color: 'var(--text-muted)', whiteSpace: 'nowrap', padding: '4px 8px',
-        transition: 'color var(--transition)',
+        transition: 'color var(--transition)', textDecoration: 'none',
         ...style,
       }}
       onMouseEnter={e => e.currentTarget.style.color = destinationAccent}
       onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
     >
       {isMedStudent ? 'For residents' : 'For med students'}
-    </button>
+    </a>
   )
 }
 
@@ -157,6 +164,7 @@ export function Navbar() {
 
         <AudienceLink
           isMedStudent={isMedStudent}
+          destination={isMedStudent ? '/' : '/medstudents'}
           onSelect={(toMed) => go(toMed ? '/medstudents' : '/')}
           destinationAccent={isMedStudent ? 'var(--accent-cyan)' : 'var(--accent-amber)'}
           style={{ marginLeft: '8px', borderLeft: '1px solid var(--border-subtle)', paddingLeft: '16px' }}
@@ -334,6 +342,7 @@ export function Navbar() {
             <div style={{ borderTop: '1px solid var(--border-subtle)', margin: '6px 0' }} />
             <AudienceLink
               isMedStudent={isMedStudent}
+              destination={isMedStudent ? '/' : '/medstudents'}
               onSelect={(toMed) => go(toMed ? '/medstudents' : '/')}
               destinationAccent={isMedStudent ? 'var(--accent-cyan)' : 'var(--accent-amber)'}
               style={{ textAlign: 'left', padding: '10px 14px', fontSize: '14px' }}

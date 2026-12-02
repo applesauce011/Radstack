@@ -31,16 +31,19 @@ export function Footer() {
         )}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
-        <button
-          type="button"
-          onClick={() => navigate(isMedStudent ? '/' : '/medstudents')}
+        {/* Real <a href>, not a button: this toggle is the resident<->med-student
+            cross-link shown on every page, so it's one of the main crawl paths
+            search engines use to discover and credit /medstudents. */}
+        <a
+          href={isMedStudent ? '/' : '/medstudents'}
+          onClick={(e) => { e.preventDefault(); navigate(isMedStudent ? '/' : '/medstudents') }}
           style={{
             background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-            fontSize: '12px', color: 'var(--text-muted)',
+            fontSize: '12px', color: 'var(--text-muted)', textDecoration: 'none',
           }}
         >
           {isMedStudent ? 'For residents' : 'For med students'}
-        </button>
+        </a>
         <button
           type="button"
           onClick={() => navigate('/terms')}
