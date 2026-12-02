@@ -11,6 +11,7 @@ import { DS_POOL, DS_STATUS } from '../data/differentialSprint/types'
 import { Navbar } from '../components/layout/Navbar'
 import { Button } from '../components/ui/Button'
 import { UnlockPrompt } from '../components/paywall/UnlockPrompt'
+import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { SprintSetupControls } from '../components/differentialSprint/SprintSetupControls'
 import { SprintProgressHeader } from '../components/differentialSprint/SprintProgressHeader'
@@ -361,6 +362,10 @@ export function DifferentialSprintPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <Navbar />
       <div style={{ maxWidth: '680px', margin: '0 auto', padding: '24px 24px 60px' }}>
+        {/* Hidden mid-sprint (DS_PHASE.ACTIVE) — a user answering a question
+            shouldn't have their flow interrupted by a renewal nudge. */}
+        {phase !== DS_PHASE.ACTIVE && <ExpiringSoonBanner />}
+
         {phase === DS_PHASE.SETUP   && <SprintLanding />}
         {phase === DS_PHASE.ACTIVE  && <SprintSession />}
         {phase === DS_PHASE.SUMMARY && <SprintSummary />}

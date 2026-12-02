@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
+import { useMedStudentAccessStore } from '../store/medStudentAccessStore'
 import { Navbar } from '../components/layout/Navbar'
 import { SubscriptionBadge } from '../components/paywall/SubscriptionBadge'
 import { supabase } from '../lib/supabase'
@@ -44,10 +45,76 @@ function FieldRow({ label, value, hint }) {
   )
 }
 
+// Dev-only — never rendered in a production build. Lets you preview the
+// expiring-soon / expired subscription states locally (and on the Dashboard
+// banner, since it's the same global store) without waiting for a real plan
+// to lapse. Overrides local state only — never writes to Supabase.
+function DevExpiryToggle() {
+  const { simulated, simulateExpiringSoon, simulateExpired, restoreReal } = useSubscriptionStore()
+  const devButtonStyle = {
+    padding: '8px 14px', borderRadius: 'var(--radius-md)',
+    border: '1px dashed rgba(139,92,246,0.5)', background: 'rgba(139,92,246,0.08)',
+    color: '#A78BFA', fontSize: '12px', fontWeight: '600',
+    cursor: 'pointer', fontFamily: 'var(--font-body)',
+  }
+  return (
+    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '20px' }}>
+      <span style={{ fontSize: '12px', color: '#A78BFA', alignSelf: 'center' }}>🧪 Dev only:</span>
+      <button type="button" onClick={() => simulateExpiringSoon(2)} style={devButtonStyle}>
+        Preview "expires in 2 days"
+      </button>
+      <button type="button" onClick={() => simulateExpiringSoon(14)} style={devButtonStyle}>
+        Preview "expires in 2 weeks"
+      </button>
+      <button type="button" onClick={() => simulateExpired()} style={devButtonStyle}>
+        Preview "expired"
+      </button>
+      {simulated && (
+        <button type="button" onClick={() => restoreReal()} style={devButtonStyle}>
+          Exit preview (restore real state)
+        </button>
+      )}
+    </div>
+  )
+}
+
+// Dev-only — same pattern as DevExpiryToggle above, for the med-student
+// question bank's independent expires_at (no plan_type/lifetime concept,
+// so this is simpler — just expiring-soon / expired / exit).
+function DevQbExpiryToggle() {
+  const { simulated, simulateExpiringSoon, simulateExpired, restoreReal } = useMedStudentAccessStore()
+  const devButtonStyle = {
+    padding: '8px 14px', borderRadius: 'var(--radius-md)',
+    border: '1px dashed rgba(245,158,11,0.5)', background: 'rgba(245,158,11,0.08)',
+    color: 'var(--accent-amber)', fontSize: '12px', fontWeight: '600',
+    cursor: 'pointer', fontFamily: 'var(--font-body)',
+  }
+  return (
+    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '12px' }}>
+      <span style={{ fontSize: '12px', color: 'var(--accent-amber)', alignSelf: 'center' }}>🧪 Dev only (Question Bank):</span>
+      <button type="button" onClick={() => simulateExpiringSoon(2)} style={devButtonStyle}>
+        Preview "expires in 2 days"
+      </button>
+      <button type="button" onClick={() => simulateExpiringSoon(14)} style={devButtonStyle}>
+        Preview "expires in 2 weeks"
+      </button>
+      <button type="button" onClick={() => simulateExpired()} style={devButtonStyle}>
+        Preview "expired"
+      </button>
+      {simulated && (
+        <button type="button" onClick={() => restoreReal()} style={devButtonStyle}>
+          Exit preview (restore real state)
+        </button>
+      )}
+    </div>
+  )
+}
+
 export function SettingsPage() {
   const navigate = useNavigate()
   const { user } = useAuthStore()
   const { subscription, hasAccess, isExpiringSoon, daysUntilExpiry } = useSubscriptionStore()
+  const { hasQbAccess, access: qbAccess, isExpiringSoon: qbExpiringSoon, daysUntilExpiry: qbDaysUntilExpiry } = useMedStudentAccessStore()
 
   // Password change state
   const [currentPassword, setCurrentPassword] = useState('')
@@ -214,6 +281,60 @@ export function SettingsPage() {
             </div>
           </div>
 
+          <div style={{
+            display: 'flex', flexDirection: 'column', gap: '8px',
+            marginBottom: '20px', padding: '12px 14px',
+            background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)',
+            borderRadius: 'var(--radius-md)',
+          }}>
+            <div style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              What you have access to
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: hasAccess ? 'var(--text-primary)' : 'var(--text-muted)' }}>
+              <span>{hasAccess ? '✅' : '❌'}</span>
+              <span>Resident Package (flashcards, Differential Sprint, cheat sheets)</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: hasQbAccess ? 'var(--text-primary)' : 'var(--text-muted)' }}>
+              <span>{hasQbAccess ? '✅' : '❌'}</span>
+              <span>
+                Med Student Question Bank
+                {hasQbAccess && qbAccess?.expires_at && ` (until ${formatDate(qbAccess.expires_at)})`}
+              </span>
+            </div>
+          </div>
+
+          {hasQbAccess && qbAccess?.expires_at && (
+            <div style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
+              flexWrap: 'wrap', fontSize: '13px',
+              color: qbExpiringSoon ? 'var(--accent-rose)' : 'var(--text-muted)',
+              marginBottom: '20px', padding: '10px 14px',
+              background: qbExpiringSoon ? 'rgba(239,68,68,0.06)' : 'var(--bg-elevated)',
+              border: `1px solid ${qbExpiringSoon ? 'rgba(239,68,68,0.25)' : 'var(--border-subtle)'}`,
+              borderRadius: 'var(--radius-md)',
+            }}>
+              <span>
+                {qbExpiringSoon
+                  ? `⏳ Question Bank expires in ${Math.max(qbDaysUntilExpiry, 0)} day${qbDaysUntilExpiry === 1 ? '' : 's'} (${formatDate(qbAccess.expires_at)})`
+                  : `Question Bank access valid until ${formatDate(qbAccess.expires_at)}`
+                }
+              </span>
+              <button
+                onClick={() => navigate('/medstudents/pricing')}
+                style={{
+                  padding: '6px 14px', borderRadius: 'var(--radius-md)',
+                  background: qbExpiringSoon ? 'var(--accent-rose)' : 'var(--bg-card)',
+                  border: qbExpiringSoon ? 'none' : '1px solid var(--border-default)',
+                  color: qbExpiringSoon ? '#fff' : 'var(--text-primary)',
+                  fontSize: '13px', fontWeight: '700', cursor: 'pointer',
+                  fontFamily: 'var(--font-display)', whiteSpace: 'nowrap',
+                }}
+              >
+                Renew →
+              </button>
+            </div>
+          )}
+
           {hasAccess && subscription?.current_period_end && subscription.plan_type !== 'lifetime' && (
             <div style={{
               display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
@@ -282,6 +403,9 @@ export function SettingsPage() {
               View Plans →
             </button>
           )}
+
+          {import.meta.env.DEV && <DevExpiryToggle />}
+          {import.meta.env.DEV && <DevQbExpiryToggle />}
         </Section>
 
         {/* Danger zone */}

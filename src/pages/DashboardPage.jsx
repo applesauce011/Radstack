@@ -6,6 +6,7 @@ import { useSubscriptionStore } from '../store/subscriptionStore'
 import { SUBSPECIALTIES, getAccessibleCardsBySubspecialty, getAllAccessibleCards } from '../data/index'
 import { Navbar } from '../components/layout/Navbar'
 import { TriProgressBar } from '../components/ui/ProgressBar'
+import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 
 function StreakStrip({ hasAccess, hasAnatomyAccess }) {
   const navigate = useNavigate()
@@ -287,44 +288,6 @@ function CheatSheetsBanner() {
   )
 }
 
-function ExpiringSoonBanner({ daysUntilExpiry }) {
-  const navigate = useNavigate()
-  const days = Math.max(daysUntilExpiry, 0)
-  return (
-    <div style={{
-      padding: '20px 24px',
-      background: 'linear-gradient(135deg, rgba(239,68,68,0.10), rgba(251,191,36,0.06))',
-      border: '1px solid rgba(239,68,68,0.3)',
-      borderRadius: 'var(--radius-lg)', marginBottom: '16px',
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      flexWrap: 'wrap', gap: '12px',
-    }}>
-      <div>
-        <div style={{ fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--accent-rose)', marginBottom: '4px' }}>
-          ⏳ {days === 0 ? 'Expires today' : `Expires in ${days} day${days === 1 ? '' : 's'}`}
-        </div>
-        <div style={{ fontSize: '16px', fontWeight: '700', color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
-          Your access is about to lapse
-        </div>
-        <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
-          Renew now to keep your progress and continue without a gap — any time left stacks onto the new plan.
-        </div>
-      </div>
-      <button
-        onClick={() => navigate('/pricing')}
-        style={{
-          padding: '10px 20px', borderRadius: 'var(--radius-md)',
-          background: 'var(--accent-rose)', border: 'none',
-          color: '#fff', fontSize: '14px', fontWeight: '700',
-          cursor: 'pointer', fontFamily: 'var(--font-display)', whiteSpace: 'nowrap',
-        }}
-      >
-        Renew now →
-      </button>
-    </div>
-  )
-}
-
 function DifferentialSprintBanner() {
   const navigate = useNavigate()
   return (
@@ -364,7 +327,7 @@ function DifferentialSprintBanner() {
 
 export function DashboardPage() {
   const { user } = useAuthStore()
-  const { hasAccess, hasAnatomyAccess, subscription, isLoaded, isExpiringSoon, daysUntilExpiry } = useSubscriptionStore()
+  const { hasAccess, hasAnatomyAccess, subscription, isLoaded } = useSubscriptionStore()
 
   // Wait for subscription state before deciding to redirect
   if (!isLoaded) {
@@ -404,7 +367,7 @@ export function DashboardPage() {
           <p style={{ color: 'var(--text-muted)', fontSize: '15px' }}>Here's your study overview.</p>
         </div>
 
-        {isExpiringSoon && <ExpiringSoonBanner daysUntilExpiry={daysUntilExpiry} />}
+        <ExpiringSoonBanner />
 
         <StreakStrip hasAccess={hasAccess} hasAnatomyAccess={hasAnatomyAccess} />
 
