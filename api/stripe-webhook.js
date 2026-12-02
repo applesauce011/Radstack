@@ -99,13 +99,11 @@ function getPlanType(priceId) {
   return map[priceId] ?? null
 }
 
-function getPeriodEnd(planType) {
-  const now = new Date()
-  if (planType === '3month')  return new Date(now.getTime() + 90  * 24 * 60 * 60 * 1000).toISOString()
-  if (planType === '12month') return new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000).toISOString()
-  if (planType === '4year')   return new Date(now.getTime() + 4 * 365 * 24 * 60 * 60 * 1000).toISOString()
-  if (planType === 'lifetime') return null  // no expiry
-  return null
+function getPlanDurationMs(planType) {
+  if (planType === '3month')  return 90  * 24 * 60 * 60 * 1000
+  if (planType === '12month') return 365 * 24 * 60 * 60 * 1000
+  if (planType === '4year')   return 4 * 365 * 24 * 60 * 60 * 1000
+  return null  // lifetime or unknown — no fixed duration
 }
 
 async function handleCheckoutCompleted(session) {
@@ -120,8 +118,33 @@ async function handleCheckoutCompleted(session) {
     : (await stripe.checkout.sessions.retrieve(session.id, { expand: ['line_items'] })).line_items?.data?.[0]?.price?.id
 
   const planType = getPlanType(priceId)
-  const currentPeriodEnd = getPeriodEnd(planType)
-  const status = planType === 'lifetime' ? 'lifetime' : 'active'
+
+  // Renewing before the current term is up stacks the new term on top of
+  // whatever time is left, instead of overwriting current_period_end from
+  // now — so renewing a couple days early never costs the user those days.
+  // A lifetime row is never downgraded by a later purchase.
+  const { data: existing } = await supabaseAdmin
+    .from('subscriptions')
+    .select('status, current_period_end')
+    .eq('user_id', userId)
+    .maybeSingle()
+
+  let status = planType === 'lifetime' ? 'lifetime' : 'active'
+  let effectivePlanType = planType
+  let currentPeriodEnd = null
+
+  if (existing?.status === 'lifetime') {
+    status = 'lifetime'
+    effectivePlanType = 'lifetime'
+    currentPeriodEnd = null
+  } else if (planType !== 'lifetime') {
+    const durationMs = getPlanDurationMs(planType)
+    const now = new Date()
+    const existingEnd = existing?.current_period_end ? new Date(existing.current_period_end) : null
+    const stillActive = (existing?.status === 'active' || existing?.status === 'canceled') && existingEnd && existingEnd > now
+    const base = stillActive ? existingEnd : now
+    currentPeriodEnd = new Date(base.getTime() + durationMs).toISOString()
+  }
 
   const { error } = await supabaseAdmin
     .from('subscriptions')
@@ -130,7 +153,7 @@ async function handleCheckoutCompleted(session) {
       stripe_customer_id:  session.customer,
       stripe_subscription_id: session.subscription ?? null,
       status,
-      plan_type:           planType,
+      plan_type:           effectivePlanType,
       current_period_end:  currentPeriodEnd,
       cancel_at_period_end: false,
     }, { onConflict: 'user_id' })
@@ -140,7 +163,7 @@ async function handleCheckoutCompleted(session) {
     throw error
   }
 
-  console.log(`[webhook] subscription activated: user=${userId} plan=${planType}`)
+  console.log(`[webhook] subscription activated: user=${userId} plan=${effectivePlanType} ends=${currentPeriodEnd ?? 'never'}`)
 }
 
 async function handleSubscriptionUpdated(subscription) {
