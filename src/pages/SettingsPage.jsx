@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
+import { useMedStudentAccessStore } from '../store/medStudentAccessStore'
 import { Navbar } from '../components/layout/Navbar'
 import { SubscriptionBadge } from '../components/paywall/SubscriptionBadge'
 import { supabase } from '../lib/supabase'
@@ -48,6 +49,7 @@ export function SettingsPage() {
   const navigate = useNavigate()
   const { user } = useAuthStore()
   const { subscription, hasAccess, isExpiringSoon, daysUntilExpiry } = useSubscriptionStore()
+  const { hasQbAccess, access: qbAccess, isExpiringSoon: qbExpiringSoon, daysUntilExpiry: qbDaysUntilExpiry } = useMedStudentAccessStore()
 
   // Password change state
   const [currentPassword, setCurrentPassword] = useState('')
@@ -214,6 +216,60 @@ export function SettingsPage() {
             </div>
           </div>
 
+          <div style={{
+            display: 'flex', flexDirection: 'column', gap: '8px',
+            marginBottom: '20px', padding: '12px 14px',
+            background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)',
+            borderRadius: 'var(--radius-md)',
+          }}>
+            <div style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              What you have access to
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: hasAccess ? 'var(--text-primary)' : 'var(--text-muted)' }}>
+              <span>{hasAccess ? '✅' : '❌'}</span>
+              <span>Resident Package (flashcards, Differential Sprint, cheat sheets)</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: hasQbAccess ? 'var(--text-primary)' : 'var(--text-muted)' }}>
+              <span>{hasQbAccess ? '✅' : '❌'}</span>
+              <span>
+                Med Student Question Bank
+                {hasQbAccess && qbAccess?.expires_at && ` (until ${formatDate(qbAccess.expires_at)})`}
+              </span>
+            </div>
+          </div>
+
+          {hasQbAccess && qbAccess?.expires_at && (
+            <div style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
+              flexWrap: 'wrap', fontSize: '13px',
+              color: qbExpiringSoon ? 'var(--accent-rose)' : 'var(--text-muted)',
+              marginBottom: '20px', padding: '10px 14px',
+              background: qbExpiringSoon ? 'rgba(239,68,68,0.06)' : 'var(--bg-elevated)',
+              border: `1px solid ${qbExpiringSoon ? 'rgba(239,68,68,0.25)' : 'var(--border-subtle)'}`,
+              borderRadius: 'var(--radius-md)',
+            }}>
+              <span>
+                {qbExpiringSoon
+                  ? `⏳ Question Bank expires in ${Math.max(qbDaysUntilExpiry, 0)} day${qbDaysUntilExpiry === 1 ? '' : 's'} (${formatDate(qbAccess.expires_at)})`
+                  : `Question Bank access valid until ${formatDate(qbAccess.expires_at)}`
+                }
+              </span>
+              <button
+                onClick={() => navigate('/medstudents/pricing')}
+                style={{
+                  padding: '6px 14px', borderRadius: 'var(--radius-md)',
+                  background: qbExpiringSoon ? 'var(--accent-rose)' : 'var(--bg-card)',
+                  border: qbExpiringSoon ? 'none' : '1px solid var(--border-default)',
+                  color: qbExpiringSoon ? '#fff' : 'var(--text-primary)',
+                  fontSize: '13px', fontWeight: '700', cursor: 'pointer',
+                  fontFamily: 'var(--font-display)', whiteSpace: 'nowrap',
+                }}
+              >
+                Renew →
+              </button>
+            </div>
+          )}
+
           {hasAccess && subscription?.current_period_end && subscription.plan_type !== 'lifetime' && (
             <div style={{
               display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
@@ -282,6 +338,7 @@ export function SettingsPage() {
               View Plans →
             </button>
           )}
+
         </Section>
 
         {/* Danger zone */}

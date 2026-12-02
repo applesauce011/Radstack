@@ -200,7 +200,14 @@ async function handleSubscriptionDeleted(subscription) {
 // Fully separate from handleCheckoutCompleted's resident `subscriptions`
 // upsert above — writes only to medstudent_qb_access, a brand-new table.
 // Time-limited access (not a permanent unlock): v1 is a single tier,
-// 4 months from purchase. Never touches `subscriptions` or `plan_type`.
+// 4 months per purchase. Never touches `subscriptions` or `plan_type`.
+//
+// Stacks exactly like the resident side (see handleCheckoutCompleted
+// above): if the user still has time left, the new 4 months is added
+// onto their existing expires_at rather than resetting from now — so
+// buying early (e.g. while "expiring soon") never wastes remaining time.
+// src/utils/medStudentDates.js mirrors this client-side for the renewal
+// preview shown on MedStudentPricingPage.jsx.
 
 const MEDSTUDENT_QB_ACCESS_MONTHS = 4
 
@@ -211,8 +218,18 @@ async function handleMedStudentQbCheckoutCompleted(session) {
     return
   }
 
+  const { data: existing } = await supabaseAdmin
+    .from('medstudent_qb_access')
+    .select('expires_at')
+    .eq('user_id', userId)
+    .maybeSingle()
+
   const now = new Date()
-  const expiresAt = new Date(now)
+  const existingEnd = existing?.expires_at ? new Date(existing.expires_at) : null
+  const stillActive = existingEnd && existingEnd > now
+  const base = stillActive ? existingEnd : now
+
+  const expiresAt = new Date(base)
   expiresAt.setMonth(expiresAt.getMonth() + MEDSTUDENT_QB_ACCESS_MONTHS)
 
   const { error } = await supabaseAdmin
@@ -230,7 +247,7 @@ async function handleMedStudentQbCheckoutCompleted(session) {
     throw error
   }
 
-  console.log(`[webhook][medstudent_qb] access activated: user=${userId} expires=${expiresAt.toISOString()}`)
+  console.log(`[webhook][medstudent_qb] access activated: user=${userId} expires=${expiresAt.toISOString()} (stacked=${stillActive})`)
 }
 
 // ── Group checkout ────────────────────────────────────────────

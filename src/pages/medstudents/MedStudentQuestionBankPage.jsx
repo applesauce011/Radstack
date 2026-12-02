@@ -4,6 +4,7 @@ import { Navbar } from '../../components/layout/Navbar'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { Button } from '../../components/ui/Button'
 import { UnlockPrompt } from '../../components/paywall/UnlockPrompt'
+import { MedStudentExpiringSoonBanner } from '../../components/paywall/MedStudentExpiringSoonBanner'
 import { useAuthStore } from '../../store/authStore'
 import { useMedStudentAccessStore } from '../../store/medStudentAccessStore'
 import { useMedStudentQuestionBankStore } from '../../store/medStudentQuestionBankStore'
@@ -432,6 +433,8 @@ export function MedStudentQuestionBankPage() {
         <p style={{ color: 'var(--text-muted)', fontSize: '15px', marginBottom: '20px' }}>
           {getMsqbQuestionCount()} shelf- and Step 2-level practice questions, with full explanations.
         </p>
+
+        {phase !== 'quiz' && <MedStudentExpiringSoonBanner />}
 
         {!inQuizFlow && <SectionTabs section={section} onSetSection={setSection} />}
 

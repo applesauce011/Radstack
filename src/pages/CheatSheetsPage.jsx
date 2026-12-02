@@ -6,6 +6,8 @@ import { useAuthStore } from '../store/authStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
 import { CHEAT_SHEETS, isCheatSheetFree } from '../data/cheatSheets'
 import { loadSheetRuntime, loadSearchIndex } from '../utils/sheetLoader'
+import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
+import { UnlockPrompt } from '../components/paywall/UnlockPrompt'
 import '../styles/cheatSheetTheme.css'
 
 const DEFAULT_SHEET_ID = 'nucs'
@@ -263,6 +265,8 @@ export function CheatSheetsPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <Navbar />
       <div style={{ maxWidth: '1320px', margin: '0 auto', padding: '32px 24px' }}>
+        <ExpiringSoonBanner />
+
         <div style={{ marginBottom: '8px' }}>
           <h1 style={{
             fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: '800',
@@ -310,6 +314,34 @@ export function CheatSheetsPage() {
 
         {isRealSheet && accessReady && !locked && (
           <>
+            {isFree && !hasAccess && (
+              <UnlockPrompt
+                theme="blue"
+                icon="🔓"
+                title="This Is a Free Preview"
+                description={
+                  <>
+                    The Nuclear Medicine cheat sheet is free to explore. Subscribe to unlock every subspecialty's cheat sheets, Differential Sprint, and the full flashcard library.
+                    {!isAuthenticated && (
+                      <>
+                        {' '}Already have an account?{' '}
+                        <button
+                          onClick={() => navigate('/login')}
+                          style={{
+                            background: 'none', border: 'none', color: 'var(--accent-cyan)',
+                            cursor: 'pointer', fontSize: 'inherit', fontFamily: 'inherit',
+                            fontWeight: '600', padding: 0, textDecoration: 'underline',
+                          }}
+                        >
+                          Sign in
+                        </button>
+                      </>
+                    )}
+                  </>
+                }
+                style={{ marginBottom: '24px' }}
+              />
+            )}
             {renderState === 'error' && (
               <div style={{ padding: '40px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: '14px' }}>
                 Couldn't load this sheet. Try refreshing the page.

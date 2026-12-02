@@ -11,6 +11,7 @@ import { StartStudyModal } from '../components/cards/StartStudyModal'
 import { Modal } from '../components/ui/Modal'
 import { Button } from '../components/ui/Button'
 import { UnlockPrompt } from '../components/paywall/UnlockPrompt'
+import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 // ── SubsectionRow ─────────────────────────────────────────────
@@ -240,6 +241,8 @@ export function DecksPage() {
       <Navbar />
 
       <div style={{ maxWidth: '960px', margin: '0 auto', padding: '32px 24px' }}>
+        <ExpiringSoonBanner />
+
         {/* Subspecialty tabs */}
         <div style={{ overflowX: 'auto', paddingBottom: '4px', marginBottom: '32px' }}>
           <div style={{ display: 'flex', gap: '8px', width: 'max-content' }}>

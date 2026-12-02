@@ -234,10 +234,14 @@ export default function App() {
       <Route path="/decks"     element={<Navigate to={`/decks/${defaultDeck}`} replace />} />
       <Route path="/decks/:subspecialtyId" element={<RedirectIfExpired><DecksPage /></RedirectIfExpired>} />
       <Route path="/study"     element={<RedirectIfExpired><StudyPage /></RedirectIfExpired>} />
-      {/* Access is checked per-sheet inside CheatSheetsPage (only `nucs` is free),
-          not by a route guard, since one route covers both free and locked sheets. */}
+      {/* Locked-sheet access (only `nucs` is free) is still checked per-sheet
+          inside CheatSheetsPage, since one route covers both free and locked
+          sheets. RedirectIfExpired only fires for a real lapsed subscription
+          (never for subscription == null), so an anonymous or never-subscribed
+          visitor still gets the free nucs sheet — an expired user gets no
+          free-preview fallback here, same as decks/study/differential-sprint. */}
       <Route path="/cheat-sheets"           element={<Navigate to="/cheat-sheets/nucs" replace />} />
-      <Route path="/cheat-sheets/:sheetId"  element={<CheatSheetsPage />} />
+      <Route path="/cheat-sheets/:sheetId"  element={<RedirectIfExpired><CheatSheetsPage /></RedirectIfExpired>} />
       <Route path="/pricing"   element={<PricingPage />} />
       <Route path="/settings"  element={<RequireAuth><SettingsPage /></RequireAuth>} />
       <Route path="/stats"     element={<RequireAuth><RedirectIfExpired><StatsPage /></RedirectIfExpired></RequireAuth>} />
@@ -245,7 +249,7 @@ export default function App() {
           only fires for a real lapsed subscription, never for subscription == null);
           an expired user gets no free-preview fallback here, same as decks/study. */}
       <Route path="/differential-sprint" element={<RedirectIfExpired><DifferentialSprintPage /></RedirectIfExpired>} />
-      <Route path="/procedures" element={<ProceduresPage />} />
+      <Route path="/procedures" element={<RedirectIfExpired><ProceduresPage /></RedirectIfExpired>} />
       <Route path="/checkout/success" element={<RequireAuth><CheckoutSuccessPage /></RequireAuth>} />
       <Route path="/checkout/cancel"  element={<CheckoutCancelPage />} />
       <Route path="/terms"     element={<TermsPage />} />
