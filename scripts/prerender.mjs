@@ -1,5 +1,22 @@
 // ============================================================
-// Build-time prerenderer for the public, sitemap-listed routes.
+// Local/manual prerenderer for the public, sitemap-listed routes.
+//
+// NOT run during `npm run build` / Vercel's build — it needs a real
+// headless Chromium (via Playwright), and Vercel's build containers
+// can't reliably download/run one (a first attempt at wiring this
+// directly into the Vercel build failed in ~20s on every deploy, far
+// too fast to even be mid-download — consistent with the browser
+// binary install being blocked there). Run this manually instead,
+// whenever sitemap-listed content changes:
+//
+//   npx playwright install chromium   # one-time, local machine only
+//   npm run prerender
+//   git add prerendered/ && git commit
+//
+// Output goes to the committed prerendered/ directory, not dist/ — a
+// plain, dependency-free copy step (scripts/apply-prerendered.mjs) runs
+// during the real Vercel build and copies these files into dist/ after
+// `vite build`, so Vercel itself never needs a browser.
 //
 // This app is a plain Vite + React SPA (react-dom/client's createRoot,
 // not hydrateRoot — see src/main.jsx), with per-page SEO metadata already
@@ -19,15 +36,15 @@
 // with a headless Chromium) — no polyfilling of browser APIs needed,
 // and zero duplicated copy to keep in sync.
 //
-// Output: dist/<route>/index.html for every sitemap URL (dist/index.html
-// itself for "/"). vercel.json's SPA catch-all rewrite only kicks in for
-// routes that are NOT one of these static files, because Vercel checks
-// the filesystem before applying rewrites — so this requires no rewrite
-// changes, only that these files exist in the deploy output.
+// vercel.json's SPA catch-all rewrite only kicks in for routes that are
+// NOT one of these static files, because Vercel checks the filesystem
+// before applying rewrites — so none of this requires rewrite changes,
+// only that these files exist in the deploy output (dist/, via the apply
+// step above).
 //
 // Runs fully offline/deterministic: all cross-origin requests (analytics,
 // fonts, Supabase, Stripe, Google) are aborted, so no analytics events
-// fire at build time and the build never depends on a live backend.
+// fire at generation time and it never depends on a live backend.
 // ============================================================
 
 import { chromium } from 'playwright'
@@ -39,7 +56,7 @@ import { fileURLToPath } from 'url'
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const ROOT = join(__dirname, '..')
 const SITEMAP_PATH = join(ROOT, 'public/sitemap.xml')
-const DIST = join(ROOT, 'dist')
+const OUT_DIR = join(ROOT, 'prerendered')
 const ORIGIN = 'https://radiologystack.com'
 
 function getRoutes() {
@@ -60,8 +77,8 @@ function getRoutes() {
 }
 
 function outPathFor(route) {
-  if (route === '/') return join(DIST, 'index.html')
-  return join(DIST, route.replace(/^\//, ''), 'index.html')
+  if (route === '/') return join(OUT_DIR, 'index.html')
+  return join(OUT_DIR, route.replace(/^\//, ''), 'index.html')
 }
 
 async function main() {
