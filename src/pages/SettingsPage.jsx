@@ -6,6 +6,7 @@ import { useMedStudentAccessStore } from '../store/medStudentAccessStore'
 import { Navbar } from '../components/layout/Navbar'
 import { SubscriptionBadge } from '../components/paywall/SubscriptionBadge'
 import { supabase } from '../lib/supabase'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 function Section({ title, children }) {
   return (
@@ -46,6 +47,7 @@ function FieldRow({ label, value, hint }) {
 }
 
 export function SettingsPage() {
+  usePageMeta({ title: 'Settings — RadiologyStack', noindex: true })
   const navigate = useNavigate()
   const { user } = useAuthStore()
   const { subscription, hasAccess, isExpiringSoon, daysUntilExpiry } = useSubscriptionStore()

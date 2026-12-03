@@ -14,7 +14,7 @@ export function LibraryIndexPage() {
   const navigate = useNavigate()
 
   usePageMeta({
-    title: `Radiology Library for Med Students (${getArticleCount()} Free Articles) | RadiologyStack`,
+    title: 'Free Radiology Library for Med Students | RadiologyStack',
     description: 'Free radiology articles for medical students: imaging physics, contrast safety, cross-sectional anatomy, ordering and communicating, and pre-rotation prep, built for clerkships, shelf exams, and USMLE.',
     canonical: 'https://radiologystack.com/medstudents/library',
     keywords: 'radiology library for medical students, free radiology articles, radiology clerkship guide, cross sectional anatomy for medical students, radiology physics for medical students, Fleischner criteria, ACR appropriateness criteria',

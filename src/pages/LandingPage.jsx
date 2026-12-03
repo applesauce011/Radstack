@@ -177,7 +177,7 @@ export function LandingPage() {
   const { isAuthenticated } = useAuthStore()
 
   usePageMeta({
-    title: 'RadiologyStack — Radiology Board Study Platform for FRCPC & ABR',
+    title: 'Radiology Board Study Platform for FRCPC & ABR | RadiologyStack',
     description: 'The complete radiology board studying platform for Canadian Royal College (FRCPC) and ABR exam prep. 1000+ high-yield flashcards, Differential Sprint rapid board-style differential diagnosis practice, and Cheat Sheets for daily review, across 12 subspecialties. Free preview available.',
     canonical: 'https://radiologystack.com/',
   })

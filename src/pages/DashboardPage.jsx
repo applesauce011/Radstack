@@ -7,6 +7,7 @@ import { SUBSPECIALTIES, getAccessibleCardsBySubspecialty, getAllAccessibleCards
 import { Navbar } from '../components/layout/Navbar'
 import { TriProgressBar } from '../components/ui/ProgressBar'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 function StreakStrip({ hasAccess, hasAnatomyAccess }) {
   const navigate = useNavigate()
@@ -326,6 +327,7 @@ function DifferentialSprintBanner() {
 }
 
 export function DashboardPage() {
+  usePageMeta({ title: 'Dashboard — RadiologyStack', noindex: true })
   const { user } = useAuthStore()
   const { hasAccess, hasAnatomyAccess, subscription, isLoaded } = useSubscriptionStore()
 

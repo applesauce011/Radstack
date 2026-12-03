@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react'
 import { Navbar } from '../components/layout/Navbar'
 import { OverviewSection, ExpiringSoonSection, UsersDirectorySection } from '../components/admin/AdminOverview'
 import { EmailTemplatesSection } from '../components/admin/AdminEmailTemplates'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 const FUNNEL_STEPS = [
   { key: 'pricing_page_viewed', label: 'Viewed Pricing' },
@@ -51,6 +52,7 @@ function AnatomyUserRow({ row, onRevoke }) {
 }
 
 export function AdminPage() {
+  usePageMeta({ title: 'Admin — RadiologyStack', noindex: true })
   const [secret, setSecret]       = useState('')
   const [authed, setAuthed]       = useState(false)
   const [authError, setAuthError] = useState(null)

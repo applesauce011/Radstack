@@ -1,8 +1,10 @@
 import React, { useEffect, useState, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Navbar } from '../components/layout/Navbar'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 export function GroupSuccessPage() {
+  usePageMeta({ title: 'Group Access Confirmed — RadiologyStack', noindex: true })
   const [searchParams] = useSearchParams()
   const sessionId = searchParams.get('session_id')
   const [status, setStatus] = useState('loading')  // 'loading' | 'ready' | 'pending' | 'error'

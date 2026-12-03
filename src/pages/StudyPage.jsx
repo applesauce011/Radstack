@@ -6,8 +6,10 @@ import { useAuthStore } from '../store/authStore'
 import { Flashcard } from '../components/cards/Flashcard'
 import { StudyControls } from '../components/cards/StudyControls'
 import { SessionComplete } from '../components/cards/SessionComplete'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 export function StudyPage() {
+  usePageMeta({ title: 'Study — RadiologyStack', noindex: true })
   const navigate = useNavigate()
   const {
     cards, currentIndex, isComplete, isFlipped, sessionSource,

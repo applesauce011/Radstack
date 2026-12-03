@@ -39,7 +39,7 @@ const labelStyle = {
 export function GroupPage() {
   const navigate = useNavigate()
   usePageMeta({
-    title: 'Group Access for Residency Programs — RadiologyStack',
+    title: 'Group Access for Radiology Residency Programs | RadiologyStack',
     description: 'Buy RadiologyStack access for your entire radiology residency program. Group discounts available for 3+ residents.',
     canonical: 'https://radiologystack.com/group',
   })

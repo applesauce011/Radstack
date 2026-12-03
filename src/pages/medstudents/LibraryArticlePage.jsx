@@ -38,6 +38,24 @@ function buildArticleSchema(article) {
   }
 }
 
+// Requested explicitly alongside the richer MedicalWebPage schema above —
+// a plain schema.org Article block (headline/description/url/publisher)
+// for crawlers that key off that more generic, widely-recognized type.
+function buildArticleJsonLd(article) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.dek,
+    url: `https://radiologystack.com/medstudents/library/${article.slug}`,
+    publisher: {
+      '@type': 'Organization',
+      name: 'RadiologyStack',
+      url: 'https://radiologystack.com',
+    },
+  }
+}
+
 function buildBreadcrumbSchema(article) {
   return {
     '@context': 'https://schema.org',
@@ -59,7 +77,7 @@ export function LibraryArticlePage() {
   // usePageMeta must run unconditionally (hooks can't be called after an
   // early return) — guard the values it reads instead.
   usePageMeta({
-    title: article ? `${article.title} | RadiologyStack for Med Students` : 'Article not found | RadiologyStack',
+    title: article ? `${article.title} | RadiologyStack` : 'Article not found | RadiologyStack',
     description: article?.dek,
     canonical: article ? `https://radiologystack.com/medstudents/library/${article.slug}` : undefined,
     keywords: article ? `${article.title}, radiology for medical students, ${article.groupLabel.toLowerCase()}, radiology clerkship` : undefined,
@@ -74,6 +92,7 @@ export function LibraryArticlePage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <JsonLd data={buildArticleSchema(article)} />
+      <JsonLd data={buildArticleJsonLd(article)} />
       <JsonLd data={buildBreadcrumbSchema(article)} />
       {faqSchema && <JsonLd data={faqSchema} />}
       <Navbar />

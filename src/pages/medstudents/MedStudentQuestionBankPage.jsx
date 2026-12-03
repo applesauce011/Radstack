@@ -387,7 +387,7 @@ function Summary({ questions, results, onRestart }) {
 
 export function MedStudentQuestionBankPage() {
   usePageMeta({
-    title: `Radiology Question Bank for Med Students (${getMsqbQuestionCount()}+ Questions) | RadiologyStack`,
+    title: 'Radiology Question Bank for Med Students | RadiologyStack',
     description: 'Shelf exam and USMLE Step 2 radiology practice questions, organized by clerkship, with full explanations. Free preview available.',
     canonical: 'https://radiologystack.com/medstudents/questions',
     keywords: 'radiology shelf exam questions, USMLE Step 2 radiology practice questions, medical student radiology question bank, clerkship radiology quiz',

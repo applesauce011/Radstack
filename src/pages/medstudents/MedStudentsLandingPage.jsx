@@ -59,7 +59,7 @@ export function MedStudentsLandingPage() {
   const navigate = useNavigate()
 
   usePageMeta({
-    title: `RadiologyStack for Med Students — ${getMsqbQuestionCount()}+ Shelf & Step 2 Questions + Free Library`,
+    title: 'Radiology for Medical Students: Clerkship & Rotation Prep | RadiologyStack',
     description: `A shelf exam and USMLE Step 2 radiology question bank built for medical students, plus a free Library covering physics, contrast safety, cross-sectional anatomy, ordering, and pre-rotation prep for clerkships and Step exams.`,
     canonical: 'https://radiologystack.com/medstudents',
     keywords: 'radiology for medical students, radiology shelf exam questions, USMLE Step 2 radiology practice questions, med student radiology question bank, radiology clerkship guide, radiology rotation guide',

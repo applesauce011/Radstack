@@ -345,7 +345,7 @@ function SprintSummary() {
 // ── Page ─────────────────────────────────────────────────────
 export function DifferentialSprintPage() {
   usePageMeta({
-    title: 'Differential Sprint: Radiology Differential Diagnosis Practice | RadiologyStack',
+    title: 'Differential Sprint: FRCPC & ABR Practice | RadiologyStack',
     description: 'Rapid board-style differential diagnosis practice for FRCPC and ABR exam prep. Sharpen pattern recognition and speed across all 12 radiology subspecialties. Free preview available.',
     canonical: 'https://radiologystack.com/differential-sprint',
   })

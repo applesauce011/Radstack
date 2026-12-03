@@ -17,17 +17,23 @@
     <link rel="icon" type="image/jpeg" href="/logo-mark.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Primary SEO -->
-    <title>RadiologyStack — Radiology Board Study Platform for FRCPC &amp; ABR</title>
+    <!-- Primary SEO — defaults only: this is the shared app shell used by
+         every route before client JS mounts. Each public page overrides
+         title/description/canonical/OG/Twitter via usePageMeta (see
+         src/hooks/usePageMeta.js), and the build-time prerender step
+         (scripts/prerender.mjs) captures that per-page, post-hydration
+         state into a static HTML file per sitemap URL — so there is no
+         site-wide canonical here that would mark every route as a
+         duplicate of the homepage. -->
+    <title>Radiology Board Study Platform for FRCPC &amp; ABR | RadiologyStack</title>
     <meta name="description" content="The complete radiology board studying platform for Canadian Royal College (FRCPC) and ABR exam prep. 1000+ high-yield flashcards, Differential Sprint rapid board-style differential diagnosis practice, and Cheat Sheets for daily review, across 12 subspecialties — neuro, chest, MSK, abdominal, and more. Free preview available." />
     <meta name="keywords" content="radiology flashcards, radiology board study platform, radiology board review, radiology study resource, radiology practice questions, differential diagnosis practice, radiology question bank, radiology cheat sheets, radiology review sheets, daily review radiology, FRCPC exam prep, ABR board exam, radiology board study, Royal College radiology, radiology resident study, radiology residency study resource, radiology mnemonics, diagnostic radiology boards, FRCPC radiology study guide, ABR core exam prep, ABR certifying exam prep, radiology fellow study guide" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://radiologystack.com/" />
 
     <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://radiologystack.com/" />
-    <meta property="og:title" content="RadiologyStack — Radiology Board Study Platform for FRCPC &amp; ABR" />
+    <meta property="og:title" content="Radiology Board Study Platform for FRCPC &amp; ABR | RadiologyStack" />
     <meta property="og:description" content="The complete radiology board studying platform: 1000+ high-yield flashcards, Differential Sprint practice, and Cheat Sheets for daily review, for Canadian Royal College (FRCPC) and ABR exam prep, across 12 subspecialties. Free preview — no account required." />
     <meta property="og:image" content="https://radiologystack.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -38,7 +44,7 @@
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="RadiologyStack — Radiology Board Study Platform for FRCPC &amp; ABR" />
+    <meta name="twitter:title" content="Radiology Board Study Platform for FRCPC &amp; ABR | RadiologyStack" />
     <meta name="twitter:description" content="The complete radiology board studying platform: flashcards, Differential Sprint practice, and Cheat Sheets for Canadian Royal College and ABR exam prep. 1000+ cards, 12 subspecialties. Free preview available." />
     <meta name="twitter:image" content="https://radiologystack.com/og-image.png" />
 
