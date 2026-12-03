@@ -16,9 +16,14 @@ export const cardiacSubsections = [
           hint: 'Think right-sided structure',
         },
         back: {
-          answer: 'Right ventricle (RV)',
-          explanation: 'The moderator band is a muscular trabeculation that crosses from the interventricular septum to the anterior papillary muscle of the RV. It is the key anatomic landmark distinguishing the RV from the LV on CT and MRI, especially when trying to identify ventricular morphology in congenital heart disease.',
-          keyFact: 'Moderator band = right ventricle. Chordae tendinae inserting on the septum is also RV-specific; LV papillary muscles insert on the lateral/posterior walls.',
+          questionType: 'define',
+          parts: [
+          { label: 'Chamber defined by the moderator band', value: 'Right ventricle (RV).' },
+          ],
+          findings: [
+            'The moderator band is a muscular trabeculation that crosses from the interventricular septum to the anterior papillary muscle of the RV. It is the key anatomic landmark distinguishing the RV from the LV on CT and MRI, especially when trying to identify ventricular morphology in congenital heart disease.',
+          ],
+          pearl: 'Chordae tendinae inserting on the septum is also RV-specific; LV papillary muscles insert on the lateral/posterior walls.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/moderator-band',
           tags: ['MRI', 'CT', 'cardiac anatomy', 'right ventricle', 'congenital'],
         },
@@ -29,9 +34,12 @@ export const cardiacSubsections = [
           question: 'What is the crista terminalis and why is it clinically significant?',
         },
         back: {
-          answer: 'Muscular ridge in the right atrium running from the SVC to IVC entrance — a normal structure, not a thrombus or tumor',
-          explanation: 'The crista terminalis is a smooth muscle ridge on the posterior wall of the right atrium, separating the trabeculated appendage from the smooth-walled sinus venarum. It is clinically significant because it can be mistaken for a right atrial thrombus, mass, or vegetation on imaging, particularly on CT or echocardiography.',
-          keyFact: 'Crista terminalis = normal RA structure. Classic exam trap: do not call it a clot. It runs from SVC to IVC.',
+          questionType: 'define',
+          parts: [
+          { label: 'What it is', value: 'A muscular ridge on the posterior wall of the right atrium, running from the SVC to the IVC entrance, separating the trabeculated appendage from the smooth-walled sinus venarum.' },
+          { label: 'Why it is clinically significant', value: 'It is a normal structure that can be mistaken for a right atrial thrombus, mass, or vegetation on imaging, particularly on CT or echocardiography.' },
+          ],
+          pearl: 'Classic exam trap: do not call it a clot.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/crista-terminalis',
           tags: ['CT', 'MRI', 'cardiac anatomy', 'right atrium', 'normal variant'],
         },
@@ -42,9 +50,15 @@ export const cardiacSubsections = [
           question: 'What is the Eustachian valve and what is the Chiari network?',
         },
         back: {
-          answer: 'Eustachian valve: flap-like valve at the IVC–RA junction. Chiari network: more trabeculated, fenestrated variant of the same structure.',
-          explanation: 'Both are remnants of the right valve of the sinus venosus. The Eustachian valve is a smooth flap seen at the IVC orifice in the right atrium, often visible on IVC-grams. When it appears more fenestrated or network-like, it is called the Chiari network. Both are benign normal variants that can mimic intracardiac pathology.',
-          keyFact: 'Eustachian valve and Chiari network are normal RA structures at the IVC orifice — not thrombus, not pathology.',
+          questionType: 'define',
+          parts: [
+          { label: 'Eustachian valve', value: 'A smooth, flap-like valve at the IVC-RA junction, often visible on IVC-grams.' },
+          { label: 'Chiari network', value: 'A more trabeculated, fenestrated, network-like variant of the same structure.' },
+          ],
+          findings: [
+            'Both are remnants of the right valve of the sinus venosus.',
+          ],
+          pearl: 'Both are benign normal variants that can mimic intracardiac pathology; neither is thrombus.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/eustachian-valve',
           tags: ['CT', 'cardiac anatomy', 'right atrium', 'normal variant', 'IVC'],
         },
@@ -55,9 +69,15 @@ export const cardiacSubsections = [
           question: 'What is the coronary sinus, where does it run, and where does it drain?',
         },
         back: {
-          answer: 'Main draining vein of the myocardium; runs in the AV groove on the posterior heart surface; drains into the right atrium near the tricuspid valve',
-          explanation: 'The coronary sinus receives venous drainage from most of the cardiac muscle via the great, middle, and small cardiac veins. It courses in the posterior atrioventricular groove and empties into the right atrium. It is visible on the 2-chamber cardiac MRI view and is the target vessel for left ventricular pacing leads in cardiac resynchronization therapy (CRT).',
-          keyFact: 'Coronary sinus = main cardiac venous drainage → runs in posterior AV groove → empties into RA near tricuspid valve.',
+          questionType: 'define',
+          parts: [
+          { label: 'What it is', value: 'The main draining vein of the myocardium, receiving venous drainage from most of the cardiac muscle via the great, middle, and small cardiac veins.' },
+          { label: 'Where it runs', value: 'In the posterior atrioventricular groove, on the posterior heart surface.' },
+          { label: 'Where it drains', value: 'Into the right atrium, near the tricuspid valve.' },
+          ],
+          findings: [
+            'It is visible on the 2-chamber cardiac MRI view and is the target vessel for left ventricular pacing leads in cardiac resynchronization therapy (CRT).',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/coronary-sinus',
           tags: ['MRI', 'CT', 'cardiac anatomy', 'coronary veins', 'anatomy'],
         },
@@ -68,9 +88,14 @@ export const cardiacSubsections = [
           question: 'What are the radiographic signs of left atrial enlargement on CXR?',
         },
         back: {
-          answer: 'Double density sign (direct); splaying of the carina >90°; walking man sign on lateral; posterior esophageal displacement',
-          explanation: 'Left atrial enlargement produces several classic CXR findings. The double density sign is a direct sign — the right border of the enlarged LA is visible through the right atrium. Carina splaying >90° and posterior displacement of the left main stem bronchus (walking man sign on lateral, forming an upside-down V) are indirect signs. On a barium swallow, posterior esophageal displacement is also seen.',
-          keyFact: 'LA enlargement on CXR: double density sign + carina splaying >90° + walking man sign on lateral. Most common cause: mitral valve disease.',
+          questionType: 'findings',
+          terms: [
+            { label: 'Double density sign', clarifier: 'direct sign; right border of the enlarged LA visible through the right atrium' },
+            { label: 'Carina splaying >90°', clarifier: 'indirect sign' },
+            { label: 'Walking man sign', clarifier: 'on lateral view, from posterior displacement of the left main stem bronchus, forming an upside-down V' },
+            { label: 'Posterior esophageal displacement', clarifier: 'seen on barium swallow' },
+          ],
+          pearl: 'The most common cause of left atrial enlargement is mitral valve disease.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/left-atrial-enlargement',
           tags: ['XR', 'cardiac anatomy', 'left atrium', 'mitral valve', 'CXR signs'],
         },
@@ -81,9 +106,17 @@ export const cardiacSubsections = [
           question: 'How does right ventricular enlargement differ from left ventricular enlargement in its radiographic appearance on CXR?',
         },
         back: {
-          answer: 'RV enlargement: apex displaced leftward, fills retrosternal space on lateral. LV enlargement: apex displaced left AND inferiorly.',
-          explanation: 'The RV is the most anterior cardiac chamber. RV enlargement pushes the apex leftward (not inferiorly) and opacifies the retrosternal clear space on lateral CXR. LV enlargement displaces the apex in a left-inferior direction and may cause the left heart border to become more convex and prominent.',
-          keyFact: 'RV enlargement → leftward apex + retrosternal opacification. LV enlargement → left-inferior apex displacement.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Right ventricular enlargement', 'Left ventricular enlargement'],
+          rows: [
+            { label: 'Apex displacement', values: ['Leftward only', 'Leftward AND inferior'] },
+            { label: 'Lateral CXR', values: ['Fills the retrosternal clear space', 'No retrosternal filling'] },
+          ],
+          },
+          findings: [
+            'The RV is the most anterior cardiac chamber, so its enlargement opacifies the retrosternal space on lateral CXR rather than displacing the apex inferiorly.',
+          ],
           tags: ['XR', 'cardiac anatomy', 'right ventricle', 'left ventricle', 'CXR signs'],
         },
       },
@@ -93,9 +126,20 @@ export const cardiacSubsections = [
           question: 'What is lipomatous hypertrophy of the interatrial septum and how does it appear on imaging?',
         },
         back: {
-          answer: 'Fat deposition in the interatrial septum with dumbbell/bilobed morphology that spares the fossa ovalis; T1 bright, drops out on fat-sat, can be PET hot',
-          explanation: 'Lipomatous hypertrophy of the interatrial septum (LHIAS) is defined as fat deposition exceeding 2 cm in the atrial septum. The classic appearance is a dumbbell shape because the fat spares the fossa ovalis. It is associated with obesity and advanced age, and is usually asymptomatic but can rarely cause supraventricular arrhythmia. It is T1 bright, suppresses on fat-sat, and can be FDG-avid on PET (brown fat).',
-          keyFact: 'LHIAS = dumbbell septum sparing fossa ovalis. >2 cm thick. PET hot (brown fat). Distinguish from lipoma which does NOT spare fossa ovalis.',
+          questionType: 'define',
+          parts: [
+          { label: 'What it is', value: 'Fat deposition exceeding 2 cm in the interatrial septum.' },
+          { label: 'Imaging appearance', value: [
+              'Dumbbell/bilobed morphology that spares the fossa ovalis',
+              'T1 bright',
+              'Drops out on fat-sat',
+              'Can be PET hot (FDG-avid brown fat)',
+            ] },
+          ],
+          findings: [
+            'It is associated with obesity and advanced age, and is usually asymptomatic but can rarely cause supraventricular arrhythmia.',
+          ],
+          pearl: 'Distinguish from a lipoma, which does NOT spare the fossa ovalis.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/lipomatous-hypertrophy-of-the-interatrial-septum',
           tags: ['CT', 'MRI', 'PET', 'cardiac anatomy', 'interatrial septum', 'fat'],
         },
@@ -106,9 +150,15 @@ export const cardiacSubsections = [
           question: 'What determines coronary dominance and what is the most common pattern?',
         },
         back: {
-          answer: 'Dominance is determined by which vessel gives rise to the posterior descending artery (PDA) and posterior LV branches. Right dominant is most common (~85%).',
-          explanation: 'In right-dominant anatomy, the RCA gives rise to both the PDA and the posterior left ventricular branches. In left-dominant anatomy (~8%), the left circumflex supplies both. Co-dominance (~7%) occurs when the PDA arises from the RCA and the posterior LV branches arise from the LCx. Dominance affects the territory at risk during coronary occlusion.',
-          keyFact: 'Coronary dominance = who gives the PDA. Right dominant = 85%. The RCA perfuses the SA node in 60% and the AV node in 90%.',
+          questionType: 'define',
+          parts: [
+          { label: 'What determines dominance', value: 'Which vessel gives rise to the posterior descending artery (PDA) and the posterior LV branches.' },
+          { label: 'Most common pattern', value: 'Right dominant (~85%): the RCA gives rise to both the PDA and the posterior left ventricular branches.' },
+          ],
+          findings: [
+            'In left-dominant anatomy (~8%), the left circumflex supplies both. Co-dominance (~7%) occurs when the PDA arises from the RCA and the posterior LV branches arise from the LCx.',
+          ],
+          pearl: 'The RCA perfuses the SA node in 60% and the AV node in 90% of people, so dominance affects the territory at risk during coronary occlusion.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/coronary-artery-dominance',
           tags: ['CT', 'cardiac anatomy', 'coronary arteries', 'anatomy'],
         },
@@ -120,9 +170,16 @@ export const cardiacSubsections = [
           hint: 'Think about naming by the chambers visible',
         },
         back: {
-          answer: 'The 3-chamber (apical long axis) view best shows the LVOT and is ideal for aortic regurgitation/stenosis assessment.',
-          explanation: 'The 2-chamber view shows the LV and LA (good for wall motion and mitral valve). The 3-chamber view (also called apical long axis) shows the LV, LA, aortic root, and LVOT — ideal for flow assessment at the aortic valve. The 4-chamber view shows all four chambers. The coronary sinus is identifiable on the 2-chamber view. Short axis is the standard for perfusion and viability.',
-          keyFact: '3-chamber = best for LVOT and aortic valve. 2-chamber = best for mitral valve and coronary sinus identification.',
+          questionType: 'define',
+          parts: [
+          { label: 'Standard cardiac MRI views', value: [
+              '2-chamber (LV and LA; best for mitral valve and coronary sinus identification)',
+              '3-chamber / apical long axis (LV, LA, aortic root, LVOT)',
+              '4-chamber (all four chambers)',
+              'Short axis (standard for perfusion and viability)',
+            ] },
+          { label: 'Best view for the LVOT', value: 'The 3-chamber (apical long axis) view, ideal for aortic regurgitation/stenosis assessment.' },
+          ],
           tags: ['MRI', 'cardiac anatomy', 'cardiac MRI', 'LVOT', 'technique'],
         },
       },
@@ -132,9 +189,15 @@ export const cardiacSubsections = [
           question: 'What is the cardiothoracic ratio, and above what value suggests cardiomegaly on PA CXR?',
         },
         back: {
-          answer: 'CTR = cardiac width / thoracic inner diameter. CTR ≥ 0.55 on PA radiograph suggests cardiomegaly.',
-          explanation: 'The cardiothoracic ratio is measured on a PA (not AP) chest radiograph. A CTR of 0.55 or greater indicates an enlarged cardiac silhouette. Common causes of enlarged silhouette include dilated cardiomyopathy, valvular regurgitation, pericardial effusion, and high-output states. Note that HCM does NOT typically enlarge the external cardiac contour.',
-          keyFact: 'CTR ≥ 0.55 on PA CXR = cardiomegaly. Must be PA (not AP). HCM does not cause external contour enlargement.',
+          questionType: 'define',
+          parts: [
+          { label: 'Cardiothoracic ratio (CTR)', value: 'Cardiac width divided by thoracic inner diameter, measured on a PA (not AP) chest radiograph.' },
+          { label: 'Threshold for cardiomegaly', value: 'CTR ≥ 0.55.' },
+          ],
+          findings: [
+            'Common causes of an enlarged cardiac silhouette include dilated cardiomyopathy, valvular regurgitation, pericardial effusion, and high-output states.',
+          ],
+          pearl: 'HCM does NOT typically enlarge the external cardiac contour, despite causing myocardial hypertrophy.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiothoracic-ratio',
           tags: ['XR', 'cardiac anatomy', 'cardiomegaly', 'measurement', 'CXR'],
         },
@@ -151,9 +214,15 @@ export const cardiacSubsections = [
           question: 'What are the two ideal patient populations for coronary CT angiography (CCTA)?',
         },
         back: {
-          answer: '(1) Low-risk or atypical chest pain patients (to exclude CAD and avoid stress test/cath); (2) suspected aberrant coronary anatomy',
-          explanation: 'A negative CCTA has excellent negative predictive value for obstructive CAD, allowing safe discharge of low-risk chest pain patients. CCTA is also the gold standard for evaluating coronary anomalies (course, origin, termination). It is not ideal for patients with high heart rates, irregular rhythms, or severe calcification (which causes blooming artifact).',
-          keyFact: 'CCTA ideal for: (1) low-risk chest pain + negative ECG/troponins, (2) coronary anomaly workup. Heart rate <60 bpm is preferred.',
+          questionType: 'findings',
+          terms: [
+            { label: 'Low-risk or atypical chest pain', clarifier: 'to exclude CAD and avoid stress test/catheterization' },
+            { label: 'Suspected aberrant coronary anatomy', clarifier: '' },
+          ],
+          findings: [
+            'A negative CCTA has excellent negative predictive value for obstructive CAD, allowing safe discharge of low-risk chest pain patients. CCTA is also the gold standard for evaluating coronary anomalies (course, origin, termination). It is not ideal for patients with high heart rates, irregular rhythms, or severe calcification (which causes blooming artifact).',
+          ],
+          pearl: 'A heart rate under 60 bpm is preferred for CCTA image quality.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/coronary-ct-angiography',
           tags: ['CT', 'coronary arteries', 'CCTA', 'coronary CTA', 'technique'],
         },
@@ -164,9 +233,17 @@ export const cardiacSubsections = [
           question: 'What is the difference between prospective and retrospective ECG gating for coronary CT, and when is each used?',
         },
         back: {
-          answer: 'Prospective ("step and shoot"): triggered by R-wave, lower dose, no functional imaging, always axial. Retrospective: continuous acquisition, higher dose, allows functional imaging, helical.',
-          explanation: 'Prospective gating acquires data only during a defined phase of the cardiac cycle, reducing radiation dose but precluding cine/functional analysis. Retrospective gating scans continuously throughout the entire cardiac cycle, with higher radiation dose (due to low pitch) but enabling ejection fraction and wall motion assessment. If beta-blockade fails and HR is too high, retrospective gating is the fallback.',
-          keyFact: 'Prospective = lower dose, no function, axial. Retrospective = higher dose, enables EF assessment, helical. Beta-blocker contraindicated in 2nd/3rd degree heart block (not 1st degree).',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Prospective gating', 'Retrospective gating'],
+          rows: [
+            { label: 'Acquisition', values: ['"Step and shoot", triggered by the R-wave, axial', 'Continuous throughout the cardiac cycle, helical'] },
+            { label: 'Radiation dose', values: ['Lower', 'Higher (low pitch)'] },
+            { label: 'Functional imaging', values: ['Not possible', 'Enables EF and wall motion assessment'] },
+            { label: 'When used', values: ['First-line when heart rate is controlled', 'Fallback when beta-blockade fails and HR is too high'] },
+          ],
+          },
+          pearl: 'Beta-blockers given to lower heart rate are contraindicated in 2nd/3rd degree heart block, not 1st degree.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-ct-prospective-acquisition',
           tags: ['CT', 'coronary arteries', 'CCTA', 'technique', 'radiation dose'],
         },
@@ -177,9 +254,17 @@ export const cardiacSubsections = [
           question: 'What are the contraindications to nitroglycerin given before coronary CTA?',
         },
         back: {
-          answer: 'Hypotension (SBP <100 mmHg), severe aortic stenosis, hypertrophic obstructive cardiomyopathy (HOCM), phosphodiesterase inhibitor use (sildenafil/tadalafil)',
-          explanation: 'Nitroglycerin is given sublingually before CCTA to dilate the coronary arteries for better visualization. Contraindications relate to its vasodilatory effects: hypotension worsens with further vasodilation; severe AS or HOCM are at risk for hemodynamic collapse when afterload is reduced; PDE5 inhibitors cause synergistic hypotension through cGMP accumulation.',
-          keyFact: 'NTG before CCTA: contraindicated with SBP <100, severe AS, HOCM, and Viagra/Cialis use. Beta-blocker (for HR reduction) contraindicated in 2nd/3rd degree block and acute cocaine use.',
+          questionType: 'findings',
+          terms: [
+            { label: 'Hypotension', clarifier: 'SBP under 100 mmHg' },
+            { label: 'Severe aortic stenosis', clarifier: '' },
+            { label: 'Hypertrophic obstructive cardiomyopathy (HOCM)', clarifier: '' },
+            { label: 'Phosphodiesterase inhibitor use', clarifier: 'sildenafil/tadalafil' },
+          ],
+          findings: [
+            'Nitroglycerin is given sublingually before CCTA to dilate the coronary arteries for better visualization. Contraindications relate to its vasodilatory effects: hypotension worsens with further vasodilation; severe AS or HOCM are at risk for hemodynamic collapse when afterload is reduced; PDE5 inhibitors cause synergistic hypotension through cGMP accumulation.',
+          ],
+          pearl: 'Beta-blockers given for heart-rate control are separately contraindicated in 2nd/3rd degree AV block and acute cocaine use.',
           tags: ['CT', 'coronary arteries', 'CCTA', 'pharmacology', 'contraindications'],
         },
       },
@@ -189,9 +274,14 @@ export const cardiacSubsections = [
           question: 'What is the most common and most dangerous coronary artery anomaly?',
         },
         back: {
-          answer: 'Anomalous origin of the left coronary artery (LCA) from the right coronary sinus, with an interarterial course between the aorta and pulmonary artery',
-          explanation: 'This malignant coronary anomaly is the second most common cause of sudden cardiac death in young patients (after HCM). The vessel can be compressed during exercise when the aorta and pulmonary artery expand. Anomalous LCA from the right sinus always requires repair. Anomalous RCA from the left sinus requires repair only if symptomatic.',
-          keyFact: 'Anomalous LCA from right sinus = always repair. Anomalous RCA from left sinus = repair if symptomatic. Interarterial course = malignant. 2nd most common cause of sudden cardiac death in young athletes (after HCM).',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common and most dangerous coronary anomaly', value: 'Anomalous origin of the left coronary artery (LCA) from the right coronary sinus, with an interarterial course between the aorta and pulmonary artery.' },
+          ],
+          findings: [
+            'This malignant coronary anomaly is the second most common cause of sudden cardiac death in young patients (after HCM). The vessel can be compressed during exercise when the aorta and pulmonary artery expand.',
+          ],
+          pearl: 'Anomalous LCA from the right sinus always requires repair; anomalous RCA from the left sinus requires repair only if symptomatic, since an interarterial course is what makes the anomaly malignant.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/anomalous-aortic-origin-of-coronary-artery',
           tags: ['CT', 'coronary arteries', 'coronary anomaly', 'sudden death', 'congenital'],
         },
@@ -202,9 +292,15 @@ export const cardiacSubsections = [
           question: 'What is ALCAPA and what is the "steal syndrome" associated with it?',
         },
         back: {
-          answer: 'Anomalous Left Coronary Artery from the Pulmonary Artery. Steal: as pulmonary pressure drops postnatally, blood flows retrograde (backward) in the LCA into the low-pressure PA instead of antegrade to the myocardium.',
-          explanation: 'ALCAPA has two presentations: infantile type (presents with CHF and dilated cardiomyopathy as pulmonary resistance falls and steal worsens) and adult type (survives via collaterals, still at risk of sudden death). The steal phenomenon occurs because blood flows from the high-pressure RCA collaterals retrograde through the LCA into the lower-pressure pulmonary artery.',
-          keyFact: 'ALCAPA steal = retrograde LCA flow → blood diverted away from myocardium into PA. Classic boards question: "retrograde flow in LCA" = ALCAPA.',
+          questionType: 'define',
+          parts: [
+          { label: 'ALCAPA', value: 'Anomalous Left Coronary Artery from the Pulmonary Artery.' },
+          { label: '"Steal" syndrome', value: 'As pulmonary pressure drops postnatally, blood flows retrograde (backward) in the LCA into the low-pressure PA instead of antegrade to the myocardium.' },
+          ],
+          findings: [
+            'ALCAPA has two presentations: infantile type (presents with CHF and dilated cardiomyopathy as pulmonary resistance falls and steal worsens) and adult type (survives via collaterals, still at risk of sudden death).',
+          ],
+          pearl: 'Classic boards clue: "retrograde flow in the LCA" = ALCAPA.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/anomalous-left-coronary-artery-from-the-pulmonary-artery',
           tags: ['CT', 'coronary arteries', 'coronary anomaly', 'ALCAPA', 'congenital'],
         },
@@ -215,9 +311,14 @@ export const cardiacSubsections = [
           question: 'What is myocardial bridging and what is its significance?',
         },
         back: {
-          answer: 'Intramyocardial course of a coronary artery (usually mid-LAD); may cause ischemia due to systolic compression and complicates CABG planning',
-          explanation: 'Myocardial bridging occurs when a segment of a coronary artery (most commonly the LAD) runs within the myocardium rather than along the epicardial surface. During systole, the myocardial bridge compresses the vessel, potentially causing ischemia. It is detectable on CCTA as the coronary artery dipping below the myocardial surface.',
-          keyFact: 'Myocardial bridging = intramyocardial LAD most common. Vessel narrows in systole. Can cause ischemia and affects CABG planning.',
+          questionType: 'define',
+          parts: [
+          { label: 'Myocardial bridging', value: 'Intramyocardial course of a coronary artery, usually the mid-LAD, rather than along the epicardial surface.' },
+          { label: 'Significance', value: 'May cause ischemia due to systolic compression of the bridged segment, and complicates CABG planning.' },
+          ],
+          findings: [
+            'It is detectable on CCTA as the coronary artery dipping below the myocardial surface.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/myocardial-bridging',
           tags: ['CT', 'coronary arteries', 'myocardial bridging', 'LAD', 'ischemia'],
         },
@@ -228,9 +329,15 @@ export const cardiacSubsections = [
           question: 'What defines a coronary artery aneurysm, and what is the most common cause in adults vs. children?',
         },
         back: {
-          answer: 'Diameter >1.5× the normal adjacent lumen. Adults: atherosclerosis (most common). Children: Kawasaki disease (spontaneously resolves in ~50%).',
-          explanation: 'Coronary artery aneurysms can be fusiform or saccular. In adults, atherosclerosis is the most common cause, followed by other vasculitides and iatrogenic causes (post-cath). In children, Kawasaki disease is the leading cause; the aneurysms may regress spontaneously in about half of cases. Giant aneurysms (>8 mm) are less likely to resolve.',
-          keyFact: 'Coronary aneurysm = >1.5× normal diameter. Adults: atherosclerosis. Kids: Kawasaki (50% spontaneously resolve). Also seen with vasculitides and iatrogenic injury.',
+          questionType: 'define',
+          parts: [
+          { label: 'Definition', value: 'Diameter more than 1.5x the normal adjacent lumen.' },
+          { label: 'Most common cause in adults', value: 'Atherosclerosis.' },
+          { label: 'Most common cause in children', value: 'Kawasaki disease, which spontaneously resolves in ~50% of cases.' },
+          ],
+          findings: [
+            'Coronary artery aneurysms can be fusiform or saccular. In adults, other causes include vasculitides and iatrogenic injury (post-catheterization). Giant aneurysms (>8 mm) are less likely to resolve.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/coronary-artery-aneurysm',
           tags: ['CT', 'coronary arteries', 'aneurysm', 'Kawasaki', 'atherosclerosis'],
         },
@@ -241,9 +348,16 @@ export const cardiacSubsections = [
           question: 'What is a coronary artery fistula, what is the typical anatomy, and what complication is it associated with?',
         },
         back: {
-          answer: 'Abnormal connection between a coronary artery and a cardiac chamber or great vessel. Usually RCA → right-sided chambers. Associated with coronary artery aneurysm.',
-          explanation: 'Coronary fistulae are usually congenital but can be iatrogenic (post-cardiac surgery or catheterization). The RCA is most commonly involved, with drainage into the right atrium or right ventricle. Large fistulae cause volume overload and may lead to massive coronary dilation. Coronary aneurysm formation is a key associated complication.',
-          keyFact: 'Coronary fistula: RCA most common → drains into right heart. Associated with coronary aneurysm. Massive coronary dilation on CTA should raise this diagnosis.',
+          questionType: 'define',
+          parts: [
+          { label: 'What it is', value: 'An abnormal connection between a coronary artery and a cardiac chamber or great vessel.' },
+          { label: 'Typical anatomy', value: 'Usually the RCA draining into a right-sided chamber (right atrium or right ventricle).' },
+          { label: 'Associated complication', value: 'Coronary artery aneurysm formation.' },
+          ],
+          findings: [
+            'Coronary fistulae are usually congenital but can be iatrogenic (post-cardiac surgery or catheterization). Large fistulae cause volume overload and may lead to massive coronary dilation.',
+          ],
+          pearl: 'Massive coronary dilation on CTA should raise this diagnosis.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/coronary-artery-fistula',
           tags: ['CT', 'coronary arteries', 'fistula', 'congenital', 'vascular'],
         },
@@ -254,9 +368,19 @@ export const cardiacSubsections = [
           question: 'On CCTA, what are the 17 LV myocardial segments, and which three coronary arteries supply them?',
         },
         back: {
-          answer: '17 segments across apical (4), mid (6), basal (6), and apex (1) levels. LAD: anterior wall + septum + apex. RCA: inferior wall. LCx: lateral wall.',
-          explanation: 'The 17-segment model is used for standardized reporting of perfusion and viability. The short axis images are reconstructed from apex (1 segment) through apical (4 segments), mid (6 segments), and basal (6 segments). The LAD typically supplies the anterior wall, anterior septum, and apex. The RCA supplies the inferior wall and inferior septum. The LCx supplies the lateral wall. Overlap exists, especially at the apex.',
-          keyFact: '17 LV segments: LAD = anterior + septum + apex; RCA = inferior; LCx = lateral. Apical cap is LAD territory. Used for perfusion defect localization.',
+          questionType: 'define',
+          parts: [
+          { label: '17-segment model', value: 'Apical (4 segments), mid (6 segments), basal (6 segments), and apex (1 segment).' },
+          { label: 'Coronary supply', value: [
+              'LAD: anterior wall, septum, and apex',
+              'RCA: inferior wall',
+              'LCx: lateral wall',
+            ] },
+          ],
+          findings: [
+            'The 17-segment model is used for standardized reporting of perfusion and viability. Short axis images are reconstructed from apex through apical, mid, and basal levels. Overlap exists between territories, especially at the apex.',
+          ],
+          pearl: 'The apical cap is LAD territory; this model is used for perfusion defect localization.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-segmentation-model-1',
           tags: ['CT', 'MRI', 'coronary arteries', 'anatomy', 'nuclear medicine', 'perfusion'],
         },
@@ -267,9 +391,15 @@ export const cardiacSubsections = [
           question: 'What is the "bovine arch" variant, and what is its incidence?',
         },
         back: {
-          answer: 'Most common aortic arch branching variant: brachiocephalic artery and left common carotid artery share a common origin (~20–25% of the population)',
-          explanation: 'The normal aortic arch has three branches: brachiocephalic trunk, left common carotid, and left subclavian. In the bovine arch variant, the brachiocephalic artery and left common carotid arise from a common trunk, making it appear there are only two branches. It is the most common arch variant and is usually asymptomatic and incidentally discovered.',
-          keyFact: 'Bovine arch = most common arch variant. Brachiocephalic + left CCA share common origin. Incidental finding, no clinical significance.',
+          questionType: 'define',
+          parts: [
+          { label: 'Bovine arch variant', value: 'The brachiocephalic artery and left common carotid artery share a common origin, making it appear there are only two arch branches instead of three.' },
+          { label: 'Incidence', value: '~20-25% of the population; the most common aortic arch branching variant.' },
+          ],
+          findings: [
+            'The normal aortic arch has three branches: brachiocephalic trunk, left common carotid, and left subclavian.',
+          ],
+          pearl: 'It is usually asymptomatic and an incidental finding with no clinical significance.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/bovine-arch',
           tags: ['CT', 'coronary arteries', 'aortic arch', 'normal variant', 'anatomy'],
         },
@@ -286,9 +416,20 @@ export const cardiacSubsections = [
           question: 'What radiotracers are used for myocardial perfusion SPECT, and which is most commonly used?',
         },
         back: {
-          answer: 'Tc-99m sestamibi (Cardiolite) and Tc-99m tetrofosmin (Myoview) — most common. Also thallium-201. PET tracers: rubidium-82 and N-13 ammonia.',
-          explanation: 'Tc-99m labeled agents are preferred due to generator availability, shorter half-life (6 hours), higher photon energy (140 keV), and superior image quality vs. thallium. Sestamibi binds mitochondrial membranes; tetrofosmin has faster hepatobiliary clearance allowing earlier imaging. Thallium-201 (t½ = 73 hours) is less commonly used but unique for redistribution/viability imaging.',
-          keyFact: 'Tc-99m sestamibi/tetrofosmin = most common SPECT agents. Key distinction: Tc-99m does NOT redistribute. Thallium DOES redistribute.',
+          questionType: 'define',
+          parts: [
+          { label: 'Tracers used', value: [
+              'Tc-99m sestamibi (Cardiolite)',
+              'Tc-99m tetrofosmin (Myoview)',
+              'Thallium-201',
+              'PET: rubidium-82 and N-13 ammonia',
+            ] },
+          { label: 'Most commonly used', value: 'The Tc-99m agents (sestamibi and tetrofosmin).' },
+          ],
+          findings: [
+            'Tc-99m labeled agents are preferred due to generator availability, shorter half-life (6 hours), higher photon energy (140 keV), and superior image quality vs. thallium. Sestamibi binds mitochondrial membranes; tetrofosmin has faster hepatobiliary clearance allowing earlier imaging. Thallium-201 (t1/2 = 73 hours) is less commonly used but unique for redistribution/viability imaging.',
+          ],
+          pearl: 'Key distinction: Tc-99m agents do NOT redistribute, but thallium DOES.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/technetium-99m-agents',
           tags: ['nuclear medicine', 'SPECT', 'myocardial perfusion', 'Tc-99m', 'thallium'],
         },
@@ -299,9 +440,12 @@ export const cardiacSubsections = [
           question: 'How does thallium-201 redistribution work, and what does it indicate?',
         },
         back: {
-          answer: 'Thallium redistributes over 3–4 hours via simultaneous cellular washout and re-extraction from blood pool. Redistribution = viable ischemic myocardium. Fixed defect = scar.',
-          explanation: 'Thallium behaves as a potassium analog (active transport via Na-K ATPase). During stress, ischemic zones show decreased uptake. Over 3–4 hours, viable (but ischemic) cells can still extract thallium from the blood pool, so the defect normalizes on redistribution images. An infarct has no viable cells and shows a persistent (fixed) defect on both stress and delayed images.',
-          keyFact: 'Thallium redistribution: stress defect that normalizes → ischemia (viable). Stress defect that persists → infarct/scar. This is the basis for thallium viability imaging.',
+          questionType: 'define',
+          parts: [
+          { label: 'How redistribution works', value: 'Thallium behaves as a potassium analog (active transport via Na-K ATPase). Over 3-4 hours, simultaneous cellular washout and re-extraction from the blood pool allow viable but ischemic cells to normalize an initial stress defect.' },
+          { label: 'What it indicates', value: 'A stress defect that normalizes on delayed images = viable ischemic myocardium. A fixed defect that persists on both stress and delayed images = scar.' },
+          ],
+          pearl: 'This is the basis for thallium viability imaging.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/thallium-201-scintigraphy',
           tags: ['nuclear medicine', 'SPECT', 'thallium', 'viability', 'ischemia'],
         },
@@ -312,9 +456,15 @@ export const cardiacSubsections = [
           question: 'What is the gold standard for evaluating myocardial viability, and how does it work?',
         },
         back: {
-          answer: 'F-18 FDG PET. Viable myocardium uptakes FDG (glucose metabolism); scar does not.',
-          explanation: 'F-18 FDG is a viability (not perfusion) agent. Ischemic but viable myocardium cannot metabolize fatty acids efficiently and instead relies on anaerobic glucose metabolism, leading to increased FDG uptake relative to normal myocardium. Myocardial scar has no viable cells and does not take up FDG. The classic viability pattern: perfusion defect with FDG uptake = hibernating myocardium (mismatch). Matched defect = scar.',
-          keyFact: 'FDG PET = gold standard for viability. Mismatch (perfusion defect + FDG uptake) = hibernating myocardium. Match (both defects) = scar. Patient must be glucose-loaded before study.',
+          questionType: 'define',
+          parts: [
+          { label: 'Gold standard for viability', value: 'F-18 FDG PET.' },
+          { label: 'How it works', value: 'Ischemic but viable myocardium cannot metabolize fatty acids efficiently and instead relies on anaerobic glucose metabolism, leading to increased FDG uptake relative to normal myocardium; scar has no viable cells and does not take up FDG.' },
+          ],
+          findings: [
+            'The classic viability pattern: a perfusion defect with FDG uptake (mismatch) = hibernating myocardium. A matched defect on both perfusion and FDG = scar.',
+          ],
+          pearl: 'The patient must be glucose-loaded before the study.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/myocardial-perfusion-and-viability',
           tags: ['PET', 'nuclear medicine', 'FDG', 'viability', 'hibernating myocardium'],
         },
@@ -325,9 +475,16 @@ export const cardiacSubsections = [
           question: 'Distinguish between stunned, hibernating, and infarcted myocardium on perfusion and FDG imaging.',
         },
         back: {
-          answer: 'Stunned: normal perfusion, decreased contractility (post-acute injury). Hibernating: fixed perfusion defect + increased FDG (chronic ischemia, reversible). Infarct/Scar: fixed perfusion defect + no FDG, no redistribution.',
-          explanation: 'Stunned myocardium occurs after acute ischemia/reperfusion — the cells are viable but temporarily dysfunctional; perfusion normalizes but wall motion is impaired. Hibernating myocardium is a chronic adaptive response to severe CAD with persistent hypoperfusion; it will improve with revascularization. Scar is dead myocardium that will not recover with any intervention.',
-          keyFact: 'Stunned = acute, normal perfusion, recovers spontaneously. Hibernating = chronic, fixed perfusion + FDG mismatch, recovers with revascularization. Scar = fixed defect both on perfusion AND FDG, does not recover.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Stunned', 'Hibernating', 'Infarcted/scar'],
+          rows: [
+            { label: 'Perfusion', values: ['Normal', 'Fixed defect', 'Fixed defect'] },
+            { label: 'Contractility', values: ['Decreased', 'Decreased', 'Decreased'] },
+            { label: 'FDG uptake', values: ['Normal', 'Increased (mismatch)', 'Absent (match)'] },
+            { label: 'Course', values: ['Recovers spontaneously (post-acute injury)', 'Chronic ischemia; recovers with revascularization', 'Does not recover'] },
+          ],
+          },
           tags: ['nuclear medicine', 'PET', 'SPECT', 'viability', 'myocardial infarction'],
         },
       },
@@ -337,9 +494,12 @@ export const cardiacSubsections = [
           question: 'What is transient ischemic dilation (TID) on myocardial perfusion imaging and what does it indicate?',
         },
         back: {
-          answer: 'Apparent dilation of the LV cavity on stress images compared to rest — indicates severe multivessel CAD or left main disease, even without a focal perfusion defect',
-          explanation: 'TID occurs because diffuse subendocardial ischemia during stress causes the LV walls to appear thinned, making the cavity seem larger. It is a marker of severe and extensive coronary artery disease affecting multiple territories and is associated with worse prognosis. It can be present even when no focal perfusion defect is visible.',
-          keyFact: 'TID on stress MPI = LV appears larger on stress vs rest. Indicates severe multivessel or left main CAD. Bad prognostic sign even without a focal defect.',
+          questionType: 'define',
+          parts: [
+          { label: 'Transient ischemic dilation (TID)', value: 'Apparent dilation of the LV cavity on stress images compared to rest, caused by diffuse subendocardial ischemia thinning the LV walls during stress.' },
+          { label: 'What it indicates', value: 'Severe multivessel CAD or left main disease, even without a focal perfusion defect.' },
+          ],
+          pearl: 'TID is a marker of severe, extensive CAD and carries a worse prognosis even when no focal defect is visible.',
           tags: ['nuclear medicine', 'SPECT', 'myocardial perfusion', 'ischemia', 'multivessel CAD'],
         },
       },
@@ -349,9 +509,17 @@ export const cardiacSubsections = [
           question: 'What pharmacologic stress agents are used in cardiac nuclear imaging, and when is each preferred?',
         },
         back: {
-          answer: 'Vasodilators (dipyridamole, adenosine, regadenoson): preferred for perfusion. Dobutamine (β1 agonist): used when vasodilator is contraindicated (severe asthma, COPD, recent caffeine).',
-          explanation: 'Vasodilators work by increasing coronary blood flow 3–5x; stenosed vessels cannot dilate, creating relative perfusion defects. Dipyridamole inhibits adenosine deaminase (indirect). Adenosine acts directly (very short half-life, no reversal agent needed). Regadenoson is a selective A2A receptor agonist with a fixed dose and 2–3 min half-life — reversed by aminophylline. Dobutamine increases O2 demand and is used for wall motion assessment.',
-          keyFact: 'Vasodilators (adenosine/dipyridamole/regadenoson) = perfusion stress. Dobutamine = wall motion stress. Aminophylline reverses vasodilators. Caffeine must be held ≥12 hours before vasodilator stress.',
+          questionType: 'findings',
+          terms: [
+            { label: 'Dipyridamole', clarifier: 'vasodilator; indirectly inhibits adenosine deaminase' },
+            { label: 'Adenosine', clarifier: 'vasodilator; acts directly, very short half-life, no reversal agent needed' },
+            { label: 'Regadenoson', clarifier: 'vasodilator; selective A2A receptor agonist, fixed dose, 2-3 min half-life, reversed by aminophylline' },
+            { label: 'Dobutamine', clarifier: 'beta-1 agonist; used when a vasodilator is contraindicated (severe asthma, COPD, recent caffeine)' },
+          ],
+          findings: [
+            'Vasodilators work by increasing coronary blood flow 3-5x; stenosed vessels cannot dilate, creating relative perfusion defects, so they are preferred for perfusion imaging. Dobutamine increases O2 demand and is used for wall motion assessment instead.',
+          ],
+          pearl: 'Caffeine must be held for at least 12 hours before vasodilator stress, since it blocks the adenosine receptor.',
           tags: ['nuclear medicine', 'pharmacology', 'stress testing', 'adenosine', 'dobutamine'],
         },
       },
@@ -361,9 +529,22 @@ export const cardiacSubsections = [
           question: 'What is the target heart rate for exercise stress in nuclear cardiology, and what is a contraindication to exercise stress?',
         },
         back: {
-          answer: 'Target HR = 85% of maximal HR (220 − age). Contraindications: acute MI within 48h, unstable angina, acute aortic dissection, acute PE, severe symptomatic AS, decompensated heart failure.',
-          explanation: 'The Bruce or modified Bruce treadmill protocol is standard. The study is diagnostic only if 85% of maximal predicted HR is achieved. LBBB is a relative indication to use pharmacologic rather than exercise stress, because exercise can cause false-positive reversible septal perfusion defects in patients with LBBB.',
-          keyFact: 'Target HR = 85% × (220 − age). LBBB → use pharmacologic stress (exercise causes false-positive septal defect). Caffeine and theophylline block dipyridamole/adenosine and must be held.',
+          questionType: 'define',
+          parts: [
+          { label: 'Target heart rate', value: '85% of maximal predicted heart rate (220 minus age); the study is diagnostic only if this is achieved.' },
+          { label: 'Contraindications to exercise stress', value: [
+              'Acute MI within 48 hours',
+              'Unstable angina',
+              'Acute aortic dissection',
+              'Acute PE',
+              'Severe symptomatic aortic stenosis',
+              'Decompensated heart failure',
+            ] },
+          ],
+          findings: [
+            'The Bruce or modified Bruce treadmill protocol is standard. LBBB is a relative indication to use pharmacologic rather than exercise stress, because exercise can cause false-positive reversible septal perfusion defects in patients with LBBB.',
+          ],
+          pearl: 'Caffeine and theophylline block dipyridamole/adenosine and must be held before pharmacologic vasodilator stress.',
           tags: ['nuclear medicine', 'stress testing', 'exercise', 'LBBB', 'technique'],
         },
       },
@@ -373,9 +554,15 @@ export const cardiacSubsections = [
           question: 'What is a MUGA scan, and what does it measure?',
         },
         back: {
-          answer: 'Multi-gated acquisition (equilibrium radionuclide angiography, E-RNA): Tc-99m labeled RBCs in equilibrium, ECG-gated planar imaging. Measures LVEF and wall motion.',
-          explanation: 'MUGA (E-RNA) images the cardiac blood pool after Tc-99m RBCs equilibrate in the vasculature. ECG gating divides the cardiac cycle into frames, allowing calculation of LVEF = (EDC − ESC)/(EDC − background). It provides accurate, reproducible EF measurements and is used for monitoring cardiotoxicity from chemotherapy (e.g., doxorubicin). It has largely been replaced by echo and GSPECT but remains the gold standard for serial LVEF measurement.',
-          keyFact: 'MUGA = gold standard for serial LVEF monitoring. Used to track cardiotoxicity during chemotherapy. Tc-99m labeled RBCs, ECG-gated. Cannot assess perfusion.',
+          questionType: 'define',
+          parts: [
+          { label: 'MUGA scan', value: 'Multi-gated acquisition (equilibrium radionuclide angiography, E-RNA): Tc-99m labeled RBCs in equilibrium, with ECG-gated planar imaging.' },
+          { label: 'What it measures', value: 'LVEF and wall motion. ECG gating divides the cardiac cycle into frames, allowing LVEF = (EDC - ESC)/(EDC - background).' },
+          ],
+          findings: [
+            'It provides accurate, reproducible EF measurements and is used for monitoring cardiotoxicity from chemotherapy (e.g., doxorubicin). It has largely been replaced by echo and gated SPECT but remains the gold standard for serial LVEF measurement.',
+          ],
+          pearl: 'MUGA cannot assess myocardial perfusion.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-blood-pool-scan',
           tags: ['nuclear medicine', 'MUGA', 'LVEF', 'Tc-99m', 'cardiac function'],
         },
@@ -386,9 +573,12 @@ export const cardiacSubsections = [
           question: 'How is Tc-99m pyrophosphate (bone scan tracer) used in cardiac imaging, and what does Grade 2 or 3 uptake indicate?',
         },
         back: {
-          answer: 'Used to diagnose transthyretin (ATTR) cardiac amyloidosis. Grade 2 (myocardial = rib uptake) or Grade 3 (myocardial > rib uptake) is nearly 100% specific for ATTR amyloid if AL amyloid is excluded.',
-          explanation: 'Tc-99m bisphosphonates (pyrophosphate, DPD, HMDP) selectively accumulate in transthyretin amyloid deposits in the myocardium. The mechanism is poorly understood. Grading: Grade 1 = less than rib, Grade 2 = equal to rib, Grade 3 = greater than rib. Grades 2–3 with negative serum/urine electrophoresis (excluding light-chain amyloid) are diagnostic for ATTR amyloidosis without biopsy.',
-          keyFact: 'Tc-99m pyrophosphate: Grade 2–3 uptake (myocardial ≥ rib) + negative AL workup = ATTR cardiac amyloidosis (near 100% specific). Distinguishes ATTR from AL amyloid (AL has little uptake).',
+          questionType: 'define',
+          parts: [
+          { label: 'How it is used', value: 'Tc-99m pyrophosphate (and other Tc-99m bisphosphonates: DPD, HMDP) selectively accumulate in transthyretin (ATTR) amyloid deposits in the myocardium, by a mechanism that is poorly understood, and are used to diagnose cardiac amyloidosis.' },
+          { label: 'What Grade 2 or 3 uptake indicates', value: 'Grade 2 (myocardial uptake equal to rib) or Grade 3 (myocardial uptake greater than rib) is nearly 100% specific for ATTR amyloid, once AL (light-chain) amyloid is excluded by serum/urine electrophoresis.' },
+          ],
+          pearl: 'This distinguishes ATTR from AL amyloid, since AL amyloid shows little to no tracer uptake.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-amyloidosis',
           tags: ['nuclear medicine', 'amyloidosis', 'ATTR', 'Tc-99m', 'cardiomyopathy'],
         },
@@ -399,9 +589,15 @@ export const cardiacSubsections = [
           question: 'How is FDG PET used to diagnose cardiac sarcoidosis, and what patient preparation is required?',
         },
         back: {
-          answer: 'High-fat, low-carbohydrate diet for 24 hours + ≥12-hour fast before FDG injection to suppress physiologic myocardial glucose uptake; focal FDG uptake in the myocardium indicates inflammation.',
-          explanation: 'Normal myocardium preferentially metabolizes fatty acids; if glucose is available, normal myocardium will take up FDG (false positive). The fat-loading protocol suppresses physiologic myocardial FDG uptake so that only inflamed areas (which must use glucose) are FDG-avid. Cardiac sarcoidosis typically shows focal or patchy FDG uptake with or without corresponding perfusion defect.',
-          keyFact: 'Cardiac sarcoidosis on FDG PET: must use fat-loading prep (24h high-fat low-carb diet) to suppress normal myocardial uptake. Focal FDG + perfusion defect = active fibrosis. Normal perfusion early in disease.',
+          questionType: 'define',
+          parts: [
+          { label: 'How FDG PET diagnoses cardiac sarcoidosis', value: 'Focal or patchy FDG uptake in the myocardium, with or without a corresponding perfusion defect, indicates inflammation.' },
+          { label: 'Required patient preparation', value: 'A high-fat, low-carbohydrate diet for 24 hours plus a fast of 12 hours or more before FDG injection.' },
+          ],
+          findings: [
+            'Normal myocardium preferentially metabolizes fatty acids, but if glucose is available it will take up FDG, causing a false positive. The fat-loading protocol suppresses this physiologic myocardial FDG uptake so that only inflamed areas, which must use glucose, remain FDG-avid.',
+          ],
+          pearl: 'A focal FDG defect with a corresponding perfusion defect suggests active fibrosis; perfusion is often normal early in the disease.',
           tags: ['PET', 'FDG', 'sarcoidosis', 'nuclear medicine', 'cardiomyopathy'],
         },
       },
@@ -411,9 +607,16 @@ export const cardiacSubsections = [
           question: 'What is the role of FDG PET/CT in prosthetic valve endocarditis, and how does it compare to leukocyte scintigraphy?',
         },
         back: {
-          answer: 'FDG PET/CT: accurate for prosthetic valve endocarditis and systemic complications; less reliable for native valve. Leukocyte SPECT: more specific but lower sensitivity due to weak signal.',
-          explanation: 'FDG PET/CT shows focal valvular FDG uptake in prosthetic valve endocarditis and can identify systemic septic emboli. It can be combined with CT angiography for improved sensitivity. Leukocyte scintigraphy (radiolabeled WBCs with SPECT/CT) is more specific but limited by weak signal and lower resolution. FDG PET is preferred for complex cases such as post-surgical patients or device infections.',
-          keyFact: 'FDG PET = good for PROSTHETIC valve endocarditis (less reliable for native valve). Focal valvular FDG = infection. Leukocyte SPECT = more specific, less sensitive.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['FDG PET/CT', 'Leukocyte scintigraphy (SPECT)'],
+          rows: [
+            { label: 'Accuracy for prosthetic valve endocarditis', values: ['Accurate; also identifies systemic septic emboli', 'More specific, but lower sensitivity'] },
+            { label: 'Accuracy for native valve endocarditis', values: ['Less reliable', 'Not the comparison strength'] },
+            { label: 'Limitation', values: ['Can be combined with CT angiography for improved sensitivity', 'Limited by weak signal and lower resolution'] },
+          ],
+          },
+          pearl: 'FDG PET is preferred for complex cases such as post-surgical patients or device infections.',
           tags: ['PET', 'FDG', 'endocarditis', 'nuclear medicine', 'prosthetic valve'],
         },
       },
@@ -429,9 +632,19 @@ export const cardiacSubsections = [
           question: 'What is late gadolinium enhancement (LGE) on cardiac MRI, and what is the critical distinction between ischemic and non-ischemic patterns?',
         },
         back: {
-          answer: 'Ischemic: enhancement starts subendocardially and extends toward epicardium in a coronary territory distribution. Non-ischemic: midwall or epicardial enhancement, patchy/multifocal, NOT in a coronary distribution.',
-          explanation: 'LGE uses an inversion recovery technique to null normal myocardium 10–15 minutes after gadolinium injection. Pathologic tissue (infarct, inflammation, fibrosis) washes out contrast more slowly and appears bright. Ischemic injury follows vascular territories (subendocardial-to-transmural). Non-ischemic causes (myocarditis, sarcoidosis, cardiomyopathies) show mid-wall or epicardial enhancement not confined to a coronary distribution.',
-          keyFact: '"Bright is Dead" on LGE. Ischemic = subendocardial → coronary territory. Non-ischemic = midwall/epicardial → not coronary territory. This is the core branch point in cardiac MRI.',
+          questionType: 'compare',
+          parts: [
+          { label: 'What LGE is', value: 'An inversion-recovery technique, performed 10-15 minutes after gadolinium injection, that nulls normal myocardium; pathologic tissue (infarct, inflammation, fibrosis) washes out contrast more slowly and appears bright.' },
+          ],
+          comparisonTable: {
+          columns: ['Ischemic pattern', 'Non-ischemic pattern'],
+          rows: [
+            { label: 'Location', values: ['Starts subendocardially, extends toward epicardium (subendocardial-to-transmural)', 'Midwall or epicardial'] },
+            { label: 'Distribution', values: ['Follows a coronary vascular territory', 'Patchy/multifocal, NOT in a coronary distribution'] },
+            { label: 'Example causes', values: ['Myocardial infarction', 'Myocarditis, sarcoidosis, other cardiomyopathies'] },
+          ],
+          },
+          pearl: '"Bright is dead" on LGE; this ischemic-vs-non-ischemic distinction is the core branch point in cardiac MRI interpretation.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/late-gadolinium-enhancement-2',
           tags: ['MRI', 'LGE', 'cardiac MRI', 'ischemic heart disease', 'cardiomyopathy'],
         },
@@ -442,9 +655,15 @@ export const cardiacSubsections = [
           question: 'What is microvascular obstruction (MVO) on cardiac MRI and what is its significance?',
         },
         back: {
-          answer: 'Islands of dark signal within a zone of LGE — represents capillary destruction preventing gadolinium delivery to infarcted zones. Indicates poor prognosis and lack of functional recovery.',
-          explanation: 'MVO (also called "no-reflow") occurs in the setting of acute MI when microvascular injury prevents contrast from reaching the core of the infarct even after epicardial reperfusion. On LGE, it appears as a dark core within a bright (enhanced) infarct zone. MVO is best seen on first-pass perfusion imaging (~25 seconds) and is an acute/subacute finding — it resolves over time as scar forms. It is NOT seen in chronic infarcts.',
-          keyFact: 'MVO = dark islands within bright LGE = acute/subacute MI only. NOT seen in chronic infarct. Independent predictor of death and adverse LV remodeling.',
+          questionType: 'define',
+          parts: [
+          { label: 'Microvascular obstruction (MVO)', value: 'Islands of dark signal within a zone of LGE, representing capillary destruction ("no-reflow") that prevents gadolinium delivery to the infarct core even after epicardial reperfusion.' },
+          { label: 'Significance', value: 'Indicates poor prognosis and lack of functional recovery; it is an independent predictor of death and adverse LV remodeling.' },
+          ],
+          findings: [
+            'MVO is best seen on first-pass perfusion imaging (~25 seconds) and is an acute/subacute finding, resolving over time as scar forms.',
+          ],
+          pearl: 'MVO is NOT seen in chronic infarcts, only acute/subacute MI.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/microvascular-obstruction',
           tags: ['MRI', 'LGE', 'cardiac MRI', 'myocardial infarction', 'prognosis'],
         },
@@ -455,9 +674,19 @@ export const cardiacSubsections = [
           question: 'How does cardiac MRI distinguish acute from chronic myocardial infarction?',
         },
         back: {
-          answer: 'Acute: LGE + T2 bright edema, normal wall thickness, possible MVO. Chronic: LGE + T2 dark scar, thinned myocardium (if transmural), no MVO.',
-          explanation: 'In acute MI, edematous myocardium shows increased T2 signal. The area of T2 signal minus the area of LGE represents salvageable myocardium (myocardium at risk minus necrosis). Chronic infarcts develop fibrosis (T2 dark, no edema) and may show myocardial thinning if the infarct was transmural. MVO appears in acute/subacute phase only.',
-          keyFact: 'Acute MI: T2 bright (edema) + LGE + possible MVO + normal thickness. Chronic MI: T2 dark (scar) + LGE + possible wall thinning + no MVO.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Acute MI', 'Chronic MI'],
+          rows: [
+            { label: 'T2 signal', values: ['Bright (edema)', 'Dark (scar, no edema)'] },
+            { label: 'LGE', values: ['Present', 'Present'] },
+            { label: 'Wall thickness', values: ['Normal', 'Thinned, if transmural'] },
+            { label: 'MVO', values: ['Possible', 'Absent'] },
+          ],
+          },
+          findings: [
+            'The area of T2 signal minus the area of LGE represents salvageable myocardium (myocardium at risk minus necrosis).',
+          ],
           tags: ['MRI', 'LGE', 'cardiac MRI', 'myocardial infarction', 'edema'],
         },
       },
@@ -467,9 +696,16 @@ export const cardiacSubsections = [
           question: 'What is myocardial viability grading on LGE cardiac MRI, and at what transmural extent is functional recovery unlikely?',
         },
         back: {
-          answer: '<25% transmural = likely to improve with revascularization. 25–50% = uncertain. >50% transmural = unlikely to recover function.',
-          explanation: 'LGE extent is assessed as percentage of transmural thickness involved in the infarct scar. This is the key metric used to decide whether revascularization will improve LV function. The greater the transmural extent, the less likely functional recovery. Segments with <25% LGE almost always improve after PCI or CABG. Segments with >50% transmural LGE are unlikely to benefit.',
-          keyFact: 'Viability on LGE: <25% transmural = will improve. >50% transmural = will NOT improve. This guides PCI/CABG decision-making.',
+          questionType: 'define',
+          parts: [
+          { label: 'Under 25% transmural LGE', value: 'Likely to improve with revascularization.' },
+          { label: '25-50% transmural LGE', value: 'Uncertain functional recovery.' },
+          { label: 'Over 50% transmural LGE', value: 'Unlikely to recover function.' },
+          ],
+          findings: [
+            'LGE extent is assessed as the percentage of transmural thickness involved by infarct scar; this is the key metric used to decide whether revascularization will improve LV function.',
+          ],
+          pearl: 'This grading guides PCI/CABG decision-making.',
           tags: ['MRI', 'LGE', 'cardiac MRI', 'viability', 'revascularization'],
         },
       },
@@ -479,9 +715,17 @@ export const cardiacSubsections = [
           question: 'What is the timing of complications after acute myocardial infarction?',
         },
         back: {
-          answer: 'Myocardial rupture: within 3–5 days (50% within 3 days). Pseudoaneurysm: 3–7 days. Papillary muscle rupture: 2–7 days. Dressler syndrome: 4–6 weeks. True aneurysm: months (requires remodeling).',
-          explanation: 'These timing relationships are classic board facts. Free wall rupture occurs early when the infarcted wall is softest. A pseudoaneurysm forms when rupture is contained by pericardium/clot. Papillary muscle rupture causes acute mitral regurgitation and can be rapidly fatal. Dressler syndrome is an autoimmune pericarditis that develops weeks later.',
-          keyFact: 'Post-MI timing: Rupture/pseudoaneurysm = within 1 week. Dressler = 4–6 weeks. True aneurysm = months. Papillary rupture = 2–7 days → acute MR.',
+          questionType: 'findings',
+          terms: [
+            { label: 'Myocardial (free wall) rupture', clarifier: 'within 3-5 days; 50% within 3 days' },
+            { label: 'Pseudoaneurysm', clarifier: '3-7 days' },
+            { label: 'Papillary muscle rupture', clarifier: '2-7 days; causes acute mitral regurgitation, can be rapidly fatal' },
+            { label: 'Dressler syndrome', clarifier: '4-6 weeks; autoimmune pericarditis' },
+            { label: 'True ventricular aneurysm', clarifier: 'months; requires remodeling' },
+          ],
+          findings: [
+            'Free wall rupture occurs early when the infarcted wall is softest. A pseudoaneurysm forms when rupture is contained by pericardium/clot.',
+          ],
           tags: ['MRI', 'cardiac MRI', 'myocardial infarction', 'complications', 'timing'],
         },
       },
@@ -491,9 +735,20 @@ export const cardiacSubsections = [
           question: 'What is the difference between a true ventricular aneurysm and a pseudoaneurysm after MI?',
         },
         back: {
-          answer: 'True: wide mouth (>body), intact myocardium, usually anterior-lateral. Pseudo: narrow neck (<body), myocardium NOT intact (contained rupture by pericardium/adhesions), usually posterior-lateral, higher rupture risk.',
-          explanation: 'True aneurysms are bulges of infarcted but intact myocardium with a wide orifice. They form over weeks-months as the thinning myocardium remodels. Pseudoaneurysms form acutely when the myocardium ruptures and the pericardium contains the hematoma. The narrow neck (smaller than the body) is the key distinguishing feature and reflects the rupture point.',
-          keyFact: 'True aneurysm = wide mouth = anterior-lateral. Pseudoaneurysm = NARROW neck = posterior-lateral = high rupture risk. Narrow neck relative to body = pseudo.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['True aneurysm', 'Pseudoaneurysm'],
+          rows: [
+            { label: 'Neck', values: ['Wide mouth (wider than the body)', 'Narrow neck (narrower than the body)'] },
+            { label: 'Myocardium', values: ['Intact', 'NOT intact; contained rupture by pericardium/adhesions'] },
+            { label: 'Typical location', values: ['Anterior-lateral', 'Posterior-lateral'] },
+            { label: 'Rupture risk', values: ['Low', 'High'] },
+          ],
+          },
+          findings: [
+            'True aneurysms are bulges of infarcted but intact myocardium that form over weeks to months as the thinning myocardium remodels. Pseudoaneurysms form acutely when the myocardium ruptures and the pericardium contains the hematoma.',
+          ],
+          pearl: 'A neck narrower than the body is the key distinguishing feature of a pseudoaneurysm, reflecting the actual rupture point.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/left-ventricular-aneurysm',
           tags: ['MRI', 'CT', 'cardiac MRI', 'myocardial infarction', 'aneurysm'],
         },
@@ -504,9 +759,18 @@ export const cardiacSubsections = [
           question: 'What is the classic LGE pattern of myocarditis and how does it differ from ischemic disease?',
         },
         back: {
-          answer: 'Myocarditis: epicardial or midwall LGE, preferentially lateral free wall, non-coronary distribution. Ischemic: subendocardial, follows coronary territory.',
-          explanation: 'Myocarditis (often viral, e.g., coxsackie B) causes inflammation that begins in the outer myocardium (epicardium/midwall) rather than the subendocardium. On cardiac MRI, LGE is located in the lateral free wall in an epicardial or midwall pattern. T2 signal is elevated in the affected area due to acute edema. The Lake Louise criteria use T2 ratio, early gadolinium enhancement ratio, and LGE to diagnose myocarditis.',
-          keyFact: 'Myocarditis LGE = epicardial/midwall, lateral free wall, non-vascular pattern. Distinct from ischemic (subendocardial, coronary territory). Most common cause: viral (Coxsackievirus).',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Myocarditis', 'Ischemic disease'],
+          rows: [
+            { label: 'LGE location', values: ['Epicardial or midwall, preferentially the lateral free wall', 'Subendocardial'] },
+            { label: 'Distribution', values: ['Non-coronary', 'Follows a coronary territory'] },
+          ],
+          },
+          findings: [
+            'Myocarditis (often viral, e.g., coxsackie B) causes inflammation beginning in the outer myocardium rather than the subendocardium, with elevated T2 signal in the affected area from acute edema. The Lake Louise criteria use T2 ratio, early gadolinium enhancement ratio, and LGE to diagnose myocarditis.',
+          ],
+          pearl: 'The most common cause of myocarditis is viral infection (Coxsackievirus).',
           radiopaediaUrl: 'https://radiopaedia.org/articles/myocarditis',
           tags: ['MRI', 'LGE', 'myocarditis', 'cardiomyopathy', 'non-ischemic'],
         },
@@ -517,9 +781,14 @@ export const cardiacSubsections = [
           question: 'What is velocity-encoded cine MRI (VENC/phase-contrast imaging) used for in cardiac imaging?',
         },
         back: {
-          answer: 'Quantifies blood flow velocity and volume across cardiac valves and great vessels; used for grading aortic stenosis/regurgitation and shunt quantification (Qp:Qs).',
-          explanation: 'Phase-contrast MRI encodes the velocity of moving protons as a phase shift in the MR signal. It can measure peak velocity through stenotic valves (for grading severity), regurgitant fraction, and calculate pulmonary-to-systemic flow ratios (Qp:Qs) in congenital heart disease. It is also called velocity mapping or VENC imaging.',
-          keyFact: 'VENC/phase-contrast MRI = quantifies flow velocity. Used for: aortic stenosis grading (peak velocity), regurgitant fraction, shunt quantification (Qp:Qs).',
+          questionType: 'define',
+          parts: [
+          { label: 'Velocity-encoded cine MRI (VENC/phase-contrast)', value: 'Encodes the velocity of moving protons as a phase shift in the MR signal, quantifying blood flow velocity and volume across cardiac valves and great vessels.' },
+          { label: 'Clinical uses', value: [
+              'Grading aortic stenosis/regurgitation (peak velocity, regurgitant fraction)',
+              'Shunt quantification (Qp:Qs) in congenital heart disease',
+            ] },
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/phase-contrast-imaging',
           tags: ['MRI', 'cardiac MRI', 'valvular disease', 'technique', 'flow quantification'],
         },
@@ -530,9 +799,17 @@ export const cardiacSubsections = [
           question: 'What are the contraindications to cardiac MRI?',
         },
         back: {
-          answer: 'ICDs, non-MRI-conditional pacemakers, cochlear implants, intracranial shrapnel/ferromagnetic foreign bodies. Cardiac stents are usually MRI-safe.',
-          explanation: 'Active implantable electronic devices (ICDs, older pacemakers) are traditionally contraindicated due to programming interference, heating, and device movement. Modern MRI-conditional pacemakers may be acceptable with specific protocols. Cochlear implants contain magnets susceptible to repositioning. Intracranial ferromagnetic fragments risk movement near vital structures. Notably, most coronary and vascular stents are safe after a short waiting period.',
-          keyFact: 'Cardiac MRI contraindicated: ICDs, non-conditional pacemakers, cochlear implants, intracranial metallic fragments. Cardiac stents = generally safe.',
+          questionType: 'findings',
+          terms: [
+            { label: 'ICDs', clarifier: '' },
+            { label: 'Non-MRI-conditional pacemakers', clarifier: '' },
+            { label: 'Cochlear implants', clarifier: 'contain magnets susceptible to repositioning' },
+            { label: 'Intracranial shrapnel/ferromagnetic foreign bodies', clarifier: 'risk movement near vital structures' },
+          ],
+          findings: [
+            'Active implantable electronic devices are traditionally contraindicated due to programming interference, heating, and device movement. Modern MRI-conditional pacemakers may be acceptable with specific protocols.',
+          ],
+          pearl: 'Most coronary and vascular stents are safe after a short waiting period.',
           tags: ['MRI', 'cardiac MRI', 'contraindications', 'safety', 'pacemaker'],
         },
       },
@@ -548,9 +825,14 @@ export const cardiacSubsections = [
           question: 'In what direction does the wave front of myocardial necrosis progress during an acute MI?',
         },
         back: {
-          answer: 'From subendocardium toward subepicardium (inside-out progression)',
-          explanation: 'The subendocardium is most vulnerable to ischemia because it is furthest from the epicardial coronary supply and has the highest wall stress. Coronary occlusion initiates necrosis at the subendocardium, which progresses outward (transmurally) over time. This is why early reperfusion can salvage epicardial myocardium and limit infarct size. The subepicardium is typically spared in early ischemia.',
-          keyFact: 'MI wave front = subendocardium → subepicardium (inside-out). LGE follows same pattern. Early reperfusion limits transmural extension.',
+          questionType: 'define',
+          parts: [
+          { label: 'Direction of the necrosis wave front', value: 'From subendocardium toward subepicardium (inside-out progression).' },
+          ],
+          findings: [
+            'The subendocardium is most vulnerable to ischemia because it is furthest from the epicardial coronary supply and has the highest wall stress. Coronary occlusion initiates necrosis at the subendocardium, which progresses outward (transmurally) over time; the subepicardium is typically spared in early ischemia.',
+          ],
+          pearl: 'LGE follows this same subendocardial-to-transmural pattern; early reperfusion limits transmural extension.',
           tags: ['MRI', 'ischemic heart disease', 'myocardial infarction', 'pathophysiology'],
         },
       },
@@ -560,9 +842,15 @@ export const cardiacSubsections = [
           question: 'Why is stress imaging performed for CAD evaluation, and what is the key physiologic principle?',
         },
         back: {
-          answer: 'Coronary autoregulation can maintain normal resting perfusion even with >85% stenosis. Stress (exercise or pharmacologic) unmasks the hemodynamic significance of stenosis by increasing demand.',
-          explanation: 'A coronary artery with >85% stenosis can still perfuse the myocardium adequately at rest through autoregulatory vasodilation of distal arterioles. During stress, the normally perfused myocardium hyperemia-dilates but the stenotic territory cannot increase flow proportionally. This creates a relative perfusion defect. Even a 45% stenosis can become hemodynamically significant under maximal stress.',
-          keyFact: 'Stenosis up to ~85% can be asymptomatic at rest due to autoregulation. Stress unmasks lesions. Inotropic stress (dobutamine) = wall motion. Vasodilator (adenosine) = perfusion.',
+          questionType: 'define',
+          parts: [
+          { label: 'Why stress imaging is performed', value: 'Coronary autoregulation can maintain normal resting perfusion even with more than 85% stenosis, so resting studies can miss hemodynamically significant disease.' },
+          { label: 'Key physiologic principle', value: 'Stress (exercise or pharmacologic) increases myocardial demand, unmasking the hemodynamic significance of a stenosis: normally perfused myocardium dilates further, but the stenotic territory cannot increase flow proportionally, creating a relative perfusion defect.' },
+          ],
+          findings: [
+            'Even a 45% stenosis can become hemodynamically significant under maximal stress.',
+          ],
+          pearl: 'Inotropic stress (dobutamine) assesses wall motion; vasodilator stress (adenosine) assesses perfusion.',
           tags: ['nuclear medicine', 'ischemic heart disease', 'CAD', 'stress testing', 'physiology'],
         },
       },
@@ -572,9 +860,12 @@ export const cardiacSubsections = [
           question: 'What is isolated right upper lobe pulmonary edema, and what cardiac condition is it associated with?',
         },
         back: {
-          answer: 'Mitral regurgitation (MR) — regurgitant jet directed toward the right upper pulmonary vein causes preferential edema in the right upper lobe',
-          explanation: 'In acute mitral regurgitation, the regurgitant jet is often directed toward the right upper pulmonary vein, causing asymmetric (right upper lobe predominant) pulmonary edema. This is a classic board fact that distinguishes MR from other causes of pulmonary edema, which typically cause bilateral or dependent edema.',
-          keyFact: 'Isolated right upper lobe pulmonary edema = classic for mitral regurgitation. Jet directed at right upper pulmonary vein.',
+          questionType: 'define',
+          parts: [
+          { label: 'Isolated right upper lobe pulmonary edema', value: 'Asymmetric, right-upper-lobe-predominant pulmonary edema, distinct from the bilateral or dependent edema typical of other causes.' },
+          { label: 'Associated cardiac condition', value: 'Mitral regurgitation (MR): the regurgitant jet is often directed toward the right upper pulmonary vein, causing this preferential distribution.' },
+          ],
+          pearl: 'This is a classic board fact used to distinguish MR from other causes of pulmonary edema.',
           tags: ['XR', 'ischemic heart disease', 'mitral regurgitation', 'pulmonary edema', 'CXR signs'],
         },
       },
@@ -590,9 +881,21 @@ export const cardiacSubsections = [
           question: 'What defines dilated cardiomyopathy on cardiac MRI, and what LGE patterns differentiate ischemic from idiopathic causes?',
         },
         back: {
-          answer: 'DCM: LV end-diastolic diameter >55 mm + reduced EF. Ischemic: subendocardial/transmural LGE in coronary territory. Idiopathic: no LGE OR midwall linear LGE (non-coronary).',
-          explanation: 'Dilated cardiomyopathy is defined by LV dilation with reduced systolic function. The LGE pattern is critical: ischemic DCM shows subendocardial-to-transmural enhancement in a coronary distribution; idiopathic DCM typically shows either no enhancement or linear midwall enhancement not following any coronary territory. Causes of non-ischemic DCM include alcohol, doxorubicin, cyclosporine, Chagas disease, viral myocarditis, and idiopathic.',
-          keyFact: 'DCM: EDD >55 mm + low EF. Ischemic = subendocardial LGE. Idiopathic = no LGE or midwall LGE. Often associated with secondary MR from annular dilation.',
+          questionType: 'compare',
+          parts: [
+          { label: 'What defines DCM', value: 'LV end-diastolic diameter over 55 mm plus reduced ejection fraction.' },
+          ],
+          comparisonTable: {
+          columns: ['Ischemic DCM', 'Idiopathic DCM'],
+          rows: [
+            { label: 'LGE pattern', values: ['Subendocardial-to-transmural', 'None, or linear midwall'] },
+            { label: 'Distribution', values: ['Coronary territory', 'Non-coronary'] },
+          ],
+          },
+          findings: [
+            'Causes of non-ischemic DCM include alcohol, doxorubicin, cyclosporine, Chagas disease, viral myocarditis, and idiopathic.',
+          ],
+          pearl: 'DCM is often associated with secondary mitral regurgitation from annular dilation.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/dilated-cardiomyopathy',
           tags: ['MRI', 'LGE', 'dilated cardiomyopathy', 'cardiomyopathy', 'non-ischemic'],
         },
@@ -603,9 +906,20 @@ export const cardiacSubsections = [
           question: 'What is the most common cause of restrictive cardiomyopathy, and what are the MRI findings of cardiac amyloidosis?',
         },
         back: {
-          answer: 'Amyloidosis (most common). MRI: concentric LV thickening + biatrial enlargement + difficulty nulling myocardium (long TI needed, ~350 ms) + global subendocardial circumferential LGE.',
-          explanation: 'Amyloid deposits in the myocardium cause stiff, non-compliant ventricles with abnormal diastolic function. On cardiac MRI, the hallmarks are concentric LV wall thickening, biatrial enlargement, and a characteristic LGE pattern with global subendocardial circumferential enhancement. A very long inversion time (TI) is needed to null the myocardium because amyloid alters gadolinium kinetics — sometimes the blood pool is darker than the myocardium. Poor prognosis.',
-          keyFact: 'Cardiac amyloid on MRI: "difficult to suppress myocardium" (very long TI needed ~350 ms). Global subendocardial circumferential LGE. Most common cause of restrictive cardiomyopathy.',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common cause of restrictive cardiomyopathy', value: 'Amyloidosis.' },
+          { label: 'MRI findings of cardiac amyloidosis', value: [
+              'Concentric LV wall thickening',
+              'Biatrial enlargement',
+              'Difficulty nulling the myocardium (a long inversion time, ~350 ms, is needed)',
+              'Global subendocardial circumferential LGE',
+            ] },
+          ],
+          findings: [
+            'Amyloid deposits in the myocardium cause stiff, non-compliant ventricles with abnormal diastolic function. Amyloid alters gadolinium kinetics, so a very long TI is needed to null the myocardium, and sometimes the blood pool appears darker than the myocardium.',
+          ],
+          pearl: 'Cardiac amyloidosis carries a poor prognosis.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-amyloidosis',
           tags: ['MRI', 'LGE', 'amyloidosis', 'restrictive cardiomyopathy', 'cardiomyopathy'],
         },
@@ -616,9 +930,15 @@ export const cardiacSubsections = [
           question: 'What is hypertrophic cardiomyopathy (HCM), and what is the most important complication?',
         },
         back: {
-          answer: 'Abnormal myofibril disarray causing asymmetric septal hypertrophy with diastolic dysfunction. Most important complication: sudden cardiac death. HOCM subtype: LVOT obstruction with SAM of the anterior mitral leaflet.',
-          explanation: 'HCM is the most common cause of sudden cardiac death in young athletes. The classic imaging finding is asymmetric hypertrophy of the interventricular septum. HOCM (obstructive subtype) involves dynamic LVOT obstruction; Venturi forces pull the anterior mitral leaflet into the LVOT during systole (SAM — systolic anterior motion). Patchy midwall LGE of the hypertrophied segments is an independent risk factor for sudden death. Note: HCM does NOT enlarge the external cardiac contour on CXR.',
-          keyFact: 'HCM = #1 cause of sudden death in young athletes. Asymmetric septal hypertrophy. SAM (systolic anterior motion of MV) = HOCM. Midwall LGE = independent SCD risk factor.',
+          questionType: 'define',
+          parts: [
+          { label: 'Hypertrophic cardiomyopathy (HCM)', value: 'Abnormal myofibril disarray causing asymmetric septal hypertrophy with diastolic dysfunction.' },
+          { label: 'Most important complication', value: 'Sudden cardiac death; HCM is the #1 cause of sudden death in young athletes.' },
+          ],
+          findings: [
+            'The obstructive subtype, HOCM, involves dynamic LVOT obstruction: Venturi forces pull the anterior mitral leaflet into the LVOT during systole (systolic anterior motion, SAM). Patchy midwall LGE of the hypertrophied segments is itself an independent risk factor for sudden death.',
+          ],
+          pearl: 'HCM does NOT enlarge the external cardiac contour on CXR, unlike most other causes of cardiomegaly.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/hypertrophic-cardiomyopathy',
           tags: ['MRI', 'LGE', 'HCM', 'cardiomyopathy', 'sudden death'],
         },
@@ -629,9 +949,19 @@ export const cardiacSubsections = [
           question: 'What is arrhythmogenic right ventricular cardiomyopathy (ARVC) and what are the key imaging features?',
         },
         back: {
-          answer: 'Fibrofatty replacement of RV myocardium causing arrhythmia and sudden death. MRI: dilated RV with reduced function + fibrofatty wall replacement (T1 bright, fat-sat suppression) + normal LV.',
-          explanation: 'ARVC (also called ARVC/D) is a genetic cardiomyopathy characterized by progressive replacement of RV myocardium with fibrofatty tissue. Diagnosis uses major/minor criteria (Task Force). MRI shows RV dilation, reduced RV ejection fraction, wall motion abnormalities, and fat infiltration in the RV free wall (best seen with fat saturation sequences). LBBB morphology VT is the classic EKG finding. Sudden death can occur in young athletes.',
-          keyFact: 'ARVC: dilated RV + fibrofatty wall (T1 bright, suppresses on fat-sat) + arrhythmia (LBBB-pattern VT) + normal LV. Fat-sat is essential to confirm fat in RV wall.',
+          questionType: 'define',
+          parts: [
+          { label: 'Arrhythmogenic right ventricular cardiomyopathy (ARVC)', value: 'A genetic cardiomyopathy with progressive fibrofatty replacement of RV myocardium, causing arrhythmia and sudden death.' },
+          { label: 'Key imaging features', value: [
+              'Dilated RV with reduced ejection fraction and wall motion abnormalities',
+              'Fibrofatty wall replacement: T1 bright, suppresses on fat-sat',
+              'Normal LV',
+            ] },
+          ],
+          findings: [
+            'Diagnosis uses major/minor Task Force criteria. LBBB-morphology VT is the classic EKG finding, and sudden death can occur in young athletes.',
+          ],
+          pearl: 'Fat-sat sequences are essential to confirm fat infiltration in the RV wall.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/arrhythmogenic-right-ventricular-cardiomyopathy',
           tags: ['MRI', 'ARVC', 'cardiomyopathy', 'right ventricle', 'sudden death'],
         },
@@ -642,9 +972,18 @@ export const cardiacSubsections = [
           question: 'What is Takotsubo cardiomyopathy and what are its key imaging features?',
         },
         back: {
-          answer: 'Stress cardiomyopathy in post-menopausal women after emotional/physical stress. LV apical ballooning with preserved basal function. No coronary stenosis. NO LGE.',
-          explanation: 'Takotsubo ("octopus trap") cardiomyopathy is a transient LV dysfunction that mimics ACS. It characteristically shows apical ballooning (dyskinesia) and preserved or hyperdynamic basal function, creating a distinctive LV shape on ventriculography. There is no obstructive coronary artery disease and NO late gadolinium enhancement (distinguishing from infarct). It is reversible, with LV function recovering in days to weeks.',
-          keyFact: 'Takotsubo: apical ballooning without CAD, NO LGE, reversible. Triggered by emotional/physical stress. Post-menopausal women. Think "broken heart syndrome."',
+          questionType: 'define',
+          parts: [
+          { label: 'Takotsubo cardiomyopathy', value: 'A transient stress cardiomyopathy, typically in post-menopausal women after emotional or physical stress, that mimics ACS ("broken heart syndrome").' },
+          { label: 'Key imaging features', value: [
+              'LV apical ballooning (dyskinesia) with preserved or hyperdynamic basal function',
+              'No obstructive coronary artery disease',
+              'NO late gadolinium enhancement',
+            ] },
+          ],
+          findings: [
+            'The absent LGE distinguishes Takotsubo from infarct. It is reversible, with LV function recovering within days to weeks.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/takotsubo-cardiomyopathy',
           tags: ['MRI', 'CT', 'takotsubo', 'cardiomyopathy', 'stress cardiomyopathy'],
         },
@@ -655,9 +994,19 @@ export const cardiacSubsections = [
           question: 'What is the LGE pattern of cardiac sarcoidosis, and how does it differ from HCM?',
         },
         back: {
-          answer: 'Sarcoidosis: T2 bright + early and late Gd, middle/epicardial LGE in non-coronary distribution, often involves septum. HCM: patchy midwall LGE in hypertrophied segments, no T2 edema.',
-          explanation: 'Cardiac sarcoidosis involves granulomatous infiltration of the myocardium, classically affecting the basal septum. LGE is seen in the mid and epicardial layers in a non-coronary distribution. T2 signal is increased in active inflammation. Focal wall thickening from granulomas can mimic HCM, but sarcoid shows LGE in non-hypertrophied regions too. The RV and papillary muscles are rarely affected. Associated systemic sarcoid (lung/nodes) is usually present.',
-          keyFact: 'Sarcoidosis LGE: middle + epicardial, non-coronary, often basal septum. T2 bright (active). Can mimic HCM. RV involvement rare. Association with arrhythmia and sudden death.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Cardiac sarcoidosis', 'HCM'],
+          rows: [
+            { label: 'LGE location', values: ['Mid and epicardial layers, often the basal septum', 'Patchy midwall, in the hypertrophied segments'] },
+            { label: 'Distribution', values: ['Non-coronary; can involve non-hypertrophied regions too', 'Confined to hypertrophied segments'] },
+            { label: 'T2 signal', values: ['Bright in active inflammation', 'No edema'] },
+          ],
+          },
+          findings: [
+            'Cardiac sarcoidosis involves granulomatous infiltration of the myocardium. Focal wall thickening from granulomas can mimic HCM. The RV and papillary muscles are rarely affected, and associated systemic sarcoid (lung/nodes) is usually present.',
+          ],
+          pearl: 'Cardiac sarcoidosis is associated with arrhythmia and sudden death.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-sarcoidosis',
           tags: ['MRI', 'LGE', 'sarcoidosis', 'cardiomyopathy', 'non-ischemic'],
         },
@@ -668,9 +1017,14 @@ export const cardiacSubsections = [
           question: 'What is left ventricular non-compaction (LVNC) and how is it diagnosed on MRI?',
         },
         back: {
-          answer: 'Congenital cardiomyopathy with excessive LV trabeculations and deep intertrabecular recesses. Diagnostic ratio: non-compacted:compacted myocardium >2.3:1 on end-diastole.',
-          explanation: 'LVNC results from arrest of normal embryonic myocardial compaction, leaving the LV with a spongy, trabeculated appearance. The diagnostic criterion on MRI is a ratio of non-compacted (trabecular) to compacted (compact) myocardium >2.3:1 measured at end-diastole in the short-axis view. Patients develop heart failure, arrhythmias, and thromboembolic events. LGE may be present.',
-          keyFact: 'LVNC: spongy LV + deep trabecular recesses. Non-compacted:compacted ratio >2.3:1 on end-diastolic MRI = diagnostic. Present in young patients with heart failure.',
+          questionType: 'define',
+          parts: [
+          { label: 'Left ventricular non-compaction (LVNC)', value: 'A congenital cardiomyopathy, from arrested embryonic myocardial compaction, with excessive LV trabeculations and deep intertrabecular recesses, giving the LV a spongy appearance.' },
+          { label: 'MRI diagnostic criterion', value: 'A ratio of non-compacted (trabecular) to compacted myocardium over 2.3:1, measured at end-diastole in the short-axis view.' },
+          ],
+          findings: [
+            'Patients develop heart failure, arrhythmias, and thromboembolic events. LGE may be present.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/left-ventricular-non-compaction',
           tags: ['MRI', 'LVNC', 'cardiomyopathy', 'congenital', 'non-compaction'],
         },
@@ -681,9 +1035,16 @@ export const cardiacSubsections = [
           question: 'What is constrictive pericarditis, and how is it distinguished from restrictive cardiomyopathy on imaging?',
         },
         back: {
-          answer: 'Constrictive: pericardial thickening >4 mm (calcification = diagnostic) + diastolic septal bounce (sigmoidization). Restrictive: myocardial process (amyloid, etc.) — pericardium normal.',
-          explanation: 'Constrictive pericarditis is a pericardial disease causing impaired diastolic filling. Common causes: CABG/radiation (most common now), viral pericarditis. On CT: pericardium >4 mm; calcification over the AV groove is diagnostic. On SSFP MRI cine: the interventricular septum bounces toward the LV in early diastole (sigmoidization/"diastolic bounce"), most pronounced during inspiration (ventricular interdependence). Restrictive cardiomyopathy has a normal pericardium.',
-          keyFact: 'Constrictive pericarditis: pericardium >4 mm, calcification (AV groove), septal bounce (diastolic) on MRI cine. Restrictive = myocardial process. Septal bounce = key distinguishing feature.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Constrictive pericarditis', 'Restrictive cardiomyopathy'],
+          rows: [
+            { label: 'Pericardium', values: ['Thickened >4 mm; calcification over the AV groove is diagnostic', 'Normal'] },
+            { label: 'SSFP MRI cine', values: ['Diastolic septal bounce (sigmoidization), most pronounced on inspiration (ventricular interdependence)', 'No septal bounce'] },
+            { label: 'Underlying process', values: ['Pericardial disease (CABG/radiation most common now, also viral pericarditis)', 'Myocardial process (e.g., amyloid)'] },
+          ],
+          },
+          pearl: 'The septal bounce is the key distinguishing imaging feature between the two.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/constrictive-pericarditis',
           tags: ['CT', 'MRI', 'constrictive pericarditis', 'pericardial disease', 'cardiomyopathy'],
         },
@@ -694,9 +1055,15 @@ export const cardiacSubsections = [
           question: 'What is Loeffler endocarditis (eosinophilic cardiomyopathy) and what is its classic imaging finding?',
         },
         back: {
-          answer: 'Bilateral ventricular thrombus — classic buzzword/finding on cardiac MRI',
-          explanation: 'Loeffler endocarditis is caused by eosinophilic infiltration of the myocardium, leading to endomyocardial fibrosis and thrombus formation. The bilateral ventricular thrombus is the pathognomonic imaging finding. On cardiac MRI, thrombus appears as a non-enhancing filling defect (important: thrombus does NOT enhance, distinguishing it from tumor). A long TI is needed to demonstrate the thrombus on LGE imaging.',
-          keyFact: 'Loeffler endocarditis = eosinophilic cardiomyopathy = bilateral ventricular thrombus (classic). Thrombus does NOT enhance on MRI — key distinguisher from tumor.',
+          questionType: 'define',
+          parts: [
+          { label: 'Loeffler endocarditis (eosinophilic cardiomyopathy)', value: 'Eosinophilic infiltration of the myocardium leading to endomyocardial fibrosis and thrombus formation.' },
+          { label: 'Classic imaging finding', value: 'Bilateral ventricular thrombus, the pathognomonic finding on cardiac MRI.' },
+          ],
+          findings: [
+            'On cardiac MRI, thrombus appears as a non-enhancing filling defect; a long TI is needed to demonstrate it on LGE imaging.',
+          ],
+          pearl: 'Thrombus does NOT enhance on MRI, which is the key distinguisher from tumor.',
           tags: ['MRI', 'eosinophilic cardiomyopathy', 'Loeffler', 'thrombus', 'cardiomyopathy'],
         },
       },
@@ -706,9 +1073,13 @@ export const cardiacSubsections = [
           question: 'What are the LGE patterns associated with muscular dystrophies (Duchenne and Becker) on cardiac MRI?',
         },
         back: {
-          answer: 'Midwall LGE in both ventricles, associated with dilated cardiomyopathy, biventricular myocardial replacement with connective tissue and fat',
-          explanation: 'Duchenne (severe, presents ~5 yo) and Becker (milder) are X-linked neuromuscular conditions caused by dystrophin gene mutations. Cardiac involvement causes biventricular dilation with midwall fibrosis/LGE (not subendocardial). The posterolateral LV free wall is affected earliest. Dilated cardiomyopathy eventually develops in most patients. Cardiac MRI is used for monitoring.',
-          keyFact: 'Duchenne/Becker muscular dystrophy: midwall LGE + dilated cardiomyopathy in young males. Posterolateral LV wall affected first. X-linked.',
+          questionType: 'define',
+          parts: [
+          { label: 'LGE pattern in Duchenne/Becker muscular dystrophy', value: 'Midwall LGE in both ventricles, from biventricular myocardial replacement with connective tissue and fat, associated with dilated cardiomyopathy.' },
+          ],
+          findings: [
+            'Duchenne (severe, presents ~5 years old) and Becker (milder) are X-linked neuromuscular conditions caused by dystrophin gene mutations. The posterolateral LV free wall is affected earliest, and dilated cardiomyopathy eventually develops in most patients; cardiac MRI is used for monitoring.',
+          ],
           tags: ['MRI', 'LGE', 'muscular dystrophy', 'Duchenne', 'dilated cardiomyopathy'],
         },
       },
@@ -724,9 +1095,23 @@ export const cardiacSubsections = [
           question: 'What are the three forms of aortic stenosis, which is most common, and which syndromes are associated with supravalvular and bicuspid types?',
         },
         back: {
-          answer: 'Valvular (90% — most common), subvalvular, supravalvular. Supravalvular AS → Williams syndrome. Bicuspid AV → Turner syndrome + coarctation.',
-          explanation: 'Aortic stenosis is classified by the level of obstruction. Valvular AS is most common, caused by bicuspid aortic valve (congenital), degenerative calcification (elderly), or rheumatic disease. Supravalvular AS is associated with Williams syndrome (elfin facies, intellectual disability, hypercalcemia). Bicuspid aortic valve is associated with Turner syndrome, coarctation of the aorta, and cystic medial necrosis. Aortic dilation above the stenosis is due to post-stenotic jet phenomenon.',
-          keyFact: 'AS types: valvular (90%) > subvalvular > supravalvular. Supravalvular AS = Williams syndrome. Bicuspid AV = Turner + coarctation. Most common complication of bicuspid AV = stenosis.',
+          questionType: 'define',
+          parts: [
+          { label: 'Three forms of aortic stenosis', value: [
+              'Valvular',
+              'Subvalvular',
+              'Supravalvular',
+            ] },
+          { label: 'Most common', value: 'Valvular (90%): bicuspid aortic valve, degenerative calcification, or rheumatic disease.' },
+          { label: 'Associated syndromes', value: [
+              'Supravalvular AS: Williams syndrome',
+              'Bicuspid aortic valve: Turner syndrome and coarctation of the aorta',
+            ] },
+          ],
+          findings: [
+            'Aortic dilation above the stenosis is due to the post-stenotic jet phenomenon.',
+          ],
+          pearl: 'The most common complication of bicuspid aortic valve is stenosis.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/aortic-stenosis',
           tags: ['CT', 'MRI', 'aortic stenosis', 'valvular disease', 'congenital'],
         },
@@ -737,9 +1122,18 @@ export const cardiacSubsections = [
           question: 'What is the most common congenital heart defect in adults, and what are its imaging-relevant associations?',
         },
         back: {
-          answer: 'Bicuspid aortic valve (~2% of population). Associations: aortic aneurysm (independent of stenosis severity), Turner syndrome, coarctation (most common associated defect), cystic medial necrosis, AD polycystic kidney disease.',
-          explanation: 'Bicuspid aortic valve is the most common congenital heart anomaly when counted in the general population. Its imaging associations are high-yield: aortic aneurysm risk is independent of the degree of valve dysfunction (i.e., a non-stenotic bicuspid valve still increases aneurysm risk). Coarctation of the aorta is the most commonly associated cardiac defect (~80%). The aortic valve stenosing late in life creates the clinical impression it is "less common."',
-          keyFact: 'Bicuspid AV: most common CHD in adults. Aneurysm risk independent of stenosis severity. Most common associated defect: coarctation (80%). Turner syndrome association.',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common congenital heart defect in adults', value: 'Bicuspid aortic valve (~2% of the population).' },
+          { label: 'Imaging-relevant associations', value: [
+              'Aortic aneurysm, with risk independent of stenosis severity',
+              'Turner syndrome',
+              'Coarctation of the aorta (the most common associated defect, ~80%)',
+              'Cystic medial necrosis',
+              'Autosomal dominant polycystic kidney disease',
+            ] },
+          ],
+          pearl: 'Because stenosis typically develops late in life, bicuspid valve disease can create the clinical impression of being "less common" than it actually is.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/bicuspid-aortic-valve',
           tags: ['CT', 'MRI', 'bicuspid aortic valve', 'valvular disease', 'aortic aneurysm'],
         },
@@ -750,9 +1144,18 @@ export const cardiacSubsections = [
           question: 'What is the most common cause of mitral stenosis, and what are the CXR findings?',
         },
         back: {
-          answer: 'Rheumatic heart disease (most common cause). CXR: left atrial enlargement (double density, splayed carina) with NORMAL cardiac silhouette size.',
-          explanation: 'Mitral stenosis causes chronic left atrial hypertension and pulmonary venous hypertension. Because the stenosis limits LV inflow, the LV is small-normal; the global cardiac silhouette is not enlarged. Key imaging features are left atrial enlargement signs with preserved (or even reduced) cardiac contour. On barium swallow, the dilated LA displaces the esophagus posteriorly.',
-          keyFact: 'Mitral stenosis: LA enlarged + NORMAL total cardiac size on CXR. Rheumatic = most common cause. Ortner syndrome = hoarseness from LA compression of left recurrent laryngeal nerve.',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common cause of mitral stenosis', value: 'Rheumatic heart disease.' },
+          { label: 'CXR findings', value: [
+              'Left atrial enlargement (double density sign, splayed carina)',
+              'NORMAL overall cardiac silhouette size',
+            ] },
+          ],
+          findings: [
+            'Mitral stenosis causes chronic left atrial and pulmonary venous hypertension; because the stenosis limits LV inflow, the LV is small-normal and the global cardiac silhouette is not enlarged. On barium swallow, the dilated LA displaces the esophagus posteriorly.',
+          ],
+          pearl: 'Ortner syndrome, hoarseness from LA compression of the left recurrent laryngeal nerve, is a classic associated finding.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/mitral-stenosis',
           tags: ['XR', 'CT', 'mitral stenosis', 'valvular disease', 'rheumatic heart disease'],
         },
@@ -763,9 +1166,14 @@ export const cardiacSubsections = [
           question: 'What is Ortner syndrome (cardiovocal hoarseness)?',
         },
         back: {
-          answer: 'Hoarseness caused by compression of the left recurrent laryngeal nerve by an enlarged left atrium (classically in mitral stenosis)',
-          explanation: 'The left recurrent laryngeal nerve loops under the aortic arch and runs close to the left atrium. Massive left atrial enlargement can compress the nerve, causing hoarseness. While classically associated with mitral stenosis, it can occur with any cause of left atrial or pulmonary artery enlargement (pulmonary hypertension, cardiac tumors).',
-          keyFact: 'Ortner syndrome = hoarseness from left recurrent laryngeal nerve compression by enlarged LA. Classic setting: mitral stenosis.',
+          questionType: 'define',
+          parts: [
+          { label: 'Ortner syndrome (cardiovocal hoarseness)', value: 'Hoarseness caused by compression of the left recurrent laryngeal nerve by an enlarged left atrium, classically in mitral stenosis.' },
+          ],
+          findings: [
+            'The left recurrent laryngeal nerve loops under the aortic arch and runs close to the left atrium, so massive left atrial enlargement can compress it.',
+          ],
+          pearl: 'It can occur with any cause of left atrial or pulmonary artery enlargement, including pulmonary hypertension and cardiac tumors, not only mitral stenosis.',
           tags: ['XR', 'CT', 'valvular disease', 'mitral stenosis', 'hoarseness'],
         },
       },
@@ -775,9 +1183,16 @@ export const cardiacSubsections = [
           question: 'What is the most common cause of tricuspid regurgitation in adults, and what distinguishes it from other causes?',
         },
         back: {
-          answer: 'Pulmonary arterial hypertension (most common in adults). Other causes: endocarditis (IV drug use), carcinoid syndrome. TR causes RV dilation — NOT RV hypertrophy.',
-          explanation: 'The tricuspid annulus is relatively weak and susceptible to dilation from elevated RV pressure (e.g., PAH). In endocarditis from IV drug use, vegetations preferentially affect the tricuspid valve. In carcinoid syndrome, serotonin degrades both the tricuspid and pulmonic valves (right-sided valves, as vasoactive substances are inactivated in the lungs — left-sided disease implies primary bronchial carcinoid or right-to-left shunt).',
-          keyFact: 'TR = RV dilation (not RV hypertrophy). Most common adult cause = PAH. IV drug use = endocarditis. Carcinoid = right-sided valves (TR + PR). Left-sided carcinoid disease = bronchial carcinoid or R→L shunt.',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common cause of TR in adults', value: 'Pulmonary arterial hypertension (PAH): the relatively weak tricuspid annulus dilates from elevated RV pressure.' },
+          { label: 'Other causes', value: [
+              'Endocarditis, especially in IV drug use (vegetations preferentially affect the tricuspid valve)',
+              'Carcinoid syndrome (serotonin degrades the right-sided tricuspid and pulmonic valves)',
+            ] },
+          { label: 'What distinguishes TR on imaging', value: 'TR causes RV dilation, NOT RV hypertrophy.' },
+          ],
+          pearl: 'Left-sided valve disease from carcinoid implies a primary bronchial carcinoid or a right-to-left shunt, since vasoactive substances are normally inactivated in the lungs.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/tricuspid-regurgitation',
           tags: ['CT', 'MRI', 'tricuspid regurgitation', 'valvular disease', 'carcinoid'],
         },
@@ -788,9 +1203,14 @@ export const cardiacSubsections = [
           question: 'What is Ebstein anomaly and what is its classic CXR appearance?',
         },
         back: {
-          answer: 'Apical displacement of the tricuspid valve (posterior leaflet) → enlarged RA, reduced/atrialized RV, TR. CXR: massive "box-shaped" heart.',
-          explanation: 'Ebstein anomaly is a congenital malformation where the septal and posterior leaflets of the tricuspid valve are displaced downward into the RV, creating a large "atrialized" portion of the RV that functions as RA. This leads to massive RA enlargement, tricuspid regurgitation, and a "box-shaped" cardiac silhouette on CXR. Associated with maternal lithium use (though most cases are sporadic). ASD or PFO is usually present.',
-          keyFact: 'Ebstein anomaly: displaced TV (posterior leaflet into RV) → massive RA + atrialized RV + TR. CXR: box-shaped heart. Maternal lithium exposure association.',
+          questionType: 'define',
+          parts: [
+          { label: 'Ebstein anomaly', value: 'Apical displacement of the tricuspid valve (septal and posterior leaflets) into the RV, creating a large "atrialized" portion of the RV, with resulting enlarged RA, reduced/atrialized RV, and tricuspid regurgitation.' },
+          { label: 'Classic CXR appearance', value: 'A massive "box-shaped" heart.' },
+          ],
+          findings: [
+            'Associated with maternal lithium use, though most cases are sporadic. An ASD or PFO is usually present.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/ebstein-anomaly',
           tags: ['XR', 'CT', 'Ebstein anomaly', 'congenital', 'tricuspid valve'],
         },
@@ -801,9 +1221,14 @@ export const cardiacSubsections = [
           question: 'Which valves are most commonly affected by rheumatic heart disease, and what is the underlying immunologic mechanism?',
         },
         back: {
-          answer: 'Mitral (most common) and aortic valves. Immune-mediated response to Group A beta-hemolytic Streptococcus causing cross-reactive antibodies targeting valve tissue.',
-          explanation: 'Rheumatic heart disease results from molecular mimicry between streptococcal antigens and cardiac proteins, triggering an autoimmune attack on valve tissue. Multivalvular disease should always raise the possibility of rheumatic fever. Stenosis (rather than pure regurgitation) is more typical of rheumatic involvement. The mitral valve is almost always involved; concurrent aortic and mitral disease strongly suggests rheumatic etiology.',
-          keyFact: 'Rheumatic heart disease: mitral + aortic valves most common. Multivalvular disease = think rheumatic. Group A beta-hemolytic Strep → immune cross-reaction.',
+          questionType: 'define',
+          parts: [
+          { label: 'Valves most commonly affected', value: 'Mitral (most common) and aortic valves.' },
+          { label: 'Underlying immunologic mechanism', value: 'An immune-mediated response to Group A beta-hemolytic Streptococcus, causing cross-reactive antibodies (molecular mimicry) that target valve tissue.' },
+          ],
+          findings: [
+            'Stenosis, rather than pure regurgitation, is more typical of rheumatic involvement. Multivalvular disease should always raise the possibility of rheumatic fever; concurrent aortic and mitral disease strongly suggests a rheumatic etiology.',
+          ],
           tags: ['CT', 'valvular disease', 'rheumatic heart disease', 'mitral valve', 'aortic valve'],
         },
       },
@@ -813,9 +1238,16 @@ export const cardiacSubsections = [
           question: 'On lateral CXR, how do you localize prosthetic heart valves?',
         },
         back: {
-          answer: 'Aortic valve: centered on plane from sternal/diaphragmatic junction to carina. Mitral: most posterior. Tricuspid: anterior and right of mitral. Pulmonic: most superior and leftward.',
-          explanation: 'Valve localization on CXR is a classic radiology skills question. The lateral view is the most useful. The aortic valve lies along a line drawn from the sternal/diaphragmatic junction to the carina. The mitral valve is the most posterior. The pulmonic valve is the most superior and leftward. Atrioventricular valves (mitral and tricuspid) are open in diastole.',
-          keyFact: 'Lateral CXR valves: Aortic = sternal junction–carina line. Mitral = most posterior. Pulmonic = most superior/leftward. AV valves open in diastole.',
+          questionType: 'findings',
+          terms: [
+            { label: 'Aortic valve', clarifier: 'centered on a line from the sternal/diaphragmatic junction to the carina' },
+            { label: 'Mitral valve', clarifier: 'most posterior' },
+            { label: 'Tricuspid valve', clarifier: 'anterior and to the right of the mitral valve' },
+            { label: 'Pulmonic valve', clarifier: 'most superior and leftward' },
+          ],
+          findings: [
+            'The lateral view is the most useful for this. Atrioventricular valves (mitral and tricuspid) are open in diastole.',
+          ],
           tags: ['XR', 'valvular disease', 'prosthetic valve', 'cardiac anatomy', 'CXR technique'],
         },
       },
@@ -825,9 +1257,14 @@ export const cardiacSubsections = [
           question: 'What is pulmonary regurgitation in the context of repaired tetralogy of Fallot, and how is cardiac MRI used to guide management?',
         },
         back: {
-          answer: 'Primary long-term complication of TOF repair. Cardiac MRI guides timing of pulmonary valve replacement: repair before RV end-diastolic volume reaches 150 mL for good outcomes.',
-          explanation: 'TOF repair involves patch closure of the VSD and relief of the RV outflow obstruction. Disruption of the pulmonary valve during RVOT reconstruction leads to chronic pulmonary regurgitation, which causes progressive RV dilation. Cardiac MRI quantifies regurgitant fraction and RV volumes. If RV end-diastolic volume reaches ~150 mL before valve replacement, the RV often does not return to normal size post-repair.',
-          keyFact: 'Post-TOF repair: pulmonary regurgitation = main long-term problem. Cardiac MRI guides pulmonary valve replacement timing. RV EDD >150 mL = poor recovery. Repair BEFORE this threshold.',
+          questionType: 'define',
+          parts: [
+          { label: 'Pulmonary regurgitation after TOF repair', value: 'The primary long-term complication of TOF repair: disruption of the pulmonary valve during RVOT reconstruction leads to chronic pulmonary regurgitation and progressive RV dilation.' },
+          { label: 'How cardiac MRI guides management', value: 'It quantifies regurgitant fraction and RV volumes to time pulmonary valve replacement, ideally before RV end-diastolic volume reaches ~150 mL.' },
+          ],
+          findings: [
+            'If RV end-diastolic volume reaches this threshold before valve replacement, the RV often does not return to normal size post-repair.',
+          ],
           tags: ['MRI', 'TOF', 'pulmonary regurgitation', 'congenital', 'post-surgical'],
         },
       },
@@ -837,9 +1274,14 @@ export const cardiacSubsections = [
           question: 'What is pulmonary stenosis associated with Noonan syndrome, and what is peripheral pulmonary stenosis associated with?',
         },
         back: {
-          answer: 'Noonan syndrome: valvular pulmonic stenosis (male equivalent of Turner syndrome). Peripheral PS: Alagille syndrome (children with absent bile ducts). Williams syndrome: supravalvular AS and supravalvular PS.',
-          explanation: 'Pulmonary stenosis comes in valvular (most common), subvalvular, and supravalvular forms. Noonan syndrome causes valvular PS. Alagille syndrome (bile duct paucity, cholestasis) is associated with peripheral (branch) pulmonary stenosis. Williams syndrome causes supravalvular aortic stenosis and may also cause pulmonary stenosis.',
-          keyFact: 'Noonan = valvular PS. Alagille = peripheral PS (branch pulmonary). Williams = supravalvular AS (± PS). Noonan is the "male Turner syndrome."',
+          questionType: 'define',
+          parts: [
+          { label: 'Pulmonary stenosis in Noonan syndrome', value: 'Valvular pulmonic stenosis; Noonan syndrome is the male phenotypic equivalent of Turner syndrome.' },
+          { label: 'Peripheral pulmonary stenosis', value: 'Associated with Alagille syndrome (children with absent bile ducts/cholestasis).' },
+          ],
+          findings: [
+            'Pulmonary stenosis also occurs in valvular (most common), subvalvular, and supravalvular forms generally; Williams syndrome causes supravalvular aortic stenosis and may also cause supravalvular pulmonary stenosis.',
+          ],
           tags: ['CT', 'valvular disease', 'pulmonary stenosis', 'Noonan', 'congenital'],
         },
       },
@@ -855,9 +1297,18 @@ export const cardiacSubsections = [
           question: 'What is the normal pericardial fluid volume, and what are the CXR signs of pericardial effusion?',
         },
         back: {
-          answer: 'Normal: ~50 mL between visceral and parietal layers. CXR: water bottle heart (large globular silhouette), oreo cookie sign on lateral.',
-          explanation: 'A pericardial effusion is defined as >50 mL of pericardial fluid. On frontal CXR, a large effusion gives the classic "water bottle" appearance — a large, globular cardiac silhouette with a sharp outer border. On lateral CXR, the "oreo cookie sign" describes two radiolucent lines (epicardial and pericardial fat) sandwiching a central opaque stripe (fluid). The most common cause is uremia/renal failure. Lupus and Dressler syndrome are classic in exam scenarios.',
-          keyFact: 'Pericardial effusion CXR: water bottle heart. Lateral: oreo cookie sign (fat-fluid-fat). Most common cause: uremia. Rate of accumulation determines hemodynamic impact more than total volume.',
+          questionType: 'define',
+          parts: [
+          { label: 'Normal pericardial fluid volume', value: '~50 mL between the visceral and parietal layers.' },
+          { label: 'CXR signs of pericardial effusion', value: [
+              '"Water bottle heart": a large, globular cardiac silhouette with a sharp outer border (frontal view)',
+              '"Oreo cookie sign" on lateral view: two radiolucent fat lines (epicardial and pericardial fat) sandwiching a central opaque fluid stripe',
+            ] },
+          ],
+          findings: [
+            'A pericardial effusion is defined as >50 mL of pericardial fluid. The most common cause is uremia/renal failure; lupus and Dressler syndrome are classic exam scenarios.',
+          ],
+          pearl: 'The rate of fluid accumulation determines hemodynamic impact more than the total volume.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/pericardial-effusion',
           tags: ['XR', 'CT', 'pericardial effusion', 'pericardial disease', 'CXR signs'],
         },
@@ -868,9 +1319,20 @@ export const cardiacSubsections = [
           question: 'What is cardiac tamponade, and what are the imaging signs on CT and MRI?',
         },
         back: {
-          answer: 'Elevated pericardial pressure impairing cardiac filling (atria first, then ventricles). CT/MRI: RV/RA compression, IVC/azygos dilation, reflux of contrast into IVC and azygos (on CT), septal flattening on inspiration.',
-          explanation: 'Tamponade occurs when pericardial fluid accumulates faster than the pericardium can stretch, elevating intrapericardial pressure. The rate of accumulation is more important than total volume (as little as 100 mL can cause tamponade if acute). On cross-sectional imaging: RA and RV compression, dilated IVC (>2.1 cm), contrast reflux into the IVC and hepatic veins, and flattening of the intraventricular septum are key signs.',
-          keyFact: 'Cardiac tamponade: rate of accumulation > volume is the key. CT signs: RA/RV collapse, IVC dilation, contrast reflux into IVC/azygos, septal flattening on inspiration. As little as 100 mL can cause tamponade.',
+          questionType: 'define',
+          parts: [
+          { label: 'Cardiac tamponade', value: 'Elevated pericardial pressure impairing cardiac filling, the atria first and then the ventricles.' },
+          { label: 'Imaging signs on CT and MRI', value: [
+              'RV/RA compression',
+              'IVC and azygos dilation (IVC >2.1 cm)',
+              'Reflux of contrast into the IVC and azygos/hepatic veins (on CT)',
+              'Septal flattening on inspiration',
+            ] },
+          ],
+          findings: [
+            'Tamponade occurs when pericardial fluid accumulates faster than the pericardium can stretch, elevating intrapericardial pressure.',
+          ],
+          pearl: 'The rate of accumulation matters more than total volume; as little as 100 mL can cause tamponade if acute.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-tamponade',
           tags: ['CT', 'MRI', 'cardiac tamponade', 'pericardial disease', 'emergency'],
         },
@@ -881,9 +1343,21 @@ export const cardiacSubsections = [
           question: 'Where are pericardial cysts typically located, and what are their imaging characteristics?',
         },
         back: {
-          answer: 'Most common: right cardiophrenic sulcus (~70%). Water attenuation (0–20 HU on CT), unilocular, non-enhancing, do not communicate with pericardium.',
-          explanation: 'Pericardial cysts are benign congenital anomalies resulting from aberrant development of the coelomic cavity. They are most commonly found in the right cardiophrenic angle and appear as smoothly marginated, homogeneous water-density lesions on CT. They do not communicate with the pericardial space. Rarely, they can become infected or hemorrhagic. On MRI: T2 bright, T1 dark (simple fluid).',
-          keyFact: 'Pericardial cyst: right cardiophrenic sulcus (most common). Water density on CT (0–20 HU). Do NOT communicate with pericardium. T2 bright on MRI.',
+          questionType: 'define',
+          parts: [
+          { label: 'Typical location', value: 'The right cardiophrenic sulcus (~70% of cases).' },
+          { label: 'Imaging characteristics', value: [
+              'Water attenuation (0-20 HU on CT)',
+              'Unilocular',
+              'Non-enhancing',
+              'Do not communicate with the pericardium',
+              'T2 bright, T1 dark on MRI (simple fluid)',
+            ] },
+          ],
+          findings: [
+            'Pericardial cysts are benign congenital anomalies resulting from aberrant development of the coelomic cavity, appearing as smoothly marginated, homogeneous lesions.',
+          ],
+          pearl: 'They can rarely become infected or hemorrhagic.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/pericardial-cyst',
           tags: ['CT', 'MRI', 'pericardial cyst', 'pericardial disease', 'benign'],
         },
@@ -894,9 +1368,14 @@ export const cardiacSubsections = [
           question: 'What is the most common cause of constrictive pericarditis today, and what finding on CT is diagnostic?',
         },
         back: {
-          answer: 'Most common: iatrogenic (post-CABG or radiation therapy). Diagnostic CT finding: pericardial calcification, especially over the AV groove. Pericardium >4 mm is abnormal.',
-          explanation: 'Historically, TB was the most common cause; now iatrogenic causes (CABG, radiation) predominate. Pericardial thickening >4 mm on CT suggests constriction. Calcification of the pericardium, especially concentrated over the AV groove, is diagnostic. On MRI cine (SSFP), the septal bounce (diastolic bounce/sigmoidization) is the hallmark functional finding, exaggerated during inspiration.',
-          keyFact: 'Constrictive pericarditis: pericardial calcification over AV groove = diagnostic. Pericardium >4 mm = abnormal. Most common cause now = post-CABG or radiation.',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common cause today', value: 'Iatrogenic: post-CABG or radiation therapy.' },
+          { label: 'Diagnostic CT finding', value: 'Pericardial calcification, especially over the AV groove. Pericardium >4 mm is abnormal.' },
+          ],
+          findings: [
+            'Historically, TB was the most common cause. On MRI cine (SSFP), the septal bounce (diastolic bounce/sigmoidization) is the hallmark functional finding, exaggerated during inspiration.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/constrictive-pericarditis',
           tags: ['CT', 'MRI', 'constrictive pericarditis', 'pericardial disease', 'calcification'],
         },
@@ -907,9 +1386,14 @@ export const cardiacSubsections = [
           question: 'What is congenital absence of the pericardium, and what is the classic imaging presentation?',
         },
         back: {
-          answer: 'Most common: partial left-sided absence over LA and adjacent PA. Heart shifts leftward, contacting left chest wall. Risk of cardiac herniation and volvulus if large defect.',
-          explanation: 'Complete absence of the pericardium is rare and typically asymptomatic. Partial left-sided defects (over the left atrium and pulmonary artery) are more common and can be seen on CT or MRI as the heart contacting the left chest wall without the usual pericardial stripe. The left atrial appendage is most at risk for strangulation through a small defect. Cardiac herniation can occur after extrapleural pneumonectomy if the lung has also been removed.',
-          keyFact: 'Pericardial absence: partial left-sided (over LA/PA) most common. Heart contacts left chest wall on CT/MRI. LAA most at risk for herniation/strangulation.',
+          questionType: 'define',
+          parts: [
+          { label: 'Congenital absence of the pericardium', value: 'Most commonly a partial left-sided absence, over the left atrium and adjacent pulmonary artery; complete absence is rare and typically asymptomatic.' },
+          { label: 'Classic imaging presentation', value: 'The heart shifts leftward, contacting the left chest wall without the usual pericardial stripe, seen on CT or MRI; risk of cardiac herniation and volvulus if the defect is large.' },
+          ],
+          findings: [
+            'The left atrial appendage is most at risk for strangulation through a small defect. Cardiac herniation can also occur after extrapleural pneumonectomy if the lung has also been removed.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/absence-of-pericardium',
           tags: ['CT', 'MRI', 'pericardial absence', 'pericardial disease', 'congenital'],
         },
@@ -926,9 +1410,12 @@ export const cardiacSubsections = [
           question: 'What is the most common intracardiac "mass" overall, and what is the most common primary cardiac tumor in adults?',
         },
         back: {
-          answer: 'Most common intracardiac mass overall: thrombus. Most common primary cardiac tumor in adults: myxoma.',
-          explanation: 'Thrombus is far more common than any neoplasm and typically forms in the left atrial appendage (in atrial fibrillation) or LV apex (post-MI). Cardiac myxoma is the most common benign primary cardiac tumor in adults, usually arising from the interatrial septum. Metastatic disease to the heart is 30× more common than primary cardiac tumors.',
-          keyFact: 'Most common intracardiac mass = thrombus. Most common primary cardiac tumor (adult) = myxoma. Mets to heart 30× more common than primary tumors.',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common intracardiac "mass" overall', value: 'Thrombus; typically forms in the left atrial appendage (atrial fibrillation) or LV apex (post-MI).' },
+          { label: 'Most common primary cardiac tumor in adults', value: 'Myxoma, usually arising from the interatrial septum.' },
+          ],
+          pearl: 'Metastatic disease to the heart is 30x more common than any primary cardiac tumor.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-myxoma',
           tags: ['CT', 'MRI', 'cardiac mass', 'myxoma', 'thrombus'],
         },
@@ -939,9 +1426,17 @@ export const cardiacSubsections = [
           question: 'What are the characteristic features of left atrial myxoma on imaging?',
         },
         back: {
-          answer: 'Arises from interatrial septum, grows into left atrium ("ball on stalk"), may prolapse through mitral valve, may calcify, ENHANCES with gadolinium (distinguishes from thrombus), associated with Carney complex.',
-          explanation: 'Cardiac myxoma most commonly originates from the fossa ovalis of the interatrial septum. It appears as a pedunculated mass with a stalk that may prolapse through the mitral valve in diastole (causing obstruction). Enhancement with gadolinium on MRI is the key distinguishing feature from thrombus (which does not enhance). About 25% have calcification. When myxomas occur in young patients with multiple tumors, blue nevi, and adrenal adenomas, consider Carney complex (MEN-associated).',
-          keyFact: 'Myxoma: interatrial septum stalk → LA. Enhances on MRI (thrombus does NOT). May prolapse through MV. Calcification in ~25%. Multiple + young = Carney complex.',
+          questionType: 'define',
+          parts: [
+          { label: 'Characteristic features of left atrial myxoma', value: [
+              'Arises from the interatrial septum (fossa ovalis), growing into the LA as a pedunculated "ball on stalk"',
+              'May prolapse through the mitral valve in diastole',
+              'May calcify (~25%)',
+              'ENHANCES with gadolinium (distinguishes it from thrombus)',
+              'Associated with Carney complex when multiple, in young patients',
+            ] },
+          ],
+          pearl: 'Carney complex also features blue nevi and adrenal adenomas.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-myxoma',
           tags: ['CT', 'MRI', 'myxoma', 'cardiac mass', 'left atrium'],
         },
@@ -952,9 +1447,15 @@ export const cardiacSubsections = [
           question: 'What is the most common primary malignant cardiac tumor in adults, and where does it typically arise?',
         },
         back: {
-          answer: 'Angiosarcoma — most commonly in the right atrium, involves the pericardium, causes right heart failure/tamponade. "Sun-ray" enhancement pattern.',
-          explanation: 'Cardiac angiosarcoma is the most common primary malignant cardiac tumor in adults. It preferentially arises in the right atrium and grows along the pericardium. It is typically large, heterogeneous, and causes pericardial effusion with hemopericardium. The "sun-ray" enhancement pattern refers to the diffuse subtype growing along pericoronary spaces. Prognosis is very poor.',
-          keyFact: 'Angiosarcoma = most common primary malignant cardiac tumor. Right atrium + pericardium. "Sun-ray" enhancement. Causes right heart failure and hemopericardial tamponade.',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common primary malignant cardiac tumor in adults', value: 'Angiosarcoma.' },
+          { label: 'Where it typically arises', value: 'The right atrium, growing along the pericardium.' },
+          ],
+          findings: [
+            'It is typically large and heterogeneous, causing right heart failure and pericardial effusion with hemopericardium/tamponade. The "sun-ray" enhancement pattern refers to the diffuse subtype growing along pericoronary spaces.',
+          ],
+          pearl: 'Prognosis is very poor.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-angiosarcoma',
           tags: ['CT', 'MRI', 'angiosarcoma', 'cardiac malignancy', 'right atrium'],
         },
@@ -965,9 +1466,14 @@ export const cardiacSubsections = [
           question: 'What is the most common primary cardiac tumor in infants and children, and what syndrome is it associated with?',
         },
         back: {
-          answer: 'Rhabdomyoma — most common fetal/infant cardiac tumor. Associated with tuberous sclerosis. Multiple tumors in LV. Most regress spontaneously.',
-          explanation: 'Rhabdomyoma is a hamartoma (not a true neoplasm) that occurs predominantly in the ventricular myocardium, favoring the left ventricle. The vast majority of cases are associated with tuberous sclerosis. Multiple tumors are typical. Most will regress spontaneously, especially those not associated with tuberous sclerosis (though TS-associated ones also often regress). MRI: T2 bright (cf. fibroma which is T2 dark).',
-          keyFact: 'Rhabdomyoma = most common cardiac tumor in infants. Associated with tuberous sclerosis. Multiple, LV, T2 bright. Most regress spontaneously.',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common primary cardiac tumor in infants/children', value: 'Rhabdomyoma, a hamartoma (not a true neoplasm) occurring predominantly in the ventricular myocardium, favoring the left ventricle.' },
+          { label: 'Associated syndrome', value: 'Tuberous sclerosis.' },
+          ],
+          findings: [
+            'Multiple tumors are typical. Most regress spontaneously. On MRI, rhabdomyoma is T2 bright (compare to fibroma, which is T2 dark).',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-rhabdomyoma',
           tags: ['CT', 'MRI', 'rhabdomyoma', 'pediatric cardiac', 'tuberous sclerosis'],
         },
@@ -978,9 +1484,19 @@ export const cardiacSubsections = [
           question: 'What is a cardiac fibroma, and how does it differ from rhabdomyoma on MRI?',
         },
         back: {
-          answer: 'Fibroma: second most common pediatric cardiac tumor. IV septum location. T1 dark / T2 DARK. Enhances brightly on perfusion and LGE. Rhabdomyoma: T2 bright, multiple, LV.',
-          explanation: 'Cardiac fibromas are solitary benign tumors that preferentially involve the interventricular septum. On MRI, they are dark on both T1 and T2 (fibrous tissue) but demonstrate intense enhancement on first-pass perfusion and late gadolinium images. This T2 dark / bright enhancement pattern is distinctive. Fibromas do not regress. Associated with Gorlin syndrome (basal cell nevi syndrome).',
-          keyFact: 'Fibroma: T2 DARK + bright enhancement. IV septum. Second most common pediatric cardiac tumor. Fibroma vs Rhabdomyoma: Fibroma = T2 dark (fibrotic). Rhabdomyoma = T2 bright (cellular).',
+          questionType: 'compare',
+          parts: [
+          { label: 'Cardiac fibroma', value: 'The second most common pediatric cardiac tumor, solitary, preferentially involving the interventricular septum; does not regress and is associated with Gorlin syndrome (basal cell nevus syndrome).' },
+          ],
+          comparisonTable: {
+          columns: ['Fibroma', 'Rhabdomyoma'],
+          rows: [
+            { label: 'T1/T2 signal', values: ['Dark on both T1 and T2 (fibrous tissue)', 'T2 bright'] },
+            { label: 'Enhancement', values: ['Intense enhancement on first-pass perfusion and LGE', 'Not the distinguishing feature'] },
+            { label: 'Number/location', values: ['Solitary, IV septum', 'Multiple, LV'] },
+          ],
+          },
+          pearl: 'Fibroma = T2 dark (fibrotic) with bright enhancement; rhabdomyoma = T2 bright (cellular). This T2-dark/bright-enhancement pattern is distinctive for fibroma.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-fibroma',
           tags: ['MRI', 'fibroma', 'pediatric cardiac', 'cardiac mass', 'T2 dark'],
         },
@@ -991,9 +1507,12 @@ export const cardiacSubsections = [
           question: 'What is a papillary fibroelastoma and what is its clinical significance?',
         },
         back: {
-          answer: 'Most common neoplasm of cardiac valves (80% aortic or mitral). Small (<1 cm), highly mobile on SSFP cine. Risk: systemic emboli (stroke/TIA), especially from left-sided lesions.',
-          explanation: 'Papillary fibroelastoma is a benign papillary endocardial tumor that most commonly involves the aortic valve (on the aortic side of the cusp). It is usually an incidental finding in adults aged 50–60 but can cause systemic emboli. Mobility on cine MRI is a key feature. A distinguishing point from vegetations: vegetations involve the free edges of valve leaflets, while fibroelastomas do not.',
-          keyFact: 'Papillary fibroelastoma: most common cardiac valve tumor, aortic valve (aortic side). Mobile on cine MRI. Main risk = systemic emboli. NOT on free edges (unlike vegetations).',
+          questionType: 'define',
+          parts: [
+          { label: 'Papillary fibroelastoma', value: 'The most common neoplasm of the cardiac valves (80% aortic or mitral); small (<1 cm) and highly mobile on SSFP cine, usually an incidental finding in adults aged 50-60.' },
+          { label: 'Clinical significance', value: 'Risk of systemic emboli (stroke/TIA), especially from left-sided lesions.' },
+          ],
+          pearl: 'A distinguishing point from vegetations: vegetations involve the free edges of valve leaflets, while fibroelastomas do not.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/papillary-fibroelastoma',
           tags: ['MRI', 'fibroelastoma', 'cardiac mass', 'valvular', 'emboli'],
         },
@@ -1004,9 +1523,14 @@ export const cardiacSubsections = [
           question: 'What is the most common cardiac metastasis, and what is the characteristic site of metastatic disease to the heart?',
         },
         back: {
-          answer: 'Most common primary malignancy: lung cancer (most prevalent). Melanoma has highest percentage per tumor type. Pericardium is the most common site of involvement.',
-          explanation: 'Cardiac metastases occur 30× more commonly than primary cardiac tumors. Lung cancer is the most common source (most prevalent cancer → most mets). Melanoma spreads to the heart with the highest percentage of any primary tumor, and can involve the myocardium directly. The pericardium is the most common cardiac structure affected, typically manifesting as pericardial effusion, pericardial thickening, or nodularity.',
-          keyFact: 'Cardiac mets: pericardium most common site → pericardial effusion. Lung cancer = most common source. Melanoma = highest rate of cardiac spread per tumor type (can invade myocardium).',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common cardiac metastasis', value: 'Lung cancer, as the most prevalent primary malignancy overall.' },
+          { label: 'Characteristic site of metastatic involvement', value: 'The pericardium, typically as pericardial effusion, pericardial thickening, or nodularity.' },
+          ],
+          findings: [
+            'Cardiac metastases occur 30x more commonly than primary cardiac tumors. Melanoma spreads to the heart with the highest percentage of any primary tumor type and can involve the myocardium directly.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-metastases',
           tags: ['CT', 'MRI', 'cardiac metastasis', 'cardiac mass', 'pericardium'],
         },
@@ -1017,9 +1541,11 @@ export const cardiacSubsections = [
           question: 'How do you distinguish a cardiac tumor from a thrombus on cardiac MRI?',
         },
         back: {
-          answer: 'Tumor ENHANCES with gadolinium. Thrombus does NOT enhance. This is the critical differentiating feature on cardiac MRI.',
-          explanation: 'On late gadolinium enhancement cardiac MRI, tumors (myxoma, fibroelastoma, angiosarcoma, rhabdomyoma, metastases) all demonstrate gadolinium enhancement because they have a vascular supply. Thrombus is avascular and will appear as a non-enhancing filling defect. On first-pass perfusion, thrombus also does not enhance. This distinction is clinically critical because management (anticoagulation vs. surgery) differs completely.',
-          keyFact: 'Cardiac MRI: TUMOR enhances. THROMBUS does NOT enhance. This single rule differentiates the two most important causes of intracardiac filling defect.',
+          questionType: 'define',
+          parts: [
+          { label: 'Distinguishing tumor from thrombus', value: 'Tumor ENHANCES with gadolinium (has a vascular supply); thrombus does NOT enhance (avascular), appearing as a non-enhancing filling defect on both LGE and first-pass perfusion imaging.' },
+          ],
+          pearl: 'This distinction is clinically critical, since management (anticoagulation vs. surgery) differs completely.',
           tags: ['MRI', 'LGE', 'cardiac mass', 'thrombus', 'tumor vs thrombus'],
         },
       },
@@ -1029,9 +1555,14 @@ export const cardiacSubsections = [
           question: 'What is an echogenic focus in the left ventricle on prenatal ultrasound and what is its significance?',
         },
         back: {
-          answer: 'Calcified papillary muscle — benign soft marker. Usually resolves by third trimester. Associated with increased risk of Down syndrome (trisomy 21) — prompts evaluation for other markers.',
-          explanation: 'An echogenic intracardiac focus (EIF) in the fetal LV is a relatively common prenatal ultrasound finding (~3–5% of fetuses). It represents echogenicity of the papillary muscle (likely focal microcalcification). In isolation, it is usually benign. However, it is a soft marker for Down syndrome (trisomy 21). The presence of an EIF increases the risk ratio for Down syndrome by approximately 1.5–2× and should prompt a systematic search for other ultrasound markers of trisomy 21.',
-          keyFact: 'Fetal echogenic focus in LV = calcified papillary muscle. Soft marker for Down syndrome (trisomy 21). Usually resolves by 3rd trimester. Not a structural cardiac defect.',
+          questionType: 'define',
+          parts: [
+          { label: 'Echogenic focus in the fetal LV', value: 'A calcified papillary muscle (likely focal microcalcification); a benign soft marker, usually resolving by the third trimester, not a structural cardiac defect.' },
+          { label: 'Significance', value: 'Associated with increased risk of Down syndrome (trisomy 21), increasing the risk ratio by approximately 1.5-2x and prompting a systematic search for other markers.' },
+          ],
+          findings: [
+            'It is a relatively common prenatal ultrasound finding (~3-5% of fetuses), and in isolation is usually benign.',
+          ],
           tags: ['ultrasound', 'fetal cardiac', 'Down syndrome', 'prenatal', 'normal variant'],
         },
       },
@@ -1048,9 +1579,15 @@ export const cardiacSubsections = [
           hint: 'Think left-to-right shunt',
         },
         back: {
-          answer: 'VSD (ventricular septal defect) is most common CHD (excluding bicuspid AV). Most common subtype: membranous VSD (~70%), located just below the aortic valve.',
-          explanation: 'VSDs are the most common symptomatic congenital heart defect. Membranous VSDs are most common (~70%) and are located in the perimembranous/subarterial region below the aortic valve. Muscular VSDs are the next most common; ~70% of small muscular VSDs close spontaneously. Outlet (infundibular) VSDs require repair as the right coronary cusp prolapses into the defect. CXR shows cardiomegaly with increased pulmonary vascularity.',
-          keyFact: 'VSD = most common CHD (symptomatic). Membranous (perimembranous) = 70% of VSDs. Small VSDs close spontaneously in 70%. Outlet VSD → aortic cusp prolapse → must repair.',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common CHD', value: 'VSD (ventricular septal defect), the most common symptomatic congenital heart defect, excluding bicuspid aortic valve.' },
+          { label: 'Most common subtype', value: 'Membranous (perimembranous) VSD (~70%), located just below the aortic valve.' },
+          ],
+          findings: [
+            'Muscular VSDs are the next most common; ~70% of small muscular VSDs close spontaneously. Outlet (infundibular) VSDs require repair, as the right coronary cusp can prolapse into the defect.',
+          ],
+          pearl: 'CXR shows cardiomegaly with increased pulmonary vascularity.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/ventricular-septal-defect-1',
           tags: ['XR', 'CT', 'VSD', 'congenital heart disease', 'left-to-right shunt'],
         },
@@ -1061,10 +1598,13 @@ export const cardiacSubsections = [
           question: 'What are the types of ASD and which can close spontaneously vs. which cannot?',
         },
         back: {
-          answer: 'Secundum (50–70%): CAN close spontaneously. Primum, AV canal, sinus venosus: CANNOT close spontaneously, not amenable to device closure. Primum = endocardial cushion defect → associated with Down syndrome.',
-          explanation: 'Secundum ASD is the most common type and involves the fossa ovalis; it may close spontaneously in small defects and is amenable to percutaneous device closure. Primum ASDs involve the lower atrial septum and are associated with AV valve abnormalities and Down syndrome. Sinus venosus ASDs (posterior, near SVC or IVC) are strongly associated with PAPVR. AV canal (complete endocardial cushion defect) is the most common CHD in Down syndrome.',
-          keyFact: 'ASD: Secundum = most common, can close/device closure. Primum = Down syndrome, endocardial cushion, no device closure. Sinus venosus = PAPVR association. AV canal = most common CHD in Down syndrome.',
-          radiopaediaUrl: 'https://radiopaedia.org/articles/atrial-septal-defect-2',
+          questionType: 'findings',
+          terms: [
+            { label: 'Secundum ASD', clarifier: '50-70% of ASDs; CAN close spontaneously, amenable to percutaneous device closure' },
+            { label: 'Primum ASD', clarifier: 'an endocardial cushion defect; CANNOT close spontaneously or by device; associated with Down syndrome' },
+            { label: 'AV canal (complete endocardial cushion defect)', clarifier: 'CANNOT close spontaneously or by device; most common CHD in Down syndrome' },
+            { label: 'Sinus venosus ASD', clarifier: 'CANNOT close spontaneously or by device; strongly associated with PAPVR' },
+          ],
           tags: ['XR', 'CT', 'ASD', 'congenital heart disease', 'left-to-right shunt'],
         },
       },
@@ -1074,9 +1614,16 @@ export const cardiacSubsections = [
           question: 'What are the associations with patent ductus arteriosus (PDA)?',
         },
         back: {
-          answer: 'Three key associations: (1) Prematurity, (2) Maternal rubella, (3) Cyanotic heart disease. CXR: enlarged cardiac silhouette, increased pulmonary vascularity, large aortic arch ("ductus bump").',
-          explanation: 'The ductus arteriosus normally closes functionally within 24 hours of birth and anatomically by 1 month. Persistent patency is associated with prematurity, congenital rubella infection, and it may be essential for survival in cyanotic congenital heart disease (e.g., transposition, tricuspid atresia). Pharmacologic closure uses indomethacin; prostaglandins keep it open.',
-          keyFact: 'PDA associations: prematurity + maternal rubella + cyanotic CHD (can be life-saving). Indomethacin closes PDA; prostaglandins keep it open (critical in duct-dependent circulations).',
+          questionType: 'findings',
+          terms: [
+            { label: 'Prematurity', clarifier: '' },
+            { label: 'Maternal rubella', clarifier: 'congenital rubella infection' },
+            { label: 'Cyanotic heart disease', clarifier: 'PDA patency may be essential for survival, e.g. transposition, tricuspid atresia' },
+          ],
+          findings: [
+            'The ductus arteriosus normally closes functionally within 24 hours of birth and anatomically by 1 month. CXR shows an enlarged cardiac silhouette, increased pulmonary vascularity, and a large aortic arch ("ductus bump").',
+          ],
+          pearl: 'Indomethacin closes a PDA; prostaglandins keep it open, which is critical in duct-dependent circulations.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/patent-ductus-arteriosus',
           tags: ['XR', 'CT', 'PDA', 'congenital heart disease', 'prematurity'],
         },
@@ -1087,9 +1634,20 @@ export const cardiacSubsections = [
           question: 'What are the four components of tetralogy of Fallot (TOF) and what determines clinical severity?',
         },
         back: {
-          answer: '(1) VSD, (2) RVOT obstruction (pulmonary stenosis), (3) Overriding aorta, (4) RV hypertrophy. Severity determined by degree of RVOT obstruction.',
-          explanation: 'TOF is the most common cyanotic congenital heart disease. RV hypertrophy develops postnatally in response to the outflow obstruction. Mild RVOT obstruction may allow a "pink tet" (acyanotic) that presents in adulthood. A pentalogy of Fallot includes an ASD. Right aortic arch is present in ~25% of TOF. The classic CXR shows a "boot-shaped" heart (coeur en sabot) from elevated apex due to RV hypertrophy, with decreased pulmonary vascularity.',
-          keyFact: 'TOF: VSD + RVOT obstruction + overriding aorta + RVH. Severity = RVOT degree. Boot-shaped heart + decreased vascularity. Right arch in 25%. Most common cyanotic CHD.',
+          questionType: 'define',
+          parts: [
+          { label: 'Four components of TOF', value: [
+              'VSD',
+              'RVOT obstruction (pulmonary stenosis)',
+              'Overriding aorta',
+              'RV hypertrophy',
+            ] },
+          { label: 'What determines clinical severity', value: 'The degree of RVOT obstruction.' },
+          ],
+          findings: [
+            'TOF is the most common cyanotic congenital heart disease; RV hypertrophy develops postnatally in response to the outflow obstruction. Mild RVOT obstruction may allow a "pink tet" (acyanotic) presenting in adulthood. A pentalogy of Fallot includes an ASD. Right aortic arch is present in ~25% of TOF.',
+          ],
+          pearl: 'Classic CXR shows a "boot-shaped" heart (coeur en sabot) from an elevated apex due to RVH, with decreased pulmonary vascularity.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/tetralogy-of-fallot',
           tags: ['XR', 'CT', 'MRI', 'TOF', 'congenital heart disease', 'cyanotic'],
         },
@@ -1100,9 +1658,16 @@ export const cardiacSubsections = [
           question: 'What is total anomalous pulmonary venous return (TAPVR) and what is the most common type? What is the classic CXR appearance?',
         },
         back: {
-          answer: 'All pulmonary veins drain to right heart. Survival requires PFO/ASD. Type I (supracardiac, most common): "snowman" CXR. Type III (infracardiac): pulmonary edema in newborn.',
-          explanation: 'In TAPVR, all four pulmonary veins drain anomalously to the right side. A PFO or ASD is mandatory for survival to allow oxygenated blood to cross to the left heart. Type I (supracardiac, ~50%) drains to the left brachiocephalic vein via a vertical vein, creating the "snowman" or "figure of 8" silhouette. Type III (infracardiac) drains below the diaphragm via a descending vertical vein — obstruction at the diaphragm causes pulmonary edema in the newborn.',
-          keyFact: 'TAPVR: all PVs → right heart. Needs PFO/ASD to survive. Supracardiac (Type I) = snowman CXR. Infracardiac (Type III) = newborn pulmonary edema. Asplenia → almost always TAPVR.',
+          questionType: 'define',
+          parts: [
+          { label: 'TAPVR', value: 'All four pulmonary veins drain anomalously to the right heart; a PFO or ASD is mandatory for survival, to allow oxygenated blood to cross to the left heart.' },
+          { label: 'Most common type', value: 'Type I (supracardiac, ~50%): drains to the left brachiocephalic vein via a vertical vein.' },
+          { label: 'Classic CXR appearance', value: 'The "snowman" (or "figure of 8") silhouette, from Type I supracardiac drainage.' },
+          ],
+          findings: [
+            'Type III (infracardiac) drains below the diaphragm via a descending vertical vein; obstruction at the diaphragm causes pulmonary edema in the newborn.',
+          ],
+          pearl: 'Asplenia is almost always associated with TAPVR.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/total-anomalous-pulmonary-venous-return',
           tags: ['XR', 'CT', 'TAPVR', 'congenital heart disease', 'cyanotic'],
         },
@@ -1113,9 +1678,15 @@ export const cardiacSubsections = [
           question: 'What is D-transposition of the great arteries and what is the classic CXR appearance?',
         },
         back: {
-          answer: '"D-TGA": aorta arises from RV, pulmonary artery from LV (ventriculoarterial discordance). CXR: "egg on a string" (narrow mediastinum from parallel great vessels). Most common cause of cyanosis in first 24 hours.',
-          explanation: 'D-TGA creates two parallel circulations that are incompatible with life without mixing (via VSD, ASD, or PDA). The aorta lies anterior and rightward to the PA, creating a narrow mediastinal shadow on CXR. The "egg on a string" silhouette reflects the narrow vascular pedicle. Surgical correction: Jatene arterial switch (gold standard) or Mustard/Senning atrial baffle procedures.',
-          keyFact: 'D-TGA: aorta from RV, PA from LV. Egg on a string CXR. Cyanosis in first 24 hours (most common cause). VSD/ASD/PDA needed for survival until surgery. Most common in infants of diabetic mothers.',
+          questionType: 'define',
+          parts: [
+          { label: 'D-transposition of the great arteries (D-TGA)', value: 'Ventriculoarterial discordance: the aorta arises from the RV and the pulmonary artery from the LV, creating two parallel circulations incompatible with life without mixing (via VSD, ASD, or PDA).' },
+          { label: 'Classic CXR appearance', value: '"Egg on a string": a narrow mediastinum from the parallel great vessels, since the aorta lies anterior and rightward to the PA.' },
+          ],
+          findings: [
+            'Surgical correction is by Jatene arterial switch (gold standard) or Mustard/Senning atrial baffle procedures.',
+          ],
+          pearl: 'D-TGA is the most common cause of cyanosis in the first 24 hours of life, and is most common in infants of diabetic mothers.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/transposition-of-the-great-arteries',
           tags: ['XR', 'CT', 'transposition', 'congenital heart disease', 'cyanotic'],
         },
@@ -1126,10 +1697,14 @@ export const cardiacSubsections = [
           question: 'What is truncus arteriosus and what genetic syndrome is it strongly associated with?',
         },
         back: {
-          answer: 'Single arterial trunk supplying both pulmonary and systemic circulation (no separate aorta/PA). Always has a VSD. Associated with DiGeorge syndrome (CATCH-22 / chromosome 22q11 deletion). Right arch in 30–35%.',
-          explanation: 'Truncus arteriosus results from failure of the embryonic truncus to divide into the aorta and pulmonary artery. A VSD is always present. DiGeorge syndrome (CATCH-22: Cardiac defects, Abnormal facies, Thymic hypoplasia, Cleft palate, Hypocalcemia) is the most important genetic association. It is the congenital defect most closely associated with a right aortic arch (though TOF is more common overall). Cyanosis with increased pulmonary vascularity is the presentation.',
-          keyFact: 'Truncus arteriosus: single trunk + VSD + cyanosis + increased vascularity. Most closely associated with right arch. Most closely associated with DiGeorge (CATCH-22). TOF is more common with right arch overall.',
-          radiopaediaUrl: 'https://radiopaedia.org/articles/truncus-arteriosus',
+          questionType: 'define',
+          parts: [
+          { label: 'Truncus arteriosus', value: 'A single arterial trunk supplies both the pulmonary and systemic circulations (no separate aorta/PA), from failure of the embryonic truncus to divide. A VSD is always present.' },
+          { label: 'Genetic association', value: 'DiGeorge syndrome (CATCH-22 / chromosome 22q11 deletion): Cardiac defects, Abnormal facies, Thymic hypoplasia, Cleft palate, Hypocalcemia.' },
+          ],
+          findings: [
+            'Cyanosis with increased pulmonary vascularity is the presentation. Right aortic arch occurs in 30-35% of cases; truncus arteriosus is the defect most closely associated with a right arch, although TOF is more common with a right arch overall.',
+          ],
           tags: ['XR', 'CT', 'truncus arteriosus', 'congenital heart disease', 'DiGeorge'],
         },
       },
@@ -1139,9 +1714,19 @@ export const cardiacSubsections = [
           question: 'What is the difference between infantile (pre-ductal) and adult (post-ductal) coarctation of the aorta?',
         },
         back: {
-          answer: 'Pre-ductal: proximal to left subclavian, presents with heart failure in first week of life, hypoplastic aortic arch, duct-dependent. Post-ductal: distal to left subclavian, presents with leg claudication and BP differential, collateral formation, rib notching.',
-          explanation: 'Coarctation is a narrowing of the aorta, most commonly at the isthmus (near ductus arteriosus). Pre-ductal (infantile) coarctation is more proximal and severe; PDA flow keeps the distal aorta perfused — closure of the duct causes cardiovascular collapse. Post-ductal (adult) coarctation is more distal; intercostal artery collaterals develop, causing rib notching (4th–8th ribs, NOT 1st/2nd). Strong association with Turner syndrome and bicuspid aortic valve.',
-          keyFact: 'Coarctation: pre-ductal = heart failure at birth (duct-dependent). Post-ductal = BP differential (arm > leg) + rib notching (4th–8th). Turner syndrome + bicuspid AV association.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Infantile (pre-ductal)', 'Adult (post-ductal)'],
+          rows: [
+            { label: 'Location', values: ['Proximal to the left subclavian artery', 'Distal to the left subclavian artery'] },
+            { label: 'Presentation', values: ['Heart failure in the first week of life, duct-dependent', 'Leg claudication and a BP differential'] },
+            { label: 'Other features', values: ['Hypoplastic aortic arch', 'Intercostal collateral formation, rib notching'] },
+          ],
+          },
+          findings: [
+            'Coarctation is a narrowing of the aorta, most commonly at the isthmus near the ductus arteriosus. In pre-ductal coarctation, PDA flow keeps the distal aorta perfused, so closure of the duct causes cardiovascular collapse. In post-ductal coarctation, rib notching affects the 4th-8th ribs, NOT the 1st/2nd.',
+          ],
+          pearl: 'Strongly associated with Turner syndrome and bicuspid aortic valve.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/coarctation-of-the-aorta',
           tags: ['XR', 'CT', 'coarctation', 'congenital heart disease', 'Turner syndrome'],
         },
@@ -1152,9 +1737,15 @@ export const cardiacSubsections = [
           question: 'What are the radiographic signs of coarctation of the aorta on CXR?',
         },
         back: {
-          answer: 'Figure-3 sign (notching of aortic contour at coarctation site). Rib notching (4th–8th ribs, bilateral or left-sided). Reverse-3 sign on barium swallow.',
-          explanation: 'The figure-3 sign on CXR represents the dilated aorta above the coarctation and poststenotic dilation below, with the coarctation notch in between. The same configuration on barium esophagram appears as a reversed-3 (or "E" sign). Rib notching results from enlarged intercostal arteries serving as collateral vessels; it does not affect the 1st and 2nd ribs because they are supplied by the costocervical trunk (above the coarctation).',
-          keyFact: 'Coarctation CXR: figure-3 sign. Rib notching: 4th–8th ribs (NOT 1st–2nd, fed by costocervical trunk). Reverse-3 sign on barium swallow.',
+          questionType: 'findings',
+          terms: [
+            { label: 'Figure-3 sign', clarifier: 'notching of the aortic contour at the coarctation site' },
+            { label: 'Rib notching', clarifier: '4th-8th ribs, bilateral or left-sided' },
+            { label: 'Reverse-3 sign', clarifier: 'on barium swallow' },
+          ],
+          findings: [
+            'The figure-3 sign represents the dilated aorta above the coarctation and poststenotic dilation below, with the coarctation notch in between; the same configuration on barium esophagram appears reversed. Rib notching results from enlarged intercostal collateral arteries and does not affect the 1st and 2nd ribs, which are supplied by the costocervical trunk above the coarctation.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/coarctation-of-the-aorta',
           tags: ['XR', 'coarctation', 'congenital heart disease', 'rib notching', 'CXR signs'],
         },
@@ -1165,9 +1756,12 @@ export const cardiacSubsections = [
           question: 'What is PAPVR, and what specific association exists between right-sided PAPVR and sinus venosus ASD? What is Scimitar syndrome?',
         },
         back: {
-          answer: 'PAPVR = one or more pulmonary veins drain to right heart. Right upper lobe PAPVR → SVC → sinus venosus ASD. Scimitar syndrome: right PAPVR + right pulmonary hypoplasia → anomalous vein to IVC (curved scimitar shape).',
-          explanation: 'Partial anomalous pulmonary venous return (PAPVR) involves one to three (but not all four) pulmonary veins draining anomalously. Right-sided PAPVR, especially from the RUL draining to the SVC, is the classic association with sinus venosus ASD. Scimitar (venolobar) syndrome is a variant with right lung hypoplasia, anomalous right PV draining to IVC (creating a curved "scimitar sword" shadow on CXR), and systemic arterial supply to the lower right lung (sequestration component).',
-          keyFact: 'Right PAPVR (RUL to SVC) = sinus venosus ASD. Scimitar syndrome: right PV to IVC + right lung hypoplasia + systemic supply = anomalous vein on CXR looks like a scimitar.',
+          questionType: 'define',
+          parts: [
+          { label: 'PAPVR', value: 'One or more (but not all four) pulmonary veins drain to the right heart.' },
+          { label: 'Right-sided PAPVR and sinus venosus ASD', value: 'Right upper lobe PAPVR draining to the SVC is the classic association with sinus venosus ASD.' },
+          { label: 'Scimitar syndrome', value: 'Right PAPVR with right pulmonary hypoplasia, where the anomalous vein drains to the IVC, forming a curved "scimitar sword" shadow on CXR, often with systemic arterial supply to the lower right lung (a sequestration component).' },
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/scimitar-syndrome',
           tags: ['XR', 'CT', 'PAPVR', 'scimitar syndrome', 'congenital heart disease'],
         },
@@ -1178,9 +1772,18 @@ export const cardiacSubsections = [
           question: 'What is a right aortic arch with mirror-image branching versus aberrant left subclavian, and what are their associations?',
         },
         back: {
-          answer: 'Mirror image: brachiocephalic + left CCA arise first from left → 90% association with CHD (TOF most common; truncus most closely associated). Aberrant left subclavian: last branch from posterior arch → forms vascular ring with ligamentum arteriosum.',
-          explanation: 'Right aortic arch terminology is based on which bronchus the arch crosses. Mirror-image branching (left brachiocephalic trunk first) is the "bad" one with strong CHD association. Aberrant left subclavian (last branch from posterior arch) is less concerning but forms a vascular ring with the ligamentum arteriosum encircling the trachea. Double aortic arch (right larger and higher) is the most common vascular ring overall.',
-          keyFact: 'Right arch + mirror image = strong CHD (90% have CHD: TOF most common by prevalence; Truncus most closely linked). Right arch + aberrant left subclavian = vascular ring. Double arch = most common vascular ring.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Mirror-image branching', 'Aberrant left subclavian'],
+          rows: [
+            { label: 'Branching pattern', values: ['Brachiocephalic and left common carotid arise first, from the left', 'The subclavian is the last branch, arising from the posterior arch'] },
+            { label: 'Association', values: ['~90% have CHD (TOF most common by prevalence; truncus most closely linked)', 'Forms a vascular ring with the ligamentum arteriosum encircling the trachea'] },
+          ],
+          },
+          findings: [
+            'Right aortic arch terminology is based on which bronchus the arch crosses.',
+          ],
+          pearl: 'Double aortic arch (right larger and higher) is the most common vascular ring overall.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/right-sided-aortic-arch',
           tags: ['CT', 'aortic arch', 'vascular ring', 'congenital heart disease', 'great vessels'],
         },
@@ -1191,9 +1794,16 @@ export const cardiacSubsections = [
           question: 'What is hypoplastic left heart syndrome (HLHS) and what is its palliative surgical sequence?',
         },
         back: {
-          answer: 'Hypoplastic LV + aorta. Requires ASD + large PDA for survival. Palliative surgery: (1) Norwood/Sano (birth), (2) Bidirectional Glenn (3–6 months), (3) Fontan (18 months–5 years).',
-          explanation: 'HLHS is a severe defect where the left heart structures are underdeveloped. The right ventricle must supply systemic circulation. Staged palliation aims to protect the lungs and establish the single RV as the systemic ventricle. Norwood: creates unobstructed systemic outflow from RV via neoaorta + BT shunt or Sano (RV-PA conduit). Glenn: SVC→PA connection (eliminates BT/Sano shunt). Fontan: total cavopulmonary connection (IVC also directs to PAs, completing passive pulmonary flow).',
-          keyFact: 'HLHS staged palliation: Norwood (birth) → Glenn (3–6 mo) → Fontan (2–5 y). Glenn = SVC to PA. Fontan = total cavopulmonary bypass. Plastic bronchitis is a complication of Fontan.',
+          questionType: 'define',
+          parts: [
+          { label: 'Hypoplastic left heart syndrome (HLHS)', value: 'Hypoplastic LV and aorta, where the left heart structures are underdeveloped and the right ventricle must supply systemic circulation; requires an ASD plus a large PDA for survival.' },
+          { label: 'Palliative surgical sequence', value: [
+              'Norwood/Sano (at birth): unobstructed systemic outflow from the RV via neoaorta plus a BT shunt or Sano (RV-PA conduit)',
+              'Bidirectional Glenn (3-6 months): SVC to PA connection, eliminating the BT/Sano shunt',
+              'Fontan (18 months-5 years): total cavopulmonary connection, directing IVC flow to the PAs as well',
+            ] },
+          ],
+          pearl: 'Plastic bronchitis is a known complication of the Fontan procedure.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/hypoplastic-left-heart-syndrome',
           tags: ['CT', 'MRI', 'hypoplastic left heart', 'congenital heart disease', 'surgical palliation'],
         },
@@ -1204,9 +1814,17 @@ export const cardiacSubsections = [
           question: 'How do cyanotic and non-cyanotic congenital heart diseases differ in terms of pulmonary vascularity?',
         },
         back: {
-          answer: 'Non-cyanotic L→R shunts (VSD, ASD, PDA): increased pulmonary vascularity. Cyanotic with R→L shunt (TOF, tricuspid atresia with PS): decreased vascularity. Cyanotic with mixing (TGA, TAPVR, truncus): increased vascularity.',
-          explanation: 'This framework helps categorize CHD on CXR. Left-to-right shunts send extra blood to the lungs → increased vascularity. Right-to-left shunts bypass the lungs → decreased vascularity. Transposition, TAPVR, and truncus allow mixing of circulations and often show increased vascularity despite cyanosis. TOF has decreased vascularity from the RVOT obstruction.',
-          keyFact: 'CHD vascularity: L→R shunt = increased. R→L shunt (TOF, tricuspid atresia + PS) = decreased. Mixing lesions (TGA, TAPVR, truncus) = increased despite cyanosis.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Left-to-right shunt', 'Right-to-left shunt', 'Mixing lesion'],
+          rows: [
+            { label: 'Pulmonary vascularity', values: ['Increased', 'Decreased', 'Increased despite cyanosis'] },
+            { label: 'Examples', values: ['VSD, ASD, PDA', 'TOF, tricuspid atresia with PS', 'TGA, TAPVR, truncus arteriosus'] },
+          ],
+          },
+          findings: [
+            'Left-to-right shunts send extra blood to the lungs, increasing vascularity; right-to-left shunts bypass the lungs, decreasing vascularity. TOF has decreased vascularity from the RVOT obstruction specifically.',
+          ],
           tags: ['XR', 'congenital heart disease', 'cyanotic', 'pulmonary vascularity', 'CXR signs'],
         },
       },
@@ -1216,9 +1834,15 @@ export const cardiacSubsections = [
           question: 'What is L-transposition (congenitally corrected transposition, L-TGA) and why is it physiologically "corrected"?',
         },
         back: {
-          answer: 'Double discordance: atria and ventricles are discordant AND ventricles and great vessels are discordant → the errors cancel out → oxygenated blood still reaches the aorta, deoxygenated blood reaches the PA.',
-          explanation: 'In L-TGA, the aorta arises from the morphologic LV (which receives deoxygenated blood from the RA) and the PA arises from the RV (which receives oxygenated blood from the LA). Both discordances cancel each other out, making the circulation functionally "corrected." Patients may be asymptomatic but face problems from associated defects (VSD, PS) and from having the RV serve as the systemic ventricle long-term.',
-          keyFact: 'L-TGA = double discordance = congenitally corrected. Two wrongs make a right physiologically. RV acts as systemic ventricle long-term → eventual systemic RV failure.',
+          questionType: 'define',
+          parts: [
+          { label: 'L-transposition (congenitally corrected transposition, L-TGA)', value: 'Double discordance: the atria and ventricles are discordant AND the ventricles and great vessels are discordant.' },
+          { label: 'Why it is physiologically "corrected"', value: 'The two errors cancel out: the aorta arises from the morphologic LV (which receives deoxygenated blood from the RA), and the PA arises from the RV (which receives oxygenated blood from the LA), so oxygenated blood still reaches the aorta and deoxygenated blood still reaches the PA.' },
+          ],
+          findings: [
+            'Patients may be asymptomatic but face problems from associated defects (VSD, PS) and from having the RV serve as the systemic ventricle long-term.',
+          ],
+          pearl: '"Two wrongs make a right" physiologically, but the systemic RV eventually fails.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/congenitally-corrected-transposition-of-the-great-arteries',
           tags: ['CT', 'MRI', 'L-transposition', 'congenital heart disease', 'great vessels'],
         },
@@ -1229,9 +1853,15 @@ export const cardiacSubsections = [
           question: 'What is cor triatriatum sinistrum and what condition does it mimic clinically?',
         },
         back: {
-          answer: 'Fibromuscular membrane subdividing the left atrium into two chambers. Clinically mimics mitral stenosis (causes pulmonary venous hypertension and pulmonary edema). Can cause unexplained pulmonary hypertension in children.',
-          explanation: 'Cor triatriatum sinistrum ("three-atrium heart on the left") results from incomplete incorporation of the common pulmonary vein into the LA during fetal development, leaving a fibromuscular membrane that partitions the LA. The proximal chamber receives pulmonary veins; blood passes through a membrane opening to the distal chamber and then through the mitral valve. It mimics mitral stenosis and can be corrected surgically.',
-          keyFact: 'Cor triatriatum sinistrum = membrane divides LA into two chambers. Mimics mitral stenosis. Cause of unexplained pulmonary HTN in children. Surgically correctable.',
+          questionType: 'define',
+          parts: [
+          { label: 'Cor triatriatum sinistrum', value: 'A fibromuscular membrane subdividing the left atrium into two chambers, from incomplete incorporation of the common pulmonary vein into the LA during fetal development.' },
+          { label: 'What it mimics clinically', value: 'Mitral stenosis, causing pulmonary venous hypertension and pulmonary edema.' },
+          ],
+          findings: [
+            'The proximal chamber receives the pulmonary veins; blood passes through an opening in the membrane to the distal chamber and then through the mitral valve.',
+          ],
+          pearl: 'A cause of unexplained pulmonary hypertension in children; it is surgically correctable.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cor-triatriatum',
           tags: ['CT', 'MRI', 'cor triatriatum', 'congenital heart disease', 'left atrium'],
         },
@@ -1248,9 +1878,20 @@ export const cardiacSubsections = [
           question: 'What is subclavian steal syndrome vs. phenomenon, and what is the most common cause?',
         },
         back: {
-          answer: 'Phenomenon: stenosis/occlusion of proximal subclavian → retrograde vertebral artery flow. Syndrome: same + neurologic symptoms (dizziness, syncope). Most common cause: atherosclerosis (98%). In young patients: Takayasu arteritis.',
-          explanation: 'Subclavian steal occurs when proximal subclavian stenosis creates a pressure differential that reverses flow in the ipsilateral vertebral artery, "stealing" from the posterior cerebral circulation. Symptoms depend on collateral intracranial flow (PCoA integrity). Rare causes include radiation injury, Blalock-Taussig shunt, preductal coarctation. Classic angiographic finding: reversed vertebral artery flow.',
-          keyFact: 'Subclavian steal: proximal subclavian stenosis → retrograde vertebral flow. Phenomenon = retrograde flow only. Syndrome = retrograde flow + symptoms. Adults = atherosclerosis. Young = Takayasu.',
+          questionType: 'compare',
+          parts: [
+          { label: 'Most common cause', value: 'Atherosclerosis (98%); in young patients, consider Takayasu arteritis.' },
+          ],
+          comparisonTable: {
+          columns: ['Phenomenon', 'Syndrome'],
+          rows: [
+            { label: 'Finding', values: ['Stenosis/occlusion of the proximal subclavian causing retrograde vertebral artery flow', 'The same retrograde flow, PLUS neurologic symptoms (dizziness, syncope)'] },
+          ],
+          },
+          findings: [
+            'Subclavian steal occurs when proximal subclavian stenosis creates a pressure differential that reverses flow in the ipsilateral vertebral artery, "stealing" from the posterior cerebral circulation. Symptoms depend on collateral intracranial flow (PCoA integrity). Rare causes include radiation injury, Blalock-Taussig shunt, and preductal coarctation.',
+          ],
+          pearl: 'The classic angiographic finding is reversed vertebral artery flow.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/subclavian-steal-syndrome',
           tags: ['CT', 'MRI', 'subclavian steal', 'vascular', 'vertebral artery'],
         },
@@ -1261,9 +1902,15 @@ export const cardiacSubsections = [
           question: 'What is the most common aortic arch anomaly overall, and what symptoms can it cause?',
         },
         back: {
-          answer: 'Aberrant right subclavian artery (left arch with aberrant right subclavian). Usually asymptomatic; may cause dysphagia lusoria (from posterior esophageal compression).',
-          explanation: 'Aberrant right subclavian artery (ARSA) arises as the last branch from a left-sided aortic arch, passing posterior to the esophagus. It is the most common arch variant (~0.5–2% of population). The origin may be dilated (Diverticulum of Kommerell). Although usually asymptomatic, some patients develop dysphagia from esophageal compression. It does not form a complete vascular ring (no ligamentum arteriosum on the right in this setting).',
-          keyFact: 'ARSA = most common arch anomaly. Passes POSTERIOR to esophagus → may cause dysphagia lusoria. Dilated origin = Diverticulum of Kommerell. Not a complete vascular ring.',
+          questionType: 'define',
+          parts: [
+          { label: 'Most common aortic arch anomaly overall', value: 'Aberrant right subclavian artery (ARSA): a left-sided arch with the right subclavian arising as the last branch, passing posterior to the esophagus (~0.5-2% of the population).' },
+          { label: 'Symptoms it can cause', value: 'Usually asymptomatic; may cause dysphagia lusoria from posterior esophageal compression.' },
+          ],
+          findings: [
+            'The origin may be dilated (Diverticulum of Kommerell).',
+          ],
+          pearl: 'ARSA does not form a complete vascular ring, since there is no ligamentum arteriosum on the right in this setting.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/aberrant-right-subclavian-artery',
           tags: ['CT', 'aortic arch', 'vascular ring', 'subclavian artery', 'dysphagia'],
         },
@@ -1274,9 +1921,15 @@ export const cardiacSubsections = [
           question: 'What is a double aortic arch and why is it the most common symptomatic vascular ring?',
         },
         back: {
-          answer: 'Persistence of both aortic arches encircling the trachea and esophagus. Right arch is larger and higher, left is smaller and lower. Symptoms from birth: tracheal compression, dysphagia.',
-          explanation: 'In double aortic arch, both the right and left arches persist and join posteriorly, forming a complete ring around both the trachea and esophagus. It is the most common symptomatic vascular ring (though not the most common arch anomaly overall). Symptoms include stridor and dysphagia starting at birth or infancy. CT angiography is the imaging modality of choice to characterize the arches and guide surgical repair.',
-          keyFact: 'Double aortic arch = most common SYMPTOMATIC vascular ring. Right arch = larger/higher. Both encircle trachea AND esophagus. Symptoms from birth (stridor, dysphagia).',
+          questionType: 'define',
+          parts: [
+          { label: 'Double aortic arch', value: 'Persistence of both aortic arches, encircling the trachea and esophagus; the right arch is larger and higher, the left is smaller and lower.' },
+          { label: 'Why it is the most common symptomatic vascular ring', value: 'Both arches join posteriorly to form a complete ring around both the trachea and esophagus, causing symptoms (stridor, dysphagia) starting at birth or infancy.' },
+          ],
+          findings: [
+            'CT angiography is the imaging modality of choice to characterize the arches and guide surgical repair.',
+          ],
+          pearl: 'It is the most common symptomatic vascular ring, though not the most common arch anomaly overall (that is ARSA).',
           radiopaediaUrl: 'https://radiopaedia.org/articles/double-aortic-arch',
           tags: ['CT', 'aortic arch', 'vascular ring', 'double aortic arch', 'pediatric'],
         },
@@ -1293,9 +1946,19 @@ export const cardiacSubsections = [
           question: 'What is the Blalock-Taussig (BT) shunt, and what is the difference between the classic and modified versions?',
         },
         back: {
-          answer: 'Classic BT: subclavian artery to ipsilateral PA (end-to-end), contralateral to arch. Modified BT: Gore-Tex graft between subclavian and PA (same side as arch), technically easier.',
-          explanation: 'The BT shunt was originally developed for TOF palliation. It is an artery-to-artery shunt that increases pulmonary blood flow. The classic version anastomoses the subclavian artery end-to-side to the PA on the side opposite the aortic arch, which is technically difficult and may distort PA anatomy. The modified BT shunt uses an interposition graft and is performed on the same side as the arch — it is the standard today.',
-          keyFact: 'BT shunt = artery (subclavian) to artery (PA). Classic = contralateral to arch, technically difficult. Modified = ipsilateral to arch, Gore-Tex graft. Most testable complication: stenosis at pulmonary insertion site.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Classic BT shunt', 'Modified BT shunt'],
+          rows: [
+            { label: 'Anatomy', values: ['Subclavian artery to ipsilateral PA, end-to-end', 'Gore-Tex graft between subclavian and PA'] },
+            { label: 'Side relative to arch', values: ['Contralateral to the arch', 'Same side as the arch'] },
+            { label: 'Technical note', values: ['Technically difficult, may distort PA anatomy', 'Technically easier; the standard today'] },
+          ],
+          },
+          findings: [
+            'The BT shunt was originally developed for TOF palliation; it is an artery-to-artery shunt that increases pulmonary blood flow.',
+          ],
+          pearl: 'The most testable complication is stenosis at the pulmonary insertion site.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/blalock-taussig-shunt',
           tags: ['CT', 'MRI', 'Blalock-Taussig', 'cardiac surgery', 'congenital'],
         },
@@ -1306,9 +1969,18 @@ export const cardiacSubsections = [
           question: 'What is the Glenn shunt and what are its variants?',
         },
         back: {
-          answer: 'Glenn = vein-to-artery shunt (SVC to pulmonary artery). Classic Glenn: SVC to right PA (end-to-end), RPA proximal end closed (right lung only). Bidirectional Glenn: SVC to RPA (end-to-side), RPA open (both lungs).',
-          explanation: 'The Glenn procedure is used as a step in staged palliation of single-ventricle anatomy (hypoplastic left heart, tricuspid atresia). It bypasses the right ventricle by directing systemic venous blood from the SVC directly to the pulmonary arteries. The bidirectional Glenn is the current standard, supplying both lungs. Complications include SVC syndrome and PA aneurysms.',
-          keyFact: 'Glenn = SVC to PA (vein to artery). Classic = right lung only. Bidirectional = both lungs. Step 2 in HLHS palliation. Most testable complication: SVC syndrome.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Classic Glenn', 'Bidirectional Glenn'],
+          rows: [
+            { label: 'Anastomosis', values: ['SVC to right PA, end-to-end, with the proximal RPA closed', 'SVC to RPA, end-to-side, with the RPA left open'] },
+            { label: 'Lungs supplied', values: ['Right lung only', 'Both lungs (current standard)'] },
+          ],
+          },
+          findings: [
+            'The Glenn procedure is a step in staged palliation of single-ventricle anatomy (hypoplastic left heart, tricuspid atresia), bypassing the right ventricle by directing systemic venous blood from the SVC directly to the pulmonary arteries.',
+          ],
+          pearl: 'The most testable complications are SVC syndrome and PA aneurysms.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/glenn-shunt',
           tags: ['CT', 'MRI', 'Glenn shunt', 'cardiac surgery', 'congenital'],
         },
@@ -1319,9 +1991,15 @@ export const cardiacSubsections = [
           question: 'What is the Fontan operation, and what are its main complications?',
         },
         back: {
-          answer: 'Total cavopulmonary connection: IVC flow directed to PAs (completing passive pulmonary circulation). Complications: enlarged RA causing arrhythmia, plastic bronchitis.',
-          explanation: 'The Fontan procedure completes staged palliation by directing IVC blood (via a lateral tunnel or extracardiac conduit) to the pulmonary arteries, so all systemic venous return flows passively to the lungs. The single ventricle then pumps only oxygenated blood to the body. Key complications: arrhythmias from enlarged right atrium (in older versions), protein-losing enteropathy, and plastic bronchitis (patients cough up bronchial casts — classic boards fact).',
-          keyFact: 'Fontan = bypasses RV entirely, passive pulmonary flow. Complications: arrhythmia (enlarged RA), plastic bronchitis (casts of bronchi = pathognomonic), protein-losing enteropathy.',
+          questionType: 'define',
+          parts: [
+          { label: 'Fontan operation', value: 'Total cavopulmonary connection: IVC flow is directed to the pulmonary arteries (via a lateral tunnel or extracardiac conduit), completing passive pulmonary circulation so the single ventricle pumps only oxygenated blood to the body.' },
+          { label: 'Main complications', value: [
+              'Arrhythmia from an enlarged right atrium (in older versions)',
+              'Plastic bronchitis (coughing up bronchial casts, a classic boards fact)',
+              'Protein-losing enteropathy',
+            ] },
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/fontan-procedure',
           tags: ['CT', 'MRI', 'Fontan', 'cardiac surgery', 'congenital'],
         },
@@ -1332,9 +2010,12 @@ export const cardiacSubsections = [
           question: 'What is the Jatene (arterial switch) operation, and when does a "Lecompte maneuver" occur?',
         },
         back: {
-          answer: 'Jatene = arterial switch for D-TGA: aorta and PA transected above valves and switched, coronaries reimplanted into neo-aorta. Lecompte maneuver: PA brought anterior to aorta during switch — creates characteristic post-op appearance.',
-          explanation: 'The Jatene arterial switch is the gold standard surgical repair for D-TGA. It restores the LV as the systemic ventricle. The Lecompte maneuver repositions the pulmonary artery anterior to the aorta to avoid tension on the anastomosis. On post-operative CXR/CT, the PA draped over the aorta is characteristic. Advantage: no conduit to replace (unlike Rastelli).',
-          keyFact: 'Jatene arterial switch = standard repair for D-TGA. LV becomes systemic ventricle. Lecompte maneuver = PA anterior to aorta. PA over aorta = classic post-Jatene imaging appearance.',
+          questionType: 'define',
+          parts: [
+          { label: 'Jatene (arterial switch) operation', value: 'The gold standard repair for D-TGA: the aorta and PA are transected above the valves and switched, and the coronary arteries are reimplanted into the neo-aorta, restoring the LV as the systemic ventricle.' },
+          { label: 'The Lecompte maneuver', value: 'Repositioning the PA anterior to the aorta during the switch, to avoid tension on the anastomosis, creating a characteristic post-operative appearance (the PA draped over the aorta).' },
+          ],
+          pearl: 'An advantage of the Jatene switch over the Rastelli is that no conduit needs later replacement.',
           tags: ['CT', 'cardiac surgery', 'transposition', 'Jatene', 'congenital'],
         },
       },
@@ -1344,9 +2025,13 @@ export const cardiacSubsections = [
           question: 'What is the Bentall procedure?',
         },
         back: {
-          answer: 'Composite graft replacement of aortic valve + aortic root + ascending aorta with reimplantation of coronary arteries. Used for combined aortic valve + ascending aortic disease (e.g., Marfan syndrome).',
-          explanation: 'The Bentall procedure addresses combined pathology of the aortic valve and ascending aorta in a single operation. A composite graft replaces the aortic valve and root, and the coronary arteries are reimplanted into the graft as "buttons." It is the standard for Marfan syndrome with aortic root aneurysm and combined valvular disease. Post-operative CT shows the composite graft and coronary reimplantation sites.',
-          keyFact: 'Bentall = aortic valve + root + ascending aorta replacement + coronary reimplantation. Classic indication: Marfan syndrome with combined aortic root aneurysm and valvulopathy.',
+          questionType: 'define',
+          parts: [
+          { label: 'Bentall procedure', value: 'Composite graft replacement of the aortic valve, aortic root, and ascending aorta, with reimplantation of the coronary arteries as "buttons" into the graft.' },
+          ],
+          findings: [
+            'Used for combined aortic valve and ascending aortic disease, such as Marfan syndrome with aortic root aneurysm and valvulopathy. Post-operative CT shows the composite graft and coronary reimplantation sites.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/bentall-procedure',
           tags: ['CT', 'cardiac surgery', 'Bentall', 'Marfan syndrome', 'aortic root'],
         },
@@ -1357,9 +2042,18 @@ export const cardiacSubsections = [
           question: 'What are the Mustard and Senning procedures, and how do they differ from the Rastelli and Jatene operations for D-TGA?',
         },
         back: {
-          answer: 'Mustard/Senning: ATRIAL baffle redirects blood flow (RV remains systemic ventricle — poor long-term). Rastelli: intracardiac baffle + RV-PA conduit (LV → systemic via VSD). Jatene: arterial switch (LV → systemic — gold standard).',
-          explanation: 'Mustard (pericardial/synthetic baffle) and Senning (native atrial tissue baffle) create an intracardiac tunnel to redirect blood at the atrial level — oxygenated blood goes to the RA→RV→aorta. The RV remains the systemic ventricle, leading to long-term failure. The Rastelli diverts LV blood through the VSD to the aorta and uses an RV-PA conduit — LV is the systemic ventricle but requires conduit replacements. Jatene (arterial switch) is ideal but technically demanding.',
-          keyFact: 'Mustard/Senning = atrial baffle, RV = systemic (problematic long-term). Rastelli = LV via VSD to aorta + RV-PA conduit (needs conduit replacements). Jatene = arterial switch = gold standard (LV systemic, no conduit).',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Mustard/Senning', 'Rastelli', 'Jatene'],
+          rows: [
+            { label: 'Mechanism', values: ['Atrial baffle redirects blood flow at the atrial level', 'Intracardiac baffle routes LV blood through the VSD to the aorta, plus an RV-PA conduit', 'Arterial switch above the valves'] },
+            { label: 'Systemic ventricle', values: ['RV (poor long-term outcome)', 'LV', 'LV (gold standard)'] },
+            { label: 'Key drawback', values: ['RV failure over time', 'Requires conduit replacements', 'Technically demanding'] },
+          ],
+          },
+          findings: [
+            'Mustard uses a pericardial/synthetic baffle; Senning uses native atrial tissue. Both direct oxygenated blood through the RA, RV, and aorta, leaving the RV as the systemic ventricle long-term.',
+          ],
           tags: ['CT', 'cardiac surgery', 'transposition', 'Mustard', 'Rastelli'],
         },
       },
@@ -1369,9 +2063,14 @@ export const cardiacSubsections = [
           question: 'What is the Ross procedure and in what patient population is it used?',
         },
         back: {
-          answer: 'Diseased aortic valve replaced with patient\'s own pulmonary valve (autograft); pulmonary valve replaced with cryopreserved homograft. Used in children with diseased aortic valves — autograft grows with the child.',
-          explanation: 'The Ross procedure solves the problem of aortic valve replacement in children: mechanical valves require lifelong anticoagulation (risky in children), and bioprosthetic valves degenerate quickly in young patients. The pulmonary autograft is living tissue that grows proportionally with the child. The pulmonary position receives a homograft (lower-pressure circulation tolerates it better). Follow-up imaging shows the autograft enlarging over time.',
-          keyFact: 'Ross procedure = pulmonary valve autograft to aortic position. Used in CHILDREN — autograft grows with child. No anticoagulation needed. Pulmonary position receives cryopreserved homograft.',
+          questionType: 'define',
+          parts: [
+          { label: 'Ross procedure', value: 'The diseased aortic valve is replaced with the patient\'s own pulmonary valve (autograft); the pulmonary valve position is then replaced with a cryopreserved homograft.' },
+          { label: 'Patient population', value: 'Children with diseased aortic valves, since the autograft is living tissue that grows proportionally with the child.' },
+          ],
+          findings: [
+            'This avoids both the lifelong anticoagulation required by mechanical valves and the rapid degeneration of bioprosthetic valves in young patients. The lower-pressure pulmonary position tolerates the homograft better. Follow-up imaging shows the autograft enlarging over time.',
+          ],
           tags: ['CT', 'cardiac surgery', 'Ross procedure', 'aortic valve', 'pediatric'],
         },
       },
@@ -1381,9 +2080,17 @@ export const cardiacSubsections = [
           question: 'What is the difference between orthotopic and heterotopic heart transplant?',
         },
         back: {
-          answer: 'Orthotopic: native heart removed, donor heart implanted (standard). Heterotopic: native heart kept + donor heart added alongside (piggyback) — backup if rejection occurs, allows native heart recovery.',
-          explanation: 'Standard heart transplantation is orthotopic — the diseased heart is explanted and the donor heart is sutured in its place, with only the posterior LA (with pulmonary vein orifices) retained from the native heart. Heterotopic ("piggyback") transplantation leaves the native heart in situ and places the donor heart alongside in the right pleural space. This gives advantages in acute rejection (native heart as backup) but creates anatomic complexity.',
-          keyFact: 'Orthotopic = standard transplant (native heart removed). Heterotopic = piggyback transplant (both hearts present). Heterotopic allows native heart recovery and backup if donor rejected.',
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Orthotopic', 'Heterotopic'],
+          rows: [
+            { label: 'Native heart', values: ['Removed (standard)', 'Kept in situ; donor heart added alongside ("piggyback")'] },
+            { label: 'Advantage', values: ['Standard approach', 'Native heart serves as backup if rejection occurs, and may recover'] },
+          ],
+          },
+          findings: [
+            'In orthotopic transplant, only the posterior LA (with pulmonary vein orifices) is retained from the native heart. In heterotopic transplant, the donor heart is placed alongside in the right pleural space, creating anatomic complexity.',
+          ],
           tags: ['CT', 'cardiac surgery', 'heart transplant', 'post-operative', 'orthotopic'],
         },
       },
@@ -1399,9 +2106,15 @@ export const cardiacSubsections = [
           question: 'On CXR, where do the leads of a dual-chamber pacemaker terminate?',
         },
         back: {
-          answer: 'Atrial lead: right atrial appendage (J-shaped). Ventricular lead: right ventricular apex.',
-          explanation: 'A dual-chamber pacemaker has two leads: one for the right atrium (typically in the right atrial appendage, producing a characteristic J-shaped curve on lateral CXR) and one for the right ventricle (terminating at the apex). Cardiac resynchronization therapy (CRT/biventricular) devices have a third lead in the coronary sinus/lateral cardiac vein for LV pacing.',
-          keyFact: 'Dual-chamber pacemaker: RA lead (J-shape, appendage) + RV lead (apex). CRT adds 3rd lead in coronary sinus → lateral LV. ICD lead has shock coil (thicker, denser).',
+          questionType: 'define',
+          parts: [
+          { label: 'Atrial lead', value: 'Right atrial appendage, producing a characteristic J-shaped curve on lateral CXR.' },
+          { label: 'Ventricular lead', value: 'Right ventricular apex.' },
+          ],
+          findings: [
+            'Cardiac resynchronization therapy (CRT/biventricular) devices have a third lead in the coronary sinus/lateral cardiac vein for LV pacing.',
+          ],
+          pearl: 'An ICD lead has a shock coil, making it thicker and denser than a standard pacing lead.',
           tags: ['XR', 'pacemaker', 'cardiac devices', 'CXR technique', 'lead position'],
         },
       },
@@ -1411,9 +2124,14 @@ export const cardiacSubsections = [
           question: 'On CXR, how do you identify an ICD lead versus a standard pacing lead?',
         },
         back: {
-          answer: 'ICD lead has a visible shock coil — appears as a thicker, more radiodense segment, usually in the mid to proximal lead, terminating in the RV apex.',
-          explanation: 'ICD leads are distinguishable from standard pacing leads by the presence of a defibrillation coil — a thickened, densely metallic segment that delivers high-energy shocks. A dual-coil ICD has both an RV coil and a proximal SVC coil. CRT-D devices combine biventricular pacing with defibrillation capability and will show all three leads.',
-          keyFact: 'ICD lead = thick shock coil visible on CXR. Standard pacing lead = thinner, no coil. CRT-D = biventricular pacing (3 leads) + ICD (shock coil).',
+          questionType: 'define',
+          parts: [
+          { label: 'Identifying an ICD lead', value: 'A visible defibrillation shock coil: a thicker, more radiodense segment, usually in the mid to proximal lead, terminating in the RV apex.' },
+          { label: 'Standard pacing lead', value: 'Thinner, with no coil.' },
+          ],
+          findings: [
+            'A dual-coil ICD has both an RV coil and a proximal SVC coil. CRT-D devices combine biventricular pacing (3 leads) with defibrillation capability (shock coil).',
+          ],
           tags: ['XR', 'ICD', 'cardiac devices', 'CXR technique', 'defibrillator'],
         },
       },
@@ -1423,9 +2141,14 @@ export const cardiacSubsections = [
           question: 'What is an intra-aortic balloon pump (IABP) and where should its tip be positioned on CXR?',
         },
         back: {
-          answer: 'Counterpulsation device that inflates in diastole and deflates in systole to improve coronary perfusion and reduce afterload. Tip should be at or just distal to the left subclavian artery (2–3 cm distal to the aortic arch).',
-          explanation: 'The IABP is inserted via the femoral artery and positioned in the descending thoracic aorta. The metallic tip is seen on CXR, typically projected over the aortic arch. If too high, it can occlude the left subclavian or other arch vessels; if too low, it is less effective and may occlude the celiac axis. The correct position is just distal to the left subclavian artery origin.',
-          keyFact: 'IABP tip position: 2–3 cm distal to the left subclavian artery (at the level of the aortic knob on CXR). Too high = subclavian/carotid occlusion risk.',
+          questionType: 'define',
+          parts: [
+          { label: 'Intra-aortic balloon pump (IABP)', value: 'A counterpulsation device that inflates in diastole and deflates in systole to improve coronary perfusion and reduce afterload, inserted via the femoral artery into the descending thoracic aorta.' },
+          { label: 'Correct tip position on CXR', value: 'At or just distal to the left subclavian artery (2-3 cm distal to the aortic arch, at the level of the aortic knob).' },
+          ],
+          findings: [
+            'If positioned too high, it risks occluding the left subclavian or other arch vessels; if too low, it is less effective and may occlude the celiac axis.',
+          ],
           tags: ['XR', 'IABP', 'cardiac devices', 'CXR technique', 'mechanical support'],
         },
       },
@@ -1435,9 +2158,17 @@ export const cardiacSubsections = [
           question: 'What is a left ventricular assist device (LVAD) and how does it appear on CXR?',
         },
         back: {
-          answer: 'Mechanical pump attached to LV apex, pumping blood to the ascending aorta. CXR: pump component (metallic housing at LV apex) + outflow graft to ascending aorta + power line exiting through abdominal wall + often concurrent ICD.',
-          explanation: 'LVADs provide continuous-flow mechanical circulatory support for end-stage heart failure as a bridge to transplant or destination therapy. On CXR, the pump is a metallic device in the left hemithorax at the LV apex. The outflow cannula runs to the ascending aorta. A percutaneous power driveline exits through the abdominal wall.',
-          keyFact: 'LVAD on CXR: pump at LV apex + outflow to ascending aorta + driveline through abdominal wall + usually ICD lead. Associated with risk of LVAD thrombosis, stroke, and aortic regurgitation.',
+          questionType: 'define',
+          parts: [
+          { label: 'Left ventricular assist device (LVAD)', value: 'A mechanical pump attached to the LV apex, providing continuous-flow mechanical circulatory support for end-stage heart failure (bridge to transplant or destination therapy), pumping blood to the ascending aorta.' },
+          { label: 'CXR appearance', value: [
+              'Pump component: metallic housing at the LV apex',
+              'Outflow graft to the ascending aorta',
+              'Percutaneous power driveline exiting through the abdominal wall',
+              'Often a concurrent ICD lead',
+            ] },
+          ],
+          pearl: 'Associated with risk of LVAD thrombosis, stroke, and aortic regurgitation.',
           tags: ['XR', 'LVAD', 'cardiac devices', 'CXR technique', 'mechanical support'],
         },
       },
