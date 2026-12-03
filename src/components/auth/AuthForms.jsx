@@ -11,6 +11,7 @@ import {
   peekPendingMedStudentPurchase, clearPendingMedStudentPurchase,
   peekAuthTrack, storeAuthTrack, clearAuthTrack, startMedStudentCheckout,
 } from '../../utils/medStudentCheckout'
+import { usePageMeta } from '../../hooks/usePageMeta'
 
 // Shared by both LoginPage and RegisterPage, right after a resident
 // pendingPlan is ruled out — handles the explicit "clicked Unlock" case
@@ -203,6 +204,7 @@ const supportsCredentials = () =>
   typeof window !== 'undefined' && 'PasswordCredential' in window && navigator.credentials
 
 export function LoginPage() {
+  usePageMeta({ title: 'Log In — RadiologyStack', noindex: true })
   const navigate   = useNavigate()
   const { login }  = useAuthStore()
   const [email,      setEmail]      = useState('')
@@ -349,6 +351,7 @@ export function LoginPage() {
 // ── Forgot Password ───────────────────────────────────────────
 
 export function ForgotPasswordPage() {
+  usePageMeta({ title: 'Forgot Password — RadiologyStack', noindex: true })
   const navigate = useNavigate()
   const [email,   setEmail]   = useState('')
   const [loading, setLoading] = useState(false)
@@ -414,6 +417,7 @@ export function ForgotPasswordPage() {
 // ── Reset Password ────────────────────────────────────────────
 
 export function ResetPasswordPage() {
+  usePageMeta({ title: 'Reset Password — RadiologyStack', noindex: true })
   const navigate = useNavigate()
   const [password,  setPassword]  = useState('')
   const [confirm,   setConfirm]   = useState('')
@@ -498,6 +502,7 @@ export function ResetPasswordPage() {
 // ── Register ──────────────────────────────────────────────────
 
 export function RegisterPage() {
+  usePageMeta({ title: 'Create Account — RadiologyStack', noindex: true })
   const navigate      = useNavigate()
   const { register }  = useAuthStore()
   const [name,     setName]     = useState('')

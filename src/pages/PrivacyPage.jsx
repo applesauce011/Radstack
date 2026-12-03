@@ -1,6 +1,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Navbar } from '../components/layout/Navbar'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 function H2({ children }) {
   return (
@@ -17,6 +18,11 @@ function P({ children }) {
 
 export function PrivacyPage() {
   const navigate = useNavigate()
+  usePageMeta({
+    title: 'Privacy Policy | RadiologyStack',
+    description: 'How RadiologyStack collects, uses, and protects your information, including account, study progress, and group-purchase data.',
+    canonical: 'https://radiologystack.com/privacy',
+  })
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <Navbar />

@@ -5,8 +5,10 @@ import { Navbar } from '../components/layout/Navbar'
 import { clearPendingPlan } from '../utils/checkout'
 import { getPlanById } from '../data/plans'
 import { fireGoogleAdsPurchaseConversion } from '../utils/googleAds'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 export function CheckoutSuccessPage() {
+  usePageMeta({ title: 'Payment Successful — RadiologyStack', noindex: true })
   const navigate = useNavigate()
   const { refresh, hasAccess } = useSubscriptionStore()
   const [status, setStatus] = useState('loading') // 'loading' | 'success' | 'pending'

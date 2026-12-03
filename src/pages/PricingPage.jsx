@@ -58,7 +58,7 @@ export function PricingPage() {
     iso ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null
 
   usePageMeta({
-    title: 'Pricing: RadiologyStack | Flashcards, Differential Sprint & Cheat Sheets',
+    title: 'Pricing for FRCPC & ABR Radiology Board Prep | RadiologyStack',
     description: 'Unlock all 12 radiology subspecialty decks, unlimited Differential Sprint, and every Cheat Sheet. One-time payment, no subscription. Plans from $59. Built for FRCPC and ABR board exam prep.',
     canonical: 'https://radiologystack.com/pricing',
   })

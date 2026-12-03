@@ -1,6 +1,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Navbar } from '../components/layout/Navbar'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 function H2({ children }) {
   return (
@@ -17,6 +18,11 @@ function P({ children }) {
 
 export function TermsPage() {
   const navigate = useNavigate()
+  usePageMeta({
+    title: 'Terms of Service | RadiologyStack',
+    description: 'The Terms of Service governing use of RadiologyStack, the radiology board studying platform for FRCPC and ABR exam prep.',
+    canonical: 'https://radiologystack.com/terms',
+  })
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <Navbar />

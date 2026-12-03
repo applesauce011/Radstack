@@ -4,8 +4,10 @@ import { useAuthStore } from '../store/authStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
 import { Navbar } from '../components/layout/Navbar'
 import { supabase } from '../lib/supabase'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 export function RedeemPage() {
+  usePageMeta({ title: 'Redeem Code — RadiologyStack', noindex: true })
   const navigate = useNavigate()
   const { isAuthenticated } = useAuthStore()
   const { refresh } = useSubscriptionStore()
