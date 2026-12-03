@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-sitemap.mjs && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/generate-sitemap.mjs && vite build && node scripts/apply-prerendered.mjs",
     "preview": "vite preview",
-    "postinstall": "playwright install chromium"
+    "prerender": "vite build && node scripts/prerender.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.47.0",
