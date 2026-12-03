@@ -101,6 +101,200 @@ function CardImage({ src, alt, caption, maxHeight = '220px', maskSides }) {
   )
 }
 
+// Shared pieces reused across question types: a stacked label+value block
+// (used by 'define' and as an optional lead-in for 'compare'), and a plain
+// bullet list (used wherever a type has supplementary findings).
+function PartsBlock({ parts }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '14px' }}>
+      {parts.map((p, i) => (
+        <div key={i}>
+          <div style={{
+            fontSize: '11px', fontWeight: '700', letterSpacing: '0.06em',
+            textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '4px',
+          }}>{p.label}</div>
+          {Array.isArray(p.value) ? (
+            <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              {p.value.map((v, k) => (
+                <li key={k} style={{
+                  display: 'flex', gap: '8px',
+                  fontFamily: 'var(--font-display)', fontSize: '17px', fontWeight: '700',
+                  color: 'var(--text-primary)', lineHeight: '1.35',
+                }}>
+                  <span style={{ color: 'var(--accent-cyan)', flexShrink: 0 }}>{k + 1}.</span>
+                  <span>{v}</span>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div style={{
+              fontFamily: 'var(--font-display)', fontSize: '17px', fontWeight: '700',
+              color: 'var(--text-primary)', lineHeight: '1.35',
+            }}>{p.value}</div>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function FindingsList({ findings }) {
+  return (
+    <ul style={{ margin: '0 0 16px', paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '7px' }}>
+      {findings.map((f, i) => (
+        <li key={i} style={{ display: 'flex', gap: '8px', fontSize: '14px', lineHeight: '1.55', color: 'var(--text-primary)' }}>
+          <span style={{ color: 'var(--accent-cyan)', flexShrink: 0 }}>•</span>
+          <span>{f}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+// Typed back-of-card renderers (one per question type). Each returns just
+// the body content; the "Answer" label and pearl box are rendered once by
+// the caller so every type shares the same header/footer treatment.
+function TypedBack({ card }) {
+  const b = card.back
+  if (b.questionType === 'define') {
+    return (
+      <>
+        {b.parts?.length > 0 ? (
+          <PartsBlock parts={b.parts} />
+        ) : (
+          <p style={{
+            fontFamily: 'var(--font-display)', fontSize: '19px', fontWeight: '700',
+            color: 'var(--text-primary)', lineHeight: '1.35', marginBottom: '14px',
+          }}>{b.answer}</p>
+        )}
+        {b.findings?.length > 0 && (
+          <>
+            <div style={{
+              fontSize: '11px', fontWeight: '600', letterSpacing: '0.08em',
+              textTransform: 'uppercase', color: 'var(--accent-cyan)', marginBottom: '8px',
+            }}>
+              Explanation
+            </div>
+            <FindingsList findings={b.findings} />
+          </>
+        )}
+      </>
+    )
+  }
+  if (b.questionType === 'findings') {
+    return (
+      <>
+        {b.answer && (
+          <p style={{ fontSize: '14.5px', color: 'var(--text-primary)', fontWeight: '500', lineHeight: '1.6', marginBottom: '10px' }}>{b.answer}</p>
+        )}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
+        {b.terms.map((t, i) => (
+          <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'baseline' }}>
+              <span style={{
+                fontWeight: '700', fontSize: '14px', color: 'var(--text-primary)',
+                background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
+                borderRadius: '8px', padding: '4px 10px', flexShrink: 0,
+              }}>{t.label}</span>
+              {t.clarifier && !Array.isArray(t.clarifier) && <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.5' }}>{t.clarifier}</span>}
+            </div>
+            {Array.isArray(t.clarifier) && (
+              <ul style={{ margin: 0, paddingLeft: '14px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                {t.clarifier.map((c, k) => (
+                  <li key={k} style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.5' }}>{c}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+        </div>
+        {b.findings?.length > 0 && <FindingsList findings={b.findings} />}
+      </>
+    )
+  }
+  if (b.questionType === 'compare') {
+    return (
+      <>
+        {b.parts?.length > 0 && <PartsBlock parts={b.parts} />}
+        <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '16px', fontSize: '13px' }}>
+        <tbody>
+          <tr>
+            <th style={{ padding: '8px 10px', borderBottom: '1px solid var(--border-subtle)' }}></th>
+            {b.comparisonTable.columns.map((c, i) => (
+              <th key={i} style={{
+                textAlign: 'left', padding: '8px 10px', borderBottom: '1px solid var(--border-subtle)',
+                color: 'var(--text-muted)', fontWeight: '700', textTransform: 'uppercase',
+                fontSize: '10.5px', letterSpacing: '0.04em',
+              }}>{c}</th>
+            ))}
+          </tr>
+          {b.comparisonTable.rows.map((r, i) => (
+            <tr key={i}>
+              <td style={{ padding: '8px 10px', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-secondary)', fontWeight: '600' }}>{r.label}</td>
+              {r.values.map((v, j) => (
+                <td key={j} style={{ padding: '8px 10px', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-primary)' }}>
+                  {Array.isArray(v) ? (
+                    <ul style={{ margin: 0, paddingLeft: '14px', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                      {v.map((item, k) => <li key={k}>{item}</li>)}
+                    </ul>
+                  ) : v}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+        </table>
+        {b.findings?.length > 0 && <FindingsList findings={b.findings} />}
+      </>
+    )
+  }
+  if (b.questionType === 'threshold') {
+    return (
+      <>
+        {b.answer && (
+          <p style={{ fontSize: '14.5px', color: 'var(--text-primary)', fontWeight: '500', lineHeight: '1.6', marginBottom: '10px' }}>{b.answer}</p>
+        )}
+        <p style={{ fontSize: '14.5px', color: 'var(--text-primary)', fontWeight: '500', lineHeight: '1.7', marginBottom: '16px' }}>
+          {b.rule.pre && <>{b.rule.pre} </>}
+          <span style={{
+            fontWeight: '800', color: 'var(--accent-cyan)', fontVariantNumeric: 'tabular-nums',
+            background: 'var(--accent-cyan-dim)', padding: '1px 7px', borderRadius: '6px', whiteSpace: 'nowrap',
+          }}>{b.rule.value}</span>
+          {b.rule.post && <> {b.rule.post}</>}
+        </p>
+      </>
+    )
+  }
+  if (b.questionType === 'differential') {
+    return (
+      <ol style={{ margin: '0 0 16px', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '11px' }}>
+        {b.ranked.map((item, i) => (
+          <li key={i} style={{ display: 'flex', gap: '11px', alignItems: 'flex-start' }}>
+            <span style={{
+              flexShrink: 0, width: '22px', height: '22px', borderRadius: '50%',
+              background: 'var(--accent-cyan-dim)', color: 'var(--accent-cyan)', fontSize: '12px',
+              fontWeight: '700', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '1px',
+            }}>{i + 1}</span>
+            <div>
+              <b style={{ fontSize: '14px', color: 'var(--text-primary)', fontWeight: '700', display: 'block', marginBottom: '2px' }}>{item.label}</b>
+              {item.clarifier && <span style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: '1.5' }}>{item.clarifier}</span>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  if (b.questionType === 'imageId') {
+    return (
+      <p style={{
+        fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: '700',
+        color: 'var(--text-primary)', lineHeight: '1.3', textAlign: 'center', margin: '6px 0 16px',
+      }}>{b.answer}</p>
+    )
+  }
+  return null
+}
+
 // Card Front
 function CardFront({ card, onFlip }) {
   return (
@@ -135,19 +329,6 @@ function CardFront({ card, onFlip }) {
       }}>
         {card.front.question}
       </p>
-
-      {card.front.hint && (
-        <div style={{
-          marginTop: '16px', padding: '10px 14px',
-          background: 'var(--bg-elevated)', borderRadius: 'var(--radius-md)',
-          border: '1px solid var(--border-subtle)',
-          fontSize: '13px', color: 'var(--text-muted)',
-          display: 'flex', gap: '8px', alignItems: 'flex-start',
-        }}>
-          <span>💡</span>
-          <span>{card.front.hint}</span>
-        </div>
-      )}
 
       <div style={{
         marginTop: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -190,123 +371,139 @@ function CardBack({ card, onFlip, cardState, onSetState }) {
       }}>
         Answer
       </div>
-      {(() => {
-        const items = splitListItems(card.back.answer)
-        if (items) return (
-          <ul style={{ marginBottom: '16px', paddingLeft: '0', listStyle: 'none' }}>
-            {items.map((item, i) => (
-              <li key={i} style={{ display: 'flex', gap: '8px', margin: i > 0 ? '6px 0 0' : '0' }}>
-                <span style={{
-                  fontFamily: 'var(--font-display)', fontSize: '18px',
-                  fontWeight: '700', color: 'var(--accent-cyan)', flexShrink: 0,
-                }}>•</span>
-                <span style={{
-                  fontFamily: 'var(--font-display)', fontSize: '18px',
-                  fontWeight: '700', color: 'var(--text-primary)', lineHeight: '1.35',
-                }}>{item}</span>
-              </li>
-            ))}
-          </ul>
-        )
-        return (
-          <h2 style={{
-            fontFamily: 'var(--font-display)', fontSize: '22px',
-            fontWeight: '700', color: 'var(--text-primary)', marginBottom: '16px',
-            lineHeight: '1.3',
-          }}>{card.back.answer}</h2>
-        )
-      })()}
 
-      {/* Back images */}
-      {card.back.images?.length > 0 && (
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: card.back.images.length > 1 ? '1fr 1fr' : '1fr',
-          gap: '8px', marginBottom: '16px',
-        }}>
-          {card.back.images.map((img, i) => (
-            <CardImage key={i} {...img} maxHeight="160px" />
-          ))}
-        </div>
-      )}
+      {card.back.questionType ? (
+        <>
+          <TypedBack card={card} />
+          {card.back.pearl && (
+            <div style={{
+              background: 'linear-gradient(135deg, rgba(34,211,238,0.08), rgba(59,130,246,0.08))',
+              border: '1px solid var(--accent-cyan-dim)',
+              borderRadius: 'var(--radius-md)', padding: '14px 16px',
+              marginBottom: '16px',
+              display: 'flex', gap: '10px', alignItems: 'flex-start',
+            }}>
+              <span style={{ fontSize: '18px', flexShrink: 0 }}>💡</span>
+              <p style={{ fontSize: '14px', lineHeight: '1.55', color: 'var(--text-primary)', fontWeight: '500' }}>
+                {card.back.pearl}
+              </p>
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          {(() => {
+            const items = splitListItems(card.back.answer)
+            if (items) return (
+              <ul style={{ marginBottom: '16px', paddingLeft: '0', listStyle: 'none' }}>
+                {items.map((item, i) => (
+                  <li key={i} style={{ display: 'flex', gap: '8px', margin: i > 0 ? '6px 0 0' : '0' }}>
+                    <span style={{
+                      fontFamily: 'var(--font-display)', fontSize: '18px',
+                      fontWeight: '700', color: 'var(--accent-cyan)', flexShrink: 0,
+                    }}>•</span>
+                    <span style={{
+                      fontFamily: 'var(--font-display)', fontSize: '18px',
+                      fontWeight: '700', color: 'var(--text-primary)', lineHeight: '1.35',
+                    }}>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )
+            return (
+              <h2 style={{
+                fontFamily: 'var(--font-display)', fontSize: '22px',
+                fontWeight: '700', color: 'var(--text-primary)', marginBottom: '16px',
+                lineHeight: '1.3',
+              }}>{card.back.answer}</h2>
+            )
+          })()}
 
-      {/* Differentials */}
-      {card.back.differentials?.length > 0 && (
-        <div style={{ marginBottom: '16px' }}>
-          <div style={{
-            fontSize: '11px', fontWeight: '600', letterSpacing: '0.06em',
-            textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px',
-          }}>
-            Differential Diagnosis
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            {card.back.differentials.map((d, i) => (
-              <div key={i} style={{
-                display: 'flex', alignItems: 'center', gap: '8px',
-                padding: '8px 12px',
-                background: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)',
-                fontSize: '14px', color: 'var(--text-primary)',
+          {/* Back images */}
+          {card.back.images?.length > 0 && (
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: card.back.images.length > 1 ? '1fr 1fr' : '1fr',
+              gap: '8px', marginBottom: '16px',
+            }}>
+              {card.back.images.map((img, i) => (
+                <CardImage key={i} {...img} maxHeight="160px" />
+              ))}
+            </div>
+          )}
+
+          {/* Differentials */}
+          {card.back.differentials?.length > 0 && (
+            <div style={{ marginBottom: '16px' }}>
+              <div style={{
+                fontSize: '11px', fontWeight: '600', letterSpacing: '0.06em',
+                textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '8px',
               }}>
-                <span style={{
-                  width: '20px', height: '20px', borderRadius: '50%',
-                  background: 'var(--accent-cyan-dim)', color: 'var(--accent-cyan)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '11px', fontWeight: '700', flexShrink: 0,
-                }}>{i + 1}</span>
-                {d.dx}
+                Differential Diagnosis
               </div>
-            ))}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                {card.back.differentials.map((d, i) => (
+                  <div key={i} style={{
+                    display: 'flex', alignItems: 'center', gap: '8px',
+                    padding: '8px 12px',
+                    background: 'var(--bg-elevated)', borderRadius: 'var(--radius-sm)',
+                    fontSize: '14px', color: 'var(--text-primary)',
+                  }}>
+                    <span style={{
+                      width: '20px', height: '20px', borderRadius: '50%',
+                      background: 'var(--accent-cyan-dim)', color: 'var(--accent-cyan)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontSize: '11px', fontWeight: '700', flexShrink: 0,
+                    }}>{i + 1}</span>
+                    {d.dx}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Explanation */}
+          {(() => {
+            const items = splitListItems(card.back.explanation)
+            if (items) return (
+              <ul style={{ marginBottom: '16px', paddingLeft: '0', listStyle: 'none' }}>
+                {items.map((item, i) => (
+                  <li key={i} style={{
+                    fontSize: '14px', lineHeight: '1.65', color: 'var(--text-secondary)',
+                    margin: i > 0 ? '6px 0 0' : '0',
+                    display: 'flex', gap: '8px',
+                  }}>
+                    <span style={{ color: 'var(--accent-cyan)', flexShrink: 0, marginTop: '2px' }}>•</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )
+            return (
+              <p style={{ fontSize: '14px', lineHeight: '1.65', color: 'var(--text-secondary)', marginBottom: '16px' }}>
+                {card.back.explanation}
+              </p>
+            )
+          })()}
+
+          {/* Key Fact lightbulb */}
+          <div style={{
+            background: 'linear-gradient(135deg, rgba(34,211,238,0.08), rgba(59,130,246,0.08))',
+            border: '1px solid var(--accent-cyan-dim)',
+            borderRadius: 'var(--radius-md)', padding: '14px 16px',
+            marginBottom: '16px',
+            display: 'flex', gap: '10px', alignItems: 'flex-start',
+          }}>
+            <span style={{ fontSize: '18px', flexShrink: 0 }}>💡</span>
+            <p style={{ fontSize: '14px', lineHeight: '1.55', color: 'var(--text-primary)', fontWeight: '500' }}>
+              {card.back.keyFact}
+            </p>
           </div>
-        </div>
+        </>
       )}
 
-      {/* Explanation */}
-      {(() => {
-        const items = splitListItems(card.back.explanation)
-        if (items) return (
-          <ul style={{ marginBottom: '16px', paddingLeft: '0', listStyle: 'none' }}>
-            {items.map((item, i) => (
-              <li key={i} style={{
-                fontSize: '14px', lineHeight: '1.65', color: 'var(--text-secondary)',
-                margin: i > 0 ? '6px 0 0' : '0',
-                display: 'flex', gap: '8px',
-              }}>
-                <span style={{ color: 'var(--accent-cyan)', flexShrink: 0, marginTop: '2px' }}>•</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        )
-        return (
-          <p style={{ fontSize: '14px', lineHeight: '1.65', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-            {card.back.explanation}
-          </p>
-        )
-      })()}
-
-      {/* Key Fact lightbulb */}
-      <div style={{
-        background: 'linear-gradient(135deg, rgba(34,211,238,0.08), rgba(59,130,246,0.08))',
-        border: '1px solid var(--accent-cyan-dim)',
-        borderRadius: 'var(--radius-md)', padding: '14px 16px',
-        marginBottom: '16px',
-        display: 'flex', gap: '10px', alignItems: 'flex-start',
-      }}>
-        <span style={{ fontSize: '18px', flexShrink: 0 }}>💡</span>
-        <p style={{ fontSize: '14px', lineHeight: '1.55', color: 'var(--text-primary)', fontWeight: '500' }}>
-          {card.back.keyFact}
-        </p>
-      </div>
-
-      {/* Tags + Radiopaedia link */}
+      {/* Radiopaedia link */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '4px', alignItems: 'center' }}>
-        {card.back.tags?.map(tag => (
-          <span key={tag} style={{
-            padding: '2px 8px', fontSize: '11px', fontWeight: '500',
-            background: 'var(--bg-elevated)', color: 'var(--text-muted)',
-            borderRadius: '999px', border: '1px solid var(--border-subtle)',
-          }}>#{tag}</span>
-        ))}
         {card.back.radiopaediaUrl && (
           <a
             href={card.back.radiopaediaUrl}
