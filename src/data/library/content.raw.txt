@@ -429,8 +429,6 @@ ECMO cannulae:
   - Correct position: Position depends on configuration
   - Common malposition and its consequence: Malposition compromises flow and is an emergency
 
-[Image: icu-line-tube-positions.svg | Where the ETT, central line, NG tube, and chest tube should sit]
-
 [CRITICAL] The nasogastric tube in the airway is the one that kills. A misplaced feeding tube that is used causes chemical pneumonitis and death, and it is a recognized never event in several health systems. Auscultation over the stomach does not confirm placement and never has. Confirm with a radiograph or an approved pH test before anything goes down the tube, and if the tube is not clearly below the diaphragm on the film, say so out loud rather than assuming somebody else checked.
 
 [NOTE] Two practical points about the endotracheal tube. Position moves with head position: the tip descends toward the carina with neck flexion and rises with extension, by a couple of centimeters in each direction, which is why the neutral neck qualifier matters. And a sudden loss of breath sounds on the left after a tube is manipulated is right main bronchus intubation until proven otherwise, which is a bedside diagnosis you can make before the film comes back.
@@ -566,17 +564,7 @@ Liver:
 3. Bone window: ribs, spine, sternum, shoulder girdle, lytic or sclerotic lesions.
 4. Coronal and sagittal reformats: anything running craniocaudally, which is where axial-only reading fails.
 
-[Image: window-soft-tissue.svg | Soft tissue window: organs, vessels, and fluid collections resolve, but the lung and bones flatten out]
-
-[Image: window-lung.svg | Lung window: parenchyma and airways resolve, but soft tissue contrast is lost]
-
-[Image: window-bone.svg | Bone window: cortex and trabecular detail resolve, at the cost of everything else]
-
 [NOTE] The subdural window exists for one reason. A thin hyperdense subdural collection sitting against hyperdense skull is invisible on standard brain window because both saturate to white. Widening the window separates them. If a head CT is ordered for trauma and you look only at the standard brain window, this is the finding you will miss.
-
-[Image: window-brain-standard.svg | Standard brain window: grey-white differentiation, ventricles, and mass effect]
-
-[Image: window-stroke.svg | Stroke window: the same slice, narrowed to accentuate early grey-white loss]
 
 Q: Why does my window keep resetting when I scroll to the next series?
 A: Each series carries its own default window from the protocol. Most PACS bind presets to keyboard shortcuts, and learning three of them on day one saves you hours over a rotation.
