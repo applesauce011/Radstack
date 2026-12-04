@@ -237,7 +237,45 @@ const FILTERS = [
   { key: 'expiringSoon',   label: 'Expiring ≤30d' },
   { key: 'anatomy',        label: 'Anatomy access' },
   { key: 'noPurchase',     label: 'No purchase' },
+  { key: 'idResident',     label: 'Identifies as resident' },
+  { key: 'idMedstudent',   label: 'Identifies as med student' },
 ]
+
+// Nullable-safe "time ago" for the last-sign-in/seen/active columns — a
+// blank table of exact dates is hard to scan for who's gone quiet, and these
+// three columns exist specifically so the admin can spot that at a glance.
+function formatAgo(iso) {
+  if (!iso) return 'Never'
+  const ms = Date.now() - new Date(iso).getTime()
+  const days = Math.floor(ms / (24 * 60 * 60 * 1000))
+  if (days <= 0) return 'Today'
+  if (days === 1) return 'Yesterday'
+  if (days < 30) return `${days}d ago`
+  const months = Math.floor(days / 30)
+  if (months < 12) return `${months}mo ago`
+  return `${Math.floor(months / 12)}y ago`
+}
+
+const ACCOUNT_TYPE_LABELS = { resident: 'Resident', medstudent: 'Med Student' }
+
+function AccountTypeSelect({ userId, accountType, onSetAccountType }) {
+  return (
+    <select
+      value={accountType}
+      onChange={e => onSetAccountType(userId, e.target.value)}
+      style={{
+        padding: '4px 8px', borderRadius: 'var(--radius-sm)',
+        background: accountType === 'medstudent' ? 'rgba(167,139,250,0.12)' : 'rgba(34,211,238,0.12)',
+        border: `1px solid ${accountType === 'medstudent' ? 'rgba(167,139,250,0.3)' : 'rgba(34,211,238,0.3)'}`,
+        color: accountType === 'medstudent' ? '#A78BFA' : 'var(--accent-cyan)',
+        fontSize: '12px', fontWeight: '600', fontFamily: 'var(--font-body)', cursor: 'pointer',
+      }}
+    >
+      <option value="resident">Resident</option>
+      <option value="medstudent">Med Student</option>
+    </select>
+  )
+}
 
 function isExpiringSoon(u) {
   const now = Date.now()
@@ -257,6 +295,8 @@ function matchesFilter(u, filter) {
     case 'expiringSoon':     return isExpiringSoon(u)
     case 'anatomy':          return !!u.hasAnatomyAccess
     case 'noPurchase':       return !u.resident && !u.medStudent
+    case 'idResident':       return u.accountType === 'resident'
+    case 'idMedstudent':     return u.accountType === 'medstudent'
     default:                 return true
   }
 }
@@ -280,7 +320,7 @@ function toCsvValue(value) {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }
 
-export function UsersDirectorySection({ users, onRefresh }) {
+export function UsersDirectorySection({ users, onRefresh, onSetAccountType }) {
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('all')
   const [copied, setCopied] = useState(null)
@@ -305,16 +345,24 @@ export function UsersDirectorySection({ users, onRefresh }) {
   }
 
   const handleExportCsv = () => {
-    const header = ['Email', 'Signed up', 'Resident status', 'Resident plan', 'Resident expires', 'Med-student status', 'Med-student expires', 'Anatomy access']
+    const header = [
+      'Email', 'Signed up', 'Identifies as', 'Resident status', 'Resident plan', 'Resident expires',
+      'Med-student status', 'Med-student expires', 'Anatomy access',
+      'Last sign-in', 'Last seen', 'Last active',
+    ]
     const rows = filtered.map(u => [
       u.email,
       new Date(u.signedUpAt).toISOString().slice(0, 10),
+      ACCOUNT_TYPE_LABELS[u.accountType] ?? u.accountType,
       u.resident ? (u.resident.active ? 'active' : 'expired') : '',
       u.resident?.planType ?? '',
       u.resident?.expiresAt ? new Date(u.resident.expiresAt).toISOString().slice(0, 10) : '',
       u.medStudent ? (u.medStudent.active ? 'active' : 'expired') : '',
       u.medStudent?.expiresAt ? new Date(u.medStudent.expiresAt).toISOString().slice(0, 10) : '',
       u.hasAnatomyAccess ? 'yes' : '',
+      u.lastSignInAt ? new Date(u.lastSignInAt).toISOString() : '',
+      u.lastSeenAt ? new Date(u.lastSeenAt).toISOString() : '',
+      u.lastActiveAt ? new Date(u.lastActiveAt).toISOString() : '',
     ])
     const csv = [header, ...rows].map(r => r.map(toCsvValue).join(',')).join('\n')
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
@@ -402,10 +450,10 @@ export function UsersDirectorySection({ users, onRefresh }) {
       </div>
 
       <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-lg)' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: '720px' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: '1080px' }}>
           <thead>
             <tr style={{ background: 'var(--bg-elevated)', textAlign: 'left' }}>
-              {['Email', 'Signed up', 'Resident', 'Med Student', 'Anatomy'].map(h => (
+              {['Email', 'Signed up', 'Identifies as', 'Resident', 'Med Student', 'Anatomy', 'Last sign-in', 'Last seen', 'Last active'].map(h => (
                 <th key={h} style={{ padding: '10px 14px', color: 'var(--text-muted)', fontWeight: '600', fontSize: '12px', whiteSpace: 'nowrap' }}>
                   {h}
                 </th>
@@ -419,6 +467,9 @@ export function UsersDirectorySection({ users, onRefresh }) {
                 <td style={{ padding: '10px 14px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                   {new Date(u.signedUpAt).toLocaleDateString()}
                 </td>
+                <td style={{ padding: '10px 14px', whiteSpace: 'nowrap' }}>
+                  <AccountTypeSelect userId={u.id} accountType={u.accountType} onSetAccountType={onSetAccountType} />
+                </td>
                 <td style={{ padding: '10px 14px', color: u.resident?.active ? 'var(--accent-emerald)' : 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                   {residentCellLabel(u)}
                 </td>
@@ -428,11 +479,20 @@ export function UsersDirectorySection({ users, onRefresh }) {
                 <td style={{ padding: '10px 14px', color: u.hasAnatomyAccess ? 'var(--accent-emerald)' : 'var(--text-muted)' }}>
                   {u.hasAnatomyAccess ? '✓' : '—'}
                 </td>
+                <td style={{ padding: '10px 14px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }} title={u.lastSignInAt ? new Date(u.lastSignInAt).toLocaleString() : ''}>
+                  {formatAgo(u.lastSignInAt)}
+                </td>
+                <td style={{ padding: '10px 14px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }} title={u.lastSeenAt ? new Date(u.lastSeenAt).toLocaleString() : ''}>
+                  {formatAgo(u.lastSeenAt)}
+                </td>
+                <td style={{ padding: '10px 14px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }} title={u.lastActiveAt ? new Date(u.lastActiveAt).toLocaleString() : ''}>
+                  {formatAgo(u.lastActiveAt)}
+                </td>
               </tr>
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={5} style={{ padding: '20px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                <td colSpan={9} style={{ padding: '20px', textAlign: 'center', color: 'var(--text-muted)' }}>
                   No users match this filter.
                 </td>
               </tr>

@@ -130,6 +130,20 @@ function AppLoader() {
   )
 }
 
+// Fire-and-forget: records that this user opened the app, for the admin
+// dashboard's "last seen" column. Only called once per genuine new session
+// (not on every tab focus / token refresh), same cadence as the data loads
+// beside it. Upserts just this one column, so it never clobbers last_studied
+// on a row persistMeta() already wrote to.
+function recordVisit(userId) {
+  supabase
+    .from('user_meta')
+    .upsert({ user_id: userId, last_seen_at: new Date().toISOString() }, { onConflict: 'user_id' })
+    .then(({ error }) => {
+      if (error) console.warn('[app] recordVisit error:', error.message)
+    })
+}
+
 // ── App ───────────────────────────────────────────────────────
 
 export default function App() {
@@ -179,6 +193,7 @@ export default function App() {
             loadForUser(user.id)
             loadSubscription(user.id)
             loadMsqbAccess(user.id)
+            recordVisit(user.id)
           } else {
             // Re-fire (tab focus / token edge case) — only sync if stale.
             const { isSynced } = useProgressStore.getState()
