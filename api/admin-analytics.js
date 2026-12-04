@@ -1,10 +1,13 @@
-// GET /api/admin-analytics            → aggregated analytics_events funnel data
-// GET /api/admin-analytics?view=overview → admin dashboard overview data
-//   (signups/purchases by window, 30-day trend, expiring-soon, users directory)
+// GET  /api/admin-analytics                 → aggregated analytics_events funnel data
+// GET  /api/admin-analytics?view=overview    → admin dashboard overview data
+//   (signups/purchases by window, 30-day trend, expiring-soon, users directory,
+//   each user's last sign-in/visit/activity and resident-vs-med-student label)
+// POST /api/admin-analytics  { action: 'set_account_type', user_id, account_type }
+//   → override one user's resident/med-student self-ID label
 //
-// Both views are served from this one file, rather than two separate
-// api/*.js files, to stay under Vercel's per-deployment serverless
-// function count — see the overview-view comment block below for why.
+// All three are served from this one file, rather than separate api/*.js
+// files, to stay under Vercel's per-deployment serverless function count —
+// see the overview-view comment block below for why.
 // Protected by X-Admin-Secret header.
 
 import { createClient } from '@supabase/supabase-js'
@@ -75,12 +78,14 @@ async function handleFunnelAnalytics(req, res) {
 // ── Overview dashboard data (?view=overview) ────────────────────
 // Returns everything the admin dashboard's Overview, Expiring Soon, and
 // Users Directory sections need in one call: every signed-up user joined
-// against `subscriptions` (resident) and `medstudent_qb_access` (med-student
-// question bank), plus pre-aggregated counts so the client doesn't need to
-// re-derive windowed stats from a huge user list.
+// against `subscriptions` (resident), `medstudent_qb_access` (med-student
+// question bank), `user_meta` (last site visit) and the `user_last_activity`
+// view (last flashcard/sprint/question-bank activity), plus pre-aggregated
+// counts so the client doesn't need to re-derive windowed stats from a huge
+// user list.
 //
-// No new tables/migrations — reads only from auth.users, subscriptions,
-// and medstudent_qb_access, all of which already exist.
+// Run supabase/migration_user_tracking.sql before user_meta.last_seen_at and
+// user_last_activity exist — everything else here already existed.
 
 // Mirrors src/store/subscriptionStore.js's isAccessActive/isExpiredAccess
 // exactly, so "active" here means the same thing it means on the live site.
@@ -97,6 +102,25 @@ function isResidentActive(sub) {
 function isMedStudentActive(row) {
   if (!row || !row.expires_at) return false
   return new Date(row.expires_at) > new Date()
+}
+
+// Every account made before self-reported account_type existed (and anyone
+// who signs up without it reaching user_metadata for any reason) is treated
+// as a resident, except this one account, which is actually a med student.
+// Once accounts carry their own account_type — from the signup track picker,
+// or an admin override via POST below — this hardcoded exception stops
+// mattering for them, but stays here as the default for everyone else.
+const DEFAULT_MEDSTUDENT_USER_IDS = new Set(['2264c112-a7b4-402d-a703-833d32cc844b'])
+
+// Resident vs. med student is self-identification, not derived from any
+// purchase — stored in auth.users.user_metadata.account_type (set at signup
+// via the track picker, or overridden here by an admin). Deliberately NOT
+// the same thing as the Resident/Med Student *purchase* columns elsewhere
+// in this dashboard, which reflect what a user bought, not who they are.
+function resolveAccountType(u) {
+  const explicit = u.user_metadata?.account_type
+  if (explicit === 'resident' || explicit === 'medstudent') return explicit
+  return DEFAULT_MEDSTUDENT_USER_IDS.has(u.id) ? 'medstudent' : 'resident'
 }
 
 async function listAllUsers() {
@@ -119,26 +143,38 @@ function startOfWindow(hoursAgo) {
 
 async function handleOverview(req, res) {
   try {
-    const [authUsers, subsResult, msResult] = await Promise.all([
+    const [authUsers, subsResult, msResult, metaResult, activityResult] = await Promise.all([
       listAllUsers(),
       supabaseAdmin.from('subscriptions').select('*'),
       supabaseAdmin.from('medstudent_qb_access').select('*'),
+      supabaseAdmin.from('user_meta').select('user_id, last_seen_at'),
+      supabaseAdmin.from('user_last_activity').select('*'),
     ])
 
     if (subsResult.error) throw subsResult.error
     if (msResult.error) throw msResult.error
+    if (metaResult.error) throw metaResult.error
+    if (activityResult.error) throw activityResult.error
 
     const subsByUser = new Map(subsResult.data.map(row => [row.user_id, row]))
     const msByUser = new Map(msResult.data.map(row => [row.user_id, row]))
+    const metaByUser = new Map(metaResult.data.map(row => [row.user_id, row]))
+    const activityByUser = new Map(activityResult.data.map(row => [row.user_id, row]))
 
     // ── Join into one row per user ──────────────────────────────
     const users = authUsers.map(u => {
       const sub = subsByUser.get(u.id) ?? null
       const ms = msByUser.get(u.id) ?? null
+      const meta = metaByUser.get(u.id) ?? null
+      const activity = activityByUser.get(u.id) ?? null
       return {
         id: u.id,
         email: u.email ?? '(no email)',
         signedUpAt: u.created_at,
+        accountType: resolveAccountType(u),
+        lastSignInAt: u.last_sign_in_at ?? null,
+        lastSeenAt: meta?.last_seen_at ?? null,
+        lastActiveAt: activity?.last_active_at ?? null,
         resident: sub ? {
           status: sub.status,
           planType: sub.plan_type,
@@ -250,9 +286,40 @@ async function handleOverview(req, res) {
   }
 }
 
+// ── Admin override: resident/med-student self-ID label ──────────
+// The signup track picker is the normal way this gets set; this exists so
+// an admin can fix a wrong one (including the hardcoded default above, once
+// a real preference is known) without the user re-registering.
+async function handleSetAccountType(req, res) {
+  const { user_id, account_type } = req.body || {}
+  if (!user_id || typeof user_id !== 'string') {
+    return res.status(400).json({ error: 'user_id is required.' })
+  }
+  if (account_type !== 'resident' && account_type !== 'medstudent') {
+    return res.status(400).json({ error: "account_type must be 'resident' or 'medstudent'." })
+  }
+
+  const { data: existing, error: fetchError } = await supabaseAdmin.auth.admin.getUserById(user_id)
+  if (fetchError || !existing?.user) {
+    return res.status(404).json({ error: 'No account found for that user_id.' })
+  }
+
+  const { error } = await supabaseAdmin.auth.admin.updateUserById(user_id, {
+    user_metadata: { ...existing.user.user_metadata, account_type },
+  })
+  if (error) return res.status(500).json({ error: error.message })
+
+  console.log(`[admin-analytics] set account_type=${account_type} for ${user_id}`)
+  return res.status(200).json({ success: true, user_id, account_type })
+}
+
 export default async function handler(req, res) {
   if (!checkAdmin(req)) {
     return res.status(401).json({ error: 'Unauthorized' })
+  }
+
+  if (req.method === 'POST' && req.body?.action === 'set_account_type') {
+    return handleSetAccountType(req, res)
   }
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' })

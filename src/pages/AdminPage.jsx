@@ -190,6 +190,17 @@ export function AdminPage() {
     }
   }
 
+  const handleSetAccountType = async (userId, accountType) => {
+    const res = await fetch('/api/admin-analytics', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ action: 'set_account_type', user_id: userId, account_type: accountType }),
+    })
+    const json = await res.json()
+    if (!res.ok) { alert(json.error || 'Failed to update role'); return }
+    await loadOverview()
+  }
+
   const handleRevokeAnatomy = async (email) => {
     if (!confirm(`Revoke anatomy access for "${email}"?`)) return
     const res = await fetch('/api/admin-anatomy', {
@@ -265,7 +276,7 @@ export function AdminPage() {
           <>
             <OverviewSection overview={overview} onRefresh={loadOverview} />
             <ExpiringSoonSection expiringSoon={overview.expiringSoon} onRefresh={loadOverview} />
-            <UsersDirectorySection users={overview.users} onRefresh={loadOverview} />
+            <UsersDirectorySection users={overview.users} onRefresh={loadOverview} onSetAccountType={handleSetAccountType} />
           </>
         )}
 

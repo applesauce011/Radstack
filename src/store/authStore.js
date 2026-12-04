@@ -64,11 +64,15 @@ export const useAuthStore = create((set) => ({
     return { success: true }
   },
 
-  register: async (name, email, password) => {
+  register: async (name, email, password, accountType) => {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { name } },   // stored in auth.users.raw_user_meta_data
+      // name + account_type land in auth.users.raw_user_meta_data.
+      // account_type is the user's own "I'm a Resident" / "I'm a Med
+      // Student" pick from the signup form — self-identification, not
+      // derived from any purchase.
+      options: { data: { name, account_type: accountType === 'medstudent' ? 'medstudent' : 'resident' } },
     })
     if (error) return { success: false, error: error.message }
     // Email confirmation required → data.session is null until verified.

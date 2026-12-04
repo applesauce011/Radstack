@@ -542,7 +542,7 @@ export function RegisterPage() {
     setErrors({})
     setFormError('')
     setLoading(true)
-    const result = await register(name.trim(), email.trim(), password)
+    const result = await register(name.trim(), email.trim(), password, track)
     if (result.success) {
       if (result.needsConfirmation) {
         setNeedsConfirmation(true)
