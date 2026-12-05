@@ -284,6 +284,7 @@ export function DashboardPage() {
     getStatsForQuestions: getDsStatsForQuestions, dsUpdatedAt,
     flashcardDaily: progressMeta.dailyActivity,
     sprintDaily: dsMeta.dailyActivity,
+    getCheatSheetLastViewed: getLastViewed,
   })
   const insightsById = new Map(insights.map(i => [i.id, i]))
   const narrative = pickNarrative(insights)

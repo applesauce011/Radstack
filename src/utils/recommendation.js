@@ -78,11 +78,19 @@ export function buildDailyTimeline({ flashcardDaily, sprintDaily, days = 7 }) {
 
 // ── 2. Per-subspecialty merged insights ────────────────────────
 
+// Cheat sheets have no per-day view count (just a last-viewed timestamp),
+// so a recent view is worth a flat bump rather than a per-review count —
+// enough for a cheat-sheet-only session to register as "this week's
+// activity" alongside flashcards/sprint, without letting a single view
+// dwarf a real review streak.
+const CHEAT_SHEET_RECENT_WEIGHT = 3
+
 export function computeSubspecialtyInsights({
   hasAccess, hasAnatomyAccess,
   getStatsForCards, cardUpdatedAt,
   getStatsForQuestions, dsUpdatedAt,
   flashcardDaily, sprintDaily, recentDays = 7,
+  getCheatSheetLastViewed = () => 0,
 }) {
   const recentKeys = getLastNDayKeys(recentDays)
 
@@ -98,7 +106,8 @@ export function computeSubspecialtyInsights({
 
     const cardTimestamps = cards.map(c => cardUpdatedAt[c.id]).filter(Boolean)
     const dsTimestamps = dsQuestions.map(q => dsUpdatedAt[q.id]).filter(Boolean)
-    const lastTouchedAt = Math.max(0, ...cardTimestamps, ...dsTimestamps)
+    const cheatSheetLastViewedAt = getCheatSheet(sub.id)?.file ? (getCheatSheetLastViewed(sub.id) || 0) : 0
+    const lastTouchedAt = Math.max(0, ...cardTimestamps, ...dsTimestamps, cheatSheetLastViewedAt)
     const lastCardTouchAt = Math.max(0, ...cardTimestamps)
     const lastDsTouchAt = Math.max(0, ...dsTimestamps)
 
@@ -107,7 +116,8 @@ export function computeSubspecialtyInsights({
       recentFlashcards += flashcardDaily[date]?.bySubspecialty?.[sub.id] ?? 0
       recentSprint += sprintDaily[date]?.bySubspecialty?.[sub.id] ?? 0
     }
-    const recentCount = recentFlashcards + recentSprint
+    const recentCheatSheet = cheatSheetLastViewedAt > 0 && daysSince(cheatSheetLastViewedAt) < recentDays
+    const recentCount = recentFlashcards + recentSprint + (recentCheatSheet ? CHEAT_SHEET_RECENT_WEIGHT : 0)
 
     const totalSeen = cardStats.gotIt + cardStats.flagged + dsAttempted
 
@@ -124,6 +134,7 @@ export function computeSubspecialtyInsights({
       recentCount,
       recentFlashcards,
       recentSprint,
+      recentCheatSheet,
       totalSeen,
       daysSinceTouched: daysSince(lastTouchedAt),
       daysSinceCardTouch: daysSince(lastCardTouchAt),
@@ -166,6 +177,23 @@ function spreadSentences(count, weakest) {
   return [
     `You've touched ${count} subspecialties this week — a nice spread. ${weakest.label} could use a bit more attention: ${weakest.pct}% mastered, quiet for ${weakest.daysSinceTouched} days.`,
     `Good variety this week across ${count} subspecialties. ${weakest.label} is still your lowest at ${weakest.pct}%.`,
+  ]
+}
+
+function joinLabels(labels) {
+  if (labels.length === 2) return `${labels[0]} and ${labels[1]}`
+  return `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`
+}
+
+// A split focus — e.g. GU and Nuclear Medicine each carrying ~45% of the
+// week — where no single subspecialty clears "dominant" on its own, but
+// together they clearly are this week's focus. Names all of them instead
+// of picking one and treating the other as noise.
+function focusWeekSentences(focusGroup, weakestInFocus) {
+  const joined = joinLabels(focusGroup.map(f => f.label))
+  return [
+    `You've been deep in ${joined} this week — nice focused run. ${weakestInFocus.label} could use a bit more attention: ${weakestInFocus.pct}% mastered, and quiet for ${weakestInFocus.daysSinceTouched} days.`,
+    `Good focus this week across ${joined}. Keep drilling in — ${weakestInFocus.label} is the one that could use more reps right now.`,
   ]
 }
 
@@ -233,16 +261,37 @@ export function pickNarrative(insights, today = localDateKey()) {
     return seededPick(onlyOneSentences(withHistory[0], other), today + '4')
   }
 
-  const byPctAsc = [...withHistory].sort((a, b) => a.pct - b.pct)
+  // "Weakest" drives every recommendation below this point. Scope it to
+  // what's actually in play this week first — a globally-weak, stale
+  // subspecialty shouldn't override an active focus just because its
+  // lifetime mastery % happens to be lowest. Only fall back to the full
+  // history when nothing was touched this week (shouldn't happen past
+  // branch 3, but kept as a safety net).
+  const touchedThisWeek = withHistory.filter(i => i.recentCount > 0)
+  const weakestPool = touchedThisWeek.length > 0 ? touchedThisWeek : withHistory
+  const byPctAsc = [...weakestPool].sort((a, b) => a.pct - b.pct)
   const weakest = byPctAsc[0]
 
-  const byRecentDesc = [...withHistory].sort((a, b) => b.recentCount - a.recentCount)
+  const byRecentDesc = [...touchedThisWeek].sort((a, b) => b.recentCount - a.recentCount)
   const dominant = { ...byRecentDesc[0], sharePct: (byRecentDesc[0].recentCount / totalRecentAll) * 100 }
 
-  // 5. Spread activity, no clear dominant subspecialty
+  // 5. No single subspecialty dominates on its own.
   if (dominant.sharePct < 40) {
-    const touchedThisWeek = withHistory.filter(i => i.recentCount > 0).length
-    return seededPick(spreadSentences(touchedThisWeek, weakest), today + '5')
+    // A split focus (e.g. GU + Nucs each ~45%) is still a real focus, just
+    // a shared one — check whether a small group together carries the
+    // week before calling it "scattered."
+    const focusGroup = []
+    let focusShare = 0
+    for (const i of byRecentDesc) {
+      focusGroup.push(i)
+      focusShare += (i.recentCount / totalRecentAll) * 100
+      if (focusShare >= 65 || focusGroup.length >= 3) break
+    }
+    if (focusGroup.length >= 2) {
+      const weakestInFocus = [...focusGroup].sort((a, b) => a.pct - b.pct)[0]
+      return seededPick(focusWeekSentences(focusGroup, weakestInFocus), today + '5f')
+    }
+    return seededPick(spreadSentences(touchedThisWeek.length, weakest), today + '5')
   }
 
   // 6. Everything studied is in good shape (nothing weak, nothing stale)
@@ -281,7 +330,13 @@ export function pickNarrative(insights, today = localDateKey()) {
 function pickFocusSubspecialty(insights) {
   const withHistory = insights.filter(i => i.totalSeen > 0)
   if (withHistory.length === 0) return insights[0]
-  return [...withHistory].sort((a, b) => a.pct - b.pct)[0]
+  // Prefer the weakest among what's actually been touched this week, so
+  // the action rows stay on this week's focus instead of jumping to an
+  // unrelated, globally-weaker deck. Fall back to all-time weakest only
+  // when nothing here was touched this week.
+  const touchedThisWeek = withHistory.filter(i => i.recentCount > 0)
+  const pool = touchedThisWeek.length > 0 ? touchedThisWeek : withHistory
+  return [...pool].sort((a, b) => a.pct - b.pct)[0]
 }
 
 export function buildFlashcardsAction(insights) {
