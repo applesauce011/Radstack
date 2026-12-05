@@ -1,0 +1,379 @@
+// ============================================================
+// Dashboard recommendation engine
+// ============================================================
+// Pure functions, computed client-side from data the Dashboard/Stats
+// pages already load — no new DB reads beyond what the stores fetch
+// at sign-in. See the plan this was built from for the full decision
+// tree writeup; this file is that tree, implemented.
+//
+// Three things live here:
+//   1. buildDailyTimeline  — merges Flashcards + Differential Sprint
+//      dailyActivity logs into one "This Week" feed.
+//   2. computeSubspecialtyInsights — per-subspecialty merged stats
+//      (mastery, recent activity, recency) used by both the Dashboard
+//      recommendation and the Stats page's "7d"/"Last touched" columns.
+//   3. pickRecommendation — the narrative sentence + the 3 action-row
+//      templates, picked from a 10-branch priority list.
+// ============================================================
+
+import { localDateKey } from '../store/progressStore'
+import { SUBSPECIALTIES, getAccessibleCardsBySubspecialty } from '../data/index'
+import { DIFFERENTIAL_SPRINT_QUESTION_BANK } from '../data/differentialSprint/questionBank'
+import { DS_STATUS } from '../data/differentialSprint/types'
+import { CHEAT_SHEETS, getCheatSheet } from '../data/cheatSheets'
+
+const DAY_MS = 86400000
+
+export function getLastNDayKeys(n, from = new Date()) {
+  const days = []
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(from)
+    d.setDate(d.getDate() - i)
+    days.push(localDateKey(d))
+  }
+  return days
+}
+
+function daysSince(timestampMs) {
+  if (!timestampMs) return Infinity
+  return Math.floor((Date.now() - timestampMs) / DAY_MS)
+}
+
+// Deterministic "random" pick — stable across re-renders within the same
+// day, varies day to day and branch to branch, so the copy doesn't go
+// stale from showing the exact same sentence every single day.
+function seededPick(variants, seed) {
+  let hash = 0
+  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) | 0
+  return variants[Math.abs(hash) % variants.length]
+}
+
+// ── 1. Unified daily timeline ──────────────────────────────────
+
+export function buildDailyTimeline({ flashcardDaily, sprintDaily, days = 7 }) {
+  return getLastNDayKeys(days).map(date => {
+    const fc = flashcardDaily[date] ?? { total: 0, bySubspecialty: {} }
+    const ds = sprintDaily[date] ?? { total: 0, bySubspecialty: {} }
+
+    const bySubspecialty = {}
+    for (const [id, c] of Object.entries(fc.bySubspecialty || {})) bySubspecialty[id] = (bySubspecialty[id] ?? 0) + c
+    for (const [id, c] of Object.entries(ds.bySubspecialty || {})) bySubspecialty[id] = (bySubspecialty[id] ?? 0) + c
+
+    let topSubspecialty = null, topCount = 0
+    for (const [id, c] of Object.entries(bySubspecialty)) {
+      if (c > topCount) { topCount = c; topSubspecialty = id }
+    }
+
+    return {
+      date,
+      total: fc.total + ds.total,
+      flashcards: fc.total,
+      sprint: ds.total,
+      bySubspecialty,
+      topSubspecialty,
+      subspecialtyCount: Object.keys(bySubspecialty).length,
+    }
+  })
+}
+
+// ── 2. Per-subspecialty merged insights ────────────────────────
+
+export function computeSubspecialtyInsights({
+  hasAccess, hasAnatomyAccess,
+  getStatsForCards, cardUpdatedAt,
+  getStatsForQuestions, dsUpdatedAt,
+  flashcardDaily, sprintDaily, recentDays = 7,
+}) {
+  const recentKeys = getLastNDayKeys(recentDays)
+
+  return SUBSPECIALTIES.map(sub => {
+    const cards = getAccessibleCardsBySubspecialty(sub.id, hasAccess, hasAnatomyAccess)
+    const cardStats = getStatsForCards(cards)
+    const pct = cardStats.total ? Math.round((cardStats.gotIt / cardStats.total) * 100) : 0
+
+    const dsQuestions = DIFFERENTIAL_SPRINT_QUESTION_BANK.filter(q => q.subspecialties?.includes(sub.id))
+    const dsStats = getStatsForQuestions(dsQuestions)
+    const dsAttempted = dsStats.gotIt + dsStats.partial + dsStats.missed
+    const dsPct = dsAttempted ? Math.round((dsStats.gotIt / dsAttempted) * 100) : 0
+
+    const cardTimestamps = cards.map(c => cardUpdatedAt[c.id]).filter(Boolean)
+    const dsTimestamps = dsQuestions.map(q => dsUpdatedAt[q.id]).filter(Boolean)
+    const lastTouchedAt = Math.max(0, ...cardTimestamps, ...dsTimestamps)
+    const lastCardTouchAt = Math.max(0, ...cardTimestamps)
+    const lastDsTouchAt = Math.max(0, ...dsTimestamps)
+
+    let recentFlashcards = 0, recentSprint = 0
+    for (const date of recentKeys) {
+      recentFlashcards += flashcardDaily[date]?.bySubspecialty?.[sub.id] ?? 0
+      recentSprint += sprintDaily[date]?.bySubspecialty?.[sub.id] ?? 0
+    }
+    const recentCount = recentFlashcards + recentSprint
+
+    const totalSeen = cardStats.gotIt + cardStats.flagged + dsAttempted
+
+    return {
+      id: sub.id,
+      label: sub.label,
+      icon: sub.icon,
+      color: sub.color,
+      colorDim: sub.colorDim,
+      pct,
+      cardStats,
+      dsPct,
+      dsStats,
+      recentCount,
+      recentFlashcards,
+      recentSprint,
+      totalSeen,
+      daysSinceTouched: daysSince(lastTouchedAt),
+      daysSinceCardTouch: daysSince(lastCardTouchAt),
+      daysSinceDsTouch: daysSince(lastDsTouchAt),
+      hasFlagged: cardStats.flagged > 0,
+      hasUnseen: cardStats.unseen > 0,
+      hasDsUnseen: dsStats.unseen > 0,
+    }
+  })
+}
+
+// ── 3. Recommendation: narrative sentence + action rows ────────
+
+const WELCOME = [
+  "Welcome! Study your first deck and this page will start tracking your progress and recommending what to focus on.",
+  "Nothing tracked yet — work through a few cards and your personal recommendations will show up here.",
+]
+
+const LOW_DATA = [
+  "Still gathering data — keep studying and patterns in your rotation will start showing up here.",
+  "A few more study sessions and I'll be able to tell you what needs attention.",
+]
+
+function quietWeekSentences(stalest) {
+  return [
+    `You haven't studied this week — ${stalest.label} has been quiet the longest (${stalest.pct}% mastered). A good place to jump back in.`,
+    `It's been a quiet week. Pick back up with ${stalest.label} — it's gone ${stalest.daysSinceTouched} days without a review.`,
+    `Welcome back — ${stalest.label} is overdue for a visit (${stalest.pct}% mastered so far).`,
+  ]
+}
+
+function onlyOneSentences(only, other) {
+  return [
+    `You've focused entirely on ${only.label} so far (${only.pct}% mastered) — worth branching into another subspecialty soon.`,
+    `${only.label} is the only subspecialty you've started (${only.pct}% mastered).${other ? ` Consider trying ${other.label} next.` : ''}`,
+  ]
+}
+
+function spreadSentences(count, weakest) {
+  return [
+    `You've touched ${count} subspecialties this week — a nice spread. ${weakest.label} could use a bit more attention: ${weakest.pct}% mastered, quiet for ${weakest.daysSinceTouched} days.`,
+    `Good variety this week across ${count} subspecialties. ${weakest.label} is still your lowest at ${weakest.pct}%.`,
+  ]
+}
+
+function goodShapeSentences(neverStarted) {
+  if (neverStarted) {
+    return [
+      `Everything you've studied is in great shape. Ready to branch out? ${neverStarted.label} is still untouched.`,
+    ]
+  }
+  return [
+    "Everything's mastered and current — nice work. Consider a quick cheat-sheet pass just to keep it fresh.",
+  ]
+}
+
+function dominantIsWeakestSentences(dominant) {
+  return [
+    `You've been focused on ${dominant.label} this week — exactly where the work is needed. Keep it up.`,
+    `Good call focusing on ${dominant.label} — it's both your most-studied and least-mastered subspecialty right now.`,
+  ]
+}
+
+function alreadyCoveredTodaySentences(dominant, weakest) {
+  return [
+    `Good coverage today across ${dominant.label} and ${weakest.label}. Keep rotating through both.`,
+    `You've already given ${weakest.label} some attention today, on top of ${dominant.label}. Solid balance.`,
+  ]
+}
+
+function staleButStrongSentence(dominant, stalest) {
+  return `${dominant.label} has had most of your attention this week. ${stalest.label} is holding at ${stalest.pct}% but hasn't been reviewed in ${stalest.daysSinceTouched} days — a quick refresher would help it stick.`
+}
+
+function standardSentence(dominant, weakest) {
+  return `You've been deep in ${dominant.label} this week — ${Math.round(dominant.sharePct)}% of your activity. ${weakest.label} could use some attention: ${weakest.pct}% mastered, and quiet for ${weakest.daysSinceTouched} days.`
+}
+
+const TIE_BREAK = (weakest) => [
+  `A few subspecialties could use attention — ${weakest.label} is a good place to start.`,
+]
+
+// insights: computeSubspecialtyInsights() output. today: localDateKey() of
+// the Dashboard's load time, used only to seed sentence variety and to
+// detect "already touched today".
+export function pickNarrative(insights, today = localDateKey()) {
+  const withHistory = insights.filter(i => i.totalSeen > 0)
+  const neverStarted = insights.filter(i => i.totalSeen === 0)
+  const totalEverActions = insights.reduce((sum, i) => sum + i.totalSeen, 0)
+  const totalRecentAll = withHistory.reduce((sum, i) => sum + i.recentCount, 0)
+
+  // 1. Brand new user
+  if (totalEverActions === 0) return seededPick(WELCOME, today)
+
+  // 2. Too little data
+  if (totalEverActions < 10) return seededPick(LOW_DATA, today)
+
+  const byDaysSinceDesc = [...withHistory].sort((a, b) => b.daysSinceTouched - a.daysSinceTouched)
+  const stalest = byDaysSinceDesc[0]
+
+  // 3. No activity this week at all
+  if (totalRecentAll === 0) return seededPick(quietWeekSentences(stalest), today + '3')
+
+  // 4. Only one subspecialty ever touched
+  if (withHistory.length === 1) {
+    const other = neverStarted[0] ?? null
+    return seededPick(onlyOneSentences(withHistory[0], other), today + '4')
+  }
+
+  const byPctAsc = [...withHistory].sort((a, b) => a.pct - b.pct)
+  const weakest = byPctAsc[0]
+
+  const byRecentDesc = [...withHistory].sort((a, b) => b.recentCount - a.recentCount)
+  const dominant = { ...byRecentDesc[0], sharePct: (byRecentDesc[0].recentCount / totalRecentAll) * 100 }
+
+  // 5. Spread activity, no clear dominant subspecialty
+  if (dominant.sharePct < 40) {
+    const touchedThisWeek = withHistory.filter(i => i.recentCount > 0).length
+    return seededPick(spreadSentences(touchedThisWeek, weakest), today + '5')
+  }
+
+  // 6. Everything studied is in good shape (nothing weak, nothing stale)
+  const needsAttention = withHistory.filter(i => i.pct < 90 || i.daysSinceTouched > 10)
+  if (needsAttention.length === 0) {
+    return seededPick(goodShapeSentences(neverStarted[0] ?? null), today + '6')
+  }
+
+  // 7. Dominant IS the weakest/stalest already
+  if (dominant.id === weakest.id || dominant.id === stalest.id) {
+    return seededPick(dominantIsWeakestSentences(dominant), today + '7')
+  }
+
+  // 8. Weakest already covered today
+  const weakestTouchedToday = weakest.daysSinceTouched === 0
+  if (weakestTouchedToday) {
+    return seededPick(alreadyCoveredTodaySentences(dominant, weakest), today + '8')
+  }
+
+  // 9. Weak-but-fresh vs. strong-but-stale framing
+  if (weakest.pct >= 70 && weakest.daysSinceTouched >= 21) {
+    return staleButStrongSentence(dominant, weakest)
+  }
+
+  // 10. Tie-break fallback (ambiguous weakest/stalest)
+  const closeContenders = withHistory.filter(
+    i => Math.abs(i.pct - weakest.pct) <= 2 && Math.abs(i.daysSinceTouched - weakest.daysSinceTouched) <= 1
+  )
+  if (closeContenders.length > 2) return seededPick(TIE_BREAK(weakest), today + '10')
+
+  return standardSentence(dominant, weakest)
+}
+
+// ── Action-row templates ────────────────────────────────────────
+
+function pickFocusSubspecialty(insights) {
+  const withHistory = insights.filter(i => i.totalSeen > 0)
+  if (withHistory.length === 0) return insights[0]
+  return [...withHistory].sort((a, b) => a.pct - b.pct)[0]
+}
+
+export function buildFlashcardsAction(insights) {
+  const focus = pickFocusSubspecialty(insights)
+  if (focus.hasFlagged) {
+    return {
+      title: `Review ${focus.cardStats.flagged} flagged ${focus.label} card${focus.cardStats.flagged !== 1 ? 's' : ''}`,
+      subtitle: 'Flashcards · picked up where you left off',
+      cta: 'Review →',
+      href: `/decks/${focus.id}`,
+    }
+  }
+  if (focus.hasUnseen) {
+    return {
+      title: `Start ${focus.cardStats.unseen} new ${focus.label} card${focus.cardStats.unseen !== 1 ? 's' : ''}`,
+      subtitle: 'Flashcards · fresh ground',
+      cta: 'Start →',
+      href: `/decks/${focus.id}`,
+    }
+  }
+  return {
+    title: 'Revisit a mastered deck to stay sharp',
+    subtitle: 'Flashcards · nothing new queued up',
+    cta: 'Browse →',
+    href: '/decks',
+  }
+}
+
+export function buildSprintAction(insights) {
+  const everAttempted = insights.some(i => i.dsStats.gotIt + i.dsStats.partial + i.dsStats.missed > 0)
+  const focus = pickFocusSubspecialty(insights.filter(i => i.dsStats.total > 0))
+    ?? pickFocusSubspecialty(insights)
+
+  if (!everAttempted) {
+    return {
+      title: 'Try Differential Sprint for the first time',
+      subtitle: `Differential Sprint · ${focus.label} is a good place to start`,
+      cta: 'Start →',
+      href: '/differential-sprint',
+    }
+  }
+  if (focus.hasDsUnseen) {
+    return {
+      title: `${focus.dsStats.unseen} ${focus.label} question${focus.dsStats.unseen !== 1 ? 's' : ''} — your weak spot`,
+      subtitle: 'Differential Sprint · your weakest subspecialty',
+      cta: 'Start →',
+      href: '/differential-sprint',
+    }
+  }
+  return {
+    title: 'Keep your streak going — a fresh set awaits',
+    subtitle: 'Differential Sprint · fresh set available',
+    cta: 'Start →',
+    href: '/differential-sprint',
+  }
+}
+
+export function buildCheatSheetAction(insights, getLastViewed) {
+  const focus = pickFocusSubspecialty(insights)
+  const STALE_DAYS = 10
+
+  const candidate = getCheatSheet(focus.id)?.file ? focus : null
+  const fallbackSheet = candidate
+    ? null
+    : CHEAT_SHEETS.filter(s => s.file)
+        .map(s => ({ s, lastViewed: getLastViewed(s.id) }))
+        .sort((a, b) => a.lastViewed - b.lastViewed)[0]?.s
+
+  const sheet = candidate ? { id: focus.id, label: focus.label } : (fallbackSheet ?? { id: 'nucs', label: 'Nuclear Medicine' })
+  const lastViewed = getLastViewed(sheet.id)
+  const daysSinceView = daysSince(lastViewed)
+
+  if (!lastViewed) {
+    return {
+      title: `Check out the ${sheet.label} sheet`,
+      subtitle: "Cheat Sheets · you haven't opened this one yet",
+      cta: 'Open →',
+      href: `/cheat-sheets/${sheet.id}`,
+    }
+  }
+  if (daysSinceView >= STALE_DAYS) {
+    return {
+      title: `Refresh the ${sheet.label} sheet`,
+      subtitle: `Cheat Sheets · last opened ${daysSinceView} days ago`,
+      cta: 'Open →',
+      href: `/cheat-sheets/${sheet.id}`,
+    }
+  }
+  return {
+    title: `Skim the ${sheet.label} sheet`,
+    subtitle: 'Cheat Sheets · 3 min, high-yield facts only',
+    cta: 'Open →',
+    href: `/cheat-sheets/${sheet.id}`,
+  }
+}

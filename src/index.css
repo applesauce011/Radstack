@@ -149,3 +149,15 @@ a { text-decoration: none; color: inherit; }
   .navbar-desktop { display: none !important; }
   .navbar-mobile-toggle { display: flex !important; }
 }
+
+/* Dashboard "Today's Plan" split: action rows (flexible) + This Week
+   timeline (fixed width, sized to its own content, not half the card) */
+.dashboard-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 28px;
+}
+
+@media (max-width: 700px) {
+  .dashboard-split { grid-template-columns: 1fr; }
+}

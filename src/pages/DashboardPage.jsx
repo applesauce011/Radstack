@@ -1,335 +1,259 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useNavigate, Navigate } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
-import { useProgressStore } from '../store/progressStore'
+import { useProgressStore, localDateKey } from '../store/progressStore'
+import { useDifferentialSprintProgressStore } from '../store/differentialSprintProgressStore'
+import { useCheatSheetViewStore } from '../store/cheatSheetViewStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
-import { SUBSPECIALTIES, getAccessibleCardsBySubspecialty, getAllAccessibleCards } from '../data/index'
-import { Navbar } from '../components/layout/Navbar'
-import { TriProgressBar } from '../components/ui/ProgressBar'
+import { getAllAccessibleCards } from '../data/index'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
+import { Navbar } from '../components/layout/Navbar'
 import { usePageMeta } from '../hooks/usePageMeta'
+import {
+  computeSubspecialtyInsights, pickNarrative,
+  buildFlashcardsAction, buildSprintAction, buildCheatSheetAction,
+  buildDailyTimeline,
+} from '../utils/recommendation'
 
-function StreakStrip({ hasAccess, hasAnatomyAccess }) {
-  const navigate = useNavigate()
-  const { getStreak, getStatsForCards, getLastStudiedTimestamp } = useProgressStore()
-  const streak = getStreak()
-  const allCards = getAllAccessibleCards(hasAccess, hasAnatomyAccess)
-  const stats = getStatsForCards(allCards)
-
-  // Last studied: max timestamp across all subspecialties
-  const lastStudiedTs = Math.max(
-    0, ...SUBSPECIALTIES.map(s => getLastStudiedTimestamp(s.id))
+// ── Compact stat strip: streak / cards today / flagged / 7-day heat ──
+function Stat({ icon, value, label, color }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <span style={{ fontSize: '15px' }}>{icon}</span>
+      <b style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color }}>{value}</b>
+      <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{label}</span>
+    </div>
   )
-  const lastStudiedLabel = !lastStudiedTs ? 'Never'
-    : Date.now() - lastStudiedTs < 86400000 ? 'Today'
-    : Date.now() - lastStudiedTs < 172800000 ? 'Yesterday'
-    : `${Math.floor((Date.now() - lastStudiedTs) / 86400000)} days ago`
+}
 
+function StatStrip({ streak, cardsToday, flagged, timeline, onFullStats }) {
+  const todayKey = localDateKey()
   return (
     <div style={{
-      display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '28px', alignItems: 'stretch',
+      display: 'flex', gap: '22px', alignItems: 'center', flexWrap: 'wrap',
+      background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
+      borderRadius: 'var(--radius-lg)', padding: '14px 22px', marginBottom: '20px',
     }}>
-      {[
-        { label: 'Study Streak', value: streak > 0 ? `${streak} day${streak !== 1 ? 's' : ''}` : '—', color: streak > 0 ? 'var(--accent-amber)' : 'var(--text-muted)', icon: '🔥' },
-        { label: 'Last Studied', value: lastStudiedLabel, color: 'var(--text-secondary)', icon: '📅' },
-        { label: 'Flagged', value: stats.flagged, color: stats.flagged > 0 ? 'var(--accent-amber)' : 'var(--text-muted)', icon: '🚩' },
-      ].map(item => (
-        <div key={item.label} style={{
-          flex: 1, minWidth: '120px', padding: '14px 18px',
-          background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', gap: '10px',
-        }}>
-          <span style={{ fontSize: '18px' }}>{item.icon}</span>
-          <div>
-            <div style={{ fontSize: '16px', fontWeight: '700', color: item.color, fontFamily: 'var(--font-display)' }}>
-              {item.value}
+      <Stat icon="🔥" value={streak} label="day streak" color={streak > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
+      <div style={{ width: '1px', height: '18px', background: 'var(--border-default)' }} />
+      <Stat icon="📅" value={cardsToday} label="cards today" color="var(--accent-cyan)" />
+      <div style={{ width: '1px', height: '18px', background: 'var(--border-default)' }} />
+      <Stat icon="🚩" value={flagged} label="flagged" color={flagged > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
+      <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ display: 'flex', gap: '3px' }} title="Last 7 days">
+          {timeline.map(day => (
+            <div
+              key={day.date}
+              title={`${day.date}: ${day.total} action${day.total !== 1 ? 's' : ''}`}
+              style={{
+                width: '10px', height: '10px', borderRadius: '3px',
+                background: day.total === 0
+                  ? 'var(--bg-elevated)'
+                  : day.date === todayKey ? 'var(--accent-cyan)' : 'var(--accent-emerald)',
+                border: day.total === 0 ? '1px solid var(--border-subtle)' : 'none',
+              }}
+            />
+          ))}
+        </div>
+        <button
+          onClick={onFullStats}
+          style={{
+            background: 'none', border: 'none', color: 'var(--accent-cyan)',
+            fontSize: '12.5px', fontWeight: '700', cursor: 'pointer', fontFamily: 'inherit',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          Full Stats →
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// ── Today's Plan: narrative + 3 action rows ──────────────────────
+function ActionRow({ icon, iconBg, action, ctaBg, ctaColor }) {
+  const navigate = useNavigate()
+  return (
+    <div style={{
+      display: 'flex', alignItems: 'center', gap: '14px',
+      background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
+      borderRadius: 'var(--radius-md)', padding: '14px 18px',
+    }}>
+      <div style={{
+        width: '32px', height: '32px', borderRadius: '9px', background: iconBg,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '15px',
+      }}>
+        {icon}
+      </div>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--text-primary)' }}>{action.title}</div>
+        <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '1px' }}>{action.subtitle}</div>
+      </div>
+      <button
+        onClick={() => navigate(action.href)}
+        style={{
+          background: ctaBg, color: ctaColor, fontSize: '12.5px', fontWeight: '700',
+          padding: '9px 16px', borderRadius: '999px', border: 'none', cursor: 'pointer',
+          whiteSpace: 'nowrap', fontFamily: 'inherit', flexShrink: 0,
+        }}
+      >
+        {action.cta}
+      </button>
+    </div>
+  )
+}
+
+// ── This Week: unified Flashcards + Differential Sprint timeline ──
+function timelineSummary(day, insightsById) {
+  if (day.total === 0) return 'No activity'
+  const parts = []
+  if (day.flashcards > 0 && day.sprint > 0) {
+    parts.push(`${day.total} actions (${day.flashcards} flashcards + ${day.sprint} sprint)`)
+  } else if (day.flashcards > 0) {
+    parts.push(`${day.flashcards} flashcard${day.flashcards !== 1 ? 's' : ''}`)
+  } else {
+    parts.push(`${day.sprint} sprint question${day.sprint !== 1 ? 's' : ''}`)
+  }
+  if (day.topSubspecialty) {
+    const label = insightsById.get(day.topSubspecialty)?.label ?? day.topSubspecialty
+    parts.push(day.subspecialtyCount === 1 ? `all ${label}` : `mostly ${label}`)
+  }
+  return parts.join(' · ')
+}
+
+function WeekTimeline({ timeline, insightsById }) {
+  const todayKey = localDateKey()
+  const yesterdayKey = localDateKey(new Date(Date.now() - 86400000))
+  const entries = [...timeline].reverse() // newest first
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+      <div style={{
+        fontSize: '11px', fontWeight: '700', letterSpacing: '0.06em',
+        textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '10px',
+      }}>
+        This Week
+      </div>
+      <div style={{
+        display: 'flex', flexDirection: 'column',
+        borderLeft: '2px solid var(--border-default)', marginLeft: '6px', paddingLeft: '20px',
+      }}>
+        {entries.map(day => {
+          const label = day.date === todayKey ? 'Today'
+            : day.date === yesterdayKey ? 'Yesterday'
+            : `${Math.round((Date.now() - new Date(day.date + 'T12:00:00').getTime()) / 86400000)} days ago`
+          const dotColor = day.total === 0
+            ? 'var(--border-strong)'
+            : day.date === todayKey ? 'var(--accent-cyan)' : 'var(--accent-emerald)'
+          return (
+            <div key={day.date} style={{ position: 'relative', padding: '9px 0' }}>
+              <div style={{
+                position: 'absolute', left: '-26px', top: '14px',
+                width: '8px', height: '8px', borderRadius: '50%', background: dotColor,
+              }} />
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '12.5px', fontWeight: '700', color: 'var(--text-primary)' }}>{label}</span>
+                <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{timelineSummary(day, insightsById)}</span>
+              </div>
             </div>
-            <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>{item.label}</div>
-          </div>
-        </div>
-      ))}
-      <button
-        onClick={() => navigate('/stats')}
-        style={{
-          flex: 1, minWidth: '120px', padding: '14px 18px',
-          background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-md)', cursor: 'pointer',
-          display: 'flex', alignItems: 'center', gap: '10px',
-          transition: 'border-color var(--transition)', fontFamily: 'inherit',
-        }}
-        onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--accent-cyan)'}
-        onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
-      >
-        <span style={{ fontSize: '18px' }}>📈</span>
-        <div style={{ textAlign: 'left' }}>
-          <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--accent-cyan)', fontFamily: 'var(--font-display)' }}>
-            Full Stats →
-          </div>
-          <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>streak · mastery · activity</div>
-        </div>
-      </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
 
-// ============================================================
-// Continue Studying logic
-//
-// Priority order:
-//   1. Most recently studied deck that still has flagged cards
-//      → "Review X flagged cards"
-//   2. Most recently studied deck that still has unseen cards
-//      → "Continue — X unseen cards left"
-//   3. A deck not yet started (first untouched deck)
-//      → "Start this deck"
-//   4. Everything complete → hide banner
-// ============================================================
-function getSuggestion(subspecialties, getStatsForCards, getLastStudiedTimestamp, hasAccess, hasAnatomyAccess) {
-  const scored = subspecialties.map(sub => {
-    const cards = getAccessibleCardsBySubspecialty(sub.id, hasAccess, hasAnatomyAccess)
-    const stats = getStatsForCards(cards)
-    const lastStudied = getLastStudiedTimestamp(sub.id)
-    return { sub, stats, lastStudied, cards }
-  }).filter(x => x.cards.length > 0)  // skip subspecialties with no accessible cards
-
-  // 1. Recently studied with flagged cards
-  const withFlagged = scored
-    .filter(x => x.stats.flagged > 0 && x.lastStudied > 0)
-    .sort((a, b) => b.lastStudied - a.lastStudied)
-  if (withFlagged.length > 0) {
-    const { sub, stats } = withFlagged[0]
-    return { sub, stats, reason: `${stats.flagged} flagged card${stats.flagged !== 1 ? 's' : ''} to review`, mode: 'flagged' }
-  }
-
-  // 2. Recently studied with unseen cards
-  const withUnseen = scored
-    .filter(x => x.stats.unseen > 0 && x.lastStudied > 0)
-    .sort((a, b) => b.lastStudied - a.lastStudied)
-  if (withUnseen.length > 0) {
-    const { sub, stats } = withUnseen[0]
-    return { sub, stats, reason: `${stats.unseen} unseen card${stats.unseen !== 1 ? 's' : ''} remaining`, mode: 'unseen' }
-  }
-
-  // 3. Not yet started
-  const notStarted = scored.filter(x => x.lastStudied === 0 && x.stats.unseen > 0)
-  if (notStarted.length > 0) {
-    const { sub, stats } = notStarted[0]
-    return { sub, stats, reason: `Not started yet — ${stats.total} cards`, mode: 'all' }
-  }
-
-  return null
-}
-
-
-function SubspecialtyCard({ sub, hasAccess, hasAnatomyAccess }) {
-  const navigate = useNavigate()
-  const { getStatsForCards } = useProgressStore()
-  const cards = getAccessibleCardsBySubspecialty(sub.id, hasAccess, hasAnatomyAccess)
-  const stats = getStatsForCards(cards)
-  const pctDone = stats.total ? Math.round((stats.gotIt / stats.total) * 100) : 0
-
+function TodaysPlanCard({ narrative, flashcardsAction, sprintAction, cheatSheetAction, timeline, insightsById }) {
   return (
-    <div
-      onClick={() => navigate(`/decks/${sub.id}`)}
-      style={{
-        background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
-        borderRadius: 'var(--radius-lg)', padding: '20px',
-        display: 'flex', flexDirection: 'column', gap: '12px',
-        cursor: 'pointer', transition: 'border-color var(--transition)',
-      }}
-      onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-default)'}
-      onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
-    >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}>
-          <span style={{ fontSize: '22px' }}>{sub.icon}</span>
-          <div>
-            <div style={{
-              fontFamily: 'var(--font-display)', fontSize: '15px',
-              fontWeight: '700', color: 'var(--text-primary)',
-            }}>{sub.label}</div>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
-              {sub.subsections.length} section{sub.subsections.length !== 1 ? 's' : ''} · {stats.total} cards
-            </div>
-          </div>
-        </div>
-        <span style={{
-          fontSize: '13px', fontWeight: '700', color: sub.color,
-          background: sub.colorDim, padding: '3px 10px', borderRadius: '999px', flexShrink: 0,
+    <div style={{
+      background: 'linear-gradient(135deg, rgba(16,185,129,0.08), rgba(34,211,238,0.05))',
+      border: '1px solid var(--border-default)', borderRadius: 'var(--radius-xl)',
+      padding: '30px 34px', display: 'flex', flexDirection: 'column', gap: '22px', marginBottom: '20px',
+    }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
+        <div style={{
+          width: '44px', height: '44px', borderRadius: '14px', background: 'var(--accent-emerald-dim)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '20px',
         }}>
-          {pctDone}%
-        </span>
+          🧭
+        </div>
+        <div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: '800', color: 'var(--text-primary)' }}>
+            Today's Plan
+          </div>
+          <div style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginTop: '4px', lineHeight: 1.5 }}>
+            {narrative}
+          </div>
+        </div>
       </div>
 
-      <TriProgressBar gotIt={stats.gotIt} flagged={stats.flagged} total={stats.total} />
-
-      <div style={{ display: 'flex', gap: '12px', fontSize: '12px' }}>
-        <span style={{ color: 'var(--accent-emerald)' }}>✓ {stats.gotIt} got it</span>
-        <span style={{ color: 'var(--accent-amber)' }}>⚑ {stats.flagged} flagged</span>
-        <span style={{ color: 'var(--text-muted)' }}>● {stats.unseen} unseen</span>
+      <div className="dashboard-split">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <ActionRow icon="📇" iconBg="var(--accent-cyan-dim)" action={flashcardsAction} ctaBg="var(--accent-cyan)" ctaColor="var(--bg-primary)" />
+          <ActionRow icon="⚡" iconBg="rgba(139,92,246,0.15)" action={sprintAction} ctaBg="#8B5CF6" ctaColor="#fff" />
+          <ActionRow icon="📋" iconBg="var(--accent-amber-dim)" action={cheatSheetAction} ctaBg="var(--accent-amber)" ctaColor="var(--bg-primary)" />
+        </div>
+        <WeekTimeline timeline={timeline} insightsById={insightsById} />
       </div>
     </div>
   )
 }
 
-function OverallStats({ hasAccess, hasAnatomyAccess }) {
-  const { getStatsForCards } = useProgressStore()
-  const allCards = getAllAccessibleCards(hasAccess, hasAnatomyAccess)
-  const stats = getStatsForCards(allCards)
-  const pct = stats.total ? Math.round((stats.gotIt / stats.total) * 100) : 0
-
+// ── Quick links ───────────────────────────────────────────────────
+function QuickLinks() {
+  const navigate = useNavigate()
+  const links = [
+    { icon: '🗂️', label: 'Browse Decks', href: '/decks' },
+    { icon: '⚡', label: 'Differential Sprint', href: '/differential-sprint' },
+    { icon: '📋', label: 'Cheat Sheets', href: '/cheat-sheets' },
+    { icon: '📈', label: 'Full Stats', href: '/stats' },
+  ]
   return (
-    <div style={{
-      display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
-      gap: '12px', marginBottom: '32px',
-    }}>
-      {[
-        { label: 'Total Cards', value: stats.total, color: 'var(--text-primary)', sub: 'across all decks' },
-        { label: 'Got It', value: stats.gotIt, color: 'var(--accent-emerald)', sub: `${pct}% complete` },
-        { label: 'Flagged', value: stats.flagged, color: 'var(--accent-amber)', sub: 'needs review' },
-        { label: 'Unseen', value: stats.unseen, color: 'var(--text-muted)', sub: 'not yet studied' },
-      ].map(s => (
-        <div key={s.label} style={{
-          padding: '16px 20px', background: 'var(--bg-card)',
-          border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-lg)',
-        }}>
-          <div style={{ fontSize: '28px', fontWeight: '800', color: s.color, fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}>
-            {s.value}
-          </div>
-          <div style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', marginTop: '4px' }}>
-            {s.label}
-          </div>
-          <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>
-            {s.sub}
-          </div>
-        </div>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px' }}>
+      {links.map(link => (
+        <button
+          key={link.href}
+          onClick={() => navigate(link.href)}
+          style={{
+            background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
+            borderRadius: 'var(--radius-md)', padding: '16px', cursor: 'pointer',
+            display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center',
+            textAlign: 'center', transition: 'border-color var(--transition)', fontFamily: 'inherit',
+          }}
+          onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-default)'}
+          onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
+        >
+          <span style={{ fontSize: '18px' }}>{link.icon}</span>
+          <span style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-secondary)' }}>{link.label}</span>
+        </button>
       ))}
-    </div>
-  )
-}
-
-function ContinueStudyBanner({ hasAccess, hasAnatomyAccess }) {
-  const navigate = useNavigate()
-  const { getStatsForCards, getLastStudiedTimestamp } = useProgressStore()
-  const suggestion = getSuggestion(SUBSPECIALTIES, getStatsForCards, getLastStudiedTimestamp, hasAccess, hasAnatomyAccess)
-  if (!suggestion) return null
-
-  const { sub, stats, reason } = suggestion
-  const modeLabel = { flagged: 'Review Flagged →', unseen: 'Continue →', all: 'Start Studying →' }[suggestion.mode] || 'Continue →'
-
-  return (
-    <div style={{
-      padding: '20px 24px',
-      background: 'linear-gradient(135deg, rgba(34,211,238,0.08), rgba(59,130,246,0.06))',
-      border: '1px solid var(--accent-cyan-dim)',
-      borderRadius: 'var(--radius-lg)', marginBottom: '28px',
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      flexWrap: 'wrap', gap: '12px',
-    }}>
-      <div>
-        <div style={{ fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--accent-cyan)', marginBottom: '4px' }}>
-          Continue Studying
-        </div>
-        <div style={{ fontSize: '16px', fontWeight: '700', color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
-          {sub.icon} {sub.label}
-        </div>
-        <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
-          {reason}
-        </div>
-      </div>
-      <button
-        onClick={() => navigate(`/decks/${sub.id}`)}
-        style={{
-          padding: '10px 20px', borderRadius: 'var(--radius-md)',
-          background: 'var(--accent-cyan)', border: 'none',
-          color: 'var(--bg-primary)', fontSize: '14px', fontWeight: '700',
-          cursor: 'pointer', fontFamily: 'var(--font-display)', whiteSpace: 'nowrap',
-        }}
-      >
-        {modeLabel}
-      </button>
-    </div>
-  )
-}
-
-function CheatSheetsBanner() {
-  const navigate = useNavigate()
-  return (
-    <div style={{
-      padding: '20px 24px',
-      background: 'linear-gradient(135deg, rgba(16,185,129,0.10), rgba(34,211,238,0.06))',
-      border: '1px solid rgba(16,185,129,0.3)',
-      borderRadius: 'var(--radius-lg)', marginBottom: '16px',
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      flexWrap: 'wrap', gap: '12px',
-    }}>
-      <div>
-        <div style={{ fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#10B981', marginBottom: '4px' }}>
-          New · Cheat Sheets
-        </div>
-        <div style={{ fontSize: '16px', fontWeight: '700', color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
-          📋 Compact Daily Review
-        </div>
-        <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
-          Quiz mode, ⭐ only, and search — built for memorization
-        </div>
-      </div>
-      <button
-        onClick={() => navigate('/cheat-sheets')}
-        style={{
-          padding: '10px 20px', borderRadius: 'var(--radius-md)',
-          background: '#10B981', border: 'none',
-          color: '#fff', fontSize: '14px', fontWeight: '700',
-          cursor: 'pointer', fontFamily: 'var(--font-display)', whiteSpace: 'nowrap',
-        }}
-      >
-        Open Cheat Sheets →
-      </button>
-    </div>
-  )
-}
-
-function DifferentialSprintBanner() {
-  const navigate = useNavigate()
-  return (
-    <div style={{
-      padding: '20px 24px',
-      background: 'linear-gradient(135deg, rgba(139,92,246,0.10), rgba(34,211,238,0.06))',
-      border: '1px solid rgba(139,92,246,0.3)',
-      borderRadius: 'var(--radius-lg)', marginBottom: '16px',
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      flexWrap: 'wrap', gap: '12px',
-    }}>
-      <div>
-        <div style={{ fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: '#8B5CF6', marginBottom: '4px' }}>
-          New · Differential Sprint
-        </div>
-        <div style={{ fontSize: '16px', fontWeight: '700', color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
-          ⚡ Rapid Differential Practice
-        </div>
-        <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
-          Board-style prompts, self-graded, all subspecialties
-        </div>
-      </div>
-      <button
-        onClick={() => navigate('/differential-sprint')}
-        style={{
-          padding: '10px 20px', borderRadius: 'var(--radius-md)',
-          background: '#8B5CF6', border: 'none',
-          color: '#fff', fontSize: '14px', fontWeight: '700',
-          cursor: 'pointer', fontFamily: 'var(--font-display)', whiteSpace: 'nowrap',
-        }}
-      >
-        Start Sprint →
-      </button>
     </div>
   )
 }
 
 export function DashboardPage() {
   usePageMeta({ title: 'Dashboard — RadiologyStack', noindex: true })
+  const navigate = useNavigate()
   const { user } = useAuthStore()
   const { hasAccess, hasAnatomyAccess, subscription, isLoaded } = useSubscriptionStore()
+
+  const { getStreak, getTodayActivity, getStatsForCards, updatedAt: cardUpdatedAt, meta: progressMeta } = useProgressStore()
+  const {
+    loadForUser: loadDsProgress,
+    getStatsForQuestions: getDsStatsForQuestions,
+    updatedAt: dsUpdatedAt,
+    meta: dsMeta,
+  } = useDifferentialSprintProgressStore()
+  const { loadForUser: loadCheatSheetViews, getLastViewed } = useCheatSheetViewStore()
+
+  // Loaded lazily here (not from the shared auth listener) — same
+  // isolation approach used by the Differential Sprint page and Stats page.
+  useEffect(() => {
+    if (user?.id) {
+      loadDsProgress(user.id)
+      loadCheatSheetViews(user.id)
+    }
+  }, [user?.id])
 
   // Wait for subscription state before deciding to redirect
   if (!isLoaded) {
@@ -354,52 +278,61 @@ export function DashboardPage() {
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
   const firstName = user?.name?.split(' ')[0] || 'there'
 
+  const insights = computeSubspecialtyInsights({
+    hasAccess, hasAnatomyAccess,
+    getStatsForCards, cardUpdatedAt,
+    getStatsForQuestions: getDsStatsForQuestions, dsUpdatedAt,
+    flashcardDaily: progressMeta.dailyActivity,
+    sprintDaily: dsMeta.dailyActivity,
+  })
+  const insightsById = new Map(insights.map(i => [i.id, i]))
+  const narrative = pickNarrative(insights)
+  const flashcardsAction = buildFlashcardsAction(insights)
+  const sprintAction = buildSprintAction(insights)
+  const cheatSheetAction = buildCheatSheetAction(insights, getLastViewed)
+  const timeline = buildDailyTimeline({
+    flashcardDaily: progressMeta.dailyActivity,
+    sprintDaily: dsMeta.dailyActivity,
+  })
+
+  const streak = getStreak()
+  const todayActivity = getTodayActivity()
+  const allCards = getAllAccessibleCards(hasAccess, hasAnatomyAccess)
+  const flagged = getStatsForCards(allCards).flagged
+
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <Navbar />
-      <div style={{ maxWidth: '960px', margin: '0 auto', padding: '40px 24px' }}>
-        <div style={{ marginBottom: '32px' }}>
+      <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '40px 24px 80px' }}>
+        <div style={{ marginBottom: '20px' }}>
           <h1 style={{
-            fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 32px)',
-            fontWeight: '800', color: 'var(--text-primary)', marginBottom: '6px',
-            letterSpacing: '-0.02em',
+            fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 30px)',
+            fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em',
           }}>
             {greeting}, {firstName} 👋
           </h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '15px' }}>Here's your study overview.</p>
         </div>
 
         <ExpiringSoonBanner />
 
-        <StreakStrip hasAccess={hasAccess} hasAnatomyAccess={hasAnatomyAccess} />
+        <StatStrip
+          streak={streak}
+          cardsToday={todayActivity.total}
+          flagged={flagged}
+          timeline={timeline}
+          onFullStats={() => navigate('/stats')}
+        />
 
-        <DifferentialSprintBanner />
+        <TodaysPlanCard
+          narrative={narrative}
+          flashcardsAction={flashcardsAction}
+          sprintAction={sprintAction}
+          cheatSheetAction={cheatSheetAction}
+          timeline={timeline}
+          insightsById={insightsById}
+        />
 
-        <CheatSheetsBanner />
-
-        <ContinueStudyBanner hasAccess={hasAccess} hasAnatomyAccess={hasAnatomyAccess} />
-
-        <div style={{
-          fontSize: '13px', fontWeight: '700', letterSpacing: '0.02em',
-          color: 'var(--text-secondary)', marginBottom: '16px', marginTop: '36px',
-          paddingBottom: '8px', borderBottom: '1px solid var(--border-subtle)',
-        }}>
-          Flashcards
-        </div>
-
-        <div style={{ fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>
-          Overall Progress
-        </div>
-        <OverallStats hasAccess={hasAccess} hasAnatomyAccess={hasAnatomyAccess} />
-
-        <div style={{ fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>
-          Subspecialty Decks
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '12px' }}>
-          {SUBSPECIALTIES.map(sub => (
-            <SubspecialtyCard key={sub.id} sub={sub} hasAccess={hasAccess} hasAnatomyAccess={hasAnatomyAccess} />
-          ))}
-        </div>
+        <QuickLinks />
       </div>
     </div>
   )
