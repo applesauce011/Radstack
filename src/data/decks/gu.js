@@ -205,6 +205,44 @@ export const guSubsections = [
         tags: ['CT', 'adrenal', 'hemorrhage', 'trauma'],
       },
     },
+    {
+      id: 'gu-adrenal-extra-001',
+      front: {
+        question: 'What is Conn syndrome, and why are adrenal adenomas responsible for it typically difficult to detect on CT?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Conn syndrome', value: 'Primary hyperaldosteronism from an adrenal adenoma, causing hypertension and hypokalemia' },
+          { label: 'Why detection on CT is difficult', value: 'Adenomas are typically small (<1 cm) and may be missed; adrenal venous sampling is used to localize the side' },
+        ],
+        findings: [
+          'Adrenal venous sampling (AVS) is the most accurate method to lateralize the source and is performed before adrenalectomy',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/primary-hyperaldosteronism',
+        tags: ['CT', 'adrenal', 'Conn', 'adenoma', 'hyperaldosteronism'],
+      },
+    },
+    {
+      id: 'gu-adrenal-extra-002',
+      front: {
+        question: 'What are the causes of adrenal calcification, and what are the causes of adrenal insufficiency (Addison disease)?',
+      },
+      back: {
+        questionType: 'findings',
+        terms: [
+          { label: 'Adrenal calcification causes', clarifier: 'Prior hemorrhage, granulomatous disease (TB, histoplasmosis), Wolman disease' },
+          { label: 'Addison disease causes', clarifier: 'Autoimmune destruction (most common worldwide), TB, metastases, adrenal hemorrhage' },
+        ],
+        findings: [
+          'TB is the classic infectious cause of adrenal calcification',
+          'Waterhouse-Friderichsen syndrome is post-hemorrhagic adrenal failure from Neisseria meningitidis septicemia',
+          'Substantial bilateral destruction (more than 90% of adrenal cortex) is required to produce adrenal insufficiency',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/addison-disease',
+        tags: ['CT', 'XR', 'adrenal', 'calcification', 'Addison', 'insufficiency'],
+      },
+    },
   ]},
 
   { id: 'gu-renal', label: 'Kidneys & Renal Masses', cards: [
@@ -690,6 +728,321 @@ export const guSubsections = [
         tags: ['CT', 'IVP', 'kidney', 'medullary-sponge-kidney', 'nephrocalcinosis', 'congenital'],
       },
     },
+    {
+      id: 'gu-renal-extra-001',
+      front: {
+        question: 'What is the cortical rim sign in renal infarction, and how does it differ from active bleeding on CT?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Cortical rim sign', value: 'A thin enhancing peripheral cortical rim despite absent central enhancement, indicating preserved subcapsular perfusion via capsular arteries; appears 8 hours to days after infarct' },
+          { label: 'Difference from active bleeding on CT', value: 'Active bleeding shows increasing density on the delayed phase, unlike the cortical rim sign' },
+        ],
+        findings: [
+          'Renal infarcts appear as wedge-shaped perfusion defects on CT',
+          'Flip-flop enhancement (hypodense early, relatively hyperdense on delayed imaging) is seen in both infarction and some tumors',
+          'Traumatic renal artery thrombosis causes permanent renal dysfunction after about 2 hours of ischemia',
+        ],
+        pearl: 'Pseudoaneurysm/AVF decreases in attenuation on the delayed phase, distinguishing it from active bleeding, which increases.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-infarction',
+        tags: ['CT', 'kidney', 'infarction', 'cortical-rim-sign', 'vascular'],
+      },
+    },
+    {
+      id: 'gu-renal-extra-002',
+      front: {
+        question: 'What is renal vein thrombosis in adults, what is the most common predisposing condition, and what is the classic Doppler finding?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Renal vein thrombosis in adults', value: 'Thrombosis of the renal vein; imaging shows an enlarged kidney with a persistent/delayed nephrogram on CT' },
+          { label: 'Most common predisposing condition', value: 'Nephrotic syndrome (particularly membranous nephropathy)' },
+          { label: 'Classic Doppler finding', value: 'Reversed diastolic arterial flow' },
+        ],
+        findings: [
+          'In neonates, renal vein thrombosis occurs from dehydration or indwelling umbilical venous catheters',
+          'Venous obstruction dramatically increases renal vascular resistance, impeding diastolic arterial flow',
+          'On CT, the thrombosed vein may be visible as a filling defect',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-vein-thrombosis',
+        tags: ['ultrasound', 'CT', 'Doppler', 'kidney', 'renal-vein-thrombosis', 'vascular'],
+      },
+    },
+    {
+      id: 'gu-renal-extra-003',
+      front: {
+        question: 'What is HIV nephropathy on imaging and what pathological process does it represent?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'HIV nephropathy on imaging', value: 'Bilateral enlarged and echogenic kidneys on ultrasound in an HIV-positive patient with nephrotic syndrome (massive proteinuria)' },
+          { label: 'Pathological process', value: 'HIV directly infects the kidney, causing focal segmental glomerulosclerosis (FSGS)' },
+        ],
+        findings: [
+          'The most common cause of renal impairment in AIDS (CD4 <200) patients',
+          'Normal renal echotexture essentially excludes HIV nephropathy according to some sources',
+          'Loss of the normal echogenic renal sinus fat (from edema) may also be seen',
+        ],
+        pearl: 'Final diagnosis requires biopsy showing FSGS.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/hiv-associated-nephropathy-2',
+        tags: ['ultrasound', 'kidney', 'HIV', 'nephropathy', 'echogenic'],
+      },
+    },
+    {
+      id: 'gu-renal-extra-004',
+      front: {
+        question: 'What is multilocular cystic nephroma (MLCN) and what is its bimodal demographic distribution?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Multilocular cystic nephroma (MLCN)', value: 'A benign cystic neoplasm with non-communicating fluid-filled locules in a thick fibrous capsule, classically protruding into the renal pelvis causing hydronephrosis' },
+          { label: 'Bimodal demographic distribution', value: 'Boys around age 4, and women around age 40' },
+        ],
+        findings: [
+          'Has no solid or necrotic components by definition; if present, it is not MLCN',
+          'In children, indistinguishable from cystic Wilms tumor; in adults, indistinguishable from cystic RCC',
+          'Both may be Bosniak III or IV on CT',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/multilocular-cystic-nephroma',
+        tags: ['CT', 'ultrasound', 'kidney', 'multilocular-cystic-nephroma', 'cystic-mass', 'pediatric'],
+      },
+    },
+    {
+      id: 'gu-renal-extra-005',
+      front: {
+        question: 'What is the "lying-down adrenal sign" and when is it used?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: '"Lying-down adrenal" sign', value: 'An elongated (horizontal) adrenal gland not normally molded by the adjacent kidney' },
+          { label: 'When it is used', value: 'Indicates congenital absence of the kidney, versus a surgically absent kidney, where the adrenal retains its normal inverted-Y shape from prior remodeling' },
+        ],
+        findings: [
+          'The adrenal gland normally conforms its shape (inverted Y or V) around the adjacent kidney',
+          'Unilateral renal agenesis in women is associated with Müllerian anomalies (unicornuate uterus); in men, with an ipsilateral seminal vesicle cyst or absent vas deferens',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/lying-down-adrenal-sign',
+        tags: ['CT', 'adrenal', 'kidney', 'agenesis', 'lying-down-sign', 'congenital'],
+      },
+    },
+    {
+      id: 'gu-renal-extra-006',
+      front: {
+        question: 'What renal anomalies are associated with unilateral renal agenesis in females versus males?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Females (70%)', 'Males (20%)'],
+          rows: [
+            { label: 'Associated anomaly', values: ['Müllerian anomalies (Mayer-Rokitansky-Küster-Hauser syndrome; most commonly unicornuate uterus)', 'Ipsilateral absent epididymis/vas deferens, ipsilateral seminal vesicle cyst'] },
+          ],
+        },
+        findings: [
+          'Results from failed ureteral bud development; the ipsilateral ureter and hemitrigone may also be absent',
+          'Müllerian and Wolffian (mesonephric) ducts develop in close proximity, so renal and Müllerian anomalies frequently co-occur',
+          'MRI of the female pelvis is important when unilateral renal agenesis is identified',
+        ],
+        pearl: 'The ipsilateral adrenal is usually present, since it arises from a different embryologic origin.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-agenesis',
+        tags: ['CT', 'MRI', 'kidney', 'agenesis', 'Müllerian', 'congenital'],
+      },
+    },
+    {
+      id: 'gu-renal-extra-007',
+      front: {
+        question: 'What is a renal arteriovenous malformation (AVM), and what Doppler/CT clue distinguishes it from a true hypervascular solid renal mass?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Renal AVM', value: 'An abnormal direct artery-to-vein communication, congenital or acquired (classically post-biopsy)' },
+          { label: 'Distinguishing clue', value: 'Asymmetric early enhancement of the ipsilateral renal vein from early arteriovenous shunting, not seen with a true solid neoplasm' },
+        ],
+        findings: [
+          'An AVM enhances avidly and can mimic a hypervascular mass on imaging if the shunting clue is missed',
+          'Acquired AVMs/fistulas are most often iatrogenic, from percutaneous renal biopsy',
+        ],
+        pearl: 'Always scrutinize the renal vein for asymmetric early enhancement before calling an avidly enhancing lesion a hypervascular tumor.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-arteriovenous-malformation',
+        tags: ['CT', 'Doppler', 'kidney', 'AVM', 'mimic', 'vascular'],
+      },
+    },
+    {
+      id: 'gu-renal-masses-extra-001',
+      front: {
+        question: 'What is the RCC staging system and what features on CT/MRI define each stage?',
+      },
+      back: {
+        questionType: 'findings',
+        terms: [
+          { label: 'Stage I', clarifier: '7 cm or less, confined to kidney' },
+          { label: 'Stage II', clarifier: 'More than 7 cm, confined to kidney' },
+          { label: 'Stage III', clarifier: "Invades Gerota's fascia, perinephric tissue, renal vein, or IVC below the diaphragm" },
+          { label: 'Stage IV', clarifier: "Beyond Gerota's fascia, ipsilateral adrenal, or distant metastases" },
+        ],
+        findings: [
+          'Renal vein invasion (IVC below the diaphragm = T3b; above the diaphragm = T3c) may still be resectable',
+          "Extension beyond Gerota's fascia (T4) is generally not resectable",
+          'Stages I to III are generally resectable',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-cell-carcinoma-staging',
+        tags: ['CT', 'MRI', 'kidney', 'RCC', 'staging', 'Gerota'],
+      },
+    },
+    {
+      id: 'gu-renal-masses-extra-002',
+      front: {
+        question: 'What is the approach to an incidental solid enhancing renal mass <4 cm found in a patient with multiple comorbidities?',
+      },
+      back: {
+        questionType: 'define',
+        answer: 'About 20% of solid enhancing renal masses, especially those under 4 cm, are benign, predominantly oncocytomas and fat-poor AMLs.',
+        findings: [
+          'Biopsy to characterize',
+          'Active surveillance',
+          'Ablation (RFA or cryoablation) as a less invasive alternative to surgery',
+        ],
+        pearl: 'Percutaneous biopsy is indicated when definitive tissue diagnosis would change management (prior malignancy, multiple comorbidities, unresectable disease); even masses under 1 cm are about 50% benign in the largest series.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/small-renal-mass-active-surveillance',
+        tags: ['CT', 'kidney', 'renal-mass', 'management', 'biopsy', 'ablation'],
+      },
+    },
+    {
+      id: 'gu-renal-masses-extra-003',
+      front: {
+        question: 'What causes uremic/acquired cystic kidney disease, and what is the key oncologic concern?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Cause of uremic (acquired) cystic kidney disease', value: 'Develops in about 40% of dialysis patients (90% after 5 or more years on dialysis), superimposed on small, atrophic kidneys' },
+          { label: 'Key oncologic concern', value: 'Increased risk of RCC (3 to 6 times the general population), predominantly papillary subtype' },
+        ],
+        findings: [
+          'Distinguished from ADPKD (enlarged kidneys) and lithium nephropathy (normal-sized kidneys) by the small, atrophic kidney size',
+          'RCC risk is driven by dialysis duration; tends to occur at younger ages and may be bilateral/multifocal',
+          'Cysts may regress after renal transplant',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/acquired-cystic-kidney-disease-1',
+        tags: ['CT', 'ultrasound', 'kidney', 'uremic', 'cystic', 'dialysis', 'RCC'],
+      },
+    },
+    {
+      id: 'gu-renal-masses-extra-004',
+      front: {
+        question: 'How does the "T2 dark cyst" differential narrow the diagnosis of a renal mass?',
+      },
+      back: {
+        questionType: 'findings',
+        answer: 'On T2-weighted MRI, most cysts are T2 hyperintense; a T2 hypointense renal lesion narrows the differential significantly, since clear cell RCC (the most common RCC subtype) is T2 hyperintense.',
+        terms: [
+          { label: 'Lipid-poor AML', clarifier: 'T2 dark from smooth muscle content, also T1 bright on some sequences' },
+          { label: 'Papillary RCC', clarifier: 'T2 dark, hypovascular/hypoenhancing from dense cellularity and hemosiderin' },
+          { label: 'Hemorrhagic cyst', clarifier: 'T2 dark, T1 bright, no enhancement (benign)' },
+        ],
+        pearl: 'This distinction helps guide biopsy decisions, since lipid-poor AML and papillary RCC look similar on CT and MRI.',
+        tags: ['MRI', 'kidney', 'renal-mass', 'T2', 'papillary-RCC', 'AML'],
+      },
+    },
+    {
+      id: 'gu-renal-masses-extra-005',
+      front: {
+        question: 'What are the major risk factors for renal cell carcinoma, and why is a transplant recipient’s native kidney a special risk category?',
+      },
+      back: {
+        questionType: 'findings',
+        answer: 'Beyond VHL and tuberous sclerosis, acquired risk factors for RCC include smoking, long-term dialysis/acquired cystic kidney disease, and a family history of RCC; transplant recipients carry their own distinct elevated risk.',
+        terms: [
+          { label: 'Smoking', clarifier: 'An acquired risk factor for RCC' },
+          { label: 'Long-term dialysis (>3 years)/acquired cystic kidney disease', clarifier: 'RCC risk rises with dialysis duration' },
+          { label: 'Family history of RCC', clarifier: 'An acquired/non-syndromic risk factor' },
+          { label: 'Native kidney in a renal transplant recipient', clarifier: 'About 6x the general population’s risk of RCC, typically the papillary subtype' },
+        ],
+        pearl: 'A new solid mass in a transplant recipient’s native (or transplanted) kidney should raise suspicion for de novo RCC, not just rejection or PTLD.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-cell-carcinoma-1',
+        tags: ['CT', 'MRI', 'kidney', 'RCC', 'risk-factors', 'transplant', 'papillary-RCC'],
+      },
+    },
+    {
+      id: 'gu-renal-masses-extra-006',
+      front: {
+        question: 'Does pregnancy affect the growth or hemorrhage risk of a renal angiomyolipoma?',
+      },
+      back: {
+        questionType: 'define',
+        answer: 'Classic teaching holds that pregnancy increases both the growth and hemorrhage risk of a known AML, from a proposed hormonal effect on its vascular smooth muscle component.',
+        findings: [
+          'More recent literature has called this classic teaching into question, but it remains a testable association',
+          'A pregnant patient with a known AML, especially one ≥4 cm, is a recognized high-risk scenario for spontaneous hemorrhage',
+        ],
+        pearl: 'Even where the evidence is debated, "pregnancy increases AML bleeding/growth risk" remains the expected answer on exams.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-angiomyolipoma',
+        tags: ['CT', 'MRI', 'kidney', 'AML', 'pregnancy', 'hemorrhage'],
+      },
+    },
+    {
+      id: 'gu-renal-masses-extra-007',
+      front: {
+        question: 'How do the enhancement kinetics of clear cell, papillary, and chromophobe RCC differ over time, and which subtype is most hypovascular?',
+      },
+      back: {
+        questionType: 'findings',
+        answer: 'Enhancement intensity over time, from highest to lowest: clear cell > chromophobe > papillary.',
+        terms: [
+          { label: 'Clear cell RCC', clarifier: 'Enhances earliest and most intensely; enhances equal to renal cortex on corticomedullary phase' },
+          { label: 'Chromophobe RCC', clarifier: 'Intermediate enhancement' },
+          { label: 'Papillary RCC', clarifier: 'Hypovascular throughout; does NOT enhance equal to cortex on corticomedullary phase' },
+        ],
+        pearl: 'Clear cell also tends to retain more contrast than the others on delayed imaging, consistent with its higher overall enhancement.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-cell-carcinoma-1',
+        tags: ['CT', 'MRI', 'kidney', 'RCC', 'enhancement', 'subtype'],
+      },
+    },
+    {
+      id: 'gu-renal-masses-extra-008',
+      front: {
+        question: 'Rank the four major RCC subtypes — clear cell, papillary, chromophobe, medullary — by prevalence and by prognosis.',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Prevalence', 'Prognosis (5-yr survival)'],
+          rows: [
+            { label: '1st', values: ['Clear cell (~75–80%)', 'Chromophobe (best, ~90%)'] },
+            { label: '2nd', values: ['Papillary (~10–15%)', 'Papillary (80–90%)'] },
+            { label: '3rd', values: ['Chromophobe (~5%)', 'Clear cell (~55%)'] },
+            { label: '4th', values: ['Medullary (rare)', 'Medullary (worst; mean survival ~15 months)'] },
+          ],
+        },
+        pearl: 'The most common subtype (clear cell) does not have the best prognosis: chromophobe is rarer among the major three but has the best outcome, while medullary is rare but by far the most lethal.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-cell-carcinoma-1',
+        tags: ['CT', 'MRI', 'kidney', 'RCC', 'prognosis', 'subtype', 'staging'],
+      },
+    },
+    {
+      id: 'gu-renal-masses-extra-009',
+      front: {
+        question: 'What are the single highest-yield "subtype → association" pairs for RCC, and what patient clue should make you think of medullary carcinoma specifically?',
+      },
+      back: {
+        questionType: 'findings',
+        terms: [
+          { label: 'Clear cell', clarifier: 'VHL' },
+          { label: 'Papillary', clarifier: 'Hereditary papillary RCC (HPRCC) / transplant kidney' },
+          { label: 'Chromophobe', clarifier: 'Birt-Hogg-Dubé (BHD)' },
+          { label: 'Medullary', clarifier: 'Sickle cell TRAIT (not disease), almost always in YOUNG patients' },
+        ],
+        pearl: 'The renal medulla is hypoxic, hyperosmolar, and acidic — exactly the conditions that make red cells sickle. That is why sickle cell trait causes disease specifically in the medulla (medullary carcinoma, and papillary necrosis), and why it presents in young patients. For chromophobe: BHD is the "hybrid tumor" syndrome, producing chromophobe RCC, oncocytomas, and hybrid oncocytic/chromophobe tumors together — pair the rarest major RCC subtype with the rarest-named syndrome.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-cell-carcinoma-1',
+        tags: ['CT', 'MRI', 'kidney', 'RCC', 'subtype', 'syndrome', 'sickle-cell', 'Birt-Hogg-Dube', 'mnemonic'],
+      },
+    },
   ]},
 
   { id: 'gu-stones', label: 'Stones, Obstruction & Ureter', cards: [
@@ -1058,6 +1411,64 @@ export const guSubsections = [
         tags: ['CT', 'XR', 'bladder', 'infection', 'gas', 'diabetes'],
       },
     },
+    {
+      id: 'gu-bladder-extra-001',
+      front: {
+        question: 'What is the psoas hitch procedure and what is its pathognomonic imaging appearance?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Psoas hitch procedure', value: 'The ipsilateral bladder is mobilized and "hitched" to the psoas muscle to bridge the gap for a short residual ureter' },
+          { label: 'Pathognomonic imaging appearance', value: 'Asymmetric upward projection of the bladder toward the psoas on CT IVP or cystography' },
+        ],
+        findings: [
+          'Performed when a long segment of the distal ureter is lost to injury or pathology (stricture, cancer, trauma) and the residual ureter is too short for direct reimplantation',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/psoas-hitch',
+        tags: ['CT', 'IVP', 'bladder', 'psoas-hitch', 'ureter', 'post-surgical'],
+      },
+    },
+    {
+      id: 'gu-bladder-extra-002',
+      front: {
+        question: 'What is a neurogenic bladder and what are the two main imaging patterns?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Neurogenic bladder', value: 'Bladder dysfunction from neurologic disease' },
+          { label: 'Two main imaging patterns', value: ['Small, contracted, spastic bladder (upper motor neuron); classic "pine cone" or Christmas tree appearance from irregular trabeculation', 'Large, atonic bladder (lower motor neuron); thin-walled and incompletely empties'] },
+        ],
+        findings: [
+          'Urinary stasis from either type predisposes to bladder stones, infection, and urothelial malignancy',
+          'Bladder diverticula may develop from chronic outlet obstruction or may be congenital',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/neurogenic-bladder',
+        tags: ['CT', 'XR', 'bladder', 'neurogenic', 'pine-cone', 'complications'],
+      },
+    },
+    {
+      id: 'gu-bladder-extra-003',
+      front: {
+        question: 'What is schistosomiasis of the bladder, how does it appear on imaging, and what cancer does it cause?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Schistosomiasis of the bladder', value: 'Schistosoma hematobium eggs deposited in the bladder wall causing chronic inflammation' },
+          { label: 'Imaging appearance', value: 'Densely calcified bladder, sometimes with calcified distal ureters, on plain film/CT; calcification may show a thin "eggshell" linear pattern' },
+          { label: 'Cancer it causes', value: 'Squamous cell carcinoma' },
+        ],
+        findings: [
+          'The second most common parasitic disease worldwide after malaria, endemic in Africa and the Middle East',
+          'The trigone and lateral walls are preferentially involved',
+        ],
+        pearl: 'Heavy bladder wall calcification in a patient from Africa or the Middle East suggests Schistosoma hematobium.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/schistosomiasis',
+        tags: ['CT', 'XR', 'bladder', 'schistosomiasis', 'calcification', 'SCC'],
+      },
+    },
   ]},
 
   { id: 'gu-prostate', label: 'Prostate', cards: [
@@ -1191,6 +1602,44 @@ export const guSubsections = [
         pearl: 'Both are Müllerian duct derivatives and appear as T2 hyperintense midline structures on MRI.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/prostatic-utricle-cyst',
         tags: ['MRI', 'prostate', 'utricle', 'cyst', 'congenital', 'Müllerian'],
+      },
+    },
+    {
+      id: 'gu-prostate-007',
+      front: {
+        question: 'What is a seminal vesicle cyst, and how do the congenital and acquired causes differ?',
+      },
+      back: {
+        questionType: 'compare',
+        parts: [
+          { label: 'Seminal vesicle cyst', value: 'A unilateral cystic lesion lateral to the prostate; large cysts can appear midline, mimicking a utricle cyst' },
+        ],
+        comparisonTable: {
+          columns: ['Congenital', 'Acquired'],
+          rows: [
+            { label: 'Associations', values: [['Renal agenesis', 'Ipsilateral vas deferens agenesis', 'Ectopic ureteral insertion', 'Polycystic kidney disease'], ['Prostatic hypertrophy (BPH)', 'Chronic infection/scarring']] },
+            { label: 'Classic history', values: ['Incidental, young patient', 'Prior prostate surgery'] },
+          ],
+        },
+        pearl: 'A unilateral seminal vesicle cyst with ipsilateral renal agenesis is a classic congenital pairing; always check for the kidney when one is found.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/seminal-vesicle-cyst',
+        tags: ['MRI', 'ultrasound', 'prostate', 'seminal-vesicle', 'cyst', 'congenital', 'renal-agenesis'],
+      },
+    },
+    {
+      id: 'gu-prostate-008',
+      front: {
+        question: 'What is a prostate abscess, what is its typical imaging appearance, and how is it managed?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Prostate abscess', value: 'A usually bacterial (E. coli) infection within the prostate' },
+          { label: 'Typical imaging appearance', value: 'A thick-walled, septated, heterogeneous cystic lesion; chronic cases show a "swiss cheese" appearance (cavitary prostatitis)' },
+          { label: 'Management', value: 'Transrectal ultrasound is the typical imaging route, since it also allows image-guided percutaneous drainage' },
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/prostatic-abscess',
+        tags: ['ultrasound', 'prostate', 'abscess', 'infection', 'drainage'],
       },
     },
   ]},
@@ -1392,6 +1841,160 @@ export const guSubsections = [
         pearl: 'Sex cord-stromal tumors comprise about 5% of testicular neoplasms. Both types are 90% benign, but imaging cannot distinguish them from malignant tumors, so orchiectomy remains standard regardless.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/sex-cord-stromal-testicular-tumours',
         tags: ['ultrasound', 'testis', 'sex-cord-stromal', 'Leydig', 'Sertoli'],
+      },
+    },
+    {
+      id: 'gu-male-011',
+      front: {
+        question: 'How do seminoma, mixed germ cell tumor/teratoma, choriocarcinoma, and yolk sac tumor differ in ultrasound appearance, tumor markers, and metastatic route?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Ultrasound pattern', 'Tumor marker', 'Metastatic route'],
+          rows: [
+            { label: 'Seminoma', values: ['Homogeneous, with microcalcifications', 'β-hCG mildly elevated (rarely)', 'Lymphatic (to retroperitoneal nodes)'] },
+            { label: 'Mixed GCT / teratoma', values: ['Heterogeneous, cystic elements with macrocalcifications', 'AFP elevated', 'Lymphatic'] },
+            { label: 'Choriocarcinoma', values: ['Heterogeneous, hemorrhagic', 'β-hCG always elevated', 'Hematogenous — early hemorrhagic mets to brain and lung'] },
+            { label: 'Yolk sac tumor', values: ['Heterogeneous; most common testicular tumor of infancy', 'AFP elevated', 'Lymphatic'] },
+          ],
+        },
+        pearl: 'Seminoma is the most common testicular tumor and has the best prognosis because it is highly radiosensitive ("melts with radiation"). Most testicular tumors metastasize via the lymphatics; choriocarcinoma is the testable exception, spreading hematogenously.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/testicular-germ-cell-tumour',
+        tags: ['ultrasound', 'testis', 'germ-cell-tumor', 'seminoma', 'choriocarcinoma', 'yolk-sac', 'tumor-markers'],
+      },
+    },
+    {
+      id: 'gu-male-012',
+      front: {
+        question: 'What is the staging pearl for testicular cancer nodal metastases, and which node groups make a case automatically M1 disease?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Regional (N1–N3) nodal spread', value: 'Para-aortic, aortic, and caval nodes — an embryologic consequence of testicular descent' },
+          { label: 'Automatically M1 (non-regional) disease', value: 'Pelvic, external iliac, or inguinal nodal metastases' },
+        ],
+        findings: [
+          'The exception is a patient with prior inguinal or scrotal surgery, which can alter lymphatic drainage',
+        ],
+        pearl: 'Remember: inguinal/pelvic nodal involvement is non-regional and upstages to M1, unlike most other GU cancers.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/testicular-germ-cell-tumour',
+        tags: ['CT', 'testis', 'germ-cell-tumor', 'staging', 'lymph-nodes'],
+      },
+    },
+    {
+      id: 'gu-male-013',
+      front: {
+        question: 'What is testicular lymphoma, which patients are at increased risk, and what is its classic ultrasound appearance?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Testicular lymphoma', value: 'Almost always non-Hodgkin B-cell lymphoma; the testis can "hide" tumor behind the blood-testis barrier' },
+          { label: 'Increased-risk population', value: 'Immunosuppressed patients, who have a higher rate of extranodal/testicular lymphoma' },
+        ],
+        findings: [
+          'Normal homogeneous echogenic testicular parenchyma is replaced focally or diffusely by hypoechoic, vascular lymphomatous tissue',
+        ],
+        pearl: 'Buzzword: multiple hypoechoic masses of the testicle.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/testicular-lymphoma',
+        tags: ['ultrasound', 'testis', 'lymphoma', 'immunosuppression'],
+      },
+    },
+    {
+      id: 'gu-male-014',
+      front: {
+        question: 'What is a testicular epidermoid cyst, and what is its classic ultrasound appearance?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Testicular epidermoid cyst', value: 'A benign intratesticular mass with no malignant potential' },
+          { label: 'Classic ultrasound appearance', value: '"Onion skin" sign — alternating hypoechoic and hyperechoic concentric rings' },
+        ],
+        findings: [
+          'Relatively avascular compared to the rest of the testicle',
+        ],
+        pearl: 'Unlike most solid intratesticular masses (cancer until proven otherwise), a confidently diagnosed epidermoid cyst can be managed with testis-sparing enucleation rather than orchiectomy.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/testicular-epidermoid-cyst',
+        tags: ['ultrasound', 'testis', 'epidermoid-cyst', 'benign'],
+      },
+    },
+    {
+      id: 'gu-male-015',
+      front: {
+        question: 'In what clinical context is a calcified vas deferens classically seen, and how is it imaged?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Classic clinical context', value: 'Longstanding diabetes mellitus' },
+          { label: 'Imaging', value: 'Visible on plain radiograph or CT as linear/tubular calcification tracking the course of the vas deferens' },
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/vas-deferens-calcification',
+        tags: ['XR', 'CT', 'vas-deferens', 'calcification', 'diabetes'],
+      },
+    },
+    {
+      id: 'gu-male-016',
+      front: {
+        question: 'How do testicular rupture and testicular fracture differ on imaging, and which requires surgery?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Testicular rupture', 'Testicular fracture'],
+          rows: [
+            { label: 'Tunica albuginea', values: ['Disrupted', 'Intact'] },
+            { label: 'Appearance', values: ['Heterogeneous testicle, poorly defined outline', 'Linear hypoechoic band across the parenchyma, well-defined outline'] },
+            { label: 'Management', values: ['Surgical exploration/repair', 'Non-operative (unless a significant hematoma develops)'] },
+          ],
+        },
+        pearl: 'Small intratesticular hematomas without rupture or fracture also do not require surgery.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/testicular-trauma',
+        tags: ['ultrasound', 'testis', 'trauma', 'rupture', 'fracture'],
+      },
+    },
+    {
+      id: 'gu-male-017',
+      front: {
+        question: 'What is cryptorchidism, where is the testis usually found, and what are its major complications?',
+      },
+      back: {
+        questionType: 'findings',
+        answer: 'Cryptorchidism (undescended testis) is most commonly found arrested in the inguinal canal, seen in about 20% of premature infants.',
+        terms: [
+          { label: 'Malignant degeneration', clarifier: 'Risk is increased in BOTH the undescended and the contralateral testicle, and is NOT reduced by orchiopexy' },
+          { label: 'Infertility', clarifier: 'A recognized complication' },
+          { label: 'Torsion', clarifier: 'A recognized complication' },
+          { label: 'Bowel incarceration', clarifier: 'From the associated indirect inguinal hernia' },
+        ],
+        pearl: 'Orchitis is a common wrong-answer distractor — it is not an increased-rate association of cryptorchidism, despite both involving the testis.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/cryptorchidism',
+        tags: ['ultrasound', 'testis', 'cryptorchidism', 'undescended', 'complications'],
+      },
+    },
+    {
+      id: 'gu-male-018',
+      front: {
+        question: 'What are the obstructive versus non-obstructive causes of male infertility, and which syndromes should come to mind?',
+      },
+      back: {
+        questionType: 'findings',
+        terms: [
+          { label: 'Obstructive', clarifier: 'Congenital bilateral absence of the vas deferens (seen in cystic fibrosis), ejaculatory duct obstruction, prostatic cysts' },
+          { label: 'Non-obstructive', clarifier: 'Varicocele (most common correctable cause), cryptorchidism, anabolic steroid use, erectile dysfunction' },
+          { label: 'Kallmann syndrome', clarifier: 'Anosmia plus infertility (hypogonadotropic hypogonadism)' },
+          { label: 'Klinefelter syndrome', clarifier: 'Tall stature, gynecomastia, infertility' },
+          { label: 'Zinner syndrome', clarifier: 'Renal agenesis plus ipsilateral seminal vesicle cyst' },
+        ],
+        findings: [
+          'A prolactin-secreting pituitary adenoma is another zebra cause of male infertility',
+        ],
+        pearl: 'Think of associated renal anomalies whenever obstructive infertility is on the differential, since the vas deferens and kidney share embryologic origin (Zinner syndrome).',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/male-infertility',
+        tags: ['ultrasound', 'MRI', 'infertility', 'vas-deferens', 'Zinner', 'Klinefelter', 'Kallmann'],
       },
     },
   ]},
@@ -1841,319 +2444,6 @@ export const guSubsections = [
         tags: ['MRI', 'cervix', 'adenoma-malignum', 'Peutz-Jeghers', 'mucinous'],
       },
     },
-  ]},
-
-  { id: 'gu-adrenal-extra', label: 'Adrenal — Additional', cards: [
-    {
-      id: 'gu-adrenal-extra-001',
-      front: {
-        question: 'What is Conn syndrome, and why are adrenal adenomas responsible for it typically difficult to detect on CT?',
-      },
-      back: {
-        questionType: 'define',
-        parts: [
-          { label: 'Conn syndrome', value: 'Primary hyperaldosteronism from an adrenal adenoma, causing hypertension and hypokalemia' },
-          { label: 'Why detection on CT is difficult', value: 'Adenomas are typically small (<1 cm) and may be missed; adrenal venous sampling is used to localize the side' },
-        ],
-        findings: [
-          'Adrenal venous sampling (AVS) is the most accurate method to lateralize the source and is performed before adrenalectomy',
-        ],
-        radiopaediaUrl: 'https://radiopaedia.org/articles/primary-hyperaldosteronism',
-        tags: ['CT', 'adrenal', 'Conn', 'adenoma', 'hyperaldosteronism'],
-      },
-    },
-    {
-      id: 'gu-adrenal-extra-002',
-      front: {
-        question: 'What are the causes of adrenal calcification, and what are the causes of adrenal insufficiency (Addison disease)?',
-      },
-      back: {
-        questionType: 'findings',
-        terms: [
-          { label: 'Adrenal calcification causes', clarifier: 'Prior hemorrhage, granulomatous disease (TB, histoplasmosis), Wolman disease' },
-          { label: 'Addison disease causes', clarifier: 'Autoimmune destruction (most common worldwide), TB, metastases, adrenal hemorrhage' },
-        ],
-        findings: [
-          'TB is the classic infectious cause of adrenal calcification',
-          'Waterhouse-Friderichsen syndrome is post-hemorrhagic adrenal failure from Neisseria meningitidis septicemia',
-          'Substantial bilateral destruction (more than 90% of adrenal cortex) is required to produce adrenal insufficiency',
-        ],
-        radiopaediaUrl: 'https://radiopaedia.org/articles/addison-disease',
-        tags: ['CT', 'XR', 'adrenal', 'calcification', 'Addison', 'insufficiency'],
-      },
-    },
-  ]},
-
-  { id: 'gu-renal-extra', label: 'Renal — Vascular & Miscellaneous', cards: [
-    {
-      id: 'gu-renal-extra-001',
-      front: {
-        question: 'What is the cortical rim sign in renal infarction, and how does it differ from active bleeding on CT?',
-      },
-      back: {
-        questionType: 'define',
-        parts: [
-          { label: 'Cortical rim sign', value: 'A thin enhancing peripheral cortical rim despite absent central enhancement, indicating preserved subcapsular perfusion via capsular arteries; appears 8 hours to days after infarct' },
-          { label: 'Difference from active bleeding on CT', value: 'Active bleeding shows increasing density on the delayed phase, unlike the cortical rim sign' },
-        ],
-        findings: [
-          'Renal infarcts appear as wedge-shaped perfusion defects on CT',
-          'Flip-flop enhancement (hypodense early, relatively hyperdense on delayed imaging) is seen in both infarction and some tumors',
-          'Traumatic renal artery thrombosis causes permanent renal dysfunction after about 2 hours of ischemia',
-        ],
-        pearl: 'Pseudoaneurysm/AVF decreases in attenuation on the delayed phase, distinguishing it from active bleeding, which increases.',
-        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-infarction',
-        tags: ['CT', 'kidney', 'infarction', 'cortical-rim-sign', 'vascular'],
-      },
-    },
-    {
-      id: 'gu-renal-extra-002',
-      front: {
-        question: 'What is renal vein thrombosis in adults, what is the most common predisposing condition, and what is the classic Doppler finding?',
-      },
-      back: {
-        questionType: 'define',
-        parts: [
-          { label: 'Renal vein thrombosis in adults', value: 'Thrombosis of the renal vein; imaging shows an enlarged kidney with a persistent/delayed nephrogram on CT' },
-          { label: 'Most common predisposing condition', value: 'Nephrotic syndrome (particularly membranous nephropathy)' },
-          { label: 'Classic Doppler finding', value: 'Reversed diastolic arterial flow' },
-        ],
-        findings: [
-          'In neonates, renal vein thrombosis occurs from dehydration or indwelling umbilical venous catheters',
-          'Venous obstruction dramatically increases renal vascular resistance, impeding diastolic arterial flow',
-          'On CT, the thrombosed vein may be visible as a filling defect',
-        ],
-        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-vein-thrombosis',
-        tags: ['ultrasound', 'CT', 'Doppler', 'kidney', 'renal-vein-thrombosis', 'vascular'],
-      },
-    },
-    {
-      id: 'gu-renal-extra-003',
-      front: {
-        question: 'What is HIV nephropathy on imaging and what pathological process does it represent?',
-      },
-      back: {
-        questionType: 'define',
-        parts: [
-          { label: 'HIV nephropathy on imaging', value: 'Bilateral enlarged and echogenic kidneys on ultrasound in an HIV-positive patient with nephrotic syndrome (massive proteinuria)' },
-          { label: 'Pathological process', value: 'HIV directly infects the kidney, causing focal segmental glomerulosclerosis (FSGS)' },
-        ],
-        findings: [
-          'The most common cause of renal impairment in AIDS (CD4 <200) patients',
-          'Normal renal echotexture essentially excludes HIV nephropathy according to some sources',
-          'Loss of the normal echogenic renal sinus fat (from edema) may also be seen',
-        ],
-        pearl: 'Final diagnosis requires biopsy showing FSGS.',
-        radiopaediaUrl: 'https://radiopaedia.org/articles/hiv-associated-nephropathy-2',
-        tags: ['ultrasound', 'kidney', 'HIV', 'nephropathy', 'echogenic'],
-      },
-    },
-    {
-      id: 'gu-renal-extra-004',
-      front: {
-        question: 'What is multilocular cystic nephroma (MLCN) and what is its bimodal demographic distribution?',
-      },
-      back: {
-        questionType: 'define',
-        parts: [
-          { label: 'Multilocular cystic nephroma (MLCN)', value: 'A benign cystic neoplasm with non-communicating fluid-filled locules in a thick fibrous capsule, classically protruding into the renal pelvis causing hydronephrosis' },
-          { label: 'Bimodal demographic distribution', value: 'Boys around age 4, and women around age 40' },
-        ],
-        findings: [
-          'Has no solid or necrotic components by definition; if present, it is not MLCN',
-          'In children, indistinguishable from cystic Wilms tumor; in adults, indistinguishable from cystic RCC',
-          'Both may be Bosniak III or IV on CT',
-        ],
-        radiopaediaUrl: 'https://radiopaedia.org/articles/multilocular-cystic-nephroma',
-        tags: ['CT', 'ultrasound', 'kidney', 'multilocular-cystic-nephroma', 'cystic-mass', 'pediatric'],
-      },
-    },
-    {
-      id: 'gu-renal-extra-005',
-      front: {
-        question: 'What is the "lying-down adrenal sign" and when is it used?',
-      },
-      back: {
-        questionType: 'define',
-        parts: [
-          { label: '"Lying-down adrenal" sign', value: 'An elongated (horizontal) adrenal gland not normally molded by the adjacent kidney' },
-          { label: 'When it is used', value: 'Indicates congenital absence of the kidney, versus a surgically absent kidney, where the adrenal retains its normal inverted-Y shape from prior remodeling' },
-        ],
-        findings: [
-          'The adrenal gland normally conforms its shape (inverted Y or V) around the adjacent kidney',
-          'Unilateral renal agenesis in women is associated with Müllerian anomalies (unicornuate uterus); in men, with an ipsilateral seminal vesicle cyst or absent vas deferens',
-        ],
-        radiopaediaUrl: 'https://radiopaedia.org/articles/lying-down-adrenal-sign',
-        tags: ['CT', 'adrenal', 'kidney', 'agenesis', 'lying-down-sign', 'congenital'],
-      },
-    },
-    {
-      id: 'gu-renal-extra-006',
-      front: {
-        question: 'What renal anomalies are associated with unilateral renal agenesis in females versus males?',
-      },
-      back: {
-        questionType: 'compare',
-        comparisonTable: {
-          columns: ['Females (70%)', 'Males (20%)'],
-          rows: [
-            { label: 'Associated anomaly', values: ['Müllerian anomalies (Mayer-Rokitansky-Küster-Hauser syndrome; most commonly unicornuate uterus)', 'Ipsilateral absent epididymis/vas deferens, ipsilateral seminal vesicle cyst'] },
-          ],
-        },
-        findings: [
-          'Results from failed ureteral bud development; the ipsilateral ureter and hemitrigone may also be absent',
-          'Müllerian and Wolffian (mesonephric) ducts develop in close proximity, so renal and Müllerian anomalies frequently co-occur',
-          'MRI of the female pelvis is important when unilateral renal agenesis is identified',
-        ],
-        pearl: 'The ipsilateral adrenal is usually present, since it arises from a different embryologic origin.',
-        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-agenesis',
-        tags: ['CT', 'MRI', 'kidney', 'agenesis', 'Müllerian', 'congenital'],
-      },
-    },
-  ]},
-
-  { id: 'gu-bladder-extra', label: 'Bladder — Staging & Management', cards: [
-    {
-      id: 'gu-bladder-extra-001',
-      front: {
-        question: 'What is the psoas hitch procedure and what is its pathognomonic imaging appearance?',
-      },
-      back: {
-        questionType: 'define',
-        parts: [
-          { label: 'Psoas hitch procedure', value: 'The ipsilateral bladder is mobilized and "hitched" to the psoas muscle to bridge the gap for a short residual ureter' },
-          { label: 'Pathognomonic imaging appearance', value: 'Asymmetric upward projection of the bladder toward the psoas on CT IVP or cystography' },
-        ],
-        findings: [
-          'Performed when a long segment of the distal ureter is lost to injury or pathology (stricture, cancer, trauma) and the residual ureter is too short for direct reimplantation',
-        ],
-        radiopaediaUrl: 'https://radiopaedia.org/articles/psoas-hitch',
-        tags: ['CT', 'IVP', 'bladder', 'psoas-hitch', 'ureter', 'post-surgical'],
-      },
-    },
-    {
-      id: 'gu-bladder-extra-002',
-      front: {
-        question: 'What is a neurogenic bladder and what are the two main imaging patterns?',
-      },
-      back: {
-        questionType: 'define',
-        parts: [
-          { label: 'Neurogenic bladder', value: 'Bladder dysfunction from neurologic disease' },
-          { label: 'Two main imaging patterns', value: ['Small, contracted, spastic bladder (upper motor neuron); classic "pine cone" or Christmas tree appearance from irregular trabeculation', 'Large, atonic bladder (lower motor neuron); thin-walled and incompletely empties'] },
-        ],
-        findings: [
-          'Urinary stasis from either type predisposes to bladder stones, infection, and urothelial malignancy',
-          'Bladder diverticula may develop from chronic outlet obstruction or may be congenital',
-        ],
-        radiopaediaUrl: 'https://radiopaedia.org/articles/neurogenic-bladder',
-        tags: ['CT', 'XR', 'bladder', 'neurogenic', 'pine-cone', 'complications'],
-      },
-    },
-    {
-      id: 'gu-bladder-extra-003',
-      front: {
-        question: 'What is schistosomiasis of the bladder, how does it appear on imaging, and what cancer does it cause?',
-      },
-      back: {
-        questionType: 'define',
-        parts: [
-          { label: 'Schistosomiasis of the bladder', value: 'Schistosoma hematobium eggs deposited in the bladder wall causing chronic inflammation' },
-          { label: 'Imaging appearance', value: 'Densely calcified bladder, sometimes with calcified distal ureters, on plain film/CT; calcification may show a thin "eggshell" linear pattern' },
-          { label: 'Cancer it causes', value: 'Squamous cell carcinoma' },
-        ],
-        findings: [
-          'The second most common parasitic disease worldwide after malaria, endemic in Africa and the Middle East',
-          'The trigone and lateral walls are preferentially involved',
-        ],
-        pearl: 'Heavy bladder wall calcification in a patient from Africa or the Middle East suggests Schistosoma hematobium.',
-        radiopaediaUrl: 'https://radiopaedia.org/articles/schistosomiasis',
-        tags: ['CT', 'XR', 'bladder', 'schistosomiasis', 'calcification', 'SCC'],
-      },
-    },
-  ]},
-
-  { id: 'gu-renal-masses-extra', label: 'Renal Masses — Additional', cards: [
-    {
-      id: 'gu-renal-masses-extra-001',
-      front: {
-        question: 'What is the RCC staging system and what features on CT/MRI define each stage?',
-      },
-      back: {
-        questionType: 'findings',
-        terms: [
-          { label: 'Stage I', clarifier: '7 cm or less, confined to kidney' },
-          { label: 'Stage II', clarifier: 'More than 7 cm, confined to kidney' },
-          { label: 'Stage III', clarifier: "Invades Gerota's fascia, perinephric tissue, renal vein, or IVC below the diaphragm" },
-          { label: 'Stage IV', clarifier: "Beyond Gerota's fascia, ipsilateral adrenal, or distant metastases" },
-        ],
-        findings: [
-          'Renal vein invasion (IVC below the diaphragm = T3b; above the diaphragm = T3c) may still be resectable',
-          "Extension beyond Gerota's fascia (T4) is generally not resectable",
-          'Stages I to III are generally resectable',
-        ],
-        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-cell-carcinoma-staging',
-        tags: ['CT', 'MRI', 'kidney', 'RCC', 'staging', 'Gerota'],
-      },
-    },
-    {
-      id: 'gu-renal-masses-extra-002',
-      front: {
-        question: 'What is the approach to an incidental solid enhancing renal mass <4 cm found in a patient with multiple comorbidities?',
-      },
-      back: {
-        questionType: 'findings',
-        answer: 'About 20% of solid enhancing renal masses, especially those under 4 cm, are benign, predominantly oncocytomas and fat-poor AMLs.',
-        findings: [
-          'Biopsy to characterize',
-          'Active surveillance',
-          'Ablation (RFA or cryoablation) as a less invasive alternative to surgery',
-        ],
-        pearl: 'Percutaneous biopsy is indicated when definitive tissue diagnosis would change management (prior malignancy, multiple comorbidities, unresectable disease); even masses under 1 cm are about 50% benign in the largest series.',
-        radiopaediaUrl: 'https://radiopaedia.org/articles/small-renal-mass-active-surveillance',
-        tags: ['CT', 'kidney', 'renal-mass', 'management', 'biopsy', 'ablation'],
-      },
-    },
-    {
-      id: 'gu-renal-masses-extra-003',
-      front: {
-        question: 'What causes uremic/acquired cystic kidney disease, and what is the key oncologic concern?',
-      },
-      back: {
-        questionType: 'define',
-        parts: [
-          { label: 'Cause of uremic (acquired) cystic kidney disease', value: 'Develops in about 40% of dialysis patients (90% after 5 or more years on dialysis), superimposed on small, atrophic kidneys' },
-          { label: 'Key oncologic concern', value: 'Increased risk of RCC (3 to 6 times the general population), predominantly papillary subtype' },
-        ],
-        findings: [
-          'Distinguished from ADPKD (enlarged kidneys) and lithium nephropathy (normal-sized kidneys) by the small, atrophic kidney size',
-          'RCC risk is driven by dialysis duration; tends to occur at younger ages and may be bilateral/multifocal',
-          'Cysts may regress after renal transplant',
-        ],
-        radiopaediaUrl: 'https://radiopaedia.org/articles/acquired-cystic-kidney-disease-1',
-        tags: ['CT', 'ultrasound', 'kidney', 'uremic', 'cystic', 'dialysis', 'RCC'],
-      },
-    },
-    {
-      id: 'gu-renal-masses-extra-004',
-      front: {
-        question: 'How does the "T2 dark cyst" differential narrow the diagnosis of a renal mass?',
-      },
-      back: {
-        questionType: 'findings',
-        answer: 'On T2-weighted MRI, most cysts are T2 hyperintense; a T2 hypointense renal lesion narrows the differential significantly, since clear cell RCC (the most common RCC subtype) is T2 hyperintense.',
-        terms: [
-          { label: 'Lipid-poor AML', clarifier: 'T2 dark from smooth muscle content, also T1 bright on some sequences' },
-          { label: 'Papillary RCC', clarifier: 'T2 dark, hypovascular/hypoenhancing from dense cellularity and hemosiderin' },
-          { label: 'Hemorrhagic cyst', clarifier: 'T2 dark, T1 bright, no enhancement (benign)' },
-        ],
-        pearl: 'This distinction helps guide biopsy decisions, since lipid-poor AML and papillary RCC look similar on CT and MRI.',
-        tags: ['MRI', 'kidney', 'renal-mass', 'T2', 'papillary-RCC', 'AML'],
-      },
-    },
-  ]},
-
-  { id: 'gu-female-extra', label: 'Female Pelvis — Additional', cards: [
     {
       id: 'gu-female-extra-001',
       front: {
@@ -2300,6 +2590,256 @@ export const guSubsections = [
         pearl: 'Presents with primary amenorrhea despite normal secondary sexual characteristics.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/mayer-rokitansky-kuster-hauser-syndrome',
         tags: ['MRI', 'uterus', 'MRKH', 'Müllerian', 'congenital', 'renal-agenesis'],
+      },
+    },
+  ]},
+
+  // Moved from abdominal.js (abd-adrenal) — adrenal glands belong in GU, not Abdominal.
+  { id: 'abd-adrenal', label: 'Adrenal Glands', cards: [
+    {
+      id: 'abd-adrenal-001',
+      front: {
+        question: 'What are the CT criteria for characterizing an adrenal incidentaloma as a lipid-rich adenoma?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+        { label: 'Unenhanced CT', value: 'Under 10 HU, highly specific for a lipid-rich adenoma.' },
+        { label: 'Chemical shift MRI', value: 'Signal dropout on out-of-phase images, from intracellular lipid.' },
+        { label: 'Over 10 HU on non-contrast CT', value: 'Proceed to washout calculation.' },
+        ],
+        findings: [
+          'A threshold of 10 HU correctly classifies about 70% of adenomas. For indeterminate lesions (10-40 HU), the adrenal washout protocol uses enhanced CT at 1 and 15 minutes; absolute washout of 60% or more, or relative washout of 40% or more, indicates an adenoma.',
+        ],
+        pearl: 'A lesion over 4 cm without classic benign features should be resected.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/adrenal-adenoma',
+        tags: ['ct', 'mri', 'adrenal', 'adenoma', 'incidentaloma'],
+      },
+    },
+    {
+      id: 'abd-adrenal-002',
+      front: {
+        question: 'What are the imaging features of pheochromocytoma?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+        { label: 'Imaging appearance', value: 'Typically large and heterogeneous, markedly T2 bright (the "light bulb" sign), with avid contrast enhancement.' },
+        { label: '10% rules', value: [
+            '10% bilateral',
+            '10% malignant',
+            '10% extra-adrenal (paraganglioma)',
+            '10% in children',
+            '10% familial',
+          ] },
+        ],
+        findings: [
+          'Pheochromocytomas arise from chromaffin cells of the adrenal medulla and produce catecholamines; on CT they are hypervascular and may show cystic or necrotic components. MIBG scintigraphy and 68Ga-DOTATATE PET are used for functional and metastatic evaluation.',
+        ],
+        pearl: 'Pheochromocytoma is associated with MEN-2, NF-1, VHL, and SDH mutations (Carney triad: GIST, pulmonary chondroma, and extra-adrenal pheochromocytoma), and should never be biopsied without alpha-blockade.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/phaeochromocytoma',
+        tags: ['ct', 'mri', 'adrenal', 'pheochromocytoma', 'hypervascular'],
+      },
+    },
+    {
+      id: 'abd-adrenal-003',
+      front: {
+        question: 'What is the ACR incidentaloma workup algorithm for adrenal lesions?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+        { label: 'Under 10 HU on NECT', value: 'Lipid-rich adenoma; no further workup needed.' },
+        { label: '10-40 HU', value: 'Washout CT (adenoma if absolute washout 60% or more, or relative washout 40% or more).' },
+        { label: 'Over 4 cm', value: 'Resect regardless of other features.' },
+        { label: 'Indeterminate', value: 'Follow with imaging at 6 and 12 months.' },
+        ],
+        findings: [
+          'Adrenal incidentalomas are found in about 4% of CT scans. The priority is to exclude functioning tumors, with alpha-blockade first if pheochromocytoma is suspected, and malignancy; lesions that are growing, metabolically active, over 4 cm, or indeterminate on washout require resection. PET/CT is useful in known malignancy to characterize adrenal lesions.',
+        ],
+        pearl: 'Biochemical activity (pheochromocytoma, aldosteronoma, Cushing syndrome) should always be excluded before any intervention.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/adrenal-lesions-differential',
+        tags: ['ct', 'adrenal', 'incidentaloma', 'management', 'washout'],
+      },
+    },
+    {
+      id: 'abd-adrenal-004',
+      front: {
+        question: 'Which primary tumors most commonly metastasize to the adrenal glands, and how are adrenal mets characterized?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+        { label: 'Most common primaries', value: [
+            'Lung (most common)',
+            'Breast',
+            'Melanoma',
+            'Renal cell carcinoma',
+            'Colon',
+          ] },
+        { label: 'Characterization of adrenal metastases', value: 'Typically over 10 HU on NECT, with delayed washout (under 60% absolute, under 40% relative); may be bilateral.' },
+        ],
+        findings: [
+          'Adrenal metastases are among the most common adrenal masses in patients with known malignancy and cannot be distinguished from adenomas by size or morphology alone; HU and washout characteristics are required. FDG-PET shows avid uptake in metastases but not in adenomas.',
+        ],
+        pearl: 'Bilateral adrenal metastases can cause adrenal insufficiency, so mets must be excluded in a patient with a known primary and bilateral adrenal masses.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/adrenal-metastases',
+        tags: ['ct', 'adrenal', 'mets', 'malignancy', 'washout'],
+      },
+    },
+    {
+      id: 'abd-adrenal-005',
+      front: {
+        question: 'What is adrenocortical carcinoma (ACC), and what are its imaging features?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+        { label: 'Adrenocortical carcinoma (ACC)', value: 'A rare but aggressive adrenal tumor, accounting for under 2% of adrenal tumors, frequently functional (excess cortisol or androgens).' },
+        { label: 'Imaging features', value: 'A large (over 4 cm), heterogeneous mass, often with necrosis, calcifications (30%), and local invasion, including possible IVC or renal vein invasion.' },
+        ],
+        findings: [
+          'On CT, ACC may extend into the IVC as tumor thrombus. Unlike adenomas, ACCs lack intracellular lipid and show high HU values with poor washout; FDG uptake is high. Mitotane is the primary medical therapy.',
+        ],
+        pearl: 'A large adrenal mass over 4 cm with indeterminate features should raise suspicion for ACC and favors resection, since adenomas rarely calcify.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/adrenocortical-carcinoma',
+        tags: ['ct', 'adrenal', 'carcinoma', 'malignancy', 'large'],
+      },
+    },
+  ]},
+
+  // Moved from abdominal.js (abd-renal) — kidneys/ureters belong in GU, not Abdominal.
+  { id: 'abd-renal', label: 'Kidneys & Ureters', cards: [
+    {
+      id: 'abd-renal-001',
+      front: {
+        question: 'What is the Bosniak classification of renal cysts, and which categories require surgical management?',
+      },
+      back: {
+        questionType: 'findings',
+        answer: 'Category III is managed with surgery or close surveillance, and category IV requires surgery.',
+        terms: [
+          { label: 'I', clarifier: 'Simple cyst, 0% malignancy; no follow-up' },
+          { label: 'II', clarifier: 'Minimally complex, under 3% malignancy; no follow-up' },
+          { label: 'IIF', clarifier: 'More complex; requires follow-up' },
+          { label: 'III', clarifier: 'Indeterminate, about 50% malignancy; surgery or close follow-up' },
+          { label: 'IV', clarifier: 'Clearly malignant, over 80% malignancy; surgery' },
+        ],
+        findings: [
+          'The Bosniak classification uses CT enhancement, defined as an attenuation increase over 15 HU, along with wall thickness, calcification, and septations. Category I shows a thin wall and water density (under 20 HU) with no enhancement. Category II shows a few thin septa, fine calcification, and high-density cysts under 3 cm. Category IIF shows multiple thin septa or thicker calcification, hyperdense, over 3 cm. Category III shows a thick or irregular wall or septa with enhancement. Category IV shows solid enhancing components.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/bosniak-classification-system-of-renal-cystic-masses',
+        tags: ['ct', 'mri', 'kidney', 'bosniak', 'cyst'],
+      },
+    },
+    {
+      id: 'abd-renal-002',
+      front: {
+        question: 'What are the classic imaging features of renal cell carcinoma (RCC) by subtype?',
+      },
+      back: {
+        questionType: 'findings',
+        terms: [
+          { label: 'Clear cell RCC', clarifier: 'most common (80%); hypervascular, enhancing heterogeneous mass, may contain macroscopic fat' },
+          { label: 'Papillary RCC', clarifier: 'hypovascular, T2 dark, homogeneous' },
+          { label: 'Chromophobe RCC', clarifier: 'spoke-wheel enhancement, large central scar (mimics FNH)' },
+          { label: 'Angiomyolipoma (AML)', clarifier: 'macroscopic fat is diagnostic' },
+        ],
+        findings: [
+          'RCC arises from renal tubular cells. Clear cell is the most common and most aggressive subtype, associated with VHL syndrome, and classically invades the renal vein and IVC as tumor thrombus. Papillary type is associated with hereditary papillary renal carcinoma syndrome.',
+        ],
+        pearl: 'VHL is associated with bilateral RCC, hemangioblastomas, and pheochromocytoma.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-cell-carcinoma-1',
+        tags: ['ct', 'mri', 'kidney', 'rcc', 'mass'],
+      },
+    },
+    {
+      id: 'abd-renal-003',
+      front: {
+        question: 'What is angiomyolipoma (AML), and when must you treat it?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+        { label: 'AML', value: 'A benign renal hamartoma containing fat (under -10 HU on CT), smooth muscle, and blood vessels; associated with tuberous sclerosis (bilateral, multiple AMLs).' },
+        { label: 'Treatment threshold', value: '4 cm or larger, due to risk of spontaneous hemorrhage (Wunderlich syndrome).' },
+        ],
+        findings: [
+          'Classic AML diagnosis requires macroscopic fat on CT. Fat-poor AMLs are challenging to diagnose, since they can mimic papillary RCC (both T2 dark, homogeneous, hypovascular); DWI and chemical shift MRI may help. Tuberous sclerosis complex also causes SEGA, cardiac rhabdomyomas, and pulmonary LAM. Sporadic AMLs are common in middle-aged women.',
+        ],
+        pearl: 'About 50% of AMLs in tuberous sclerosis lack macroscopic fat.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-angiomyolipoma',
+        tags: ['ct', 'mri', 'kidney', 'aml', 'fat'],
+      },
+    },
+    {
+      id: 'abd-renal-004',
+      front: {
+        question: 'What is the classic imaging of renal vascular disease: renal artery stenosis and renal vein thrombosis?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+        columns: ['Renal artery stenosis', 'Renal vein thrombosis'],
+        rows: [
+          { label: 'Kidney size', values: ['Small kidney', 'Enlarged, swollen kidney'] },
+          { label: 'Key findings', values: ['Delayed nephrogram, post-stenotic dilation, decreased perfusion', 'Perinephric stranding, thrombus in the renal vein extending to the IVC'] },
+          { label: 'Classic variant', values: ['Fibromuscular dysplasia: "string of beads" appearance in young women', 'Often from nephrotic syndrome, hypercoagulable states, or RCC tumor thrombus extension'] },
+        ],
+        },
+        findings: [
+          'Renal artery stenosis from atherosclerosis is proximal and ostial, typically in older men, while fibromuscular dysplasia affects the mid-to-distal renal artery in young women with alternating stenoses and dilations on CT angiography.',
+        ],
+        pearl: 'IVC tumor thrombus is a classic finding in RCC.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-artery-stenosis',
+        tags: ['ct', 'us', 'kidney', 'vascular', 'renal-artery-stenosis'],
+      },
+    },
+    {
+      id: 'abd-renal-005',
+      front: {
+        question: 'What are the hereditary renal tumor syndromes and their associated findings?',
+      },
+      back: {
+        questionType: 'findings',
+        terms: [
+          { label: 'VHL (Von Hippel-Lindau)', clarifier: 'bilateral clear cell RCC, hemangioblastomas (cerebellum/spinal cord), pheochromocytoma, pancreatic cysts/NETs, retinal angiomas' },
+          { label: 'Tuberous sclerosis', clarifier: 'bilateral AMLs, LAM, SEGA, cardiac rhabdomyomas' },
+          { label: 'HNPCC/Lynch syndrome', clarifier: 'also associated with urothelial carcinoma' },
+          { label: 'Hereditary papillary RCC', clarifier: 'bilateral multifocal papillary RCC' },
+        ],
+        findings: [
+          'These syndromes require bilateral, multifocal surveillance in younger patients. VHL is autosomal dominant, from loss of function of the VHL tumor suppressor gene, and renal cysts and RCCs may coexist. The pancreatic manifestations of VHL range from simple cysts to serous cystadenoma to neuroendocrine tumors.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/von-hippel-lindau-disease',
+        tags: ['ct', 'kidney', 'genetics', 'vhl', 'syndrome'],
+      },
+    },
+    {
+      id: 'abd-renal-006',
+      front: {
+        question: 'What is hydronephrosis, and how do you distinguish obstructive from non-obstructive causes on imaging?',
+      },
+      back: {
+        questionType: 'compare',
+        parts: [
+        { label: 'Hydronephrosis', value: 'A dilated collecting system.' },
+        ],
+        comparisonTable: {
+        columns: ['Obstructive', 'Non-obstructive'],
+        rows: [
+          { label: 'Urothelium/nephrogram', values: ['Urothelial thickening, delayed nephrogram', 'Normal cortical enhancement'] },
+          { label: 'Perinephric stranding', values: ['Present, around the ureter', 'Minimal'] },
+          { label: 'Transition point', values: ['Visible', 'Absent'] },
+          { label: 'Causes', values: ['Urolithiasis, UPJ obstruction, urothelial carcinoma, retroperitoneal fibrosis, pelvic malignancy', 'Reflux, pregnancy, post-obstructive'] },
+        ],
+        },
+        findings: [
+          'The key imaging task is identifying the level and cause of obstruction. CT urography with delayed excretory phase images best shows the transition point. Nuclear medicine diuretic renography (MAG3 or DTPA with furosemide) quantifies obstruction severity and differential renal function.',
+        ],
+        pearl: 'Retroperitoneal fibrosis can cause medial deviation of the ureters along with obstruction.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/hydronephrosis',
+        tags: ['ct', 'us', 'kidney', 'hydronephrosis', 'obstruction'],
       },
     },
   ]},

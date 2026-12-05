@@ -2221,7 +2221,7 @@ export const pediatricSubsections = [
           question: 'What are the key radiographic findings of leukemia in children, and what is the classic bone finding?',
         },
         back: {
-          questionType: 'findings',
+          questionType: 'define',
           answer: 'Leukemia is the most common pediatric malignancy with bone changes in more than 50% of patients; the classic bone finding is metaphyseal lucent bands.',
           findings: [
             'Generalized osteopenia',
