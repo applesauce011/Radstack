@@ -1,5 +1,22 @@
 import { create } from 'zustand'
 import { supabase } from '../lib/supabase'
+import { getAllCards } from '../data/index'
+
+// cardId → subspecialtyId, built once from the static deck data.
+// Used to bucket dailyActivity by subspecialty without threading an
+// extra argument through every setCardState call site.
+const CARD_SUBSPECIALTY = new Map(getAllCards().map(c => [c.id, c.subspecialtyId]))
+
+// Builds a YYYY-MM-DD key from the LOCAL calendar day (not UTC) so
+// "today" lines up with the day the user actually experiences —
+// new Date().toISOString() is UTC and rolls over at the wrong time
+// for anyone outside that timezone.
+export function localDateKey(date = new Date()) {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
 
 // ─────────────────────────────────────────────────────────────
 // Progress Store
@@ -56,9 +73,10 @@ export const useProgressStore = create((set, get) => ({
   // { [cardId]: timestamp (ms) } — last state-change time. Additive, used only
   // by the Stats page mastery-over-time chart; never read by the core study flow.
   updatedAt: {},
-  // studyDates: sorted ISO date strings. dailyActivity: { [date]: { total, new } } —
+  // studyDates: sorted ISO date strings. dailyActivity: { [date]: { total, new, bySubspecialty } } —
   // total counts every got_it/flagged action that day (repeats included), new counts
-  // only actions on cards that were previously unseen.
+  // only actions on cards that were previously unseen, bySubspecialty breaks total down
+  // per subspecialty id (used by the Dashboard's "This Week" timeline and recommendations).
   meta:     { lastStudied: {}, studyDates: [], dailyActivity: {} },
   isSynced: false,           // true once the initial DB load has completed
 
@@ -159,6 +177,9 @@ export const useProgressStore = create((set, get) => ({
 
     const prev = get().progress[cardId] ?? CARD_STATE.UNSEEN
     const prevAt = get().updatedAt[cardId]
+    const today = localDateKey()
+    const isNew = prev === CARD_STATE.UNSEEN
+    const subspecialtyId = CARD_SUBSPECIALTY.get(cardId)
 
     // Optimistic update
     set(s => {
@@ -173,16 +194,16 @@ export const useProgressStore = create((set, get) => ({
     // repeat re-flag of a card that was already flagged/mastered. Only cards
     // that were previously unseen count toward "new" for the day.
     if (state !== CARD_STATE.UNSEEN) {
-      const today = new Date().toISOString().slice(0, 10)
-      const isNew = prev === CARD_STATE.UNSEEN
       set(s => {
-        const day = s.meta.dailyActivity[today] ?? { total: 0, new: 0 }
+        const day = s.meta.dailyActivity[today] ?? { total: 0, new: 0, bySubspecialty: {} }
+        const bySubspecialty = { ...day.bySubspecialty }
+        if (subspecialtyId) bySubspecialty[subspecialtyId] = (bySubspecialty[subspecialtyId] ?? 0) + 1
         return {
           meta: {
             ...s.meta,
             dailyActivity: {
               ...s.meta.dailyActivity,
-              [today]: { total: day.total + 1, new: day.new + (isNew ? 1 : 0) },
+              [today]: { total: day.total + 1, new: day.new + (isNew ? 1 : 0), bySubspecialty },
             },
           },
         }
@@ -190,13 +211,43 @@ export const useProgressStore = create((set, get) => ({
       if (userId) get().persistMeta(userId)
     }
 
-    const revert = () => set(s => {
-      const next = { ...s.progress }
-      const nextAt = { ...s.updatedAt }
-      if (prev === CARD_STATE.UNSEEN) { delete next[cardId]; delete nextAt[cardId] }
-      else { next[cardId] = prev; if (prevAt) nextAt[cardId] = prevAt; else delete nextAt[cardId] }
-      return { progress: next, updatedAt: nextAt }
-    })
+    const revert = () => {
+      set(s => {
+        const next = { ...s.progress }
+        const nextAt = { ...s.updatedAt }
+        if (prev === CARD_STATE.UNSEEN) { delete next[cardId]; delete nextAt[cardId] }
+        else { next[cardId] = prev; if (prevAt) nextAt[cardId] = prevAt; else delete nextAt[cardId] }
+        return { progress: next, updatedAt: nextAt }
+      })
+
+      // Undo the dailyActivity bump made above, if any — otherwise a failed
+      // write would still count toward "Cards Done Today".
+      if (state !== CARD_STATE.UNSEEN) {
+        set(s => {
+          const day = s.meta.dailyActivity[today]
+          if (!day) return {}
+          const bySubspecialty = { ...day.bySubspecialty }
+          if (subspecialtyId && bySubspecialty[subspecialtyId]) {
+            bySubspecialty[subspecialtyId] = Math.max(0, bySubspecialty[subspecialtyId] - 1)
+            if (bySubspecialty[subspecialtyId] === 0) delete bySubspecialty[subspecialtyId]
+          }
+          return {
+            meta: {
+              ...s.meta,
+              dailyActivity: {
+                ...s.meta.dailyActivity,
+                [today]: {
+                  total: Math.max(0, day.total - 1),
+                  new: Math.max(0, day.new - (isNew ? 1 : 0)),
+                  bySubspecialty,
+                },
+              },
+            },
+          }
+        })
+        if (userId) get().persistMeta(userId)
+      }
+    }
 
     enqueue(userId, async () => {
       // If the user changed while this write was queued, discard it.
@@ -231,7 +282,7 @@ export const useProgressStore = create((set, get) => ({
   recordStudied: (subspecialtyId) => {
     const { userId } = get()
     const now = Date.now()
-    const today = new Date().toISOString().slice(0, 10)
+    const today = localDateKey()
 
     set(s => {
       const prevDates = s.meta.studyDates ?? []
@@ -303,7 +354,7 @@ export const useProgressStore = create((set, get) => ({
     const d = new Date()
     // Walk backwards from today; stop at first missing day
     while (true) {
-      const key = d.toISOString().slice(0, 10)
+      const key = localDateKey(d)
       if (dateSet.has(key)) {
         streak++
         d.setDate(d.getDate() - 1)
@@ -329,7 +380,11 @@ export const useProgressStore = create((set, get) => ({
   getLastStudiedTimestamp: (subspecialtyId) => get().meta.lastStudied[subspecialtyId] ?? 0,
 
   getTodayActivity: () => {
-    const today = new Date().toISOString().slice(0, 10)
-    return get().meta.dailyActivity[today] ?? { total: 0, new: 0 }
+    const today = localDateKey()
+    return get().meta.dailyActivity[today] ?? { total: 0, new: 0, bySubspecialty: {} }
   },
+
+  // Raw per-day activity for an arbitrary local-date key (YYYY-MM-DD) —
+  // used by the Dashboard's "This Week" timeline and recommendation engine.
+  getDailyActivity: (dateKey) => get().meta.dailyActivity[dateKey] ?? { total: 0, new: 0, bySubspecialty: {} },
 }))

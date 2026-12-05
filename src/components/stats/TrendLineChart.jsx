@@ -73,11 +73,20 @@ export function TrendLineChart({ points, series, color = 'var(--accent-cyan)', h
                   <title>{`${s.label ? s.label + ' — ' : ''}${c.label}: ${c.value}`}</title>
                 </circle>
               ))}
-              {!isMulti && (
-                <text x={lastPoint.x} y={lastPoint.y - 12} fontSize="12" fontWeight="700" fill="var(--text-primary)" textAnchor="end">
-                  {lastPoint.value}
-                </text>
-              )}
+              {!isMulti && labelIdxs.map(i => {
+                const c = s.coords[i]
+                if (!c) return null
+                const isLast = i === s.coords.length - 1
+                return (
+                  <text
+                    key={i} x={c.x} y={c.y - 10} fontSize="11" fontWeight="700"
+                    fill="var(--text-primary)"
+                    textAnchor={isLast ? 'end' : i === 0 ? 'start' : 'middle'}
+                  >
+                    {c.value}
+                  </text>
+                )
+              })}
             </g>
           )
         })}

@@ -1,17 +1,16 @@
-import React, { useEffect } from 'react'
-import { useProgressStore, CARD_STATE } from '../store/progressStore'
+import React, { useEffect, useState } from 'react'
+import { useProgressStore, CARD_STATE, localDateKey } from '../store/progressStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
 import { useAuthStore } from '../store/authStore'
 import { useDifferentialSprintProgressStore } from '../store/differentialSprintProgressStore'
 import { DS_STATUS } from '../data/differentialSprint/types'
 import { DIFFERENTIAL_SPRINT_QUESTION_BANK } from '../data/differentialSprint/questionBank'
-import { DIFFERENTIAL_SPRINT_SUBSPECIALTIES } from '../data/differentialSprint/subspecialties'
-import { SUBSPECIALTIES, getAccessibleCardsBySubspecialty, getAllAccessibleCards } from '../data/index'
+import { getAllAccessibleCards } from '../data/index'
 import { Navbar } from '../components/layout/Navbar'
 import { DonutChart } from '../components/stats/DonutChart'
-import { BarChart } from '../components/stats/BarChart'
 import { TrendLineChart } from '../components/stats/TrendLineChart'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { computeSubspecialtyInsights } from '../utils/recommendation'
 
 // Returns the last N calendar days as YYYY-MM-DD strings, oldest first
 function getLastNDays(n) {
@@ -19,7 +18,7 @@ function getLastNDays(n) {
   for (let i = n - 1; i >= 0; i--) {
     const d = new Date()
     d.setDate(d.getDate() - i)
-    days.push(d.toISOString().slice(0, 10))
+    days.push(localDateKey(d))
   }
   return days
 }
@@ -40,6 +39,13 @@ function buildWeeklyTrend(timestamps, weeksBack = 8) {
     points.push({ label, value: count })
   }
   return points
+}
+
+function formatLastTouched(days) {
+  if (days === Infinity) return 'Never'
+  if (days === 0) return 'Today'
+  if (days === 1) return 'Yesterday'
+  return `${days}d ago`
 }
 
 function HeroTile({ emoji, label, value, sub, color }) {
@@ -79,24 +85,76 @@ function ChartCard({ title, children }) {
   )
 }
 
-// Non-clickable subspecialty row — same shape reused for both flashcards
-// and Differential Sprint so the two sections read consistently.
-function SubspecialtyRow({ icon, label, right }) {
+// Merged mastery-bar + counts + recent activity + recency — replaces the
+// old separate "Mastery by Subspecialty" bar chart and plain row list,
+// which showed the same per-subspecialty % twice in two different forms.
+function SubspecialtyTable({ rows, mode }) {
+  if (rows.length === 0) {
+    return <p style={{ fontSize: '13px', color: 'var(--text-muted)' }}>No activity in any subspecialty yet.</p>
+  }
   return (
     <div style={{
-      padding: '10px 16px', background: 'var(--bg-card)',
-      border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)',
-      display: 'flex', alignItems: 'center', gap: '10px',
+      background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
+      borderRadius: 'var(--radius-lg)', padding: '8px', display: 'flex', flexDirection: 'column', gap: '2px',
     }}>
-      <span style={{ fontSize: '16px', flexShrink: 0 }}>{icon}</span>
-      <span style={{ flex: 1, fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>{label}</span>
-      {right}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 14px 8px' }}>
+        <span style={{ width: '170px', flexShrink: 0, fontSize: '10.5px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
+          Subspecialty
+        </span>
+        <span style={{ flex: 1, fontSize: '10.5px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
+          {mode === 'sprint' ? 'Accuracy' : 'Mastery'}
+        </span>
+        <span style={{ width: '44px', textAlign: 'right', fontSize: '10.5px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
+          7d
+        </span>
+        <span style={{ width: '80px', textAlign: 'right', fontSize: '10.5px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
+          Last touched
+        </span>
+      </div>
+      {rows.map(row => (
+        <div key={row.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '9px 14px', borderRadius: '10px' }}>
+          <span style={{
+            width: '170px', flexShrink: 0, fontSize: '12.5px', fontWeight: '600',
+            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+            display: 'flex', alignItems: 'center', gap: '6px',
+          }}>
+            <span>{row.icon}</span>{row.label}
+          </span>
+          <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ flex: 1, height: '7px', background: 'var(--bg-elevated)', borderRadius: '4px', overflow: 'hidden' }}>
+              <div style={{ height: '100%', borderRadius: '4px', background: row.color, width: `${row.pct}%`, transition: 'width 0.4s ease' }} />
+            </div>
+            <span style={{ width: '32px', textAlign: 'right', fontSize: '12px', fontWeight: '700', color: 'var(--text-muted)' }}>{row.pct}%</span>
+          </div>
+          <span style={{ width: '44px', textAlign: 'right', fontSize: '12px', fontWeight: '700', color: row.recent > 0 ? 'var(--accent-cyan)' : 'var(--text-muted)' }}>
+            {row.recent}
+          </span>
+          <span style={{ width: '80px', textAlign: 'right', fontSize: '11.5px', color: 'var(--text-muted)' }}>{row.lastTouched}</span>
+        </div>
+      ))}
     </div>
   )
 }
 
+function TabButton({ active, onClick, children }) {
+  return (
+    <button
+      onClick={onClick}
+      style={{
+        padding: '8px 18px', borderRadius: '9px', border: 'none', cursor: 'pointer',
+        fontSize: '13px', fontWeight: '700', fontFamily: 'inherit',
+        background: active ? 'var(--bg-elevated)' : 'transparent',
+        color: active ? 'var(--accent-cyan)' : 'var(--text-muted)',
+      }}
+    >
+      {children}
+    </button>
+  )
+}
+
 export function StatsPage() {
-  const { getStatsForCards, getStreak, getStudyDates, getTodayActivity, progress, updatedAt } = useProgressStore()
+  const [tab, setTab] = useState('flashcards')
+  const { getStatsForCards, getStreak, getStudyDates, getTodayActivity, progress, updatedAt, meta } = useProgressStore()
   const { hasAccess, hasAnatomyAccess } = useSubscriptionStore()
   const { user } = useAuthStore()
   const {
@@ -104,6 +162,7 @@ export function StatsPage() {
     getStatsForQuestions: getDsStatsForQuestions,
     progress: dsProgress,
     updatedAt: dsUpdatedAt,
+    meta: dsMeta,
   } = useDifferentialSprintProgressStore()
 
   usePageMeta({
@@ -126,15 +185,27 @@ export function StatsPage() {
   const todayActivity = getTodayActivity()
   const last14 = getLastNDays(14)
 
-  // Per-subspecialty flashcard stats. Kept in canonical subspecialty order
-  // (not sorted by % mastered) so the row order matches the Differential
-  // Sprint section below for easy side-by-side comparison.
-  const subStats = SUBSPECIALTIES.map(sub => {
-    const cards = getAccessibleCardsBySubspecialty(sub.id, hasAccess, hasAnatomyAccess)
-    const stats = getStatsForCards(cards)
-    const pct = stats.total ? Math.round((stats.gotIt / stats.total) * 100) : 0
-    return { sub, stats, pct }
+  const insights = computeSubspecialtyInsights({
+    hasAccess, hasAnatomyAccess,
+    getStatsForCards, cardUpdatedAt: updatedAt,
+    getStatsForQuestions: getDsStatsForQuestions, dsUpdatedAt,
+    flashcardDaily: meta.dailyActivity,
+    sprintDaily: dsMeta.dailyActivity,
   })
+
+  const flashcardRows = insights
+    .filter(i => i.cardStats.total > 0)
+    .map(i => ({
+      id: i.id, label: i.label, icon: i.icon, color: i.color, pct: i.pct,
+      recent: i.recentFlashcards, lastTouched: formatLastTouched(i.daysSinceCardTouch),
+    }))
+
+  const sprintRows = insights
+    .filter(i => i.dsStats.total > 0)
+    .map(i => ({
+      id: i.id, label: i.label, icon: i.icon, color: i.color, pct: i.dsPct,
+      recent: i.recentSprint, lastTouched: formatLastTouched(i.daysSinceDsTouch),
+    }))
 
   // Cards mastered over time, from card_progress.updated_at
   const masteredTimestamps = allCards
@@ -143,22 +214,7 @@ export function StatsPage() {
     .filter(Boolean)
   const masteryTrend = buildWeeklyTrend(masteredTimestamps, 8)
 
-  // Differential Sprint stats — isolated from flashcard progress above,
-  // pulled from its own store/table. Kept in the same canonical
-  // subspecialty order as the flashcard section above (not sorted by %)
-  // so the two sections' rows line up.
   const dsStats = getDsStatsForQuestions(DIFFERENTIAL_SPRINT_QUESTION_BANK)
-  const dsBySubspecialty = DIFFERENTIAL_SPRINT_SUBSPECIALTIES
-    .map(sub => {
-      const questions = DIFFERENTIAL_SPRINT_QUESTION_BANK.filter(q => q.subspecialties.includes(sub.id))
-      const stats = getDsStatsForQuestions(questions)
-      const pct = stats.total ? Math.round((stats.gotIt / stats.total) * 100) : 0
-      return { sub, stats, pct }
-    })
-    .filter(x => x.stats.total > 0)
-
-  // Questions done (any rating) and questions marked Got It over time,
-  // both from differential_sprint_progress.updated_at.
   const dsRatedTrend = buildWeeklyTrend(Object.values(dsUpdatedAt), 8)
   const dsGotItTimestamps = DIFFERENTIAL_SPRINT_QUESTION_BANK
     .filter(q => dsProgress[q.id] === DS_STATUS.GOT_IT)
@@ -171,18 +227,18 @@ export function StatsPage() {
       <Navbar />
       <div style={{ maxWidth: '960px', margin: '0 auto', padding: '40px 24px 80px' }}>
 
-        {/* Header */}
-        <div style={{ marginBottom: '32px' }}>
+        {/* Header + tabs */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '32px' }}>
           <h1 style={{
             fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 32px)',
-            fontWeight: '800', color: 'var(--text-primary)', marginBottom: '6px',
-            letterSpacing: '-0.02em',
+            fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em',
           }}>
             My Stats
           </h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '15px' }}>
-            Your personal study progress across all radiology subspecialties.
-          </p>
+          <div style={{ display: 'flex', background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '4px', gap: '4px' }}>
+            <TabButton active={tab === 'flashcards'} onClick={() => setTab('flashcards')}>Flashcards</TabButton>
+            <TabButton active={tab === 'sprint'} onClick={() => setTab('sprint')}>Differential Sprint</TabButton>
+          </div>
         </div>
 
         {/* 14-day activity grid */}
@@ -223,168 +279,72 @@ export function StatsPage() {
           </div>
         </div>
 
-        {/* ============================== */}
-        {/* Flashcards                     */}
-        {/* ============================== */}
-        <div style={{
-          fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em',
-          textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px',
-        }}>
-          Flashcards
-        </div>
-
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
-          <HeroTile
-            emoji="🔥"
-            label="Day Streak"
-            value={streak}
-            sub={streak === 0 ? 'Study today to start one!' : streak === 1 ? 'Keep it going' : 'Consistent!'}
-            color={streak > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'}
-          />
-          <HeroTile
-            emoji="✓"
-            label="Cards Mastered"
-            value={overall.gotIt}
-            sub={`${overallPct}% of accessible cards`}
-            color="var(--accent-emerald)"
-          />
-          <HeroTile
-            emoji="🚩"
-            label="Flagged"
-            value={overall.flagged}
-            sub="needs review"
-            color={overall.flagged > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'}
-          />
-          <HeroTile
-            emoji="📅"
-            label="Cards Done Today"
-            value={todayActivity.total}
-            sub={`${todayActivity.new} new`}
-            color="var(--accent-cyan)"
-          />
-        </div>
-
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
-          <ChartCard title="Overall Mastery">
-            <DonutChart
-              centerValue={`${overallPct}%`}
-              centerLabel="mastered"
-              segments={[
-                { label: 'Got It', value: overall.gotIt, color: 'var(--accent-emerald)' },
-                { label: 'Flagged', value: overall.flagged, color: 'var(--accent-amber)' },
-                { label: 'Unseen', value: overall.unseen, color: 'var(--text-muted)' },
-              ]}
-            />
-          </ChartCard>
-          <ChartCard title="Mastery by Subspecialty">
-            <BarChart
-              items={subStats.map(({ sub, pct }) => ({
-                label: sub.label, icon: sub.icon, value: pct, max: 100, color: sub.color,
-              }))}
-              valueFormatter={v => `${v}%`}
-            />
-          </ChartCard>
-        </div>
-
-        <div style={{ marginBottom: '20px' }}>
-          <ChartCard title="Cards Mastered Over Time (8 Weeks)">
-            <TrendLineChart points={masteryTrend} color="var(--accent-emerald)" />
-          </ChartCard>
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '40px' }}>
-          {subStats.map(({ sub, stats, pct }) => (
-            <SubspecialtyRow
-              key={sub.id}
-              icon={sub.icon}
-              label={sub.label}
-              right={
-                <>
-                  <span style={{ fontSize: '12px', color: 'var(--accent-emerald)' }}>✓ {stats.gotIt}</span>
-                  <span style={{ fontSize: '12px', color: 'var(--accent-amber)' }}>⚑ {stats.flagged}</span>
-                  <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>● {stats.unseen}</span>
-                  <span style={{
-                    fontSize: '12px', fontWeight: '700', color: sub.color,
-                    background: sub.colorDim, padding: '1px 8px', borderRadius: '999px',
-                  }}>
-                    {pct}%
-                  </span>
-                </>
-              }
-            />
-          ))}
-        </div>
-
-        {/* ============================== */}
-        {/* Differential Sprint            */}
-        {/* ============================== */}
-        <div style={{
-          fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em',
-          textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px',
-        }}>
-          Differential Sprint
-        </div>
-
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
-          <HeroTile emoji="✓" label="Got It" value={dsStats.gotIt} color="var(--accent-emerald)" />
-          <HeroTile emoji="◐" label="Partial" value={dsStats.partial} color="var(--accent-amber)" />
-          <HeroTile emoji="✕" label="Missed" value={dsStats.missed} color="var(--accent-rose)" />
-          <HeroTile emoji="⚡" label="Unseen" value={dsStats.unseen} sub={`${dsStats.total} total questions`} color="var(--text-muted)" />
-        </div>
-
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
-          <ChartCard title="Overall Mastery">
-            <DonutChart
-              centerValue={dsStats.total ? `${Math.round((dsStats.gotIt / dsStats.total) * 100)}%` : '—'}
-              centerLabel="got it"
-              segments={[
-                { label: 'Got It', value: dsStats.gotIt, color: 'var(--accent-emerald)' },
-                { label: 'Partial', value: dsStats.partial, color: 'var(--accent-amber)' },
-                { label: 'Missed', value: dsStats.missed, color: 'var(--accent-rose)' },
-                { label: 'Unseen', value: dsStats.unseen, color: 'var(--text-muted)' },
-              ]}
-            />
-          </ChartCard>
-          <ChartCard title="Mastery by Subspecialty">
-            <BarChart
-              items={dsBySubspecialty.map(({ sub, pct }) => ({
-                label: sub.label, icon: sub.icon, value: pct, max: 100, color: sub.color,
-              }))}
-              valueFormatter={v => `${v}%`}
-              emptyLabel="No Differential Sprint activity in any subspecialty yet."
-            />
-          </ChartCard>
-        </div>
-
-        <div style={{ marginBottom: '20px' }}>
-          <ChartCard title="Questions Over Time (8 Weeks)">
-            <TrendLineChart
-              series={[
-                { label: 'Done', color: 'var(--accent-cyan)', points: dsRatedTrend },
-                { label: 'Got It', color: 'var(--accent-emerald)', points: dsGotItTrend },
-              ]}
-            />
-          </ChartCard>
-        </div>
-
-        {dsBySubspecialty.length > 0 && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {dsBySubspecialty.map(({ sub, stats }) => (
-              <SubspecialtyRow
-                key={sub.id}
-                icon={sub.icon}
-                label={sub.label}
-                right={
-                  <>
-                    <span style={{ fontSize: '12px', color: 'var(--accent-emerald)' }}>✓ {stats.gotIt}</span>
-                    <span style={{ fontSize: '12px', color: 'var(--accent-amber)' }}>◐ {stats.partial}</span>
-                    <span style={{ fontSize: '12px', color: 'var(--accent-rose)' }}>✕ {stats.missed}</span>
-                    <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>● {stats.unseen}</span>
-                  </>
-                }
+        {tab === 'flashcards' ? (
+          <>
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
+              <HeroTile
+                emoji="🔥" label="Day Streak" value={streak}
+                sub={streak === 0 ? 'Study today to start one!' : streak === 1 ? 'Keep it going' : 'Consistent!'}
+                color={streak > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'}
               />
-            ))}
-          </div>
+              <HeroTile emoji="✓" label="Cards Mastered" value={overall.gotIt} sub={`${overallPct}% of accessible cards`} color="var(--accent-emerald)" />
+              <HeroTile emoji="🚩" label="Flagged" value={overall.flagged} sub="needs review" color={overall.flagged > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
+              <HeroTile emoji="📅" label="Cards Done Today" value={todayActivity.total} sub={`${todayActivity.new} new`} color="var(--accent-cyan)" />
+            </div>
+
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
+              <ChartCard title="Overall Mastery">
+                <DonutChart
+                  centerValue={`${overallPct}%`}
+                  centerLabel="mastered"
+                  segments={[
+                    { label: 'Got It', value: overall.gotIt, color: 'var(--accent-emerald)' },
+                    { label: 'Flagged', value: overall.flagged, color: 'var(--accent-amber)' },
+                    { label: 'Unseen', value: overall.unseen, color: 'var(--text-muted)' },
+                  ]}
+                />
+              </ChartCard>
+              <ChartCard title="Mastered Over Time (8 Weeks)">
+                <TrendLineChart points={masteryTrend} color="var(--accent-emerald)" />
+              </ChartCard>
+            </div>
+
+            <SubspecialtyTable rows={flashcardRows} mode="flashcards" />
+          </>
+        ) : (
+          <>
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
+              <HeroTile emoji="✓" label="Got It" value={dsStats.gotIt} color="var(--accent-emerald)" />
+              <HeroTile emoji="◐" label="Partial" value={dsStats.partial} color="var(--accent-amber)" />
+              <HeroTile emoji="✕" label="Missed" value={dsStats.missed} color="var(--accent-rose)" />
+              <HeroTile emoji="⚡" label="Unseen" value={dsStats.unseen} sub={`${dsStats.total} total questions`} color="var(--text-muted)" />
+            </div>
+
+            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
+              <ChartCard title="Overall Accuracy">
+                <DonutChart
+                  centerValue={dsStats.total ? `${Math.round((dsStats.gotIt / dsStats.total) * 100)}%` : '—'}
+                  centerLabel="got it"
+                  segments={[
+                    { label: 'Got It', value: dsStats.gotIt, color: 'var(--accent-emerald)' },
+                    { label: 'Partial', value: dsStats.partial, color: 'var(--accent-amber)' },
+                    { label: 'Missed', value: dsStats.missed, color: 'var(--accent-rose)' },
+                    { label: 'Unseen', value: dsStats.unseen, color: 'var(--text-muted)' },
+                  ]}
+                />
+              </ChartCard>
+              <ChartCard title="Questions Over Time (8 Weeks)">
+                <TrendLineChart
+                  series={[
+                    { label: 'Done', color: 'var(--accent-cyan)', points: dsRatedTrend },
+                    { label: 'Got It', color: 'var(--accent-emerald)', points: dsGotItTrend },
+                  ]}
+                />
+              </ChartCard>
+            </div>
+
+            <SubspecialtyTable rows={sprintRows} mode="sprint" />
+          </>
         )}
       </div>
     </div>

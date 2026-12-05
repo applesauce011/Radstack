@@ -583,11 +583,11 @@ export function Flashcard({ card }) {
 
   const handleSetState = (state) => {
     if (!isAuthenticated) return
-    if (cardState === state) {
-      setCardState(card.id, CARD_STATE.UNSEEN)
-    } else {
-      setCardState(card.id, state)
-    }
+    // Always reaffirm, even if the card is already in this state — matches
+    // the G/F keyboard shortcuts in StudyPage.jsx, which never toggled off,
+    // and means a repeat mark still counts toward "Cards Done Today"
+    // instead of silently clearing the existing mark.
+    setCardState(card.id, state)
   }
 
   return (

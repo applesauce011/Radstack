@@ -5,6 +5,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { useAuthStore } from '../store/authStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
 import { CHEAT_SHEETS, isCheatSheetFree } from '../data/cheatSheets'
+import { useCheatSheetViewStore } from '../store/cheatSheetViewStore'
 import { loadSheetRuntime, loadSearchIndex } from '../utils/sheetLoader'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { UnlockPrompt } from '../components/paywall/UnlockPrompt'
@@ -199,8 +200,9 @@ export function CheatSheetsPage() {
   const { sheetId } = useParams()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  const { isAuthenticated, isLoading: authLoading } = useAuthStore()
+  const { user, isAuthenticated, isLoading: authLoading } = useAuthStore()
   const { hasAccess, isLoaded: subLoaded } = useSubscriptionStore()
+  const { loadForUser: loadCheatSheetViews, recordView } = useCheatSheetViewStore()
 
   const activeSheet = CHEAT_SHEETS.find(s => s.id === sheetId) || CHEAT_SHEETS[0]
   const isRealSheet = !!activeSheet.file
@@ -252,6 +254,25 @@ export function CheatSheetsPage() {
     if (cardParam == null) return
     jumpToCard(containerRef.current, Number(cardParam))
   }, [renderState, searchParams])
+
+  // Loaded lazily here (not from the shared auth listener), same
+  // isolation approach as the Differential Sprint progress store.
+  useEffect(() => {
+    if (user?.id) loadCheatSheetViews(user.id)
+  }, [user?.id])
+
+  // Only counts as "reviewed" once the sheet has been open and rendered
+  // for a full continuous minute — a quick scan-and-bounce shouldn't
+  // register, since the recommendation engine uses this for spaced
+  // repetition staleness ("haven't reviewed this in N days"). Switching
+  // sheets or navigating away before the minute is up cancels the timer
+  // via this effect's cleanup, so there's no partial credit.
+  useEffect(() => {
+    if (renderState !== 'ready' || !isAuthenticated) return
+    const sheetId = activeSheet.id
+    const timer = setTimeout(() => recordView(sheetId), 60_000)
+    return () => clearTimeout(timer)
+  }, [renderState, activeSheet.id, isAuthenticated, recordView])
 
   function handleSearchNavigate(sheet, cardIndex, isLockedResult) {
     if (isLockedResult) {
