@@ -5,6 +5,7 @@ import { JsonLd } from '../../components/seo/JsonLd'
 import { MEDSTUDENT_CHEAT_SHEETS } from '../../data/medstudents/cheatSheets'
 import { CheatSheetCard } from '../../components/medstudents/cheatSheets/CheatSheetCard'
 import { LIBRARY_DISCLAIMER_SHORT } from '../../data/library/disclaimer'
+import { Icon } from '../../components/ui/Icon'
 
 export function MedStudentCheatSheetsPage() {
   const [activeId, setActiveId] = useState(MEDSTUDENT_CHEAT_SHEETS[0]?.id)
@@ -37,7 +38,7 @@ export function MedStudentCheatSheetsPage() {
           fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em',
           marginBottom: '10px',
         }}>
-          📋 Cheat Sheets
+          <Icon name="clipboard" size="0.9em" color="var(--accent-amber)" style={{ marginRight: '10px' }} />Cheat Sheets
         </h1>
         <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: '1.6', marginBottom: '6px' }}>
           {totalCards} free high-yield cards across {MEDSTUDENT_CHEAT_SHEETS.length} topic areas. Quick enough to check between patients.
@@ -63,7 +64,7 @@ export function MedStudentCheatSheetsPage() {
                   fontFamily: 'var(--font-body)', transition: 'all var(--transition)',
                 }}
               >
-                {sheet.icon} {sheet.title}
+                <Icon name={sheet.icon} style={{ marginRight: '6px' }} />{sheet.title}
               </button>
             )
           })}

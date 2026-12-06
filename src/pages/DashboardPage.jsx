@@ -14,12 +14,13 @@ import {
   buildFlashcardsAction, buildSprintAction, buildCheatSheetAction,
   buildDailyTimeline,
 } from '../utils/recommendation'
+import { Icon } from '../components/ui/Icon'
 
 // ── Compact stat strip: streak / cards today / flagged / 7-day heat ──
 function Stat({ icon, value, label, color }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-      <span style={{ fontSize: '15px' }}>{icon}</span>
+      <Icon name={icon} size={16} color={color} />
       <b style={{ fontFamily: 'var(--font-display)', fontSize: '16px', color }}>{value}</b>
       <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{label}</span>
     </div>
@@ -34,11 +35,11 @@ function StatStrip({ streak, cardsToday, flagged, timeline, onFullStats }) {
       background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
       borderRadius: 'var(--radius-lg)', padding: '14px 22px', marginBottom: '20px',
     }}>
-      <Stat icon="🔥" value={streak} label="day streak" color={streak > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
+      <Stat icon="flame" value={streak} label="day streak" color={streak > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
       <div style={{ width: '1px', height: '18px', background: 'var(--border-default)' }} />
-      <Stat icon="📅" value={cardsToday} label="cards today" color="var(--accent-cyan)" />
+      <Stat icon="calendar" value={cardsToday} label="cards today" color="var(--accent-cyan)" />
       <div style={{ width: '1px', height: '18px', background: 'var(--border-default)' }} />
-      <Stat icon="🚩" value={flagged} label="flagged" color={flagged > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
+      <Stat icon="flag" value={flagged} label="flagged" color={flagged > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '12px' }}>
         <div style={{ display: 'flex', gap: '3px' }} title="Last 7 days">
           {timeline.map(day => (
@@ -81,9 +82,9 @@ function ActionRow({ icon, iconBg, action, ctaBg, ctaColor }) {
     }}>
       <div style={{
         width: '32px', height: '32px', borderRadius: '9px', background: iconBg,
-        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '15px',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: ctaBg,
       }}>
-        {icon}
+        <Icon name={icon} size={17} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--text-primary)' }}>{action.title}</div>
@@ -173,9 +174,9 @@ function TodaysPlanCard({ narrative, flashcardsAction, sprintAction, cheatSheetA
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
         <div style={{
           width: '44px', height: '44px', borderRadius: '14px', background: 'var(--accent-emerald-dim)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '20px',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: 'var(--accent-emerald)',
         }}>
-          🧭
+          <Icon name="compass" size={22} />
         </div>
         <div>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: '800', color: 'var(--text-primary)' }}>
@@ -189,9 +190,9 @@ function TodaysPlanCard({ narrative, flashcardsAction, sprintAction, cheatSheetA
 
       <div className="dashboard-split">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <ActionRow icon="📇" iconBg="var(--accent-cyan-dim)" action={flashcardsAction} ctaBg="var(--accent-cyan)" ctaColor="var(--bg-primary)" />
-          <ActionRow icon="⚡" iconBg="rgba(139,92,246,0.15)" action={sprintAction} ctaBg="#8B5CF6" ctaColor="#fff" />
-          <ActionRow icon="📋" iconBg="var(--accent-amber-dim)" action={cheatSheetAction} ctaBg="var(--accent-amber)" ctaColor="var(--bg-primary)" />
+          <ActionRow icon="cards" iconBg="var(--accent-cyan-dim)" action={flashcardsAction} ctaBg="var(--accent-cyan)" ctaColor="var(--bg-primary)" />
+          <ActionRow icon="bolt" iconBg="rgba(139,92,246,0.15)" action={sprintAction} ctaBg="#8B5CF6" ctaColor="#fff" />
+          <ActionRow icon="clipboard" iconBg="var(--accent-amber-dim)" action={cheatSheetAction} ctaBg="var(--accent-amber)" ctaColor="var(--bg-primary)" />
         </div>
         <WeekTimeline timeline={timeline} insightsById={insightsById} />
       </div>
@@ -203,10 +204,10 @@ function TodaysPlanCard({ narrative, flashcardsAction, sprintAction, cheatSheetA
 function QuickLinks() {
   const navigate = useNavigate()
   const links = [
-    { icon: '🗂️', label: 'Browse Decks', href: '/decks' },
-    { icon: '⚡', label: 'Differential Sprint', href: '/differential-sprint' },
-    { icon: '📋', label: 'Cheat Sheets', href: '/cheat-sheets' },
-    { icon: '📈', label: 'Full Stats', href: '/stats' },
+    { icon: 'folders', label: 'Browse Decks', href: '/decks' },
+    { icon: 'bolt', label: 'Differential Sprint', href: '/differential-sprint' },
+    { icon: 'clipboard', label: 'Cheat Sheets', href: '/cheat-sheets' },
+    { icon: 'chart-up', label: 'Full Stats', href: '/stats' },
   ]
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '12px' }}>
@@ -223,7 +224,7 @@ function QuickLinks() {
           onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border-default)'}
           onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-subtle)'}
         >
-          <span style={{ fontSize: '18px' }}>{link.icon}</span>
+          <Icon name={link.icon} size={19} color="var(--accent-cyan)" />
           <span style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-secondary)' }}>{link.label}</span>
         </button>
       ))}
@@ -310,7 +311,7 @@ export function DashboardPage() {
             fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 30px)',
             fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em',
           }}>
-            {greeting}, {firstName} 👋
+            {greeting}, {firstName} <Icon name="wave" size="0.9em" color="var(--accent-amber)" />
           </h1>
         </div>
 

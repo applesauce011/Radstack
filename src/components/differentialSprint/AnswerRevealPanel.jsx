@@ -1,4 +1,5 @@
 import React from 'react'
+import { Icon } from '../ui/Icon'
 
 function BulletSection({ title, items, color = 'var(--accent-cyan)' }) {
   if (!items || items.length === 0) return null
@@ -43,7 +44,7 @@ export function AnswerRevealPanel({ question }) {
           borderRadius: 'var(--radius-md)', padding: '14px 16px',
           marginBottom: '18px', display: 'flex', gap: '10px', alignItems: 'flex-start',
         }}>
-          <span style={{ fontSize: '16px', flexShrink: 0 }}>💡</span>
+          <Icon name="bulb" size={17} color="var(--accent-amber)" style={{ marginTop: '1px' }} />
           <p style={{ fontSize: '14px', lineHeight: '1.55', color: 'var(--text-primary)', fontWeight: '500' }}>
             {question.boardPearl}
           </p>

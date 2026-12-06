@@ -13,6 +13,7 @@ import { Button } from '../components/ui/Button'
 import { UnlockPrompt } from '../components/paywall/UnlockPrompt'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { Icon } from '../components/ui/Icon'
 
 // ── SubsectionRow ─────────────────────────────────────────────
 
@@ -77,8 +78,8 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
                 </span>
                 {!isPremiumLocked && (
                   <>
-                    <span style={{ color: 'var(--accent-emerald)' }}>✓ {stats.gotIt}</span>
-                    <span style={{ color: 'var(--accent-amber)' }}>⚑ {stats.flagged}</span>
+                    <span style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt}</span>
+                    <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="flag" />{stats.flagged}</span>
                     <span style={{ color: 'var(--text-muted)' }}>● {stats.unseen}</span>
                   </>
                 )}
@@ -131,7 +132,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
                 cursor: 'pointer', fontFamily: 'var(--font-body)',
               }}
             >
-              🔒 Unlock
+              <Icon name="lock" style={{ marginRight: '5px' }} />Unlock
             </button>
           ) : (
             <button
@@ -179,7 +180,7 @@ function SubspecialtyTab({ sub, isActive, onClick }) {
         whiteSpace: 'nowrap',
       }}
     >
-      <span>{sub.icon}</span>
+      <Icon name={sub.icon} size={16} />
       <span>{sub.label}</span>
     </button>
   )
@@ -264,7 +265,7 @@ export function DecksPage() {
         }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-              <span style={{ fontSize: '32px' }}>{activeSub.icon}</span>
+              <Icon name={activeSub.icon} size={32} color={activeSub.color} />
               <h1 style={{
                 fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 4vw, 30px)',
                 fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em',
@@ -281,8 +282,8 @@ export function DecksPage() {
                   </span>
                 )}
               </span>
-              <span style={{ color: 'var(--accent-emerald)' }}>✓ {stats.gotIt} got it</span>
-              <span style={{ color: 'var(--accent-amber)' }}>⚑ {stats.flagged} flagged</span>
+              <span style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt} got it</span>
+              <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="flag" />{stats.flagged} flagged</span>
             </div>
           </div>
 
@@ -335,7 +336,7 @@ export function DecksPage() {
         {hasPremiumLocked && (
           <UnlockPrompt
             theme="blue"
-            icon="🔒"
+            icon="lock"
             title="This Is a Free Preview"
             description={
               <>

@@ -32,14 +32,14 @@
 export const howToReadSheet = {
   id: 'how-to-read',
   title: 'How to Read a Study',
-  icon: '🔍',
+  icon: 'search',
   dek: 'A systematic search pattern for each study type: the order to look, and why that order exists.',
   /** @type {HowToReadModality[]} */
   modalities: [
     {
       id: 'cxr',
       label: 'Chest X-ray',
-      icon: '🫁',
+      icon: 'lungs',
       intro: 'Every chest X-ray gets read in the same order, every time. The order itself isn\'t sacred, but a fixed routine is what keeps a subtle finding from getting missed while your attention is on the obvious one. People describe this a few different ways: ABCDE, "outside-in," or "inside-out," but they all cover the same ground. This is the inside-out version: settle the patient details and priors, clear the lines and tubes out of the way first, then work outward from the central structures.',
       steps: [
         { title: 'Patient and priors', detail: [
@@ -99,7 +99,7 @@ export const howToReadSheet = {
     {
       id: 'axr',
       label: 'Abdominal X-ray',
-      icon: '🩻',
+      icon: 'xray',
       intro: 'An abdominal X-ray is primarily a bowel-gas-pattern study. It is not the right test for most "abdominal pain," and it is a poor tool for detecting free air compared to an erect chest X-ray.',
       steps: [
         { title: 'Patient and priors', detail: [
@@ -169,7 +169,7 @@ export const howToReadSheet = {
     {
       id: 'ct-head',
       label: 'CT Head',
-      icon: '🧠',
+      icon: 'brain',
       intro: 'Every head CT is worked through in the same order every time, specifically so a subtle finding doesn\'t get missed while your attention is on something more obvious. A fast first pass catches anything big, then a systematic review covers blood, cisterns, ventricles, gray-white differentiation, coronal and sagittal reformats, and bone and soft tissue last.',
       tables: [
         {
@@ -238,7 +238,7 @@ export const howToReadSheet = {
     {
       id: 'ct-chest',
       label: 'CT Chest',
-      icon: '🫁',
+      icon: 'lungs',
       intro: 'A CT chest comes in a few main flavors. The reading approach is largely the same across them, except a CTPE adds a dedicated pulmonary artery assessment up front. Axial is the workhorse for all of them, but always cross-check coronal and sagittal, especially for anything abnormal or for telling a real finding apart from motion artifact.',
       tables: [
         {
@@ -317,7 +317,7 @@ export const howToReadSheet = {
     {
       id: 'ct-abdo-pelvis',
       label: 'CT Abdomen & Pelvis',
-      icon: '🫃',
+      icon: 'stomach',
       intro: 'CT abdomen and pelvis covers more ground than any other study here, so the organ-by-organ order matters even more. A quick first pass catches anything massive and flags fluid or fat stranding worth a closer look, then the systematic review works through the solid organs, bowel, vasculature, peritoneal spaces, pelvis, and bone in turn.',
       tables: [
         {
@@ -415,7 +415,7 @@ export const howToReadSheet = {
     {
       id: 'msk',
       label: 'MSK X-ray',
-      icon: '🦴',
+      icon: 'bone',
       mnemonic: 'ABCS',
       intro: 'MSK films use their own mnemonic, Alignment, Bone density and cortex, Cartilage, Soft tissue, and genuinely need at least two orthogonal views to be read safely. A fracture or dislocation can hide entirely on a single projection.',
       tables: [
@@ -471,7 +471,7 @@ export const howToReadSheet = {
     {
       id: 'spine',
       label: 'Spine Imaging',
-      icon: '🦴',
+      icon: 'bone',
       intro: 'Spine X-ray and CT share the same first move: check alignment before anything else, since an unstable alignment finding changes management immediately, before any other detail matters.',
       tables: [
         {

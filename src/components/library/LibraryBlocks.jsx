@@ -1,4 +1,5 @@
 import React from 'react'
+import { Icon } from '../ui/Icon'
 
 const CALLOUT_STYLES = {
   note:     { label: 'Note',      color: 'var(--accent-blue)',    dim: 'var(--accent-blue-dim)' },
@@ -165,7 +166,7 @@ function ImageBlock({ block }) {
       padding: '32px 20px', textAlign: 'center', marginBottom: '20px',
       background: 'var(--bg-card)',
     }}>
-      <div style={{ fontSize: '24px', marginBottom: '8px', opacity: 0.6 }}>🖼️</div>
+      <div style={{ marginBottom: '8px', opacity: 0.6 }}><Icon name="image" size={24} /></div>
       <div style={{ fontSize: '13px', color: 'var(--text-muted)', fontStyle: 'italic' }}>
         {block.caption}
       </div>

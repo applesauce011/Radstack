@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { trackEvent } from '../../utils/analytics'
+import { Icon } from '../ui/Icon'
 
 export function SubsectionLockOverlay({ sectionId, subspecialty }) {
   const navigate = useNavigate()
@@ -22,7 +23,7 @@ export function SubsectionLockOverlay({ sectionId, subspecialty }) {
         onMouseEnter={e => e.currentTarget.style.opacity = '0.9'}
         onMouseLeave={e => e.currentTarget.style.opacity = '1'}
       >
-        🔒 Unlock →
+        <Icon name="lock" style={{ marginRight: '5px' }} />Unlock →
       </button>
     </div>
   )

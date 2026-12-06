@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { DIFFERENTIAL_SPRINT_SUBSPECIALTIES } from '../../data/differentialSprint/subspecialties'
 import { DS_POOL, DS_POOL_LABELS } from '../../data/differentialSprint/types'
 import { selectDifferentialSprintQuestions } from '../../data/differentialSprint/selectQuestions'
+import { Icon } from '../ui/Icon'
 
 function LockBadge() {
   return (
@@ -12,7 +13,7 @@ function LockBadge() {
       borderRadius: '999px', padding: '1px 8px', marginLeft: '8px',
       textTransform: 'none', letterSpacing: 'normal',
     }}>
-      🔒 Premium
+      <Icon name="lock" style={{ marginRight: '4px' }} />Premium
     </span>
   )
 }
@@ -90,7 +91,7 @@ export function SprintSetupControls({
                   fontFamily: 'var(--font-body)', transition: 'all var(--transition)',
                 }}
               >
-                {sub.icon} {sub.label}
+                <Icon name={sub.icon} style={{ marginRight: '5px' }} />{sub.label}
               </button>
             )
           })}
@@ -203,7 +204,7 @@ export function SprintSetupControls({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span>🔀</span>
+            <Icon name="shuffle" size={18} color="var(--accent-cyan)" />
             <div style={{ textAlign: 'left' }}>
               <div style={{
                 fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)',

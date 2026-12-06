@@ -1,5 +1,6 @@
 import React from 'react'
 import { getMsqbSubspecialty } from '../../../data/medstudents/questionBank/subspecialties'
+import { Icon } from '../../ui/Icon'
 
 function Tag({ children, color, bg }) {
   return (
@@ -37,7 +38,7 @@ export function MCQCard({ question, selectedIndex, onSelect, isFlagged, onToggle
             fontSize: '13px', lineHeight: 1,
           }}
         >
-          {isFlagged ? '🚩' : '⚑'}
+          <Icon name="flag" color={isFlagged ? 'var(--accent-rose)' : undefined} />
         </button>
       )}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '18px', paddingRight: onToggleFlag ? '36px' : 0 }}>
@@ -46,7 +47,7 @@ export function MCQCard({ question, selectedIndex, onSelect, isFlagged, onToggle
           if (!sub) return null
           return (
             <Tag key={subId} color={sub.color} bg={sub.colorDim}>
-              {sub.icon} {sub.label}
+              <Icon name={sub.icon} style={{ marginRight: '5px' }} />{sub.label}
             </Tag>
           )
         })}

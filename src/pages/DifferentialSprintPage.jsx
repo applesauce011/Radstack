@@ -18,6 +18,7 @@ import { SprintProgressHeader } from '../components/differentialSprint/SprintPro
 import { QuestionCard } from '../components/differentialSprint/QuestionCard'
 import { AnswerRevealPanel } from '../components/differentialSprint/AnswerRevealPanel'
 import { SelfRatingButtons } from '../components/differentialSprint/SelfRatingButtons'
+import { Icon } from '../components/ui/Icon'
 
 const RATING_COLORS = {
   [DS_STATUS.GOT_IT]:  'var(--accent-emerald)',
@@ -112,7 +113,7 @@ function SprintLanding() {
         <>
           <UnlockPrompt
             theme="purple"
-            icon="🔒"
+            icon="lock"
             title="This Is a Free Preview"
             description={`This is a free preview with access to ${FREE_PREVIEW_LIMIT} questions. Subscribe to unlock unlimited questions across every subspecialty, customize your sprints, and track your progress by specialty on your Stats page.`}
             style={{ marginBottom: '20px' }}
@@ -244,7 +245,7 @@ function SprintSummary() {
       {!hasAccess && (
         <UnlockPrompt
           theme="purple"
-          icon="🔓"
+          icon="unlock"
           title="That's Your Free Preview!"
           description="Subscribe to unlock unlimited Differential Sprint questions across every subspecialty, customize your sprints, and track your progress by specialty on your Stats page."
           buttonText="Unlock Unlimited Access →"
@@ -290,7 +291,7 @@ function SprintSummary() {
                   background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
                   borderRadius: 'var(--radius-md)',
                 }}>
-                  <span>{sub.icon}</span>
+                  <Icon name={sub.icon} size={16} color={sub.color} />
                   <span style={{ flex: 1, fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>
                     {sub.label}
                   </span>

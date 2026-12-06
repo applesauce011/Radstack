@@ -1,4 +1,5 @@
 import React from 'react'
+import { Icon } from '../../ui/Icon'
 
 export function AnswerExplanationPanel({ question, selectedIndex }) {
   const isCorrect = selectedIndex === question.correctIndex
@@ -38,7 +39,7 @@ export function AnswerExplanationPanel({ question, selectedIndex }) {
           display: 'flex', gap: '8px', padding: '10px 14px', borderRadius: 'var(--radius-md)',
           background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
         }}>
-          <span>⭐</span>
+          <Icon name="star" size={16} color="var(--accent-amber)" style={{ marginTop: '2px' }} />
           <span style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-primary)', fontWeight: '600' }}>
             {question.highYieldPearl}
           </span>

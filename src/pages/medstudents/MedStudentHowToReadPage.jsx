@@ -4,6 +4,7 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { JsonLd } from '../../components/seo/JsonLd'
 import { howToReadSheet } from '../../data/medstudents/cheatSheets'
 import { LIBRARY_DISCLAIMER_SHORT } from '../../data/library/disclaimer'
+import { Icon } from '../../components/ui/Icon'
 
 function StepDetailList({ items }) {
   return (
@@ -70,7 +71,7 @@ function ModalityContent({ modality }) {
   return (
     <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-xl)', padding: '28px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-        <span style={{ fontSize: '22px' }}>{modality.icon}</span>
+        <Icon name={modality.icon} size={22} color="var(--accent-amber)" />
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: '800', color: 'var(--text-primary)', margin: 0 }}>
           {modality.label}
         </h2>
@@ -130,7 +131,7 @@ function ModalityContent({ modality }) {
               display: 'flex', gap: '8px', padding: '10px 14px', borderRadius: 'var(--radius-md)',
               background: 'var(--accent-emerald-dim)', border: '1px solid rgba(16,185,129,0.25)',
             }}>
-              <span>⭐</span>
+              <Icon name="star" size={15} color="var(--accent-emerald)" style={{ marginTop: '3px' }} />
               <span style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-primary)' }}>{pearl}</span>
             </div>
           ))}
@@ -143,7 +144,7 @@ function ModalityContent({ modality }) {
           background: 'var(--accent-rose-dim)', border: '1px solid rgba(244,63,94,0.25)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: '700', color: 'var(--accent-rose)', marginBottom: '8px' }}>
-            <span>👁️</span>
+            <Icon name="eye" size={15} />
             <span>Blind spots</span>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -200,7 +201,7 @@ export function MedStudentHowToReadPage() {
           fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em',
           marginBottom: '10px',
         }}>
-          {howToReadSheet.icon} {howToReadSheet.title}
+          <Icon name={howToReadSheet.icon} size="0.9em" color="var(--accent-amber)" style={{ marginRight: '10px' }} />{howToReadSheet.title}
         </h1>
         <p style={{ fontSize: '15px', color: 'var(--text-secondary)', lineHeight: '1.6', marginBottom: '6px' }}>
           {howToReadSheet.dek}
@@ -226,7 +227,7 @@ export function MedStudentHowToReadPage() {
                   fontFamily: 'var(--font-body)', transition: 'all var(--transition)',
                 }}
               >
-                {m.icon} {m.label}
+                <Icon name={m.icon} style={{ marginRight: '6px' }} />{m.label}
               </button>
             )
           })}

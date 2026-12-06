@@ -18,6 +18,7 @@ import { QuizProgressHeader } from '../../components/medstudents/questionBank/Qu
 import { MCQCard } from '../../components/medstudents/questionBank/MCQCard'
 import { AnswerExplanationPanel } from '../../components/medstudents/questionBank/AnswerExplanationPanel'
 import { startMedStudentCheckout, storePendingMedStudentPurchase, storeAuthTrack } from '../../utils/medStudentCheckout'
+import { Icon } from '../../components/ui/Icon'
 
 // Free preview: a deterministic (not random — refreshing can't farm new
 // content for free) sample spread across every clerkship, so an anonymous
@@ -81,7 +82,7 @@ function DevPremiumToggle() {
         fontSize: '12px', fontWeight: '600', cursor: 'pointer', fontFamily: 'var(--font-body)',
       }}
     >
-      🧪 Dev only: {simulated ? 'Exit premium preview' : 'Preview premium (unlocked) version'}
+      <Icon name="test-tube" style={{ marginRight: '5px' }} />Dev only: {simulated ? 'Exit premium preview' : 'Preview premium (unlocked) version'}
     </button>
   )
 }
@@ -103,8 +104,8 @@ function Disclaimer() {
 // the free Library/Cheat Sheets experience.
 function SectionTabs({ section, onSetSection }) {
   const tabs = [
-    { id: 'dashboard', label: '📊 Dashboard' },
-    { id: 'practice', label: '📝 Practice' },
+    { id: 'dashboard', label: 'Dashboard', icon: 'bar-chart' },
+    { id: 'practice', label: 'Practice', icon: 'note' },
   ]
   return (
     <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
@@ -121,7 +122,7 @@ function SectionTabs({ section, onSetSection }) {
             fontSize: '13px', fontWeight: '700', cursor: 'pointer', fontFamily: 'var(--font-body)',
           }}
         >
-          {t.label}
+          <Icon name={t.icon} style={{ marginRight: '6px' }} />{t.label}
         </button>
       ))}
     </div>
@@ -140,7 +141,7 @@ function Dashboard() {
       {!isAuthenticated && (
         <UnlockPrompt
           theme="amber"
-          icon="👤"
+          icon="user"
           title="Sign Up to Unlock the Question Bank"
           description={`Create a free account, then unlock all ${getMsqbQuestionCount()} questions across every clerkship for $12: 4 months of full access, progress tracking, and streaks.`}
           buttonText="Sign Up & Unlock →"
@@ -153,7 +154,7 @@ function Dashboard() {
       {isAuthenticated && !hasQbAccess && (
         <UnlockPrompt
           theme="amber"
-          icon="🔒"
+          icon="lock"
           title="Unlock Full Progress Tracking"
           description={`You're on the free preview. Unlock full access to all ${getMsqbQuestionCount()} questions to track progress across every clerkship.`}
           buttonText="Unlock Full Access →"
@@ -226,7 +227,7 @@ function Setup({ onStart }) {
         <>
           <UnlockPrompt
             theme="amber"
-            icon="🔒"
+            icon="lock"
             title={isAuthenticated ? 'This Is a Free Preview' : 'Sign Up to Unlock the Question Bank'}
             description={
               isAuthenticated
@@ -355,7 +356,7 @@ function Summary({ questions, results, onRestart }) {
       {!hasQbAccess && (
         <UnlockPrompt
           theme="amber"
-          icon="🔓"
+          icon="unlock"
           title="That's Your Free Preview!"
           description={`Unlock full access to all ${getMsqbQuestionCount()} questions across every clerkship, with progress tracking and streaks.`}
           buttonText={isAuthenticated ? 'Unlock Full Access →' : 'Sign Up & Unlock →'}
@@ -428,7 +429,7 @@ export function MedStudentQuestionBankPage() {
           fontWeight: '800', color: 'var(--text-primary)', marginBottom: '6px',
           letterSpacing: '-0.02em',
         }}>
-          📝 Question Bank
+          <Icon name="note" size="0.9em" color="var(--accent-amber)" style={{ marginRight: '10px' }} />Question Bank
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '15px', marginBottom: '20px' }}>
           {getMsqbQuestionCount()} shelf- and Step 2-level practice questions, with full explanations.

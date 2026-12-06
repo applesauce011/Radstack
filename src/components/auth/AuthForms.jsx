@@ -12,6 +12,7 @@ import {
   peekAuthTrack, storeAuthTrack, clearAuthTrack, startMedStudentCheckout,
 } from '../../utils/medStudentCheckout'
 import { usePageMeta } from '../../hooks/usePageMeta'
+import { Icon } from '../ui/Icon'
 
 // Shared by both LoginPage and RegisterPage, right after a resident
 // pendingPlan is ruled out — handles the explicit "clicked Unlock" case
@@ -374,7 +375,7 @@ export function ForgotPasswordPage() {
     return (
       <AuthShell title="Check your email" subtitle="Password reset link sent">
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '48px', marginBottom: '16px' }}>📬</div>
+          <div style={{ marginBottom: '16px', color: 'var(--accent-cyan)' }}><Icon name="mail" size={48} /></div>
           <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.6', marginBottom: '24px' }}>
             We sent a reset link to{' '}
             <strong style={{ color: 'var(--text-primary)' }}>{email}</strong>.
@@ -455,7 +456,7 @@ export function ResetPasswordPage() {
     return (
       <AuthShell title="Password updated" subtitle="You're all set">
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '48px', marginBottom: '16px' }}>✅</div>
+          <div style={{ marginBottom: '16px', color: 'var(--accent-emerald)' }}><Icon name="check-circle" size={48} /></div>
           <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.6', marginBottom: '24px' }}>
             Your password has been changed. You can now sign in with your new password.
           </p>
@@ -571,7 +572,7 @@ export function RegisterPage() {
     return (
       <AuthShell title="Check your email" subtitle="One more step">
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '48px', marginBottom: '16px' }}>📬</div>
+          <div style={{ marginBottom: '16px', color: 'var(--accent-cyan)' }}><Icon name="mail" size={48} /></div>
           <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.6', marginBottom: '24px' }}>
             We sent a confirmation link to{' '}
             <strong style={{ color: 'var(--text-primary)' }}>{email}</strong>.

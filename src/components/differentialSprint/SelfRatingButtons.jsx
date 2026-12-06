@@ -1,10 +1,11 @@
 import React from 'react'
 import { DS_STATUS } from '../../data/differentialSprint/types'
+import { Icon } from '../ui/Icon'
 
 const OPTIONS = [
-  { status: DS_STATUS.GOT_IT,  label: 'Got it',  icon: '✓', color: 'var(--accent-emerald)', bg: 'var(--accent-emerald-dim)' },
-  { status: DS_STATUS.PARTIAL, label: 'Partial', icon: '◐', color: 'var(--accent-amber)',   bg: 'var(--accent-amber-dim)' },
-  { status: DS_STATUS.MISSED,  label: 'Missed',  icon: '✕', color: 'var(--accent-rose)',    bg: 'var(--accent-rose-dim)' },
+  { status: DS_STATUS.GOT_IT,  label: 'Got it',  icon: 'check', color: 'var(--accent-emerald)', bg: 'var(--accent-emerald-dim)' },
+  { status: DS_STATUS.PARTIAL, label: 'Partial', icon: 'half-circle', color: 'var(--accent-amber)',   bg: 'var(--accent-amber-dim)' },
+  { status: DS_STATUS.MISSED,  label: 'Missed',  icon: 'x', color: 'var(--accent-rose)',    bg: 'var(--accent-rose-dim)' },
 ]
 
 export function SelfRatingButtons({ value, onRate }) {
@@ -26,7 +27,7 @@ export function SelfRatingButtons({ value, onRate }) {
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
             }}
           >
-            <span>{opt.icon}</span> {opt.label}
+            <Icon name={opt.icon} size={16} /> {opt.label}
           </button>
         )
       })}

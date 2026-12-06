@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "node scripts/generate-sitemap.mjs && vite build && node scripts/apply-prerendered.mjs",
     "preview": "vite preview",
-    "prerender": "vite build && node scripts/prerender.mjs"
+    "prerender": "vite build && node scripts/prerender.mjs",
+    "check:icons": "node scripts/check-icon-coverage.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.47.0",

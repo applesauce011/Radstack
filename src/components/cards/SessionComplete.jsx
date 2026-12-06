@@ -9,6 +9,7 @@ import { getPremiumCardCount } from '../../data/index'
 import { trackEvent } from '../../utils/analytics'
 import { Button } from '../ui/Button'
 import { UnlockPrompt } from '../paywall/UnlockPrompt'
+import { Icon } from '../ui/Icon'
 
 export function SessionComplete({ onRestart, onExit, sectionId }) {
   const navigate = useNavigate()
@@ -37,10 +38,10 @@ export function SessionComplete({ onRestart, onExit, sectionId }) {
   const pctGotIt = stats.total ? Math.round((stats.gotIt / stats.total) * 100) : 0
 
   const getMessage = () => {
-    if (pctGotIt === 100) return { emoji: '🏆', text: 'Perfect session! Every card marked.' }
-    if (pctGotIt >= 75) return { emoji: '🔥', text: 'Great work, solid session!' }
-    if (pctGotIt >= 50) return { emoji: '📈', text: 'Making progress. Keep going!' }
-    return { emoji: '💪', text: 'Keep studying, you\'ve got this.' }
+    if (pctGotIt === 100) return { icon: 'trophy', color: 'var(--accent-amber)', text: 'Perfect session! Every card marked.' }
+    if (pctGotIt >= 75) return { icon: 'flame', color: '#F97316', text: 'Great work, solid session!' }
+    if (pctGotIt >= 50) return { icon: 'chart-up', color: 'var(--accent-cyan)', text: 'Making progress. Keep going!' }
+    return { icon: 'arm', color: 'var(--accent-emerald)', text: 'Keep studying, you\'ve got this.' }
   }
 
   const msg = getMessage()
@@ -51,7 +52,7 @@ export function SessionComplete({ onRestart, onExit, sectionId }) {
       justifyContent: 'center', minHeight: '60vh', textAlign: 'center',
       padding: '40px 24px', animation: 'fadeIn 0.4s ease',
     }}>
-      <div style={{ fontSize: '56px', marginBottom: '16px' }}>{msg.emoji}</div>
+      <div style={{ marginBottom: '16px', color: msg.color }}><Icon name={msg.icon} size={56} strokeWidth={1.25} /></div>
       <h2 style={{
         fontFamily: 'var(--font-display)', fontSize: '28px',
         fontWeight: '700', color: 'var(--text-primary)', marginBottom: '8px',
@@ -96,7 +97,7 @@ export function SessionComplete({ onRestart, onExit, sectionId }) {
         <div style={{ marginTop: '40px', maxWidth: '440px', width: '100%' }}>
           <UnlockPrompt
             theme="blue"
-            icon="🔓"
+            icon="unlock"
             title="That's Your Free Preview!"
             description={`Subscribe to unlock ${getPremiumCardCount()}+ flashcards across all 12 subspecialties, including everything you haven't seen yet.`}
             buttonText="Unlock Unlimited Access →"
@@ -113,7 +114,7 @@ export function SessionComplete({ onRestart, onExit, sectionId }) {
         <div style={{ marginTop: '40px', maxWidth: '440px', width: '100%' }}>
           <UnlockPrompt
             theme="blue"
-            icon="🔓"
+            icon="unlock"
             title="That's Your Free Preview!"
             description={`Subscribe to unlock ${getPremiumCardCount()}+ flashcards across all 12 subspecialties, track your progress, and flag cards for review.`}
             buttonText="Unlock Unlimited Access →"

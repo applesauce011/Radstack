@@ -8,6 +8,7 @@ import { Navbar } from '../components/layout/Navbar'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { startCheckout, storePendingPlan } from '../utils/checkout'
 import { trackEvent } from '../utils/analytics'
+import { Icon } from '../components/ui/Icon'
 
 function StatPill({ value, label }) {
   return (
@@ -32,7 +33,7 @@ function SubspecialtyPill({ sub }) {
       fontSize: '14px', fontWeight: '500', color: sub.color,
       whiteSpace: 'nowrap',
     }}>
-      <span>{sub.icon}</span>
+      <Icon name={sub.icon} size={16} />
       {sub.label}
     </div>
   )
@@ -200,7 +201,7 @@ export function LandingPage() {
           textTransform: 'uppercase', color: 'var(--accent-cyan)',
           marginBottom: '28px',
         }}>
-          <span>🎓</span> Royal College · ABR Prep
+          <Icon name="grad-cap" size={15} style={{ marginRight: '6px' }} /> Royal College · ABR Prep
         </div>
 
         <h1 style={{
@@ -364,14 +365,14 @@ export function LandingPage() {
               desc: 'Aligned with the Royal College Diagnostic Radiology objectives. Covers all 12 subspecialties tested on the written and oral exams.',
               color: '#8B5CF6',
               colorDim: 'rgba(139,92,246,0.1)',
-              icon: '🍁',
+              icon: 'maple',
             },
             {
               label: 'ABR Core & Certifying',
               desc: 'Covers ABR Core Exam physics, anatomy, and clinical content, plus high-yield topics for the Certifying Exam.',
               color: '#3B82F6',
               colorDim: 'rgba(59,130,246,0.1)',
-              icon: '🦅',
+              icon: 'eagle',
             },
           ].map(e => (
             <div key={e.label} style={{
@@ -381,7 +382,7 @@ export function LandingPage() {
               border: `1px solid ${e.color}30`,
               borderRadius: 'var(--radius-xl)',
             }}>
-              <div style={{ fontSize: '28px', marginBottom: '10px' }}>{e.icon}</div>
+              <div style={{ marginBottom: '10px', color: e.color }}><Icon name={e.icon} size={28} /></div>
               <div style={{
                 fontSize: '15px', fontWeight: '700',
                 color: e.color, fontFamily: 'var(--font-display)', marginBottom: '10px',
@@ -401,32 +402,32 @@ export function LandingPage() {
         }}>
           {[
             {
-              icon: '💡',
+              icon: 'bulb',
               title: 'High-yield key facts',
               desc: 'Each card surfaces the single most testable fact: exactly what you need to know for boards.',
             },
             {
-              icon: '⚡',
+              icon: 'bolt',
               title: 'Differential Sprint',
               desc: 'Rapid, board-style prompts tailored to mimic real exam thinking, sharpening differential diagnosis instincts, not just recall.',
             },
             {
-              icon: '📊',
+              icon: 'bar-chart',
               title: 'Track your progress',
               desc: 'Mark cards as Got It or Flagged. Study only what you need. Never lose your progress.',
             },
             {
-              icon: '🔀',
+              icon: 'shuffle',
               title: 'Smart study modes',
               desc: 'Study full decks, flagged cards only, or unseen cards. Shuffle anytime.',
             },
             {
-              icon: '📱',
+              icon: 'mobile',
               title: 'Works everywhere',
               desc: 'Optimized for laptop, iPad, and iPhone. Study on rounds, at home, or on the go.',
             },
             {
-              icon: '🔗',
+              icon: 'link',
               title: 'Radiopaedia linked',
               desc: 'Every card links to the relevant Radiopaedia article for deeper reading.',
             },
@@ -435,7 +436,7 @@ export function LandingPage() {
               padding: '24px', background: 'var(--bg-card)',
               border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-lg)',
             }}>
-              <div style={{ fontSize: '28px', marginBottom: '12px' }}>{f.icon}</div>
+              <div style={{ marginBottom: '12px', color: 'var(--accent-cyan)' }}><Icon name={f.icon} size={28} /></div>
               <h3 style={{
                 fontFamily: 'var(--font-display)', fontSize: '16px',
                 fontWeight: '700', color: 'var(--text-primary)', marginBottom: '8px',
@@ -471,7 +472,7 @@ export function LandingPage() {
               background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
               borderRadius: 'var(--radius-xl)', textAlign: 'center',
             }}>
-              <div style={{ fontSize: '40px', marginBottom: '14px' }}>📇</div>
+              <div style={{ marginBottom: '14px', color: 'var(--accent-cyan)' }}><Icon name="cards" size={40} strokeWidth={1.35} /></div>
               <h3 style={{
                 fontFamily: 'var(--font-display)', fontSize: '18px',
                 fontWeight: '800', color: 'var(--text-primary)', marginBottom: '8px',
@@ -499,7 +500,7 @@ export function LandingPage() {
               background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
               borderRadius: 'var(--radius-xl)', textAlign: 'center',
             }}>
-              <div style={{ fontSize: '40px', marginBottom: '14px' }}>⚡</div>
+              <div style={{ marginBottom: '14px', color: '#8B5CF6' }}><Icon name="bolt" size={40} strokeWidth={1.35} /></div>
               <h3 style={{
                 fontFamily: 'var(--font-display)', fontSize: '18px',
                 fontWeight: '800', color: 'var(--text-primary)', marginBottom: '8px',
@@ -535,7 +536,7 @@ export function LandingPage() {
                 textTransform: 'uppercase', padding: '3px 12px', borderRadius: '999px',
                 whiteSpace: 'nowrap',
               }}>New</div>
-              <div style={{ fontSize: '40px', marginBottom: '14px' }}>📋</div>
+              <div style={{ marginBottom: '14px', color: 'var(--accent-amber)' }}><Icon name="clipboard" size={40} strokeWidth={1.35} /></div>
               <h3 style={{
                 fontFamily: 'var(--font-display)', fontSize: '18px',
                 fontWeight: '800', color: 'var(--text-primary)', marginBottom: '8px',
@@ -543,7 +544,7 @@ export function LandingPage() {
                 Cheat Sheets
               </h3>
               <p style={{ fontSize: '14px', color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '20px' }}>
-                Compact daily-review sheets with quiz mode and ⭐ only. Try Nuclear Medicine free.
+                Compact daily-review sheets with quiz mode and a <Icon name="star" color="var(--accent-amber)" />-only filter. Try Nuclear Medicine free.
               </p>
               <button
                 onClick={() => navigate('/cheat-sheets')}

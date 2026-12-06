@@ -1,6 +1,7 @@
 import React from 'react'
 import { Navbar } from '../components/layout/Navbar'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { Icon } from '../components/ui/Icon'
 
 export function ProceduresPage() {
   usePageMeta({
@@ -23,7 +24,7 @@ export function ProceduresPage() {
           fontSize: '13px', color: 'var(--accent-cyan)', fontWeight: '600',
           marginBottom: '24px',
         }}>
-          🚧 Coming soon
+          <Icon name="barrier" style={{ marginRight: '6px' }} />Coming soon
         </div>
         <h1 style={{
           fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 5vw, 44px)',
