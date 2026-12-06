@@ -1,4 +1,5 @@
 import React from 'react'
+import { IconText } from '../../ui/Icon'
 
 export function CheatSheetCard({ card }) {
   return (
@@ -10,7 +11,7 @@ export function CheatSheetCard({ card }) {
         fontSize: '14px', fontWeight: '700', color: 'var(--text-primary)',
         fontFamily: 'var(--font-display)', marginBottom: '10px',
       }}>
-        {card.title}
+        <IconText text={card.title} iconColor="var(--accent-amber)" />
       </div>
       <ul style={{ margin: 0, padding: '0 0 0 18px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
         {card.facts.map((fact, i) => (

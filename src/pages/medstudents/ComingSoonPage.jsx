@@ -2,8 +2,9 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Navbar } from '../../components/layout/Navbar'
 import { usePageMeta } from '../../hooks/usePageMeta'
+import { Icon } from '../../components/ui/Icon'
 
-export function ComingSoonPage({ title, description, icon = '🚧', keywords }) {
+export function ComingSoonPage({ title, description, icon = 'barrier', keywords }) {
   const navigate = useNavigate()
 
   usePageMeta({
@@ -20,7 +21,7 @@ export function ComingSoonPage({ title, description, icon = '🚧', keywords }) 
         maxWidth: '560px', margin: '0 auto', padding: '100px 24px',
         textAlign: 'center',
       }}>
-        <div style={{ fontSize: '40px', marginBottom: '20px' }}>{icon}</div>
+        <div style={{ marginBottom: '20px', color: 'var(--accent-amber)' }}><Icon name={icon} size={40} strokeWidth={1.35} /></div>
         <div style={{
           display: 'inline-flex', alignItems: 'center', gap: '8px',
           padding: '6px 16px', borderRadius: '999px',

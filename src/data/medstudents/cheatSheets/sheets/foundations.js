@@ -2,7 +2,7 @@
 
 /**
  * @typedef {Object} CheatSheetCard
- * @property {string} title       Short card title, 1-5 words, an emoji prefix is welcome (e.g. "🧠 Hemorrhage Shapes")
+ * @property {string} title       Short card title, 1-5 words, an emoji prefix is welcome and is drawn as its icon (e.g. "🧠 Hemorrhage Shapes"; see src/icons/icons.js)
  * @property {string[]} facts     3-6 short bullet facts. Each fact is a SHORT fragment or one short sentence (aim under ~90 characters), not a paragraph. Use "Term — definition" or "Term: fact" style where natural.
  */
 
@@ -10,7 +10,7 @@
  * @typedef {Object} CheatSheet
  * @property {string} id          Matches the filename without extension, e.g. 'foundations'
  * @property {string} title       Display title, e.g. "Foundations"
- * @property {string} icon        One emoji
+ * @property {string} icon        Icon name from src/icons/icons.js
  * @property {string} dek         One short sentence describing what this sheet covers
  * @property {CheatSheetCard[]} cards   6-10 cards per sheet
  */
@@ -19,7 +19,7 @@
 export const foundationsSheet = {
   id: 'foundations',
   title: 'Foundations',
-  icon: '🩻',
+  icon: 'xray',
   dek: 'The chain from order to report, common error traps, and the findings every student is expected to know.',
   cards: [
     {

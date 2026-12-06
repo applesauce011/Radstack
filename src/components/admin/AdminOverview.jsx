@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { KPITile, DailyBarChart, BreakdownBars } from './AdminCharts'
+import { Icon } from '../ui/Icon'
 
 const RANGES = [
   { key: 'last24h', label: '24H' },
@@ -195,7 +196,7 @@ export function ExpiringSoonSection({ expiringSoon, onRefresh }) {
       </div>
 
       {expiringSoon.length === 0 ? (
-        <div style={{ color: 'var(--text-muted)', fontSize: '14px' }}>Nobody's expiring soon. 🎉</div>
+        <div style={{ color: 'var(--text-muted)', fontSize: '14px' }}>Nobody's expiring soon. <Icon name="party" /></div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {expiringSoon.map(row => (

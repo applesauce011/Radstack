@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useSubscriptionStore } from '../../store/subscriptionStore'
 import { ACTIVE_PROMO, isPromoActive } from '../../data/promo'
 import { trackEvent } from '../../utils/analytics'
+import { Icon } from '../ui/Icon'
 
 // Shown on every page for as long as the promo window is open, to anyone
 // without active paid access — anonymous visitors and logged-in free
@@ -48,7 +49,7 @@ export function PromoBanner() {
           fontSize: '14px', fontWeight: '700', color: '#fff',
           fontFamily: 'var(--font-display)', letterSpacing: '-0.01em',
         }}>
-          🔥 {ACTIVE_PROMO.label} Sale — {ACTIVE_PROMO.percentOff}% off any plan
+          <Icon name="flame" style={{ marginRight: '6px' }} />{ACTIVE_PROMO.label} Sale — {ACTIVE_PROMO.percentOff}% off any plan
         </span>
 
         <span style={{
@@ -57,7 +58,7 @@ export function PromoBanner() {
           background: '#fff', padding: '3px 10px', borderRadius: '999px',
           whiteSpace: 'nowrap',
         }}>
-          ⏰ Limited time offer
+          <Icon name="alarm" style={{ marginRight: '4px' }} />Limited time offer
         </span>
       </div>
 

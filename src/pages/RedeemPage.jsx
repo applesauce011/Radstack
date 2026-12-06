@@ -5,6 +5,7 @@ import { useSubscriptionStore } from '../store/subscriptionStore'
 import { Navbar } from '../components/layout/Navbar'
 import { supabase } from '../lib/supabase'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { Icon } from '../components/ui/Icon'
 
 export function RedeemPage() {
   usePageMeta({ title: 'Redeem Code — RadiologyStack', noindex: true })
@@ -70,7 +71,7 @@ export function RedeemPage() {
           maxWidth: '420px', margin: '0 auto', padding: '80px 24px',
           textAlign: 'center',
         }}>
-          <div style={{ fontSize: '56px', marginBottom: '24px' }}>🎉</div>
+          <div style={{ marginBottom: '24px', color: 'var(--accent-amber)' }}><Icon name="party" size={56} strokeWidth={1.25} /></div>
           <h1 style={{
             fontFamily: 'var(--font-display)', fontSize: '26px',
             fontWeight: '800', color: 'var(--text-primary)', marginBottom: '12px',
@@ -111,7 +112,7 @@ export function RedeemPage() {
       <Navbar />
       <div style={{ maxWidth: '420px', margin: '0 auto', padding: '80px 24px' }}>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <div style={{ fontSize: '40px', marginBottom: '16px' }}>🎁</div>
+          <div style={{ marginBottom: '16px', color: 'var(--accent-cyan)' }}><Icon name="gift" size={40} strokeWidth={1.35} /></div>
           <h1 style={{
             fontFamily: 'var(--font-display)', fontSize: '28px',
             fontWeight: '800', color: 'var(--text-primary)', marginBottom: '10px',

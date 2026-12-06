@@ -1,6 +1,7 @@
 import React from 'react'
 import { getDifferentialSprintSubspecialty } from '../../data/differentialSprint/subspecialties'
 import { DIFFERENTIAL_SPRINT_QUESTION_TYPE_LABELS } from '../../data/differentialSprint/types'
+import { Icon } from '../ui/Icon'
 
 function Tag({ children, color, bg }) {
   return (
@@ -28,7 +29,7 @@ export function QuestionCard({ question, typedAnswer, onTypedAnswerChange, disab
           if (!sub) return null
           return (
             <Tag key={subId} color={sub.color} bg={sub.colorDim}>
-              {sub.icon} {sub.label}
+              <Icon name={sub.icon} style={{ marginRight: '5px' }} />{sub.label}
             </Tag>
           )
         })}

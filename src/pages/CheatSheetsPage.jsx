@@ -10,6 +10,10 @@ import { loadSheetRuntime, loadSearchIndex } from '../utils/sheetLoader'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { UnlockPrompt } from '../components/paywall/UnlockPrompt'
 import '../styles/cheatSheetTheme.css'
+import '../styles/cheatSheetIcons.css'
+import { iconizeSheetData, iconizeSheetChrome, prepareSheetContainer, STAR_TOGGLE_LABEL } from '../utils/sheetIcons'
+import { stripEmoji } from '../icons/icons'
+import { Icon } from '../components/ui/Icon'
 
 const DEFAULT_SHEET_ID = 'nucs'
 
@@ -30,9 +34,9 @@ function SheetTab({ sheet, isActive, isSoon, isLocked, onClick }) {
         whiteSpace: 'nowrap', opacity: isSoon ? 0.6 : 1,
       }}
     >
-      <span>{sheet.icon}</span>
+      <Icon name={sheet.icon} size={16} />
       <span>{sheet.label}</span>
-      {isLocked && <span style={{ fontSize: '11px' }}>🔒</span>}
+      {isLocked && <Icon name="lock" size={12} />}
       {isSoon && (
         <span style={{
           fontSize: '9px', fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase',
@@ -64,7 +68,7 @@ function highlightedSnippet(text, query) {
 
 function SearchResultRow({ entry, query, locked, onPick }) {
   const sheet = CHEAT_SHEETS.find(s => s.id === entry.sheet)
-  const snippet = highlightedSnippet(entry.text, query)
+  const snippet = highlightedSnippet(stripEmoji(entry.text), query)
   return (
     <button
       onClick={onPick}
@@ -77,14 +81,14 @@ function SearchResultRow({ entry, query, locked, onPick }) {
       onMouseLeave={e => e.currentTarget.style.background = 'none'}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
-        <span style={{ fontSize: '12px' }}>{sheet?.icon}</span>
+        {sheet?.icon && <Icon name={sheet.icon} size={13} color={sheet.color} />}
         <span style={{ fontSize: '11px', fontWeight: '600', color: sheet?.color || 'var(--text-secondary)' }}>
           {sheet?.label}
         </span>
         <span style={{ fontSize: '12px', color: 'var(--text-primary)', fontWeight: '600' }}>
-          {entry.cardTitle}
+          {stripEmoji(entry.cardTitle)}
         </span>
-        {locked && <span style={{ fontSize: '11px' }}>🔒</span>}
+        {locked && <Icon name="lock" size={12} color="var(--text-muted)" />}
       </div>
       {typeof snippet === 'string' ? (
         <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{snippet}</div>
@@ -184,7 +188,7 @@ function setToggle(root, label, on) {
 
 function jumpToCard(root, idx) {
   setToggle(root, 'Quiz mode', false)
-  setToggle(root, '⭐', false)
+  setToggle(root, STAR_TOGGLE_LABEL, false)
   requestAnimationFrame(() => {
     const card = root.querySelector(`.rs-card[data-card-idx="${idx}"]`)
     if (!card) return
@@ -233,10 +237,12 @@ export function CheatSheetsPage() {
       .then(([RSheet, data]) => {
         if (cancelled || !containerRef.current) return
         containerRef.current.setAttribute('data-theme', 'dark')
-        return RSheet.render(containerRef.current, data, { diagramBase: '/sheets/diagrams/' })
+        prepareSheetContainer(containerRef.current)
+        return RSheet.render(containerRef.current, iconizeSheetData(data), { diagramBase: '/sheets/diagrams/' })
       })
       .then(container => {
         if (cancelled || !container) return
+        iconizeSheetChrome(container)
         container.querySelectorAll('.rs-card').forEach((card, i) => card.setAttribute('data-card-idx', String(i)))
         setRenderState('ready')
       })
@@ -319,7 +325,7 @@ export function CheatSheetsPage() {
             textAlign: 'center', padding: '80px 24px', color: 'var(--text-secondary)',
           }}>
             <div style={{ fontSize: '13px', fontWeight: '600', color: 'var(--accent-cyan)', marginBottom: '8px' }}>
-              🚧 Coming soon
+              <Icon name="barrier" style={{ marginRight: '6px' }} />Coming soon
             </div>
             <p style={{ fontSize: '15px' }}>
               The {activeSheet.label} cheat sheet is being built. Check back soon.
@@ -338,7 +344,7 @@ export function CheatSheetsPage() {
             {isFree && !hasAccess && (
               <UnlockPrompt
                 theme="blue"
-                icon="🔓"
+                icon="unlock"
                 title="This Is a Free Preview"
                 description={
                   <>

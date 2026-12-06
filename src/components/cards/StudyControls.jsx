@@ -2,6 +2,7 @@ import React from 'react'
 import { useStudyStore } from '../../store/studyStore'
 import { useProgressStore } from '../../store/progressStore'
 import { ProgressBar } from '../ui/ProgressBar'
+import { Icon } from '../ui/Icon'
 
 export function StudyControls({ onExit }) {
   const { currentIndex, cards, isShuffled, isFlipped, next, prev, toggleShuffle, reset, sessionSource } = useStudyStore()
@@ -97,7 +98,7 @@ export function StudyControls({ onExit }) {
               transition: 'all var(--transition)',
             }}
           >
-            🔀
+            <Icon name="shuffle" size={18} />
           </button>
           <button
             onClick={reset}

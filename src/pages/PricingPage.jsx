@@ -15,6 +15,7 @@ import { trackEvent } from '../utils/analytics'
 import { PRICING_SEEN_KEY } from '../utils/welcomeDiscount'
 import { isPromoActive } from '../data/promo'
 import { previewRenewalExpiry } from '../utils/subscriptionDates'
+import { Icon } from '../components/ui/Icon'
 
 const WELCOME_DISCOUNT_PERCENT = 20
 
@@ -146,7 +147,7 @@ export function PricingPage() {
               fontSize: '11px', fontWeight: '800', letterSpacing: '0.05em', textTransform: 'uppercase',
               marginBottom: '12px', animation: 'pulse 1.8s ease-in-out infinite',
             }}>
-              ⏳ Limited-time offer
+              <Icon name="hourglass" style={{ marginRight: '5px' }} />Limited-time offer
             </div>
             <div style={{
               fontSize: '22px', fontWeight: '800', letterSpacing: '-0.01em',
@@ -309,9 +310,9 @@ export function PricingPage() {
             </div>
             <div style={{
               flex: '0 0 auto', fontSize: '64px', alignSelf: 'center',
-              opacity: 0.4,
+              opacity: 0.4, color: 'var(--accent-cyan)',
             }}>
-              🏥
+              <Icon name="hospital" size={64} strokeWidth={1.25} />
             </div>
           </div>
         </div>

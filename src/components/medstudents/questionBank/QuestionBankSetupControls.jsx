@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { MSQB_SUBSPECIALTIES } from '../../../data/medstudents/questionBank/subspecialties'
 import { MSQB_POOL, MSQB_POOL_LABELS } from '../../../data/medstudents/questionBank/types'
 import { selectMsqbQuestions } from '../../../data/medstudents/questionBank/selectQuestions'
+import { Icon } from '../../ui/Icon'
 
 function LockBadge() {
   return (
@@ -12,7 +13,7 @@ function LockBadge() {
       borderRadius: '999px', padding: '1px 8px', marginLeft: '8px',
       textTransform: 'none', letterSpacing: 'normal',
     }}>
-      🔒 Unlock
+      <Icon name="lock" style={{ marginRight: '4px' }} />Unlock
     </span>
   )
 }
@@ -87,7 +88,7 @@ export function QuestionBankSetupControls({
                   fontFamily: 'var(--font-body)', transition: 'all var(--transition)',
                 }}
               >
-                {sub.icon} {sub.label}
+                <Icon name={sub.icon} style={{ marginRight: '5px' }} />{sub.label}
               </button>
             )
           })}

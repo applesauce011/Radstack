@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { trackEvent } from '../../utils/analytics'
+import { Icon } from '../ui/Icon'
 
 export function UpgradePromptBanner({ compact = false, title, description }) {
   const navigate = useNavigate()
@@ -19,7 +20,7 @@ export function UpgradePromptBanner({ compact = false, title, description }) {
         gap: '12px', flexWrap: 'wrap',
       }}>
         <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-          {title ?? '🔒 Subscribe to unlock all decks'}
+          {title ?? <><Icon name="lock" style={{ marginRight: '6px' }} />Subscribe to unlock all decks</>}
         </span>
         <button
           onClick={() => navigate('/pricing')}
@@ -50,7 +51,7 @@ export function UpgradePromptBanner({ compact = false, title, description }) {
           fontSize: '14px', fontWeight: '700', color: 'var(--text-primary)',
           marginBottom: '4px',
         }}>
-          {title ?? '🔒 Subscribe to unlock this deck'}
+          {title ?? <><Icon name="lock" style={{ marginRight: '6px' }} />Subscribe to unlock this deck</>}
         </div>
         <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
           {description ?? 'Get full access to all 12 subspecialties. Plans from $59.'}

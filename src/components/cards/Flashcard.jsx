@@ -4,6 +4,7 @@ import { useProgressStore, CARD_STATE } from '../../store/progressStore'
 import { useAuthStore } from '../../store/authStore'
 import { Button } from '../ui/Button'
 import { Badge } from '../ui/Badge'
+import { Icon } from '../ui/Icon'
 
 // Split text into list items if it contains a list-like pattern.
 // Returns array of strings, or null if no list detected.
@@ -55,7 +56,7 @@ function CardImage({ src, alt, caption, maxHeight = '220px', maskSides }) {
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
         color: 'var(--text-muted)', fontSize: '13px', gap: '8px',
       }}>
-        <span style={{ fontSize: '28px' }}>🖼️</span>
+        <Icon name="image" size={28} />
         <span>Image unavailable</span>
         {caption && <span style={{ fontSize: '11px', textAlign: 'center', maxWidth: '200px' }}>{caption}</span>}
       </div>
@@ -383,7 +384,7 @@ function CardBack({ card, onFlip, cardState, onSetState }) {
               marginBottom: '16px',
               display: 'flex', gap: '10px', alignItems: 'flex-start',
             }}>
-              <span style={{ fontSize: '18px', flexShrink: 0 }}>💡</span>
+              <Icon name="bulb" size={18} color="var(--accent-amber)" style={{ marginTop: '1px' }} />
               <p style={{ fontSize: '14px', lineHeight: '1.55', color: 'var(--text-primary)', fontWeight: '500' }}>
                 {card.back.pearl}
               </p>
@@ -494,7 +495,7 @@ function CardBack({ card, onFlip, cardState, onSetState }) {
             marginBottom: '16px',
             display: 'flex', gap: '10px', alignItems: 'flex-start',
           }}>
-            <span style={{ fontSize: '18px', flexShrink: 0 }}>💡</span>
+            <Icon name="bulb" size={18} color="var(--accent-amber)" style={{ marginTop: '1px' }} />
             <p style={{ fontSize: '14px', lineHeight: '1.55', color: 'var(--text-primary)', fontWeight: '500' }}>
               {card.back.keyFact}
             </p>
@@ -555,7 +556,7 @@ function CardBack({ card, onFlip, cardState, onSetState }) {
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
           }}
         >
-          <span>⚑</span> Flag <span style={{ fontSize: '11px', opacity: 0.6 }}>(F)</span>
+          <Icon name="flag" /> Flag <span style={{ fontSize: '11px', opacity: 0.6 }}>(F)</span>
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); onFlip() }}

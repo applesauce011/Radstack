@@ -11,6 +11,7 @@ import { DonutChart } from '../components/stats/DonutChart'
 import { TrendLineChart } from '../components/stats/TrendLineChart'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { computeSubspecialtyInsights } from '../utils/recommendation'
+import { Icon } from '../components/ui/Icon'
 
 // Returns the last N calendar days as YYYY-MM-DD strings, oldest first
 function getLastNDays(n) {
@@ -48,14 +49,14 @@ function formatLastTouched(days) {
   return `${days}d ago`
 }
 
-function HeroTile({ emoji, label, value, sub, color }) {
+function HeroTile({ icon, label, value, sub, color }) {
   return (
     <div style={{
       padding: '20px 24px', background: 'var(--bg-card)',
       border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-lg)',
       flex: 1, minWidth: '140px',
     }}>
-      <div style={{ fontSize: '24px', marginBottom: '8px' }}>{emoji}</div>
+      <div style={{ marginBottom: '8px', color }}><Icon name={icon} size={24} /></div>
       <div style={{
         fontFamily: 'var(--font-display)', fontSize: '32px',
         fontWeight: '800', color: color || 'var(--text-primary)',
@@ -118,7 +119,7 @@ function SubspecialtyTable({ rows, mode }) {
             overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
             display: 'flex', alignItems: 'center', gap: '6px',
           }}>
-            <span>{row.icon}</span>{row.label}
+            <Icon name={row.icon} size={15} color={row.color} />{row.label}
           </span>
           <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '8px' }}>
             <div style={{ flex: 1, height: '7px', background: 'var(--bg-elevated)', borderRadius: '4px', overflow: 'hidden' }}>
@@ -283,13 +284,13 @@ export function StatsPage() {
           <>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
               <HeroTile
-                emoji="🔥" label="Day Streak" value={streak}
+                icon="flame" label="Day Streak" value={streak}
                 sub={streak === 0 ? 'Study today to start one!' : streak === 1 ? 'Keep it going' : 'Consistent!'}
                 color={streak > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'}
               />
-              <HeroTile emoji="✓" label="Cards Mastered" value={overall.gotIt} sub={`${overallPct}% of accessible cards`} color="var(--accent-emerald)" />
-              <HeroTile emoji="🚩" label="Flagged" value={overall.flagged} sub="needs review" color={overall.flagged > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
-              <HeroTile emoji="📅" label="Cards Done Today" value={todayActivity.total} sub={`${todayActivity.new} new`} color="var(--accent-cyan)" />
+              <HeroTile icon="check" label="Cards Mastered" value={overall.gotIt} sub={`${overallPct}% of accessible cards`} color="var(--accent-emerald)" />
+              <HeroTile icon="flag" label="Flagged" value={overall.flagged} sub="needs review" color={overall.flagged > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
+              <HeroTile icon="calendar" label="Cards Done Today" value={todayActivity.total} sub={`${todayActivity.new} new`} color="var(--accent-cyan)" />
             </div>
 
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
@@ -314,10 +315,10 @@ export function StatsPage() {
         ) : (
           <>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
-              <HeroTile emoji="✓" label="Got It" value={dsStats.gotIt} color="var(--accent-emerald)" />
-              <HeroTile emoji="◐" label="Partial" value={dsStats.partial} color="var(--accent-amber)" />
-              <HeroTile emoji="✕" label="Missed" value={dsStats.missed} color="var(--accent-rose)" />
-              <HeroTile emoji="⚡" label="Unseen" value={dsStats.unseen} sub={`${dsStats.total} total questions`} color="var(--text-muted)" />
+              <HeroTile icon="check" label="Got It" value={dsStats.gotIt} color="var(--accent-emerald)" />
+              <HeroTile icon="half-circle" label="Partial" value={dsStats.partial} color="var(--accent-amber)" />
+              <HeroTile icon="x" label="Missed" value={dsStats.missed} color="var(--accent-rose)" />
+              <HeroTile icon="bolt" label="Unseen" value={dsStats.unseen} sub={`${dsStats.total} total questions`} color="var(--text-muted)" />
             </div>
 
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>

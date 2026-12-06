@@ -1,0 +1,30 @@
+/* Clinical Line icons inside rendered cheat sheets (see src/utils/sheetIcons.js).
+   Doubled .rs-sheet beats sheet.css, which loads later at runtime. */
+.rs-sheet .rs-ic {
+  width: 1.1em; height: 1.1em; flex: none;
+  vertical-align: -0.18em; margin-right: 0.35em;
+  color: hsl(var(--rs-h, 190) 75% 62%);
+}
+.rs-sheet .rs-card h2 .rs-ic { margin-right: 0; }
+.rs-sheet .rs-title .rs-ic { color: var(--accent-cyan); }
+.rs-sheet .rs-tgl .rs-ic, .rs-sheet .rs-key .rs-ic { margin-right: 0.1em; }
+.rs-sheet .rs-ic-star { color: var(--accent-amber); }
+.rs-sheet .rs-ic-mn { color: var(--rs-green-fg); }
+
+.rs-sheet.rs-sheet .rs-bz li.rs-star > span::before,
+.rs-sheet.rs-sheet .rs-tbl tr.rs-star td:first-child::before,
+.rs-sheet.rs-sheet .rs-mn::before {
+  content: "";
+  display: inline-block;
+  width: 0.95em; height: 0.95em;
+  margin-right: 0.3em;
+  vertical-align: -0.13em;
+  background: var(--accent-amber);
+  -webkit-mask: var(--rs-star-mask) center / contain no-repeat;
+  mask: var(--rs-star-mask) center / contain no-repeat;
+}
+.rs-sheet.rs-sheet .rs-mn::before {
+  background: currentColor;
+  -webkit-mask-image: var(--rs-mn-mask);
+  mask-image: var(--rs-mn-mask);
+}

@@ -7,6 +7,7 @@ import { Navbar } from '../components/layout/Navbar'
 import { SubscriptionBadge } from '../components/paywall/SubscriptionBadge'
 import { supabase } from '../lib/supabase'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { Icon } from '../components/ui/Icon'
 
 function Section({ title, children }) {
   return (
@@ -228,11 +229,11 @@ export function SettingsPage() {
               What you have access to
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: hasAccess ? 'var(--text-primary)' : 'var(--text-muted)' }}>
-              <span>{hasAccess ? '✅' : '❌'}</span>
+              <Icon name={hasAccess ? 'check-circle' : 'x-circle'} size={16} color={hasAccess ? 'var(--accent-emerald)' : 'var(--accent-rose)'} />
               <span>Resident Package (flashcards, Differential Sprint, cheat sheets)</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: hasQbAccess ? 'var(--text-primary)' : 'var(--text-muted)' }}>
-              <span>{hasQbAccess ? '✅' : '❌'}</span>
+              <Icon name={hasQbAccess ? 'check-circle' : 'x-circle'} size={16} color={hasQbAccess ? 'var(--accent-emerald)' : 'var(--accent-rose)'} />
               <span>
                 Med Student Question Bank
                 {hasQbAccess && qbAccess?.expires_at && ` (until ${formatDate(qbAccess.expires_at)})`}
@@ -252,7 +253,7 @@ export function SettingsPage() {
             }}>
               <span>
                 {qbExpiringSoon
-                  ? `⏳ Question Bank expires in ${Math.max(qbDaysUntilExpiry, 0)} day${qbDaysUntilExpiry === 1 ? '' : 's'} (${formatDate(qbAccess.expires_at)})`
+                  ? <><Icon name="hourglass" style={{ marginRight: '5px' }} />{`Question Bank expires in ${Math.max(qbDaysUntilExpiry, 0)} day${qbDaysUntilExpiry === 1 ? '' : 's'} (${formatDate(qbAccess.expires_at)})`}</>
                   : `Question Bank access valid until ${formatDate(qbAccess.expires_at)}`
                 }
               </span>
@@ -284,7 +285,7 @@ export function SettingsPage() {
             }}>
               <span>
                 {isExpiringSoon
-                  ? `⏳ Expires in ${Math.max(daysUntilExpiry, 0)} day${daysUntilExpiry === 1 ? '' : 's'} (${formatDate(subscription.current_period_end)})`
+                  ? <><Icon name="hourglass" style={{ marginRight: '5px' }} />{`Expires in ${Math.max(daysUntilExpiry, 0)} day${daysUntilExpiry === 1 ? '' : 's'} (${formatDate(subscription.current_period_end)})`}</>
                   : subscription.status === 'canceled'
                     ? `Access expires on ${formatDate(subscription.current_period_end)}`
                     : `Access valid until ${formatDate(subscription.current_period_end)}`

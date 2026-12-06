@@ -2,6 +2,7 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useEffect } from 'react'
 import { trackEvent } from '../../utils/analytics'
+import { Icon } from '../ui/Icon'
 
 // Bold, "in your face" paywall block. Reused everywhere a free/non-paying
 // user hits a hard wall — Differential Sprint's summary and setup pages,
@@ -42,7 +43,7 @@ const THEMES = {
 
 export function UnlockPrompt({
   theme = 'blue',
-  icon = '🔓',
+  icon = 'unlock',
   title,
   description,
   buttonText = 'View Plans →',
@@ -64,7 +65,7 @@ export function UnlockPrompt({
       borderRadius: 'var(--radius-xl)', boxShadow: t.glow,
       ...extraStyle,
     }}>
-      <div style={{ fontSize: '38px', marginBottom: '10px' }}>{icon}</div>
+      <div style={{ marginBottom: '10px', color: 'var(--accent-cyan)' }}><Icon name={icon} size={38} /></div>
       <div style={{
         fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: '800',
         color: 'var(--text-primary)', marginBottom: '10px',

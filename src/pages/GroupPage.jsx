@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Navbar } from '../components/layout/Navbar'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { Icon } from '../components/ui/Icon'
 
 // Discount tiers — matches what's shown on /pricing
 const TIERS = [
@@ -107,7 +108,7 @@ export function GroupPage() {
             fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em',
             textTransform: 'uppercase', color: 'var(--accent-cyan)', marginBottom: '16px',
           }}>
-            🏥 For Residency Programs
+            <Icon name="hospital" style={{ marginRight: '6px' }} />For Residency Programs
           </div>
           <h1 style={{
             fontFamily: 'var(--font-display)', fontSize: 'clamp(26px, 5vw, 38px)',

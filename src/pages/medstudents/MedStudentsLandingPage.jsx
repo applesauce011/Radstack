@@ -5,6 +5,7 @@ import { usePageMeta } from '../../hooks/usePageMeta'
 import { JsonLd } from '../../components/seo/JsonLd'
 import { LIBRARY_GROUPS, getArticleCount } from '../../data/library'
 import { getMsqbQuestionCount } from '../../data/medstudents/questionBank'
+import { Icon } from '../../components/ui/Icon'
 
 function StatPill({ value, label }) {
   return (
@@ -92,7 +93,7 @@ export function MedStudentsLandingPage() {
           textTransform: 'uppercase', color: 'var(--accent-amber)',
           marginBottom: '28px',
         }}>
-          <span>📚</span> For Medical Students
+          <Icon name="books" size={15} style={{ marginRight: '6px' }} /> For Medical Students
         </div>
 
         <h1 style={{

@@ -6,6 +6,7 @@ import { useStudyStore, STUDY_MODE } from '../../store/studyStore'
 import { useProgressStore, CARD_STATE } from '../../store/progressStore'
 import { TriProgressBar } from '../ui/ProgressBar'
 import { useAuthStore } from '../../store/authStore'
+import { Icon } from '../ui/Icon'
 
 export function StartStudyModal({ isOpen, onClose, cards, source }) {
   const navigate = useNavigate()
@@ -92,8 +93,8 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
         }}>
           <span style={{ color: 'var(--text-muted)' }}>{stats.total} cards total</span>
           <div style={{ display: 'flex', gap: '12px' }}>
-            <span style={{ color: 'var(--accent-emerald)' }}>✓ {stats.gotIt}</span>
-            <span style={{ color: 'var(--accent-amber)' }}>⚑ {stats.flagged}</span>
+            <span style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt}</span>
+            <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="flag" />{stats.flagged}</span>
             <span style={{ color: 'var(--text-muted)' }}>● {stats.unseen}</span>
           </div>
         </div>
@@ -203,7 +204,7 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <span>🔀</span>
+          <Icon name="shuffle" size={18} color="var(--accent-cyan)" />
           <div style={{ textAlign: 'left' }}>
             <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)' }}>Shuffle</div>
             <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Randomize card order</div>

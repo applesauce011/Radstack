@@ -1,6 +1,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useMedStudentAccessStore } from '../../store/medStudentAccessStore'
+import { Icon } from '../ui/Icon'
 
 // Question-bank equivalent of ExpiringSoonBanner.jsx — same pattern, amber
 // theme (matches the rest of /medstudents) and routes to the med-student
@@ -23,7 +24,7 @@ export function MedStudentExpiringSoonBanner() {
     }}>
       <div>
         <div style={{ fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--accent-rose)', marginBottom: '4px' }}>
-          ⏳ {days === 0 ? 'Expires today' : `Expires in ${days} day${days === 1 ? '' : 's'}`}
+          <Icon name="hourglass" style={{ marginRight: '6px' }} />{days === 0 ? 'Expires today' : `Expires in ${days} day${days === 1 ? '' : 's'}`}
         </div>
         <div style={{ fontSize: '16px', fontWeight: '700', color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
           Your question bank access is about to lapse

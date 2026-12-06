@@ -28,7 +28,7 @@ export const SUBSPECIALTIES = [
   {
     id: 'neuro',
     label: 'Neuroradiology',
-    icon: '🧠',
+    icon: 'brain',
     color: '#8B5CF6',
     colorDim: 'rgba(139,92,246,0.15)',
     subsections: [
@@ -152,7 +152,7 @@ export const SUBSPECIALTIES = [
   {
     id: 'chest',
     label: 'Chest Radiology',
-    icon: '🫁',
+    icon: 'lungs',
     color: '#22D3EE',
     colorDim: 'rgba(34,211,238,0.15)',
     subsections: [
@@ -257,7 +257,7 @@ export const SUBSPECIALTIES = [
   {
     id: 'msk',
     label: 'MSK Radiology',
-    icon: '🦴',
+    icon: 'bone',
     color: '#F59E0B',
     colorDim: 'rgba(245,158,11,0.15)',
     subsections: [
@@ -332,7 +332,7 @@ export const SUBSPECIALTIES = [
   {
     id: 'abdominal',
     label: 'Abdominal Radiology',
-    icon: '🫀',
+    icon: 'stomach',
     color: '#10B981',
     colorDim: 'rgba(16,185,129,0.15)',
     subsections: [

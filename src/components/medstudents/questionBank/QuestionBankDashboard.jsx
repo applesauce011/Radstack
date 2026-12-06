@@ -1,5 +1,6 @@
 import React from 'react'
 import { MSQB_SUBSPECIALTIES } from '../../../data/medstudents/questionBank/subspecialties'
+import { Icon } from '../../ui/Icon'
 
 function StatTile({ label, value, color, sub }) {
   return (
@@ -30,7 +31,7 @@ function ClerkshipBar({ sub, stats }) {
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
         <span style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)' }}>
-          {sub.icon} {sub.label}
+          <Icon name={sub.icon} color={sub.color} style={{ marginRight: '6px' }} />{sub.label}
         </span>
         <span style={{ fontSize: '12px', fontWeight: '700', color: sub.color, background: sub.colorDim, padding: '2px 8px', borderRadius: '999px' }}>
           {pct}%
@@ -62,7 +63,7 @@ export function QuestionBankDashboard({ allQuestions, getStatsForQuestions, stre
   return (
     <div style={{ marginBottom: '28px' }}>
       <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '16px' }}>
-        <StatTile label="Study Streak" value={streak > 0 ? `${streak} 🔥` : '—'} color="var(--accent-amber)" />
+        <StatTile label="Study Streak" value={streak > 0 ? <>{streak} <Icon name="flame" size="0.8em" color="#F97316" /></> : '—'} color="var(--accent-amber)" />
         <StatTile label="Accuracy" value={accuracy != null ? `${accuracy}%` : '—'} color="var(--accent-emerald)" sub={accuracy != null ? `${overall.correct + overall.incorrect} answered` : 'Answer a question to start'} />
         <StatTile label="Unseen" value={overall.unseen} color="var(--text-muted)" sub={`of ${overall.total} total`} />
       </div>

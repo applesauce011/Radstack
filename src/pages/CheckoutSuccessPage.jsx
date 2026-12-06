@@ -6,6 +6,7 @@ import { clearPendingPlan } from '../utils/checkout'
 import { getPlanById } from '../data/plans'
 import { fireGoogleAdsPurchaseConversion } from '../utils/googleAds'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { Icon } from '../components/ui/Icon'
 
 export function CheckoutSuccessPage() {
   usePageMeta({ title: 'Payment Successful — RadiologyStack', noindex: true })
@@ -76,7 +77,7 @@ export function CheckoutSuccessPage() {
 
         {status === 'success' && (
           <>
-            <div style={{ fontSize: '56px', marginBottom: '24px' }}>🎉</div>
+            <div style={{ marginBottom: '24px', color: 'var(--accent-amber)' }}><Icon name="party" size={56} strokeWidth={1.25} /></div>
             <h1 style={{
               fontFamily: 'var(--font-display)', fontSize: '26px',
               fontWeight: '800', color: 'var(--text-primary)', marginBottom: '12px',
@@ -94,7 +95,7 @@ export function CheckoutSuccessPage() {
 
         {status === 'pending' && (
           <>
-            <div style={{ fontSize: '48px', marginBottom: '24px' }}>✅</div>
+            <div style={{ marginBottom: '24px', color: 'var(--accent-emerald)' }}><Icon name="check-circle" size={48} strokeWidth={1.25} /></div>
             <h1 style={{
               fontFamily: 'var(--font-display)', fontSize: '26px',
               fontWeight: '800', color: 'var(--text-primary)', marginBottom: '12px',
