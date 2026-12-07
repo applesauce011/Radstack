@@ -30,20 +30,44 @@ export const useDifferentialSprintStore = create((set, get) => ({
   typedAnswer: '',
   isRevealed: false,
   ratings: {},        // { [questionId]: 'got_it'|'partial'|'missed' } — this session only
+  // { [questionId]: progress snapshot from before this sprint's first rating
+  // of that question } — lets a changed rating replace the earlier one
+  // instead of counting as a second review.
+  ratingBases: {},
+  isCoachSprint: false, // started from the Study Coach's "due today" list
 
   setSelectedSubspecialties: (ids) => set({ selectedSubspecialties: ids }),
   setPool:        (pool)  => set({ pool }),
   setCount:       (count) => set({ count }),
   setRandomOrder: (on)    => set({ randomOrder: on }),
 
-  startSprint: (questions) => set({
+  startSprint: (questions, { coach = false } = {}) => set({
     phase: DS_PHASE.ACTIVE,
     questions,
     currentIndex: 0,
     typedAnswer: '',
     isRevealed: false,
     ratings: {},
+    ratingBases: {},
+    isCoachSprint: coach,
   }),
+
+  // Study Coach "Keep going": adds questions to the end of a finished
+  // sprint and resumes at the first new one.
+  appendQuestions: (questions) => {
+    const existing = get().questions
+    set({
+      phase: DS_PHASE.ACTIVE,
+      questions: [...existing, ...questions],
+      currentIndex: existing.length,
+      typedAnswer: '',
+      isRevealed: false,
+    })
+  },
+
+  recordRatingBase: (questionId, snapshot) => set(s => (
+    s.ratingBases[questionId] ? {} : { ratingBases: { ...s.ratingBases, [questionId]: snapshot } }
+  )),
 
   setTypedAnswer: (text) => set({ typedAnswer: text }),
 
@@ -75,7 +99,7 @@ export const useDifferentialSprintStore = create((set, get) => ({
       return r === DS_STATUS.MISSED || r === DS_STATUS.PARTIAL
     })
     if (retryQuestions.length === 0) return
-    get().startSprint(retryQuestions)
+    get().startSprint(retryQuestions, { coach: get().isCoachSprint })
   },
 
   backToSetup: () => set({
@@ -85,6 +109,8 @@ export const useDifferentialSprintStore = create((set, get) => ({
     typedAnswer: '',
     isRevealed: false,
     ratings: {},
+    ratingBases: {},
+    isCoachSprint: false,
   }),
 
   getCurrentQuestion: () => {

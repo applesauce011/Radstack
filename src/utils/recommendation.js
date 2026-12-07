@@ -119,7 +119,7 @@ export function computeSubspecialtyInsights({
     const recentCheatSheet = cheatSheetLastViewedAt > 0 && daysSince(cheatSheetLastViewedAt) < recentDays
     const recentCount = recentFlashcards + recentSprint + (recentCheatSheet ? CHEAT_SHEET_RECENT_WEIGHT : 0)
 
-    const totalSeen = cardStats.gotIt + cardStats.flagged + dsAttempted
+    const totalSeen = cardStats.gotIt + cardStats.partial + cardStats.missed + dsAttempted
 
     return {
       id: sub.id,
@@ -139,7 +139,7 @@ export function computeSubspecialtyInsights({
       daysSinceTouched: daysSince(lastTouchedAt),
       daysSinceCardTouch: daysSince(lastCardTouchAt),
       daysSinceDsTouch: daysSince(lastDsTouchAt),
-      hasFlagged: cardStats.flagged > 0,
+      hasToReview: cardStats.toReview > 0,
       hasUnseen: cardStats.unseen > 0,
       hasDsUnseen: dsStats.unseen > 0,
     }
@@ -341,9 +341,10 @@ function pickFocusSubspecialty(insights) {
 
 export function buildFlashcardsAction(insights) {
   const focus = pickFocusSubspecialty(insights)
-  if (focus.hasFlagged) {
+  if (focus.hasToReview) {
+    const n = focus.cardStats.toReview
     return {
-      title: `Review ${focus.cardStats.flagged} flagged ${focus.label} card${focus.cardStats.flagged !== 1 ? 's' : ''}`,
+      title: `Review ${n} ${focus.label} card${n !== 1 ? 's' : ''} you missed or half-knew`,
       subtitle: 'Flashcards · picked up where you left off',
       cta: 'Review →',
       href: `/decks/${focus.id}`,

@@ -12,6 +12,8 @@ import { TrendLineChart } from '../components/stats/TrendLineChart'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { computeSubspecialtyInsights } from '../utils/recommendation'
 import { Icon } from '../components/ui/Icon'
+import { CoachStatsPanel } from '../components/coach/CoachStatsPanel'
+import { useCoachStatus, useFlashcardPlan, useSprintPlan } from '../hooks/useCoach'
 
 // Returns the last N calendar days as YYYY-MM-DD strings, oldest first
 function getLastNDays(n) {
@@ -177,6 +179,12 @@ export function StatsPage() {
     if (user?.id) loadDsProgress(user.id)
   }, [user?.id])
 
+  const { flashcardsOn, sprintOn, ctx } = useCoachStatus()
+  const flashcardPlan = useFlashcardPlan()
+  const sprintPlan = useSprintPlan()
+  const getCardMemory = useProgressStore(s => s.getMemory)
+  const getQuestionMemory = useDifferentialSprintProgressStore(s => s.getMemory)
+
   const allCards = getAllAccessibleCards(hasAccess, hasAnatomyAccess)
   const overall = getStatsForCards(allCards)
   const overallPct = overall.total ? Math.round((overall.gotIt / overall.total) * 100) : 0
@@ -289,9 +297,17 @@ export function StatsPage() {
                 color={streak > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'}
               />
               <HeroTile icon="check" label="Cards Mastered" value={overall.gotIt} sub={`${overallPct}% of accessible cards`} color="var(--accent-emerald)" />
-              <HeroTile icon="flag" label="Flagged" value={overall.flagged} sub="needs review" color={overall.flagged > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
+              <HeroTile
+                icon="repeat" label="Needs Review" value={overall.toReview}
+                sub={`${overall.partial} partial · ${overall.missed} missed`}
+                color={overall.toReview > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'}
+              />
               <HeroTile icon="calendar" label="Cards Done Today" value={todayActivity.total} sub={`${todayActivity.new} new`} color="var(--accent-cyan)" />
             </div>
+
+            {flashcardsOn && (
+              <CoachStatsPanel plan={flashcardPlan} getMemory={getCardMemory} nowMs={ctx.nowMs} noun="cards" />
+            )}
 
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
               <ChartCard title="Overall Mastery">
@@ -300,7 +316,8 @@ export function StatsPage() {
                   centerLabel="mastered"
                   segments={[
                     { label: 'Got It', value: overall.gotIt, color: 'var(--accent-emerald)' },
-                    { label: 'Flagged', value: overall.flagged, color: 'var(--accent-amber)' },
+                    { label: 'Partial', value: overall.partial, color: 'var(--accent-amber)' },
+                    { label: 'Missed', value: overall.missed, color: 'var(--accent-rose)' },
                     { label: 'Unseen', value: overall.unseen, color: 'var(--text-muted)' },
                   ]}
                 />
@@ -320,6 +337,10 @@ export function StatsPage() {
               <HeroTile icon="x" label="Missed" value={dsStats.missed} color="var(--accent-rose)" />
               <HeroTile icon="bolt" label="Unseen" value={dsStats.unseen} sub={`${dsStats.total} total questions`} color="var(--text-muted)" />
             </div>
+
+            {sprintOn && (
+              <CoachStatsPanel plan={sprintPlan} getMemory={getQuestionMemory} nowMs={ctx.nowMs} noun="questions" />
+            )}
 
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
               <ChartCard title="Overall Accuracy">

@@ -52,20 +52,6 @@ export function AnswerRevealPanel({ question }) {
       )}
 
       <BulletSection title="Common Traps" items={question.commonTraps} color="var(--accent-amber)" />
-
-      {/* Future AI grading extension point — inactive in the MVP. */}
-      <button
-        disabled
-        title="AI grading is not available yet"
-        style={{
-          width: '100%', padding: '10px', borderRadius: 'var(--radius-md)',
-          border: '1px dashed var(--border-default)', background: 'transparent',
-          color: 'var(--text-muted)', fontSize: '13px', fontFamily: 'var(--font-body)',
-          cursor: 'not-allowed', marginTop: '4px',
-        }}
-      >
-        Grade my answer (AI feedback, coming soon)
-      </button>
     </div>
   )
 }

@@ -1,11 +1,13 @@
 import React from 'react'
-import { useStudyStore } from '../../store/studyStore'
+import { useStudyStore, STUDY_MODE } from '../../store/studyStore'
 import { useProgressStore } from '../../store/progressStore'
 import { ProgressBar } from '../ui/ProgressBar'
 import { Icon } from '../ui/Icon'
 
 export function StudyControls({ onExit }) {
-  const { currentIndex, cards, isShuffled, isFlipped, next, prev, toggleShuffle, reset, sessionSource } = useStudyStore()
+  const { currentIndex, cards, isShuffled, isFlipped, next, prev, toggleShuffle, reset, sessionSource, mode } = useStudyStore()
+  // Study Coach sessions follow a fixed order (riskiest first), so no shuffle.
+  const isCoachOrder = mode === STUDY_MODE.COACH || mode === STUDY_MODE.DUE || mode === STUDY_MODE.PROBLEM
   const { getCardState } = useProgressStore()
 
   const progress = { current: currentIndex + 1, total: cards.length }
@@ -15,12 +17,14 @@ export function StudyControls({ onExit }) {
   const stateColors = {
     unseen: 'var(--text-muted)',
     got_it: 'var(--accent-emerald)',
-    flagged: 'var(--accent-amber)',
+    partial: 'var(--accent-amber)',
+    missed: 'var(--accent-rose)',
   }
   const stateLabels = {
     unseen: 'Unseen',
     got_it: 'Got it',
-    flagged: 'Flagged',
+    partial: 'Partial',
+    missed: 'Missed',
   }
 
   return (
@@ -86,7 +90,7 @@ export function StudyControls({ onExit }) {
         </button>
 
         <div style={{ display: 'flex', gap: '8px' }}>
-          <button
+          {!isCoachOrder && <button
             onClick={toggleShuffle}
             title={isShuffled ? 'Disable shuffle' : 'Shuffle cards'}
             style={{
@@ -99,7 +103,7 @@ export function StudyControls({ onExit }) {
             }}
           >
             <Icon name="shuffle" size={18} />
-          </button>
+          </button>}
           <button
             onClick={reset}
             title="Restart deck"

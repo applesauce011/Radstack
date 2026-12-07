@@ -52,6 +52,7 @@ export const DS_STATUS = {
 
 // ── Question pool filters (setup screen) ────────────────────────
 export const DS_POOL = {
+  DUE:            'due',   // Study Coach: today's list (due + suggested new). Shown only when the Sprint coach is on.
   ALL:            'all',
   UNSEEN:         'unseen',
   MISSED:         'missed',
@@ -60,6 +61,7 @@ export const DS_POOL = {
 }
 
 export const DS_POOL_LABELS = {
+  [DS_POOL.DUE]:            'Coach: due today',
   [DS_POOL.ALL]:            'All questions',
   [DS_POOL.UNSEEN]:         'Unseen questions',
   [DS_POOL.MISSED]:         'Missed questions',

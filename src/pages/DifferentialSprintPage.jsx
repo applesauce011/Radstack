@@ -19,6 +19,9 @@ import { QuestionCard } from '../components/differentialSprint/QuestionCard'
 import { AnswerRevealPanel } from '../components/differentialSprint/AnswerRevealPanel'
 import { SelfRatingButtons } from '../components/differentialSprint/SelfRatingButtons'
 import { Icon } from '../components/ui/Icon'
+import { useCoachStatus, useSprintPlan } from '../hooks/useCoach'
+import { moreNewItems } from '../utils/coach/plan'
+import { previewDays, formatInterval, effectiveMemory } from '../utils/coach/schedule'
 
 const RATING_COLORS = {
   [DS_STATUS.GOT_IT]:  'var(--accent-emerald)',
@@ -54,10 +57,14 @@ function SprintLanding() {
     selectedSubspecialties, pool, count, randomOrder,
     setSelectedSubspecialties, setPool, setCount, setRandomOrder, startSprint,
   } = useDifferentialSprintStore()
-  const { progress } = useDifferentialSprintProgressStore()
+  const { progress, isSynced } = useDifferentialSprintProgressStore()
   const { hasAccess } = useSubscriptionStore()
+  const { sprintOn } = useCoachStatus()
+  const plan = useSprintPlan()
   const countCap = hasAccess ? null : FREE_PREVIEW_LIMIT
   const [error, setError] = useState('')
+  // "Coach: due today" is only offered while the Sprint coach is on.
+  const activePool = pool === DS_POOL.DUE && !sprintOn ? DS_POOL.ALL : pool
 
   const toggleSubspecialty = (id) => {
     setSelectedSubspecialties(
@@ -81,9 +88,22 @@ function SprintLanding() {
       return
     }
 
+    if (activePool === DS_POOL.DUE) {
+      if (!isSynced) {
+        setError('Still loading your progress. Try again in a moment.')
+        return
+      }
+      if (plan.queue.length === 0) {
+        setError("You're all caught up for today. Pick another question pool to keep practising.")
+        return
+      }
+      startSprint(plan.queue, { coach: true })
+      return
+    }
+
     const available = selectDifferentialSprintQuestions({
       allQuestions: DIFFERENTIAL_SPRINT_QUESTION_BANK, progress,
-      subspecialtyIds: selectedSubspecialties, pool, count: Infinity, randomOrder: false,
+      subspecialtyIds: selectedSubspecialties, pool: activePool, count: Infinity, randomOrder: false,
     })
     if (available.length === 0) {
       setError('No questions match these filters. Try selecting more subspecialties, choosing "All questions," or changing the question pool.')
@@ -91,7 +111,7 @@ function SprintLanding() {
     }
     const sprintQuestions = selectDifferentialSprintQuestions({
       allQuestions: DIFFERENTIAL_SPRINT_QUESTION_BANK, progress,
-      subspecialtyIds: selectedSubspecialties, pool, count, randomOrder,
+      subspecialtyIds: selectedSubspecialties, pool: activePool, count, randomOrder,
     })
     startSprint(sprintQuestions)
   }
@@ -130,14 +150,15 @@ function SprintLanding() {
         selectedSubspecialties={selectedSubspecialties}
         onToggleSubspecialty={toggleSubspecialty}
         onSelectAllSubspecialties={() => setSelectedSubspecialties([])}
-        pool={pool}
-        onSetPool={setPool}
+        pool={activePool}
+        onSetPool={(p) => { setError(''); setPool(p) }}
         count={count}
         onSetCount={setCount}
         randomOrder={randomOrder}
         onSetRandomOrder={setRandomOrder}
         countCap={countCap}
         locked={!hasAccess}
+        coachDueCount={hasAccess && sprintOn ? plan.queue.length : null}
       />
 
       {error && (
@@ -164,24 +185,72 @@ function SprintLanding() {
 // ── Active Session ───────────────────────────────────────────
 function SprintSession() {
   const {
-    ratings, typedAnswer, isRevealed,
-    setTypedAnswer, reveal, rateCurrent, next, backToSetup,
+    ratings, ratingBases, typedAnswer, isRevealed,
+    setTypedAnswer, reveal, rateCurrent, recordRatingBase, next, backToSetup,
     getCurrentQuestion, getProgress,
   } = useDifferentialSprintStore()
-  const { setQuestionStatus } = useDifferentialSprintProgressStore()
+  const setQuestionStatus = useDifferentialSprintProgressStore(s => s.setQuestionStatus)
+  const getMemory = useDifferentialSprintProgressStore(s => s.getMemory)
   const { hasAccess } = useSubscriptionStore()
+  const { sprintOn, ctx, settings } = useCoachStatus()
 
   const question = getCurrentQuestion()
   const progress = getProgress()
-  if (!question) return null
-
-  const currentRating = ratings[question.id]
+  const currentRating = question ? ratings[question.id] : undefined
 
   const handleRate = (status) => {
+    if (!question || status === currentRating) return
     rateCurrent(status)
     // Persistent progress tracking is a paid feature — free-preview ratings
     // still work locally for this session's summary, just aren't saved.
-    if (hasAccess) setQuestionStatus(question.id, status)
+    // Changing your mind on the same question replaces the earlier rating
+    // (rated against the pre-sprint snapshot) instead of adding a review.
+    if (hasAccess) {
+      const base = ratingBases[question.id]
+      const snapshot = setQuestionStatus(question.id, status, base ? { base } : undefined)
+      if (!base) recordRatingBase(question.id, snapshot)
+    }
+  }
+
+  // Keys after the answer is revealed: A missed, S partial, D got it
+  // (by physical key, so they sit under the left hand on any layout),
+  // Enter for the next question once rated.
+  useEffect(() => {
+    if (!isRevealed) return
+    const onKey = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      const t = e.target
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) && !t.disabled) return
+      const status = { KeyA: DS_STATUS.MISSED, KeyS: DS_STATUS.PARTIAL, KeyD: DS_STATUS.GOT_IT }[e.code]
+      if (status) {
+        e.preventDefault()
+        handleRate(status)
+      } else if (e.key === 'Enter' && currentRating) {
+        e.preventDefault()
+        next()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
+  if (!question) return null
+
+  // Study Coach: when each rating would bring this question back.
+  // Worked out from the pre-sprint state, so changing your mind shows
+  // the same choices.
+  let previews = null
+  if (sprintOn) {
+    const base = ratingBases[question.id]
+    const mem = base
+      ? effectiveMemory(base.raw, base.state === DS_STATUS.UNSEEN ? null : base.state, base.updatedAt, settings.scheduleResetAt)
+      : getMemory(question.id)
+    const days = previewDays(question.id, mem, ctx)
+    previews = {
+      [DS_STATUS.MISSED]:  formatInterval(days[DS_STATUS.MISSED]),
+      [DS_STATUS.PARTIAL]: formatInterval(days[DS_STATUS.PARTIAL]),
+      [DS_STATUS.GOT_IT]:  formatInterval(days[DS_STATUS.GOT_IT]),
+    }
   }
 
   return (
@@ -205,7 +274,7 @@ function SprintSession() {
         <>
           <AnswerRevealPanel question={question} />
           <div style={{ marginTop: '16px' }}>
-            <SelfRatingButtons value={currentRating} onRate={handleRate} />
+            <SelfRatingButtons value={currentRating} onRate={handleRate} previews={previews} />
           </div>
           <Button
             variant="primary"
@@ -216,6 +285,15 @@ function SprintSession() {
           >
             {progress.current === progress.total ? 'Finish Sprint' : 'Next Question'}
           </Button>
+          <div style={{
+            textAlign: 'center', marginTop: '12px', fontSize: '12px', color: 'var(--text-muted)',
+            display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap',
+          }}>
+            <span style={{ color: 'var(--accent-rose)' }}>A — missed</span>
+            <span style={{ color: 'var(--accent-amber)' }}>S — partial</span>
+            <span style={{ color: 'var(--accent-emerald)' }}>D — got it</span>
+            <span>Enter — next</span>
+          </div>
         </>
       )}
     </div>
@@ -224,11 +302,19 @@ function SprintSession() {
 
 // ── Summary ──────────────────────────────────────────────────
 function SprintSummary() {
-  const { ratings, getSessionSummary, retryMissedPartial, backToSetup } = useDifferentialSprintStore()
+  const {
+    ratings, questions, isCoachSprint, getSessionSummary, retryMissedPartial, backToSetup, appendQuestions,
+  } = useDifferentialSprintStore()
   const { hasAccess } = useSubscriptionStore()
+  const { sprintOn } = useCoachStatus()
+  const plan = useSprintPlan()
+  const navigate = useNavigate()
   const summary = getSessionSummary()
 
   const hasRetry = summary.missedOrPartialQuestions.length > 0
+  // Study Coach sprint: no cap on new questions — "Keep going" adds more.
+  const coachSprint = isCoachSprint && sprintOn
+  const more = coachSprint ? moreNewItems(plan, 5, new Set(questions.map(q => q.id))) : []
 
   return (
     <div>
@@ -329,14 +415,32 @@ function SprintSummary() {
         </div>
       )}
 
-      <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-        <Button variant="secondary" onClick={backToSetup}>New Sprint</Button>
-        {hasRetry && (
-          <Button variant="primary" onClick={retryMissedPartial}>
-            Retry This Sprint ({summary.missedOrPartialQuestions.length})
+      {coachSprint ? (
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          {more.length > 0 && (
+            <Button variant="primary" onClick={() => appendQuestions(more)}>
+              Keep going: {more.length} more new question{more.length === 1 ? '' : 's'}
+            </Button>
+          )}
+          {hasRetry && (
+            <Button variant="secondary" onClick={retryMissedPartial}>
+              Retry missed &amp; partial ({summary.missedOrPartialQuestions.length})
+            </Button>
+          )}
+          <Button variant="ghost" onClick={() => { backToSetup(); navigate('/dashboard') }}>
+            Back to Dashboard
           </Button>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          <Button variant="secondary" onClick={backToSetup}>New Sprint</Button>
+          {hasRetry && (
+            <Button variant="primary" onClick={retryMissedPartial}>
+              Retry This Sprint ({summary.missedOrPartialQuestions.length})
+            </Button>
+          )}
+        </div>
+      )}
 
       <Disclaimer />
     </div>

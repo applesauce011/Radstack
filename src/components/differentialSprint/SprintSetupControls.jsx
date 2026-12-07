@@ -32,21 +32,26 @@ export function SprintSetupControls({
   onSetRandomOrder,
   countCap = null, // free-preview cap on Number of Questions; null = unlimited
   locked = false,  // free-preview mode: subspecialties/pool/count are fixed, not customizable
+  coachDueCount = null, // Study Coach "due today" list size; null = Sprint coach off (option hidden)
 }) {
   const isAllSelected = selectedSubspecialties.length === 0
+  const coachMode = pool === DS_POOL.DUE && coachDueCount != null
 
-  const poolCount = (poolValue) => selectDifferentialSprintQuestions({
-    allQuestions, progress, subspecialtyIds: selectedSubspecialties,
-    pool: poolValue, count: Infinity, randomOrder: false,
-  }).length
+  const poolCount = (poolValue) => poolValue === DS_POOL.DUE
+    ? (coachDueCount ?? 0)
+    : selectDifferentialSprintQuestions({
+      allQuestions, progress, subspecialtyIds: selectedSubspecialties,
+      pool: poolValue, count: Infinity, randomOrder: false,
+    }).length
+  const poolValues = Object.values(DS_POOL).filter(v => v !== DS_POOL.DUE || coachDueCount != null)
 
-  const maxCount = poolCount(pool)
+  const maxCount = coachMode ? 0 : poolCount(pool)
   const sliderMax = countCap != null ? Math.min(maxCount, countCap) : maxCount
 
   // Keep the selected count in range whenever the subspecialty/pool
   // selection (or the free-preview cap) changes the number pickable.
   useEffect(() => {
-    if (sliderMax === 0) return
+    if (coachMode || sliderMax === 0) return
     const clamped = Math.min(Math.max(1, count), sliderMax)
     if (clamped !== count) onSetCount(clamped)
   }, [pool, selectedSubspecialties, sliderMax])
@@ -54,7 +59,7 @@ export function SprintSetupControls({
   return (
     <div>
       {/* Subspecialties */}
-      <div style={{ marginBottom: '24px', opacity: locked ? 0.5 : 1 }}>
+      {!coachMode && <div style={{ marginBottom: '24px', opacity: locked ? 0.5 : 1 }}>
         <label style={{
           display: 'flex', alignItems: 'center', fontSize: '12px', fontWeight: '600',
           letterSpacing: '0.06em', textTransform: 'uppercase',
@@ -96,7 +101,7 @@ export function SprintSetupControls({
             )
           })}
         </div>
-      </div>
+      </div>}
 
       {/* Question pool */}
       <div style={{ marginBottom: '24px', opacity: locked ? 0.5 : 1 }}>
@@ -106,7 +111,7 @@ export function SprintSetupControls({
           color: 'var(--text-muted)', marginBottom: '10px',
         }}>Question Pool {locked && <LockBadge />}</label>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {Object.values(DS_POOL).map(poolValue => {
+          {poolValues.map(poolValue => {
             const c = poolCount(poolValue)
             const isDisabled = locked || c === 0
             return (
@@ -138,8 +143,14 @@ export function SprintSetupControls({
             )
           })}
         </div>
+        {coachMode && (
+          <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '8px', lineHeight: 1.5 }}>
+            Today's questions are picked by the Study Coach from every subspecialty you haven't paused in Settings.
+          </div>
+        )}
       </div>
 
+      {!coachMode && <>
       {/* Number of questions */}
       <div style={{ marginBottom: '24px', opacity: locked ? 0.5 : 1 }}>
         <label style={{
@@ -227,6 +238,7 @@ export function SprintSetupControls({
           </div>
         </button>
       </div>
+      </>}
     </div>
   )
 }

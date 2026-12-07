@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { useAuthStore } from './store/authStore'
 import { useProgressStore } from './store/progressStore'
+import { useCoachStore } from './store/coachStore'
 import { useSubscriptionStore } from './store/subscriptionStore'
 import { useMedStudentAccessStore } from './store/medStudentAccessStore'
 import { peekAuthTrack } from './utils/medStudentCheckout'
@@ -155,6 +156,7 @@ export default function App() {
       async (event, session) => {
         const { _resolveLoading } = useAuthStore.getState()
         const { loadForUser }                       = useProgressStore.getState()
+        const { loadForUser: loadCoach }            = useCoachStore.getState()
         const { loadSubscription, clear: clearSub } = useSubscriptionStore.getState()
         // Med-student question-bank access is loaded alongside, not inside,
         // the resident subscription load — a fully independent store/table,
@@ -166,6 +168,7 @@ export default function App() {
         if (event === 'SIGNED_OUT') {
           _resolveLoading(null)
           loadForUser(null)
+          loadCoach(null)
           clearSub()
           clearMsqbAccess()
           return
@@ -191,6 +194,7 @@ export default function App() {
           if (!alreadyAuthenticated) {
             // Genuine new session — kick off data loads in background.
             loadForUser(user.id)
+            loadCoach(user.id)
             loadSubscription(user.id)
             loadMsqbAccess(user.id)
             recordVisit(user.id)

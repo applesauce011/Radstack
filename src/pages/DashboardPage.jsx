@@ -16,7 +16,7 @@ import {
 } from '../utils/recommendation'
 import { Icon } from '../components/ui/Icon'
 
-// ── Compact stat strip: streak / cards today / flagged / 7-day heat ──
+// ── Compact stat strip: streak / cards today / to review / 7-day heat ──
 function Stat({ icon, value, label, color }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -27,7 +27,7 @@ function Stat({ icon, value, label, color }) {
   )
 }
 
-function StatStrip({ streak, cardsToday, flagged, timeline, onFullStats }) {
+function StatStrip({ streak, cardsToday, toReview, timeline, onFullStats }) {
   const todayKey = localDateKey()
   return (
     <div style={{
@@ -39,7 +39,7 @@ function StatStrip({ streak, cardsToday, flagged, timeline, onFullStats }) {
       <div style={{ width: '1px', height: '18px', background: 'var(--border-default)' }} />
       <Stat icon="calendar" value={cardsToday} label="cards today" color="var(--accent-cyan)" />
       <div style={{ width: '1px', height: '18px', background: 'var(--border-default)' }} />
-      <Stat icon="flag" value={flagged} label="flagged" color={flagged > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
+      <Stat icon="repeat" value={toReview} label="to review" color={toReview > 0 ? 'var(--accent-amber)' : 'var(--text-muted)'} />
       <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '12px' }}>
         <div style={{ display: 'flex', gap: '3px' }} title="Last 7 days">
           {timeline.map(day => (
@@ -300,7 +300,7 @@ export function DashboardPage() {
   const streak = getStreak()
   const todayActivity = getTodayActivity()
   const allCards = getAllAccessibleCards(hasAccess, hasAnatomyAccess)
-  const flagged = getStatsForCards(allCards).flagged
+  const toReview = getStatsForCards(allCards).toReview
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
@@ -320,7 +320,7 @@ export function DashboardPage() {
         <StatStrip
           streak={streak}
           cardsToday={todayActivity.total}
-          flagged={flagged}
+          toReview={toReview}
           timeline={timeline}
           onFullStats={() => navigate('/stats')}
         />

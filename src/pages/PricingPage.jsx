@@ -122,8 +122,8 @@ export function PricingPage() {
               Your access has expired
             </div>
             <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-              {expiredStats?.flagged > 0
-                ? `Nothing is lost — you still have ${expiredStats.flagged} flagged card${expiredStats.flagged !== 1 ? 's' : ''} and ${expiredStats.gotIt} completed waiting for you. Renew to pick up right where you left off.`
+              {expiredStats?.toReview > 0
+                ? `Nothing is lost — you still have ${expiredStats.toReview} card${expiredStats.toReview !== 1 ? 's' : ''} to review and ${expiredStats.gotIt} completed waiting for you. Renew to pick up right where you left off.`
                 : `Nothing is lost — your ${expiredStats?.gotIt ?? 0} completed card${expiredStats?.gotIt === 1 ? '' : 's'} are saved. Renew to continue studying all ${getPremiumCardCount()}+.`
               }
             </div>

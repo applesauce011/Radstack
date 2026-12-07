@@ -3,6 +3,8 @@ import { supabase } from '../lib/supabase'
 import { DS_STATUS } from '../data/differentialSprint/types'
 import { DIFFERENTIAL_SPRINT_QUESTION_BANK } from '../data/differentialSprint/questionBank'
 import { localDateKey } from './progressStore'
+import { useCoachStore } from './coachStore'
+import { effectiveMemory, rateMemory } from '../utils/coach/schedule'
 
 // questionId → subspecialties[] (a question can span more than one),
 // built once from the static question bank. Used to bucket
@@ -15,11 +17,14 @@ const QUESTION_SUBSPECIALTIES = new Map(
 // ─────────────────────────────────────────────────────────────
 // Differential Sprint Progress Store
 //
-// Table: differential_sprint_progress (user_id, question_id, status)
+// Table: differential_sprint_progress (user_id, question_id, status,
+//        + Study Coach memory columns)
 // One row per question the user has self-rated. No row = unseen.
+// The FSRS memory columns (stability/difficulty/reps/lapses/streak/
+// last_review_at — see utils/coach/fsrs.js) are updated on every rating.
 //
 // This is an isolated sibling of store/progressStore.js (which
-// tracks flashcard got_it/flagged state) — same write strategy,
+// tracks flashcard got_it/partial/missed state) — same write strategy,
 // separate table, separate id space, own write queue. Kept fully
 // separate so Differential Sprint can never disturb flashcard
 // progress.
@@ -44,13 +49,39 @@ function enqueue(userId, task) {
     .catch(err => console.error('[ds-progress] write threw:', err?.message ?? err))
 }
 
+// DB row ↔ memory record. Rows saved before the Study Coach existed have
+// no FSRS columns yet → null (the coach re-seeds them from the rating).
+function rowToMemory(row) {
+  if (row.stability == null || row.last_review_at == null) return null
+  return {
+    s: row.stability,
+    d: row.difficulty,
+    reps: row.reps ?? 0,
+    lapses: row.lapses ?? 0,
+    streak: row.streak ?? 0,
+    last: new Date(row.last_review_at).getTime(),
+  }
+}
+
+function memoryToColumns(mem) {
+  return {
+    stability: mem.s,
+    difficulty: mem.d,
+    reps: mem.reps,
+    lapses: mem.lapses,
+    streak: mem.streak,
+    last_review_at: new Date(mem.last).toISOString(),
+  }
+}
+
 // ─────────────────────────────────────────────────────────────
 
 export const useDifferentialSprintProgressStore = create((set, get) => ({
   userId:   null,
   progress: {},     // { [questionId]: 'got_it' | 'partial' | 'missed' }
+  memory: {},       // { [questionId]: raw FSRS memory record } — read via getMemory()
   updatedAt: {},    // { [questionId]: timestamp (ms) } — used by the Stats page trend chart
-  // dailyActivity: { [date]: { total, bySubspecialty } } — own column
+  // dailyActivity: { [date]: { total, new, bySubspecialty } } — own column
   // (user_meta.sprint_daily_activity), deliberately never sharing the
   // flashcard side's column. See migration_dashboard_redesign.sql.
   meta: { dailyActivity: {} },
@@ -65,7 +96,7 @@ export const useDifferentialSprintProgressStore = create((set, get) => ({
     if (!userId) {
       _queue       = Promise.resolve()
       _queueUserId = null
-      set({ userId: null, progress: {}, updatedAt: {}, meta: { dailyActivity: {} }, isSynced: false })
+      set({ userId: null, progress: {}, memory: {}, updatedAt: {}, meta: { dailyActivity: {} }, isSynced: false })
       return
     }
 
@@ -76,15 +107,17 @@ export const useDifferentialSprintProgressStore = create((set, get) => ({
 
     const isNewUser = get().userId !== userId
     if (isNewUser) {
-      set({ userId, progress: {}, updatedAt: {}, meta: { dailyActivity: {} }, isSynced: false })
+      set({ userId, progress: {}, memory: {}, updatedAt: {}, meta: { dailyActivity: {} }, isSynced: false })
     } else {
       set({ isSynced: false })
     }
 
     const [progressRes, metaRes] = await Promise.all([
+      // select('*'): reads the Study Coach columns when they exist, and
+      // still loads normally on a database without the coach migration.
       supabase
         .from('differential_sprint_progress')
-        .select('question_id, status, updated_at')
+        .select('*')
         .eq('user_id', userId),
       supabase
         .from('user_meta')
@@ -102,34 +135,59 @@ export const useDifferentialSprintProgressStore = create((set, get) => ({
 
     const progress = {}
     const updatedAt = {}
-    for (const { question_id, status, updated_at } of progressRes.data ?? []) {
+    const memory = {}
+    for (const row of progressRes.data ?? []) {
+      const { question_id, status, updated_at } = row
       progress[question_id] = status
       updatedAt[question_id] = updated_at ? new Date(updated_at).getTime() : Date.now()
+      const mem = rowToMemory(row)
+      if (mem) memory[question_id] = mem
     }
     const dailyActivity = metaRes.data?.sprint_daily_activity ?? {}
 
-    set({ progress, updatedAt, meta: { dailyActivity }, isSynced: synced })
+    set({ progress, memory, updatedAt, meta: { dailyActivity }, isSynced: synced })
   },
 
   // ── setQuestionStatus ────────────────────────────────────────
-  setQuestionStatus: (questionId, status) => {
+  // opts.base — re-rating the same question within one sprint passes the
+  // snapshot returned by the first rating, so the new rating replaces it
+  // instead of counting as a second review. Returns the pre-call snapshot.
+  setQuestionStatus: (questionId, status, opts = {}) => {
     const { userId } = get()
+    const snapshot = {
+      state:     get().progress[questionId] ?? DS_STATUS.UNSEEN,
+      raw:       get().memory[questionId] ?? null,
+      updatedAt: get().updatedAt[questionId] ?? null,
+    }
     if (!userId) {
       console.warn('[ds-progress] no active user — write skipped')
-      return
+      return snapshot
     }
 
-    const prev = get().progress[questionId] ?? DS_STATUS.UNSEEN
-    const prevAt = get().updatedAt[questionId]
+    const prev = snapshot.state
+    const prevAt = snapshot.updatedAt
+    const prevRaw = snapshot.raw
     const today = localDateKey()
     const subIds = QUESTION_SUBSPECIALTIES.get(questionId) ?? []
+    const base = opts.base ?? snapshot
+    const isNew = !opts.base && prev === DS_STATUS.UNSEEN
+    const now = Date.now()
+
+    let nextMem = null
+    if (status !== DS_STATUS.UNSEEN) {
+      const resetAt = useCoachStore.getState().settings.scheduleResetAt
+      const baseState = base.state === DS_STATUS.UNSEEN ? null : base.state
+      const baseMem = effectiveMemory(base.raw, baseState, base.updatedAt, resetAt)
+      nextMem = rateMemory(baseMem, status, now)
+    }
 
     set(s => {
       const next = { ...s.progress }
       const nextAt = { ...s.updatedAt }
-      if (status === DS_STATUS.UNSEEN) { delete next[questionId]; delete nextAt[questionId] }
-      else { next[questionId] = status; nextAt[questionId] = Date.now() }
-      return { progress: next, updatedAt: nextAt }
+      const nextMemory = { ...s.memory }
+      if (status === DS_STATUS.UNSEEN) { delete next[questionId]; delete nextAt[questionId]; delete nextMemory[questionId] }
+      else { next[questionId] = status; nextAt[questionId] = now; nextMemory[questionId] = nextMem }
+      return { progress: next, updatedAt: nextAt, memory: nextMemory }
     })
 
     // Daily activity: any rating (got_it/partial/missed) counts, repeats
@@ -138,13 +196,16 @@ export const useDifferentialSprintProgressStore = create((set, get) => ({
     // bumps each of them.
     if (status !== DS_STATUS.UNSEEN) {
       set(s => {
-        const day = s.meta.dailyActivity[today] ?? { total: 0, bySubspecialty: {} }
+        const day = s.meta.dailyActivity[today] ?? { total: 0, new: 0, bySubspecialty: {} }
         const bySubspecialty = { ...day.bySubspecialty }
         for (const subId of subIds) bySubspecialty[subId] = (bySubspecialty[subId] ?? 0) + 1
         return {
           meta: {
             ...s.meta,
-            dailyActivity: { ...s.meta.dailyActivity, [today]: { total: day.total + 1, bySubspecialty } },
+            dailyActivity: {
+              ...s.meta.dailyActivity,
+              [today]: { total: day.total + 1, new: (day.new ?? 0) + (isNew ? 1 : 0), bySubspecialty },
+            },
           },
         }
       })
@@ -155,9 +216,12 @@ export const useDifferentialSprintProgressStore = create((set, get) => ({
       set(s => {
         const next = { ...s.progress }
         const nextAt = { ...s.updatedAt }
+        const nextMemory = { ...s.memory }
         if (prev === DS_STATUS.UNSEEN) { delete next[questionId]; delete nextAt[questionId] }
         else { next[questionId] = prev; if (prevAt) nextAt[questionId] = prevAt; else delete nextAt[questionId] }
-        return { progress: next, updatedAt: nextAt }
+        if (prevRaw) nextMemory[questionId] = prevRaw
+        else delete nextMemory[questionId]
+        return { progress: next, updatedAt: nextAt, memory: nextMemory }
       })
 
       if (status !== DS_STATUS.UNSEEN) {
@@ -174,7 +238,10 @@ export const useDifferentialSprintProgressStore = create((set, get) => ({
           return {
             meta: {
               ...s.meta,
-              dailyActivity: { ...s.meta.dailyActivity, [today]: { total: Math.max(0, day.total - 1), bySubspecialty } },
+              dailyActivity: {
+                ...s.meta.dailyActivity,
+                [today]: { total: Math.max(0, day.total - 1), new: Math.max(0, (day.new ?? 0) - (isNew ? 1 : 0)), bySubspecialty },
+              },
             },
           }
         })
@@ -198,11 +265,13 @@ export const useDifferentialSprintProgressStore = create((set, get) => ({
       const { error } = await supabase
         .from('differential_sprint_progress')
         .upsert(
-          { user_id: userId, question_id: questionId, status },
+          { user_id: userId, question_id: questionId, status, ...memoryToColumns(nextMem) },
           { onConflict: 'user_id,question_id' }
         )
       if (error) { console.error('[ds-progress] upsert error:', error.message); revert() }
     })
+
+    return snapshot
   },
 
   // ── persistMeta ───────────────────────────────────────────────
@@ -226,6 +295,14 @@ export const useDifferentialSprintProgressStore = create((set, get) => ({
 
   // ── Synchronous getters ───────────────────────────────────────
   getQuestionStatus: (questionId) => get().progress[questionId] ?? DS_STATUS.UNSEEN,
+
+  // The FSRS memory record the Study Coach should use, or null if unrated.
+  getMemory: (questionId) => {
+    const rating = get().progress[questionId]
+    if (!rating) return null
+    const resetAt = useCoachStore.getState().settings.scheduleResetAt
+    return effectiveMemory(get().memory[questionId] ?? null, rating, get().updatedAt[questionId], resetAt)
+  },
 
   getDailyActivity: (dateKey) => get().meta.dailyActivity[dateKey] ?? { total: 0, bySubspecialty: {} },
 
