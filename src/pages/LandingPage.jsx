@@ -220,7 +220,7 @@ export function LandingPage() {
           fontSize: '18px', color: 'var(--text-secondary)', lineHeight: '1.65',
           maxWidth: '580px', margin: '0 auto 40px',
         }}>
-          High-yield flashcards, rapid board-style differential diagnosis practice, and daily-review Cheat Sheets across every radiology subspecialty. Built for Canadian Royal College and ABR exam prep.
+          High-yield flashcards, rapid board-style differential diagnosis practice, and daily-review Cheat Sheets across every radiology subspecialty, with a Study Coach that plans your reviews around your exam date. Built for Canadian Royal College and ABR exam prep.
         </p>
 
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -414,12 +414,12 @@ export function LandingPage() {
             {
               icon: 'bar-chart',
               title: 'Track your progress',
-              desc: 'Mark cards as Got It or Flagged. Study only what you need. Never lose your progress.',
+              desc: 'Rate cards Got it, Partial or Missed. Study only what you need. Never lose your progress.',
             },
             {
-              icon: 'shuffle',
-              title: 'Smart study modes',
-              desc: 'Study full decks, flagged cards only, or unseen cards. Shuffle anytime.',
+              icon: 'compass',
+              title: 'Study Coach',
+              desc: "Rate each card Got it, Partial or Missed. The coach brings back what you're forgetting and spaces out what you know, all timed to your exam date.",
             },
             {
               icon: 'mobile',
