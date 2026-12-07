@@ -15,6 +15,51 @@ import {
   buildDailyTimeline,
 } from '../utils/recommendation'
 import { Icon } from '../components/ui/Icon'
+import { useCoachStatus, useFlashcardPlan, useSprintPlan } from '../hooks/useCoach'
+import { CoachWelcome, ExamPassedPrompt, CoachStatusLine, CoachOffLine } from '../components/coach/CoachDashboard'
+import { moreNewItems } from '../utils/coach/plan'
+import { startCoachFlashcards, startCoachSprint } from '../utils/coach/sessions'
+import { STUDY_MODE } from '../store/studyStore'
+
+// Ratings (distinct cards + questions) after which a user who skipped
+// the coach welcome is asked once more.
+const SECOND_ASK_AFTER = 100
+
+// Today's Plan row for one half of the Study Coach.
+function coachAction({ plan, synced, kind, onStart, onMore }) {
+  const isSprint = kind === 'sprint'
+  const noun = isSprint ? 'question' : 'card'
+  const label = isSprint ? 'Differential Sprint' : 'flashcards'
+  if (!synced) {
+    return { title: `Today's ${label}`, subtitle: 'Loading your progress…', cta: 'Start →', onClick: () => {} }
+  }
+  if (plan.queue.length > 0) {
+    const parts = []
+    if (plan.due.length) parts.push(`${plan.due.length} due`)
+    if (plan.fresh.length) parts.push(`${plan.fresh.length} new`)
+    return {
+      title: `Today's ${label}`,
+      subtitle: `${parts.join(' + ')} · ~${plan.minutes} min`,
+      cta: 'Start →',
+      onClick: onStart,
+    }
+  }
+  const moreCount = Math.min(plan.unseen.length, isSprint ? 5 : 10)
+  if (moreCount > 0) {
+    return {
+      title: `${isSprint ? 'Differential Sprint' : 'Flashcards'}: all caught up`,
+      subtitle: `Nothing due today. Keep going with ${moreCount} new ${noun}${moreCount === 1 ? '' : 's'} if you like.`,
+      cta: 'Keep going →',
+      onClick: () => onMore(moreCount),
+    }
+  }
+  return {
+    title: `${isSprint ? 'Differential Sprint' : 'Flashcards'}: all caught up`,
+    subtitle: `Nothing due today and you've seen every ${noun}.`,
+    cta: isSprint ? 'Open Sprint' : 'Browse Decks',
+    href: isSprint ? '/differential-sprint' : '/decks',
+  }
+}
 
 // ── Compact stat strip: streak / cards today / to review / 7-day heat ──
 function Stat({ icon, value, label, color }) {
@@ -91,7 +136,7 @@ function ActionRow({ icon, iconBg, action, ctaBg, ctaColor }) {
         <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '1px' }}>{action.subtitle}</div>
       </div>
       <button
-        onClick={() => navigate(action.href)}
+        onClick={() => (action.onClick ? action.onClick() : navigate(action.href))}
         style={{
           background: ctaBg, color: ctaColor, fontSize: '12.5px', fontWeight: '700',
           padding: '9px 16px', borderRadius: '999px', border: 'none', cursor: 'pointer',
@@ -164,7 +209,7 @@ function WeekTimeline({ timeline, insightsById }) {
   )
 }
 
-function TodaysPlanCard({ narrative, flashcardsAction, sprintAction, cheatSheetAction, timeline, insightsById }) {
+function TodaysPlanCard({ narrative, flashcardsAction, sprintAction, cheatSheetAction, timeline, insightsById, coachLine }) {
   return (
     <div style={{
       background: 'linear-gradient(135deg, rgba(16,185,129,0.08), rgba(34,211,238,0.05))',
@@ -190,6 +235,7 @@ function TodaysPlanCard({ narrative, flashcardsAction, sprintAction, cheatSheetA
 
       <div className="dashboard-split">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {coachLine}
           <ActionRow icon="cards" iconBg="var(--accent-cyan-dim)" action={flashcardsAction} ctaBg="var(--accent-cyan)" ctaColor="var(--bg-primary)" />
           <ActionRow icon="bolt" iconBg="rgba(139,92,246,0.15)" action={sprintAction} ctaBg="#8B5CF6" ctaColor="#fff" />
           <ActionRow icon="clipboard" iconBg="var(--accent-amber-dim)" action={cheatSheetAction} ctaBg="var(--accent-amber)" ctaColor="var(--bg-primary)" />
@@ -247,6 +293,15 @@ export function DashboardPage() {
   } = useDifferentialSprintProgressStore()
   const { loadForUser: loadCheatSheetViews, getLastViewed } = useCheatSheetViewStore()
 
+  // Study Coach (Premium). Hooks stay above the early returns below.
+  const coach = useCoachStatus()
+  const flashcardPlan = useFlashcardPlan()
+  const sprintPlan = useSprintPlan()
+  const cardsSynced = useProgressStore(s => s.isSynced)
+  const cardsRated = useProgressStore(s => Object.keys(s.progress).length)
+  const dsSynced = useDifferentialSprintProgressStore(s => s.isSynced)
+  const questionsRated = useDifferentialSprintProgressStore(s => Object.keys(s.progress).length)
+
   // Loaded lazily here (not from the shared auth listener) — same
   // isolation approach used by the Differential Sprint page and Stats page.
   useEffect(() => {
@@ -302,6 +357,50 @@ export function DashboardPage() {
   const allCards = getAllAccessibleCards(hasAccess, hasAnatomyAccess)
   const toReview = getStatsForCards(allCards).toReview
 
+  // ── Study Coach ──
+  const { settings: coachSettings, flashcardsOn, sprintOn, ctx: coachCtx } = coach
+  const coachReady = coach.hasAccess && coach.isLoaded && !coach.loadError
+  const coachOff = !coachSettings.flashcards && !coachSettings.sprint
+  const showWelcome = coachReady && coachOff && !coachSettings.welcomeDone
+  const showSecondAsk = coachReady && coachOff && coachSettings.welcomeDone && !coachSettings.secondAskDone
+    && cardsRated + questionsRated >= SECOND_ASK_AFTER
+  const examPassed = coachReady && !coachOff && !coachSettings.maintenance && coachSettings.examDate
+    && coachSettings.examDate < coachCtx.todayKey && coachSettings.examPassedHandled !== coachSettings.examDate
+
+  const goFlashcards = (cards, opts) => { startCoachFlashcards(cards, opts); navigate('/study') }
+  const goSprint = (questions, opts) => { startCoachSprint(questions, opts); navigate('/differential-sprint') }
+
+  const planFlashcardsAction = flashcardsOn
+    ? coachAction({
+      plan: flashcardPlan, synced: cardsSynced, kind: 'flashcards',
+      onStart: () => goFlashcards(flashcardPlan.queue),
+      onMore: (n) => goFlashcards(moreNewItems(flashcardPlan, n)),
+    })
+    : flashcardsAction
+  const planSprintAction = sprintOn
+    ? coachAction({
+      plan: sprintPlan, synced: dsSynced, kind: 'sprint',
+      onStart: () => goSprint(sprintPlan.queue),
+      onMore: (n) => goSprint(moreNewItems(sprintPlan, n)),
+    })
+    : sprintAction
+
+  let coachLine = null
+  if (coachReady && (flashcardsOn || sprintOn)) {
+    coachLine = (
+      <CoachStatusLine
+        ctx={coachCtx}
+        settings={coachSettings}
+        flashcardProblems={flashcardsOn ? flashcardPlan.problems.length : 0}
+        sprintProblems={sprintOn ? sprintPlan.problems.length : 0}
+        onProblemCards={() => goFlashcards(flashcardPlan.problems, { mode: STUDY_MODE.PROBLEM, label: 'Problem cards' })}
+        onProblemQuestions={() => goSprint(sprintPlan.problems, { coach: false })}
+      />
+    )
+  } else if (coachReady && coachOff && coachSettings.welcomeDone && !showSecondAsk) {
+    coachLine = <CoachOffLine />
+  }
+
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <Navbar />
@@ -317,6 +416,10 @@ export function DashboardPage() {
 
         <ExpiringSoonBanner />
 
+        {showWelcome && <CoachWelcome variant="welcome" />}
+        {showSecondAsk && <CoachWelcome variant="second" />}
+        {examPassed && <ExamPassedPrompt examDate={coachSettings.examDate} />}
+
         <StatStrip
           streak={streak}
           cardsToday={todayActivity.total}
@@ -327,11 +430,12 @@ export function DashboardPage() {
 
         <TodaysPlanCard
           narrative={narrative}
-          flashcardsAction={flashcardsAction}
-          sprintAction={sprintAction}
+          flashcardsAction={planFlashcardsAction}
+          sprintAction={planSprintAction}
           cheatSheetAction={cheatSheetAction}
           timeline={timeline}
           insightsById={insightsById}
+          coachLine={coachLine}
         />
 
         <QuickLinks />

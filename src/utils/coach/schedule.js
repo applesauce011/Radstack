@@ -31,6 +31,12 @@ export const PROBLEM_CLEAR_STREAK = 3
 // twice; the 3rd miss in one session ends repeats for that card.
 export const MAX_SESSION_MISSES = 3
 
+// Ratings made before the coach was switched on (or before a schedule
+// reset) have no memory data, so most would all be due on day one.
+// Instead they're brought back over the first few days: Missed ones
+// over 3 days, Partial / Got it over 10.
+export const BACKLOG_DAYS = { missed: 3, other: 10 }
+
 // ── Settings ─────────────────────────────────────────────────
 
 export const DEFAULT_COACH_SETTINGS = {
@@ -47,6 +53,7 @@ export const DEFAULT_COACH_SETTINGS = {
   secondAskDone: false,       // the one follow-up ask has been shown
   examPassedHandled: null,    // exam date whose "it has passed" prompt was answered
   scheduleResetAt: null,      // ms; ratings at/before this are re-seeded
+  startedAt: null,            // ms; when the coach was first switched on
   headsUpDay: null,           // 'YYYY-MM-DD' the extra-new-cards note was last shown
 }
 
@@ -145,7 +152,9 @@ export function effectiveMemory(raw, rating, updatedAtMs, resetAt) {
   if (!rating) return null
   if (raw && raw.s != null && raw.last != null && (!resetAt || raw.last > resetAt)) return raw
   const at = raw?.last ?? updatedAtMs ?? Date.now()
-  return seedMemory(rating, at)
+  // `seeded` marks it as a pre-coach rating (see BACKLOG_DAYS); the
+  // flag is never saved and disappears with the next rating.
+  return { ...seedMemory(rating, at), seeded: true }
 }
 
 // ── Intensity, exam date and context ─────────────────────────
@@ -173,12 +182,16 @@ export function coachContext(settings, now = new Date()) {
   const todayKey = dateKey(now)
   const left = daysToExam(settings, todayKey)
   const intensity = resolveIntensity(settings, todayKey)
+  // Pre-coach ratings are spread out from the day the coach was switched
+  // on, or from the last schedule reset if that's later.
+  const backlogFrom = Math.max(settings?.startedAt ?? 0, settings?.scheduleResetAt ?? 0)
   return {
     todayKey,
     nowMs: now.getTime(),
     intensity,
     retention: INTENSITY_RETENTION[intensity],
     daysLeft: left,
+    backlogStartKey: backlogFrom ? dateKey(new Date(backlogFrom)) : null,
     // Exam rules only apply while the exam is still ahead.
     examDate: left != null && left >= 0 ? settings.examDate : null,
     maintenance: !!settings?.maintenance,
@@ -193,6 +206,9 @@ export function coachContext(settings, now = new Date()) {
  *   • Otherwise → when predicted recall falls to the target retention,
  *     nudged ±5% by a hash of the item id so cards learned together
  *     don't all land on the same day.
+ *   • Pre-coach ratings (mem.seeded): no earlier than a fixed day in the
+ *     first 3 (Missed) or 10 (Partial / Got it) days after the coach was
+ *     switched on, picked by a hash of the item id — see BACKLOG_DAYS.
  *   • Exam rule: a review that would land in the final week (or after
  *     the exam) is pulled into the window 3 weeks → 1 week before the
  *     exam, spread by the item id, so every item gets a final pass.
@@ -200,7 +216,7 @@ export function coachContext(settings, now = new Date()) {
  */
 export function dueKeyFor(id, mem, rating, ctx) {
   const lastKey = dateKey(new Date(mem.last))
-  if (rating === RATING.MISSED) return addDays(lastKey, 1)
+  if (rating === RATING.MISSED) return backlogDue(id, mem, rating, ctx, addDays(lastKey, 1))
 
   let days = Math.max(1, Math.round(intervalDays(mem.s, ctx.retention)))
   if (days >= 3) {
@@ -217,7 +233,14 @@ export function dueKeyFor(id, mem, rating, ctx) {
       due = addDays(windowStart, hash32(`${id}:exam`) % span)
     }
   }
-  return due
+  return backlogDue(id, mem, rating, ctx, due)
+}
+
+function backlogDue(id, mem, rating, ctx, due) {
+  if (!mem.seeded || !ctx.backlogStartKey) return due
+  const span = rating === RATING.MISSED ? BACKLOG_DAYS.missed : BACKLOG_DAYS.other
+  const earliest = addDays(ctx.backlogStartKey, hash32(`${id}:backlog`) % span)
+  return due > earliest ? due : earliest
 }
 
 export function recallAt(mem, atMs) {

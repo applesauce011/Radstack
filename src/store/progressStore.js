@@ -264,8 +264,10 @@ export const useProgressStore = create((set, get) => ({
 
     // Daily activity: every rating counts as "done today", even a repeat of
     // a card that was already rated. Only cards that were previously unseen
-    // count toward "new" for the day.
-    if (state !== CARD_STATE.UNSEEN) {
+    // count toward "new" for the day. Changing the rating of the same card
+    // in the same session (opts.base) is a correction, not another card.
+    const countsToday = state !== CARD_STATE.UNSEEN && !opts.base
+    if (countsToday) {
       set(s => {
         const day = s.meta.dailyActivity[today] ?? { total: 0, new: 0, bySubspecialty: {} }
         const bySubspecialty = { ...day.bySubspecialty }
@@ -297,7 +299,7 @@ export const useProgressStore = create((set, get) => ({
 
       // Undo the dailyActivity bump made above, if any — otherwise a failed
       // write would still count toward "Cards Done Today".
-      if (state !== CARD_STATE.UNSEEN) {
+      if (countsToday) {
         set(s => {
           const day = s.meta.dailyActivity[today]
           if (!day) return {}

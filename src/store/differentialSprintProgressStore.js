@@ -193,8 +193,10 @@ export const useDifferentialSprintProgressStore = create((set, get) => ({
     // Daily activity: any rating (got_it/partial/missed) counts, repeats
     // included — mirrors the flashcard side's "always reaffirm, always
     // count" behavior. A question tagged with more than one subspecialty
-    // bumps each of them.
-    if (status !== DS_STATUS.UNSEEN) {
+    // bumps each of them. Changing your mind on a question in the same
+    // sprint (opts.base) is a correction, not another question.
+    const countsToday = status !== DS_STATUS.UNSEEN && !opts.base
+    if (countsToday) {
       set(s => {
         const day = s.meta.dailyActivity[today] ?? { total: 0, new: 0, bySubspecialty: {} }
         const bySubspecialty = { ...day.bySubspecialty }
@@ -224,7 +226,7 @@ export const useDifferentialSprintProgressStore = create((set, get) => ({
         return { progress: next, updatedAt: nextAt, memory: nextMemory }
       })
 
-      if (status !== DS_STATUS.UNSEEN) {
+      if (countsToday) {
         set(s => {
           const day = s.meta.dailyActivity[today]
           if (!day) return {}

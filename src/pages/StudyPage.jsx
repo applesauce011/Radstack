@@ -83,10 +83,21 @@ export function StudyPage() {
 
   const currentCard = getCurrentCard()
 
+  const noticeBox = notice && (
+    <div role="status" style={{
+      marginTop: '14px', padding: '10px 14px', borderRadius: 'var(--radius-md)',
+      background: 'var(--accent-rose-dim)', border: '1px solid rgba(244,63,94,0.25)',
+      color: 'var(--accent-rose)', fontSize: '13px', fontWeight: '600', textAlign: 'center',
+    }}>
+      {notice}
+    </div>
+  )
+
   if (isComplete) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
         <div style={{ maxWidth: '680px', margin: '0 auto', padding: '24px' }}>
+          {noticeBox}
           <SessionComplete
             onRestart={() => reset()}
             onExit={() => navigate(exitUrl)}
@@ -108,15 +119,7 @@ export function StudyPage() {
           <Flashcard card={currentCard} />
         </div>
 
-        {notice && (
-          <div role="status" style={{
-            marginTop: '14px', padding: '10px 14px', borderRadius: 'var(--radius-md)',
-            background: 'var(--accent-rose-dim)', border: '1px solid rgba(244,63,94,0.25)',
-            color: 'var(--accent-rose)', fontSize: '13px', fontWeight: '600', textAlign: 'center',
-          }}>
-            {notice}
-          </div>
-        )}
+        {noticeBox}
 
         {/* Dot navigator (for decks up to 30 cards) */}
         {cards.length <= 30 && (

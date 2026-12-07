@@ -80,7 +80,7 @@ ALTER TABLE differential_sprint_progress ADD COLUMN IF NOT EXISTS last_review_at
 --   { flashcards, sprint, examDate, newPerDay, sprintNewPerDay,
 --     intensity, repeatMissed, excludedSubspecialties, maintenance,
 --     welcomeDone, secondAskDone, examPassedHandled, scheduleResetAt,
---     headsUpDay }
+--     startedAt, headsUpDay }
 -- Empty object = coach never set up (the app fills in defaults).
 
 ALTER TABLE user_meta ADD COLUMN IF NOT EXISTS coach_settings JSONB NOT NULL DEFAULT '{}'::jsonb;

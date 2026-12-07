@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
 import { useMedStudentAccessStore } from '../store/medStudentAccessStore'
@@ -8,10 +8,13 @@ import { SubscriptionBadge } from '../components/paywall/SubscriptionBadge'
 import { supabase } from '../lib/supabase'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { Icon } from '../components/ui/Icon'
+import { CoachSettingsSection } from '../components/coach/CoachSettingsSection'
+import { useDifferentialSprintProgressStore } from '../store/differentialSprintProgressStore'
 
-function Section({ title, children }) {
+function Section({ id, title, children }) {
   return (
-    <div style={{
+    <div id={id} style={{
+      scrollMarginTop: '84px',
       background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
       borderRadius: 'var(--radius-lg)', overflow: 'hidden', marginBottom: '16px',
     }}>
@@ -50,7 +53,21 @@ function FieldRow({ label, value, hint }) {
 export function SettingsPage() {
   usePageMeta({ title: 'Settings — RadiologyStack', noindex: true })
   const navigate = useNavigate()
+  const location = useLocation()
   const { user } = useAuthStore()
+  const loadDsProgress = useDifferentialSprintProgressStore(s => s.loadForUser)
+
+  // Sprint progress loads lazily (the coach preview needs it).
+  useEffect(() => {
+    if (user?.id) loadDsProgress(user.id)
+  }, [user?.id])
+
+  // /settings#study-coach (Dashboard "Coach settings") scrolls to that section.
+  useEffect(() => {
+    if (!location.hash) return
+    const el = document.getElementById(location.hash.slice(1))
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [location.hash])
   const { subscription, hasAccess, isExpiringSoon, daysUntilExpiry } = useSubscriptionStore()
   const { hasQbAccess, access: qbAccess, isExpiringSoon: qbExpiringSoon, daysUntilExpiry: qbDaysUntilExpiry } = useMedStudentAccessStore()
 
@@ -156,6 +173,14 @@ export function SettingsPage() {
           <FieldRow label="Display Name" value={user?.name} />
           <FieldRow label="Email" value={user?.email} hint="Contact support to change your email." />
         </Section>
+
+        {/* Study Coach */}
+        {/* (not shown to med-student-only accounts) */}
+        {(hasAccess || !hasQbAccess) && (
+          <Section id="study-coach" title="Study Coach">
+            <CoachSettingsSection />
+          </Section>
+        )}
 
         {/* Change Password */}
         <Section title="Change Password">

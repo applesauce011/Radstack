@@ -74,6 +74,9 @@ export const useCoachStore = create((set, get) => ({
     const { userId } = get()
     const prev = get().settings
     const next = { ...prev, ...patch }
+    // Remember when the coach was first switched on (spreads out cards
+    // rated before then — see BACKLOG_DAYS in schedule.js).
+    if (!next.startedAt && (next.flashcards || next.sprint)) next.startedAt = Date.now()
     set({ settings: next })
     if (!userId) return
 
