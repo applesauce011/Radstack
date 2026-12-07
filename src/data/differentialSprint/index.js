@@ -21,4 +21,3 @@ export {
 } from './types'
 export { selectDifferentialSprintQuestions } from './selectQuestions'
 export { convertFlashcardToDifferentialSprintQuestion } from './converter'
-export { gradeDifferentialSprintAnswer } from './grading'

@@ -3,7 +3,8 @@ import React from 'react'
 const VARIANTS = {
   unseen: { bg: 'var(--bg-elevated)', color: 'var(--text-muted)', border: 'var(--border-subtle)' },
   got_it: { bg: 'var(--accent-emerald-dim)', color: 'var(--accent-emerald)', border: 'rgba(16,185,129,0.25)' },
-  flagged: { bg: 'var(--accent-amber-dim)', color: 'var(--accent-amber)', border: 'rgba(245,158,11,0.25)' },
+  partial: { bg: 'var(--accent-amber-dim)', color: 'var(--accent-amber)', border: 'rgba(245,158,11,0.25)' },
+  missed: { bg: 'var(--accent-rose-dim)', color: 'var(--accent-rose)', border: 'rgba(244,63,94,0.25)' },
   cyan: { bg: 'var(--accent-cyan-dim)', color: 'var(--accent-cyan)', border: 'rgba(34,211,238,0.25)' },
   blue: { bg: 'var(--accent-blue-dim)', color: 'var(--accent-blue)', border: 'rgba(59,130,246,0.25)' },
   rose: { bg: 'var(--accent-rose-dim)', color: 'var(--accent-rose)', border: 'rgba(244,63,94,0.25)' },

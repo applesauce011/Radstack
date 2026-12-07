@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react'
 import { useStudyStore } from '../../store/studyStore'
 import { useProgressStore, CARD_STATE } from '../../store/progressStore'
 import { useAuthStore } from '../../store/authStore'
+import { useCoachStatus } from '../../hooks/useCoach'
+import { previewDays, formatInterval, isProblem, MAX_SESSION_MISSES } from '../../utils/coach/schedule'
 import { Button } from '../ui/Button'
 import { Badge } from '../ui/Badge'
 import { Icon } from '../ui/Icon'
@@ -297,7 +299,21 @@ function TypedBack({ card }) {
 }
 
 // Card Front
-function CardFront({ card, onFlip }) {
+function ProblemBadge({ lapses }) {
+  return (
+    <span style={{
+      display: 'inline-flex', alignItems: 'center', gap: '5px',
+      fontSize: '11px', fontWeight: '700', letterSpacing: '0.02em',
+      color: 'var(--accent-rose)', background: 'var(--accent-rose-dim)',
+      border: '1px solid rgba(244,63,94,0.25)', borderRadius: '999px',
+      padding: '3px 10px', textTransform: 'none',
+    }}>
+      <Icon name="warning" size={12} /> Problem card · Missed {lapses} times
+    </span>
+  )
+}
+
+function CardFront({ card, onFlip, problemLapses }) {
   return (
     <div
       className="card-face"
@@ -311,10 +327,16 @@ function CardFront({ card, onFlip }) {
       onClick={onFlip}
     >
       <div style={{
-        fontSize: '11px', fontWeight: '600', letterSpacing: '0.08em',
-        textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '16px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        gap: '8px', flexWrap: 'wrap', marginBottom: '16px',
       }}>
-        Tap to reveal
+        <div style={{
+          fontSize: '11px', fontWeight: '600', letterSpacing: '0.08em',
+          textTransform: 'uppercase', color: 'var(--text-muted)',
+        }}>
+          Tap to reveal
+        </div>
+        {problemLapses != null && <ProblemBadge lapses={problemLapses} />}
       </div>
 
       {card.front.image && (
@@ -345,8 +367,14 @@ function CardFront({ card, onFlip }) {
 }
 
 // Card Back
-function CardBack({ card, onFlip, cardState, onSetState }) {
-  const { next } = useStudyStore()
+// Left to right = A / S / D, worst to best (same order as Differential Sprint).
+const RATING_BUTTONS = [
+  { state: CARD_STATE.MISSED,  label: 'Missed',  key: 'A', icon: 'x',           color: 'var(--accent-rose)',    dim: 'var(--accent-rose-dim)' },
+  { state: CARD_STATE.PARTIAL, label: 'Partial', key: 'S', icon: 'half-circle', color: 'var(--accent-amber)',   dim: 'var(--accent-amber-dim)' },
+  { state: CARD_STATE.GOT_IT,  label: 'Got it',  key: 'D', icon: 'check',       color: 'var(--accent-emerald)', dim: 'var(--accent-emerald-dim)' },
+]
+
+function CardBack({ card, onFlip, cardState, onRate, previews }) {
   const scrollRef = useRef(null)
 
   useEffect(() => {
@@ -525,39 +553,39 @@ function CardBack({ card, onFlip, cardState, onSetState }) {
         )}
       </div>
 
-      {/* State buttons */}
+      {/* Rating buttons */}
       <div style={{
         display: 'flex', gap: '8px', marginTop: '16px',
         paddingTop: '16px', borderTop: '1px solid var(--border-subtle)',
       }}>
-        <button
-          onClick={(e) => { e.stopPropagation(); onSetState(CARD_STATE.GOT_IT); next() }}
-          style={{
-            flex: 1, padding: '10px', borderRadius: 'var(--radius-md)',
-            border: `2px solid ${cardState === CARD_STATE.GOT_IT ? 'var(--accent-emerald)' : 'var(--border-default)'}`,
-            background: cardState === CARD_STATE.GOT_IT ? 'var(--accent-emerald-dim)' : 'var(--bg-elevated)',
-            color: cardState === CARD_STATE.GOT_IT ? 'var(--accent-emerald)' : 'var(--text-secondary)',
-            cursor: 'pointer', fontSize: '13px', fontWeight: '600',
-            fontFamily: 'var(--font-body)', transition: 'all var(--transition)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
-          }}
-        >
-          <span>✓</span> Got it <span style={{ fontSize: '11px', opacity: 0.6 }}>(G)</span>
-        </button>
-        <button
-          onClick={(e) => { e.stopPropagation(); onSetState(CARD_STATE.FLAGGED); next() }}
-          style={{
-            flex: 1, padding: '10px', borderRadius: 'var(--radius-md)',
-            border: `2px solid ${cardState === CARD_STATE.FLAGGED ? 'var(--accent-amber)' : 'var(--border-default)'}`,
-            background: cardState === CARD_STATE.FLAGGED ? 'var(--accent-amber-dim)' : 'var(--bg-elevated)',
-            color: cardState === CARD_STATE.FLAGGED ? 'var(--accent-amber)' : 'var(--text-secondary)',
-            cursor: 'pointer', fontSize: '13px', fontWeight: '600',
-            fontFamily: 'var(--font-body)', transition: 'all var(--transition)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
-          }}
-        >
-          <Icon name="flag" /> Flag <span style={{ fontSize: '11px', opacity: 0.6 }}>(F)</span>
-        </button>
+        {RATING_BUTTONS.map(b => {
+          const active = cardState === b.state
+          return (
+            <button
+              key={b.state}
+              onClick={(e) => { e.stopPropagation(); onRate(b.state) }}
+              style={{
+                flex: 1, padding: previews ? '8px 6px' : '10px 6px', borderRadius: 'var(--radius-md)',
+                border: `2px solid ${active ? b.color : 'var(--border-default)'}`,
+                background: active ? b.dim : 'var(--bg-elevated)',
+                color: active ? b.color : 'var(--text-secondary)',
+                cursor: 'pointer', fontSize: '13px', fontWeight: '600',
+                fontFamily: 'var(--font-body)', transition: 'all var(--transition)',
+                display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px',
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <Icon name={b.icon} size={14} color={b.color} /> {b.label}
+                <span style={{ fontSize: '11px', opacity: 0.6 }}>({b.key})</span>
+              </span>
+              {previews && (
+                <span style={{ fontSize: '11px', fontWeight: '500', color: 'var(--text-muted)' }}>
+                  {previews[b.state]}
+                </span>
+              )}
+            </button>
+          )
+        })}
         <button
           onClick={(e) => { e.stopPropagation(); onFlip() }}
           style={{
@@ -576,29 +604,40 @@ function CardBack({ card, onFlip, cardState, onSetState }) {
 
 // Main Flashcard
 export function Flashcard({ card }) {
-  const { isFlipped, flip } = useStudyStore()
-  const { getCardState, setCardState } = useProgressStore()
+  const { isFlipped, flip, rate, repeatMissed, missCounts } = useStudyStore()
+  const cardState = useProgressStore(s => s.progress[card.id] ?? CARD_STATE.UNSEEN)
+  const getMemory = useProgressStore(s => s.getMemory)
+  useProgressStore(s => s.memory[card.id]) // re-render when this card's memory changes
   const { isAuthenticated } = useAuthStore()
+  const { flashcardsOn, ctx } = useCoachStatus()
 
-  const cardState = getCardState(card.id)
-
-  const handleSetState = (state) => {
-    if (!isAuthenticated) return
-    // Always reaffirm, even if the card is already in this state — matches
-    // the G/F keyboard shortcuts in StudyPage.jsx, which never toggled off,
-    // and means a repeat mark still counts toward "Cards Done Today"
-    // instead of silently clearing the existing mark.
-    setCardState(card.id, state)
+  // Study Coach: next-review time under each button, and the
+  // problem-card label. Coach (Premium) only.
+  let previews = null
+  let problemLapses = null
+  if (flashcardsOn && isAuthenticated) {
+    const mem = getMemory(card.id)
+    const days = previewDays(card.id, mem, ctx)
+    const willRepeat = repeatMissed && (missCounts[card.id] ?? 0) + 1 < MAX_SESSION_MISSES
+    previews = {
+      [CARD_STATE.MISSED]:  willRepeat ? 'again soon' : formatInterval(days[CARD_STATE.MISSED]),
+      [CARD_STATE.PARTIAL]: formatInterval(days[CARD_STATE.PARTIAL]),
+      [CARD_STATE.GOT_IT]:  formatInterval(days[CARD_STATE.GOT_IT]),
+    }
+    if (isProblem(mem)) problemLapses = mem.lapses
   }
 
+  // Every rating goes through studyStore.rate — the same path as the
+  // A/S/D keys in StudyPage.jsx. A repeat rating of an already-rated card
+  // still counts toward "Cards Done Today".
   return (
     <div
       className="perspective"
       style={{ width: '100%', minHeight: '460px', position: 'relative' }}
     >
       <div className={`card-inner ${isFlipped ? 'flipped' : ''}`} style={{ minHeight: '460px' }}>
-        <CardFront card={card} onFlip={flip} />
-        <CardBack card={card} onFlip={flip} cardState={cardState} onSetState={handleSetState} />
+        <CardFront card={card} onFlip={flip} problemLapses={problemLapses} />
+        <CardBack card={card} onFlip={flip} cardState={cardState} onRate={rate} previews={previews} />
       </div>
     </div>
   )

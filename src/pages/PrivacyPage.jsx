@@ -34,11 +34,11 @@ export function PrivacyPage() {
           Privacy Policy
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '36px' }}>
-          Last updated: July 2026
+          Last updated: December 2026
         </p>
 
         <H2>1. Information We Collect</H2>
-        <P>When you create an account, we collect your name and email address. When you study, we store your card progress (which cards you've marked as "Got It" or "Flagged") linked to your account. We do not collect any health or clinical information.</P>
+        <P>When you create an account, we collect your name and email address. When you study, we store your study progress (how you rated each card and question: Got it, Partial or Missed) linked to your account. If you use the Study Coach, we also store its review schedule for each card and your coach settings, such as your exam date. We do not collect any health or clinical information.</P>
         <P>We collect basic usage analytics — such as which pages you view and actions you take (e.g. viewing pricing, starting checkout) — which is linked to your account if you are signed in. We use this only to understand how the Service is used and to improve it.</P>
         <P>If you purchase group access on behalf of a residency program, we collect the contact name, email address, program name, and institution you provide, in order to fulfill the order and deliver access codes.</P>
         <P>We do not store payment card information. All payment processing is handled by Stripe, Inc. See Stripe's privacy policy at stripe.com/privacy.</P>

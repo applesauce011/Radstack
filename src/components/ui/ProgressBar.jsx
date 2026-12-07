@@ -27,23 +27,26 @@ export function ProgressBar({ value, max, color = 'var(--accent-cyan)', height =
   )
 }
 
-export function TriProgressBar({ gotIt, flagged, total }) {
-  const gotItPct = total ? (gotIt / total) * 100 : 0
-  const flaggedPct = total ? (flagged / total) * 100 : 0
+// Got it (green) · Partial (amber) · Missed (red) share of `total`.
+export function TriProgressBar({ gotIt, partial = 0, missed = 0, total }) {
+  const pct = (n) => (total ? (n / total) * 100 : 0)
+  const segments = [
+    { value: gotIt, color: 'var(--accent-emerald)' },
+    { value: partial, color: 'var(--accent-amber)' },
+    { value: missed, color: 'var(--accent-rose)' },
+  ]
 
   return (
     <div style={{
       width: '100%', height: 6, background: 'var(--bg-elevated)',
       borderRadius: 6, overflow: 'hidden', display: 'flex',
     }}>
-      <div style={{
-        width: `${gotItPct}%`, height: '100%',
-        background: 'var(--accent-emerald)', transition: 'width 0.4s ease',
-      }} />
-      <div style={{
-        width: `${flaggedPct}%`, height: '100%',
-        background: 'var(--accent-amber)', transition: 'width 0.4s ease',
-      }} />
+      {segments.map((seg, i) => (
+        <div key={i} style={{
+          width: `${pct(seg.value)}%`, height: '100%',
+          background: seg.color, transition: 'width 0.4s ease',
+        }} />
+      ))}
     </div>
   )
 }

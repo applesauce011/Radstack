@@ -1,7 +1,7 @@
 import React, { useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStudyStore } from '../store/studyStore'
-import { useProgressStore, CARD_STATE } from '../store/progressStore'
+import { CARD_STATE } from '../store/progressStore'
 import { useAuthStore } from '../store/authStore'
 import { Flashcard } from '../components/cards/Flashcard'
 import { StudyControls } from '../components/cards/StudyControls'
@@ -12,15 +12,23 @@ export function StudyPage() {
   usePageMeta({ title: 'Study — RadiologyStack', noindex: true })
   const navigate = useNavigate()
   const {
-    cards, currentIndex, isComplete, isFlipped, sessionSource,
-    flip, next, prev, reset, getCurrentCard,
+    cards, currentIndex, isComplete, isFlipped, sessionSource, notice,
+    flip, next, prev, reset, rate, clearNotice, getCurrentCard,
   } = useStudyStore()
 
-  const exitUrl = sessionSource
-    ? `/decks/${sessionSource.subspecialtyId || sessionSource.id}`
-    : '/decks'
-  const { setCardState } = useProgressStore()
+  const exitUrl = sessionSource?.type === 'coach'
+    ? '/dashboard'
+    : sessionSource
+      ? `/decks/${sessionSource.subspecialtyId || sessionSource.id}`
+      : '/decks'
   const { isAuthenticated } = useAuthStore()
+
+  // "We'll come back to this one tomorrow." — shown briefly.
+  useEffect(() => {
+    if (!notice) return
+    const t = setTimeout(clearNotice, 3500)
+    return () => clearTimeout(t)
+  }, [notice, clearNotice])
 
   // Redirect if no session active
   useEffect(() => {
@@ -55,22 +63,18 @@ export function StudyPage() {
       return
     }
 
-    // G = Got It (only works when card is flipped, advances to next)
-    if ((e.key === 'g' || e.key === 'G') && flipped && card && isAuthenticated) {
-      e.preventDefault()
-      setCardState(card.id, CARD_STATE.GOT_IT)
-      next()
-      return
+    // A / S / D = Missed / Partial / Got it (card must be flipped; advances).
+    // Matched on the physical key (e.code), so the three keys sit side by
+    // side on any keyboard layout. Ignored with Ctrl/Cmd/Alt held.
+    if (flipped && card && isAuthenticated && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const rating = { KeyA: CARD_STATE.MISSED, KeyS: CARD_STATE.PARTIAL, KeyD: CARD_STATE.GOT_IT }[e.code]
+      if (rating) {
+        e.preventDefault()
+        rate(rating)
+        return
+      }
     }
-
-    // F = Flag (only works when card is flipped, advances to next)
-    if ((e.key === 'f' || e.key === 'F') && flipped && card && isAuthenticated) {
-      e.preventDefault()
-      setCardState(card.id, CARD_STATE.FLAGGED)
-      next()
-      return
-    }
-  }, [flip, next, prev, setCardState, isAuthenticated])
+  }, [flip, next, prev, rate, isAuthenticated])
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown)
@@ -79,10 +83,21 @@ export function StudyPage() {
 
   const currentCard = getCurrentCard()
 
+  const noticeBox = notice && (
+    <div role="status" style={{
+      marginTop: '14px', padding: '10px 14px', borderRadius: 'var(--radius-md)',
+      background: 'var(--accent-rose-dim)', border: '1px solid rgba(244,63,94,0.25)',
+      color: 'var(--accent-rose)', fontSize: '13px', fontWeight: '600', textAlign: 'center',
+    }}>
+      {notice}
+    </div>
+  )
+
   if (isComplete) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
         <div style={{ maxWidth: '680px', margin: '0 auto', padding: '24px' }}>
+          {noticeBox}
           <SessionComplete
             onRestart={() => reset()}
             onExit={() => navigate(exitUrl)}
@@ -103,6 +118,8 @@ export function StudyPage() {
         <div style={{ marginTop: '20px' }}>
           <Flashcard card={currentCard} />
         </div>
+
+        {noticeBox}
 
         {/* Dot navigator (for decks up to 30 cards) */}
         {cards.length <= 30 && (
@@ -138,8 +155,9 @@ export function StudyPage() {
         }}>
           <span>Space — flip</span>
           <span>← → — navigate</span>
-          {isAuthenticated && <span style={{ color: 'var(--accent-emerald)' }}>G — got it &amp; next</span>}
-          {isAuthenticated && <span style={{ color: 'var(--accent-amber)' }}>F — flag &amp; next</span>}
+          {isAuthenticated && <span style={{ color: 'var(--accent-rose)' }}>A — missed</span>}
+          {isAuthenticated && <span style={{ color: 'var(--accent-amber)' }}>S — partial</span>}
+          {isAuthenticated && <span style={{ color: 'var(--accent-emerald)' }}>D — got it</span>}
         </div>
       </div>
     </div>

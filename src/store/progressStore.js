@@ -1,6 +1,8 @@
 import { create } from 'zustand'
 import { supabase } from '../lib/supabase'
 import { getAllCards } from '../data/index'
+import { normalizeRating, effectiveMemory, rateMemory } from '../utils/coach/schedule'
+import { useCoachStore } from './coachStore'
 
 // cardId → subspecialtyId, built once from the static deck data.
 // Used to bucket dailyActivity by subspecialty without threading an
@@ -22,7 +24,13 @@ export function localDateKey(date = new Date()) {
 // Progress Store
 //
 // Tables:
-//   card_progress  (user_id, card_id, state)  — one row per marked card
+//   card_progress  (user_id, card_id, state, + Study Coach memory columns)
+//                  — one row per rated card. state is the LAST rating:
+//                  got_it | partial | missed ('flagged' = legacy Missed).
+//                  stability/difficulty/reps/lapses/streak/last_review_at
+//                  are the FSRS memory record (utils/coach/fsrs.js), updated
+//                  on EVERY rating — coach on or off, free or premium — so
+//                  the coach always has real history to work from.
 //   user_meta      (user_id, last_studied)    — one row per user
 //
 // Write strategy:
@@ -46,7 +54,35 @@ export function localDateKey(date = new Date()) {
 export const CARD_STATE = {
   UNSEEN:  'unseen',
   GOT_IT:  'got_it',
-  FLAGGED: 'flagged',
+  PARTIAL: 'partial',
+  MISSED:  'missed',
+}
+
+const EMPTY_META = () => ({ lastStudied: {}, studyDates: [], dailyActivity: {} })
+
+// DB row → memory record ({ s, d, reps, lapses, streak, last }), or null
+// for rows saved before the Study Coach existed (no FSRS columns yet).
+function rowToMemory(row) {
+  if (row.stability == null || row.last_review_at == null) return null
+  return {
+    s: row.stability,
+    d: row.difficulty,
+    reps: row.reps ?? 0,
+    lapses: row.lapses ?? 0,
+    streak: row.streak ?? 0,
+    last: new Date(row.last_review_at).getTime(),
+  }
+}
+
+function memoryToColumns(mem) {
+  return {
+    stability: mem.s,
+    difficulty: mem.d,
+    reps: mem.reps,
+    lapses: mem.lapses,
+    streak: mem.streak,
+    last_review_at: new Date(mem.last).toISOString(),
+  }
 }
 
 // ── Per-user serial write queue ───────────────────────────────
@@ -69,12 +105,15 @@ function enqueue(userId, task) {
 
 export const useProgressStore = create((set, get) => ({
   userId:   null,
-  progress: {},              // { [cardId]: 'got_it' | 'flagged' }
+  progress: {},              // { [cardId]: 'got_it' | 'partial' | 'missed' }
+  // { [cardId]: memory record } — raw FSRS columns from the DB. Read through
+  // getMemory(), which also re-seeds legacy rows and honors a coach reset.
+  memory: {},
   // { [cardId]: timestamp (ms) } — last state-change time. Additive, used only
   // by the Stats page mastery-over-time chart; never read by the core study flow.
   updatedAt: {},
   // studyDates: sorted ISO date strings. dailyActivity: { [date]: { total, new, bySubspecialty } } —
-  // total counts every got_it/flagged action that day (repeats included), new counts
+  // total counts every rating that day (repeats included), new counts
   // only actions on cards that were previously unseen, bySubspecialty breaks total down
   // per subspecialty id (used by the Dashboard's "This Week" timeline and recommendations).
   meta:     { lastStudied: {}, studyDates: [], dailyActivity: {} },
@@ -92,7 +131,7 @@ export const useProgressStore = create((set, get) => ({
       // Discard any queued writes — the session is gone.
       _queue       = Promise.resolve()
       _queueUserId = null
-      set({ userId: null, progress: {}, updatedAt: {}, meta: { lastStudied: {}, studyDates: [], dailyActivity: {} }, isSynced: false })
+      set({ userId: null, progress: {}, memory: {}, updatedAt: {}, meta: EMPTY_META(), isSynced: false })
       return
     }
 
@@ -109,7 +148,7 @@ export const useProgressStore = create((set, get) => ({
     if (isNewUser) {
       // Different user — clear immediately to avoid showing someone
       // else's data while the fetch runs.
-      set({ userId, progress: {}, updatedAt: {}, meta: { lastStudied: {}, studyDates: [], dailyActivity: {} }, isSynced: false })
+      set({ userId, progress: {}, memory: {}, updatedAt: {}, meta: EMPTY_META(), isSynced: false })
     } else {
       // Same user (e.g. TOKEN_REFRESHED reload) — keep existing progress
       // visible while we re-fetch so the UI doesn't flash empty.
@@ -117,9 +156,12 @@ export const useProgressStore = create((set, get) => ({
     }
 
     const [progressRes, metaRes] = await Promise.all([
+      // select('*') rather than a column list: the Study Coach columns are
+      // read when present, and a database that hasn't had the coach
+      // migration yet still loads everyone's progress normally.
       supabase
         .from('card_progress')
-        .select('card_id, state, updated_at')
+        .select('*')
         .eq('user_id', userId),
       supabase
         .from('user_meta')
@@ -141,9 +183,13 @@ export const useProgressStore = create((set, get) => ({
 
     const progress = {}
     const updatedAt = {}
-    for (const { card_id, state, updated_at } of progressRes.data ?? []) {
-      progress[card_id] = state
+    const memory = {}
+    for (const row of progressRes.data ?? []) {
+      const { card_id, state, updated_at } = row
+      progress[card_id] = normalizeRating(state)
       updatedAt[card_id] = updated_at ? new Date(updated_at).getTime() : Date.now()
+      const mem = rowToMemory(row)
+      if (mem) memory[card_id] = mem
     }
 
     // Extract studyDates/dailyActivity from their keys stored inside last_studied JSONB.
@@ -159,6 +205,7 @@ export const useProgressStore = create((set, get) => ({
 
     set({
       progress,
+      memory,
       updatedAt,
       meta:     { lastStudied, studyDates, dailyActivity },
       isSynced: synced,
@@ -166,34 +213,61 @@ export const useProgressStore = create((set, get) => ({
   },
 
   // ── setCardState ──────────────────────────────────────────────
-  // Updates a single card state. Applies optimistically then queues
-  // the DB write. Reverts only this card on failure.
-  setCardState: (cardId, state) => {
+  // Records a rating (got_it | partial | missed) for one card, or clears it
+  // (unseen). Applies optimistically, updates the card's FSRS memory record,
+  // then queues the DB write. Reverts only this card on failure.
+  //
+  // opts.base — re-rating the same card instance within a study session
+  // (← back, then rate again) passes the snapshot returned by the FIRST
+  // rating, so the new rating replaces it instead of stacking a second
+  // review on top.
+  //
+  // Returns a snapshot of the card's state before this call.
+  setCardState: (cardId, state, opts = {}) => {
     const { userId } = get()
+    const snapshot = {
+      state:     get().progress[cardId] ?? CARD_STATE.UNSEEN,
+      raw:       get().memory[cardId] ?? null,
+      updatedAt: get().updatedAt[cardId] ?? null,
+    }
     if (!userId) {
       console.warn('[progress] no active user — write skipped')
-      return
+      return snapshot
     }
 
-    const prev = get().progress[cardId] ?? CARD_STATE.UNSEEN
-    const prevAt = get().updatedAt[cardId]
+    const prev = snapshot.state
+    const prevAt = snapshot.updatedAt
+    const prevRaw = snapshot.raw
     const today = localDateKey()
-    const isNew = prev === CARD_STATE.UNSEEN
+    const base = opts.base ?? snapshot
+    const isNew = !opts.base && prev === CARD_STATE.UNSEEN
     const subspecialtyId = CARD_SUBSPECIALTY.get(cardId)
+    const now = Date.now()
+
+    let nextMem = null
+    if (state !== CARD_STATE.UNSEEN) {
+      const resetAt = useCoachStore.getState().settings.scheduleResetAt
+      const baseState = base.state === CARD_STATE.UNSEEN ? null : base.state
+      const baseMem = effectiveMemory(base.raw, baseState, base.updatedAt, resetAt)
+      nextMem = rateMemory(baseMem, state, now)
+    }
 
     // Optimistic update
     set(s => {
       const next = { ...s.progress }
       const nextAt = { ...s.updatedAt }
-      if (state === CARD_STATE.UNSEEN) { delete next[cardId]; delete nextAt[cardId] }
-      else { next[cardId] = state; nextAt[cardId] = Date.now() }
-      return { progress: next, updatedAt: nextAt }
+      const nextMemory = { ...s.memory }
+      if (state === CARD_STATE.UNSEEN) { delete next[cardId]; delete nextAt[cardId]; delete nextMemory[cardId] }
+      else { next[cardId] = state; nextAt[cardId] = now; nextMemory[cardId] = nextMem }
+      return { progress: next, updatedAt: nextAt, memory: nextMemory }
     })
 
-    // Daily activity: any got_it/flagged action counts as "done today", even a
-    // repeat re-flag of a card that was already flagged/mastered. Only cards
-    // that were previously unseen count toward "new" for the day.
-    if (state !== CARD_STATE.UNSEEN) {
+    // Daily activity: every rating counts as "done today", even a repeat of
+    // a card that was already rated. Only cards that were previously unseen
+    // count toward "new" for the day. Changing the rating of the same card
+    // in the same session (opts.base) is a correction, not another card.
+    const countsToday = state !== CARD_STATE.UNSEEN && !opts.base
+    if (countsToday) {
       set(s => {
         const day = s.meta.dailyActivity[today] ?? { total: 0, new: 0, bySubspecialty: {} }
         const bySubspecialty = { ...day.bySubspecialty }
@@ -215,14 +289,17 @@ export const useProgressStore = create((set, get) => ({
       set(s => {
         const next = { ...s.progress }
         const nextAt = { ...s.updatedAt }
+        const nextMemory = { ...s.memory }
         if (prev === CARD_STATE.UNSEEN) { delete next[cardId]; delete nextAt[cardId] }
         else { next[cardId] = prev; if (prevAt) nextAt[cardId] = prevAt; else delete nextAt[cardId] }
-        return { progress: next, updatedAt: nextAt }
+        if (prevRaw) nextMemory[cardId] = prevRaw
+        else delete nextMemory[cardId]
+        return { progress: next, updatedAt: nextAt, memory: nextMemory }
       })
 
       // Undo the dailyActivity bump made above, if any — otherwise a failed
       // write would still count toward "Cards Done Today".
-      if (state !== CARD_STATE.UNSEEN) {
+      if (countsToday) {
         set(s => {
           const day = s.meta.dailyActivity[today]
           if (!day) return {}
@@ -268,11 +345,13 @@ export const useProgressStore = create((set, get) => ({
       const { error } = await supabase
         .from('card_progress')
         .upsert(
-          { user_id: userId, card_id: cardId, state },
+          { user_id: userId, card_id: cardId, state, ...memoryToColumns(nextMem) },
           { onConflict: 'user_id,card_id' }
         )
       if (error) { console.error('[progress] upsert error:', error.message); revert() }
     })
+
+    return snapshot
   },
 
   // ── recordStudied ─────────────────────────────────────────────
@@ -327,8 +406,10 @@ export const useProgressStore = create((set, get) => ({
 
     set(s => {
       const next = { ...s.progress }
-      cardIds.forEach(id => delete next[id])
-      return { progress: next }
+      const nextMemory = { ...s.memory }
+      const nextAt = { ...s.updatedAt }
+      cardIds.forEach(id => { delete next[id]; delete nextMemory[id]; delete nextAt[id] })
+      return { progress: next, memory: nextMemory, updatedAt: nextAt }
     })
 
     if (!userId) return
@@ -343,6 +424,15 @@ export const useProgressStore = create((set, get) => ({
 
   // ── Synchronous getters ───────────────────────────────────────
   getCardState: (cardId) => get().progress[cardId] ?? CARD_STATE.UNSEEN,
+
+  // The FSRS memory record the Study Coach should use for this card, or
+  // null if it has never been rated.
+  getMemory: (cardId) => {
+    const rating = get().progress[cardId]
+    if (!rating) return null
+    const resetAt = useCoachStore.getState().settings.scheduleResetAt
+    return effectiveMemory(get().memory[cardId] ?? null, rating, get().updatedAt[cardId], resetAt)
+  },
 
   getStudyDates: () => get().meta.studyDates ?? [],
 
@@ -367,14 +457,18 @@ export const useProgressStore = create((set, get) => ({
 
   getStatsForCards: (cards) => {
     const { progress } = get()
-    let unseen = 0, gotIt = 0, flagged = 0
+    let unseen = 0, gotIt = 0, partial = 0, missed = 0
+    const seenIds = new Set()
     for (const { id } of cards) {
+      if (seenIds.has(id)) continue // a study session can hold repeats of one card
+      seenIds.add(id)
       const s = progress[id] ?? CARD_STATE.UNSEEN
       if      (s === CARD_STATE.GOT_IT)  gotIt++
-      else if (s === CARD_STATE.FLAGGED) flagged++
+      else if (s === CARD_STATE.PARTIAL) partial++
+      else if (s === CARD_STATE.MISSED)  missed++
       else                               unseen++
     }
-    return { unseen, gotIt, flagged, total: cards.length }
+    return { unseen, gotIt, partial, missed, toReview: partial + missed, total: seenIds.size }
   },
 
   getLastStudiedTimestamp: (subspecialtyId) => get().meta.lastStudied[subspecialtyId] ?? 0,

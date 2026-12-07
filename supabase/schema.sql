@@ -13,6 +13,11 @@
 -- WARNING: This script drops and recreates both tables.
 --   All existing card progress and user metadata will be erased.
 --   Only run this when setting up from scratch or doing a full reset.
+--
+-- After this, run the supabase/migration_*.sql files: they add the
+-- other tables (subscriptions, Differential Sprint, ...) and columns.
+-- The Study Coach columns are already included below; running
+-- migration_study_coach.sql afterwards is harmless.
 -- ============================================================
 
 
@@ -33,13 +38,23 @@ $$ LANGUAGE plpgsql;
 -- One row per card the user has explicitly marked.
 -- No row = unseen. Keeps the table small regardless of deck size.
 -- Composite PRIMARY KEY (user_id, card_id) is the UPSERT target.
+-- state: got_it | partial | missed ('flagged' = legacy, read as missed).
+-- stability … last_review_at: Study Coach memory for the card
+-- (see migration_study_coach.sql).
 
 CREATE TABLE card_progress (
-  user_id    UUID        NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  card_id    TEXT        NOT NULL,
-  state      TEXT        NOT NULL CHECK (state IN ('got_it', 'flagged')),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  PRIMARY KEY (user_id, card_id)
+  user_id        UUID             NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  card_id        TEXT             NOT NULL,
+  state          TEXT             NOT NULL,
+  updated_at     TIMESTAMPTZ      NOT NULL DEFAULT NOW(),
+  stability      DOUBLE PRECISION,
+  difficulty     DOUBLE PRECISION,
+  reps           INTEGER          NOT NULL DEFAULT 0,
+  lapses         INTEGER          NOT NULL DEFAULT 0,
+  streak         INTEGER          NOT NULL DEFAULT 0,
+  last_review_at TIMESTAMPTZ,
+  PRIMARY KEY (user_id, card_id),
+  CONSTRAINT card_progress_state_check CHECK (state IN ('got_it', 'partial', 'missed', 'flagged'))
 );
 
 CREATE INDEX card_progress_user_idx ON card_progress (user_id);
@@ -71,9 +86,10 @@ CREATE POLICY "card_progress_delete" ON card_progress
 -- Example: { "neuro": 1712345678000, "chest": 1712300000000 }
 
 CREATE TABLE user_meta (
-  user_id      UUID        PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-  last_studied JSONB       NOT NULL DEFAULT '{}'::jsonb,
-  updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  user_id        UUID        PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  last_studied   JSONB       NOT NULL DEFAULT '{}'::jsonb,
+  coach_settings JSONB       NOT NULL DEFAULT '{}'::jsonb,   -- Study Coach settings
+  updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TRIGGER user_meta_updated_at

@@ -160,4 +160,5 @@ a { text-decoration: none; color: inherit; }
 
 @media (max-width: 700px) {
   .dashboard-split { grid-template-columns: 1fr; }
+  .coach-welcome-body { padding-left: 0 !important; }
 }

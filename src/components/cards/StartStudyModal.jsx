@@ -6,23 +6,49 @@ import { useStudyStore, STUDY_MODE } from '../../store/studyStore'
 import { useProgressStore, CARD_STATE } from '../../store/progressStore'
 import { TriProgressBar } from '../ui/ProgressBar'
 import { useAuthStore } from '../../store/authStore'
+import { useCoachStatus } from '../../hooks/useCoach'
+import { partitionItems } from '../../utils/coach/schedule'
 import { Icon } from '../ui/Icon'
 
 export function StartStudyModal({ isOpen, onClose, cards, source }) {
   const navigate = useNavigate()
   const { startSession } = useStudyStore()
-  const { getStatsForCards, recordStudied } = useProgressStore()
+  const { getStatsForCards, recordStudied, getMemory } = useProgressStore()
+  const progress = useProgressStore(s => s.progress)
   const { isAuthenticated } = useAuthStore()
+  const { flashcardsOn, settings, ctx } = useCoachStatus()
   const [mode, setMode] = useState(STUDY_MODE.ALL)
   const [shuffle, setShuffle] = useState(true)
 
   const stats = getStatsForCards(cards)
 
-  const filteredCount = () => {
-    if (mode === STUDY_MODE.FLAGGED) return stats.flagged
-    if (mode === STUDY_MODE.UNSEEN) return stats.unseen
-    return stats.total
+  // Study Coach: cards due in this deck, riskiest first.
+  const dueCards = flashcardsOn
+    ? partitionItems(cards, { getRating: id => progress[id] ?? null, getMem: getMemory, ctx }).due
+    : []
+
+  const cardsForMode = (m) => {
+    switch (m) {
+      case STUDY_MODE.UNSEEN:         return cards.filter(c => !progress[c.id])
+      case STUDY_MODE.MISSED:         return cards.filter(c => progress[c.id] === CARD_STATE.MISSED)
+      case STUDY_MODE.PARTIAL:        return cards.filter(c => progress[c.id] === CARD_STATE.PARTIAL)
+      case STUDY_MODE.MISSED_PARTIAL: return cards.filter(c => progress[c.id] === CARD_STATE.MISSED || progress[c.id] === CARD_STATE.PARTIAL)
+      case STUDY_MODE.DUE:            return dueCards
+      default:                        return cards
+    }
   }
+
+  const modeCount = (m) => {
+    switch (m) {
+      case STUDY_MODE.UNSEEN:         return stats.unseen
+      case STUDY_MODE.MISSED:         return stats.missed
+      case STUDY_MODE.PARTIAL:        return stats.partial
+      case STUDY_MODE.MISSED_PARTIAL: return stats.missed + stats.partial
+      case STUDY_MODE.DUE:            return dueCards.length
+      default:                        return stats.total
+    }
+  }
+  const filteredCount = () => modeCount(mode)
 
   const maxCount = filteredCount()
   const [cardCount, setCardCount] = useState(() => Math.min(20, stats.total || 20))
@@ -34,26 +60,17 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
       const target = prev === 0 ? 20 : prev
       return Math.min(Math.max(1, target), max)
     })
-  }, [mode, stats.total, stats.flagged, stats.unseen])
+  }, [mode, stats.total, stats.missed, stats.partial, stats.unseen, dueCards.length])
 
-  const getFilteredCards = () => {
-    if (mode === STUDY_MODE.FLAGGED) {
-      // Need access to progress — filter will happen in page using getCardState
-      return cards
-    }
-    return cards
+  const selectMode = (m) => {
+    setMode(m)
+    // Due cards come riskiest first — keep that order unless the user
+    // turns shuffle back on.
+    if (m === STUDY_MODE.DUE) setShuffle(false)
   }
 
   const handleStart = () => {
-    let sessionCards = [...cards]
-    const { progress } = useProgressStore.getState()
-
-    if (mode === STUDY_MODE.FLAGGED) {
-      sessionCards = cards.filter(c => (progress[c.id] || CARD_STATE.UNSEEN) === CARD_STATE.FLAGGED)
-    } else if (mode === STUDY_MODE.UNSEEN) {
-      sessionCards = cards.filter(c => !progress[c.id] || progress[c.id] === CARD_STATE.UNSEEN)
-    }
-
+    let sessionCards = cardsForMode(mode)
     if (sessionCards.length === 0) {
       return
     }
@@ -68,7 +85,10 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
     }
     sessionCards = sessionCards.slice(0, cardCount)
 
-    startSession({ cards: sessionCards, mode, shuffle: false, source })
+    startSession({
+      cards: sessionCards, mode, shuffle: false, source,
+      repeatMissed: flashcardsOn && settings.repeatMissed !== false,
+    })
     // Record this subspecialty as last studied (for Continue Studying logic)
     if (isAuthenticated && source?.type === 'subspecialty') {
       recordStudied(source.id)
@@ -80,21 +100,31 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
     navigate('/study')
   }
 
+  const modeOptions = [
+    ...(flashcardsOn ? [{ value: STUDY_MODE.DUE, label: 'Due in this deck', desc: 'Study Coach: cards due today, riskiest first' }] : []),
+    { value: STUDY_MODE.ALL, label: 'All cards', desc: 'Study the full deck' },
+    { value: STUDY_MODE.UNSEEN, label: 'Unseen only', desc: 'Cards not yet seen' },
+    { value: STUDY_MODE.MISSED, label: 'Missed', desc: 'Cards you last rated Missed' },
+    { value: STUDY_MODE.PARTIAL, label: 'Partial', desc: 'Cards you last rated Partial' },
+    { value: STUDY_MODE.MISSED_PARTIAL, label: 'Missed + Partial', desc: 'Everything that needs another look' },
+  ].map(opt => ({ ...opt, count: modeCount(opt.value) }))
+
   const count = filteredCount()
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={`Study: ${source?.label || 'Deck'}`}>
       {/* Stats row */}
       <div style={{ marginBottom: '24px' }}>
-        <TriProgressBar gotIt={stats.gotIt} flagged={stats.flagged} total={stats.total} />
+        <TriProgressBar gotIt={stats.gotIt} partial={stats.partial} missed={stats.missed} total={stats.total} />
         <div style={{
           display: 'flex', justifyContent: 'space-between', marginTop: '8px',
           fontSize: '12px',
         }}>
           <span style={{ color: 'var(--text-muted)' }}>{stats.total} cards total</span>
           <div style={{ display: 'flex', gap: '12px' }}>
-            <span style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt}</span>
-            <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="flag" />{stats.flagged}</span>
+            <span title="Got it" style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt}</span>
+            <span title="Partial" style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="half-circle" />{stats.partial}</span>
+            <span title="Missed" style={{ color: 'var(--accent-rose)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="x" />{stats.missed}</span>
             <span style={{ color: 'var(--text-muted)' }}>● {stats.unseen}</span>
           </div>
         </div>
@@ -108,14 +138,10 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
           color: 'var(--text-muted)', marginBottom: '10px',
         }}>Study Mode</label>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {[
-            { value: STUDY_MODE.ALL, label: 'All cards', count: stats.total, desc: 'Study the full deck' },
-            { value: STUDY_MODE.UNSEEN, label: 'Unseen only', count: stats.unseen, desc: 'Cards not yet seen' },
-            { value: STUDY_MODE.FLAGGED, label: 'Flagged only', count: stats.flagged, desc: 'Cards marked for review' },
-          ].map(opt => (
+          {modeOptions.map(opt => (
             <button
               key={opt.value}
-              onClick={() => setMode(opt.value)}
+              onClick={() => selectMode(opt.value)}
               disabled={opt.count === 0}
               style={{
                 padding: '12px 16px', borderRadius: 'var(--radius-md)',

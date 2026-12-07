@@ -1,7 +1,11 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useStudyStore } from '../../store/studyStore'
-import { useProgressStore, CARD_STATE } from '../../store/progressStore'
+import { useStudyStore, STUDY_MODE } from '../../store/studyStore'
+import { useProgressStore, localDateKey } from '../../store/progressStore'
+import { useCoachStore } from '../../store/coachStore'
+import { useCoachStatus, useFlashcardPlan } from '../../hooks/useCoach'
+import { moreNewItems } from '../../utils/coach/plan'
+import { reviewsPerNewCardThisWeek } from '../../utils/coach/schedule'
 import { useAuthStore } from '../../store/authStore'
 import { useSubscriptionStore } from '../../store/subscriptionStore'
 import { ANATOMY_SECTIONS, FREE_SECTIONS } from '../../data/config'
@@ -13,11 +17,34 @@ import { Icon } from '../ui/Icon'
 
 export function SessionComplete({ onRestart, onExit, sectionId }) {
   const navigate = useNavigate()
-  const { cards, sessionSource } = useStudyStore()
+  const { cards, sessionSource, mode, appendCards } = useStudyStore()
   const { getStatsForCards } = useProgressStore()
   const { isAuthenticated } = useAuthStore()
   const { hasAccess } = useSubscriptionStore()
   const stats = getStatsForCards(cards)
+
+  // ── Study Coach session extras ───────────────────────────────
+  const { flashcardsOn, settings } = useCoachStatus()
+  const updateCoachSettings = useCoachStore(s => s.updateSettings)
+  const plan = useFlashcardPlan()
+  const isCoachSession = flashcardsOn && mode === STUDY_MODE.COACH
+  const sessionIds = new Set(cards.map(c => c.id))
+  const moreNew = isCoachSession ? moreNewItems(plan, 10, sessionIds) : []
+  const todayKey = localDateKey()
+  const newToday = useProgressStore(s => s.meta.dailyActivity[todayKey]?.new ?? 0)
+
+  // Once a day, after going well past today's suggested new cards: a
+  // heads-up (never a block) on what the extra cards add to the coming week.
+  const [headsUp] = useState(() => {
+    if (!isCoachSession || settings.headsUpDay === todayKey) return null
+    const extra = newToday - plan.suggested
+    if (plan.suggested <= 0 || newToday <= plan.suggested * 2 || extra <= 0) return null
+    const perDay = Math.max(1, Math.round((extra * reviewsPerNewCardThisWeek(settings)) / 7))
+    return `These ${extra} extra new cards will add about ${perDay} review${perDay !== 1 ? 's' : ''} a day this week.`
+  })
+  useEffect(() => {
+    if (headsUp) updateCoachSettings({ headsUpDay: todayKey })
+  }, [headsUp])
 
   // Show signup prompt when studying any non-anatomy section without an account
   const showSignupPrompt = !isAuthenticated &&
@@ -70,7 +97,8 @@ export function SessionComplete({ onRestart, onExit, sectionId }) {
         {[
           { label: 'Total', value: stats.total, color: 'var(--text-secondary)' },
           { label: 'Got It', value: stats.gotIt, color: 'var(--accent-emerald)' },
-          { label: 'Flagged', value: stats.flagged, color: 'var(--accent-amber)' },
+          { label: 'Partial', value: stats.partial, color: 'var(--accent-amber)' },
+          { label: 'Missed', value: stats.missed, color: 'var(--accent-rose)' },
           { label: 'Unseen', value: stats.unseen, color: 'var(--text-muted)' },
         ].map(s => (
           <div key={s.label} style={{
@@ -88,10 +116,32 @@ export function SessionComplete({ onRestart, onExit, sectionId }) {
         ))}
       </div>
 
-      <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
-        <Button variant="primary" onClick={onRestart}>Restart Deck</Button>
-        <Button variant="secondary" onClick={onExit}>Back to Decks</Button>
-      </div>
+      {headsUp && (
+        <p style={{
+          maxWidth: '440px', margin: '-16px auto 24px', padding: '10px 14px',
+          borderRadius: 'var(--radius-md)', background: 'var(--accent-amber-dim)',
+          border: '1px solid rgba(245,158,11,0.25)', color: 'var(--accent-amber)',
+          fontSize: '13px', lineHeight: '1.5',
+        }}>
+          {headsUp}
+        </p>
+      )}
+
+      {sessionSource?.type === 'coach' ? (
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+          {moreNew.length > 0 && (
+            <Button variant="primary" onClick={() => appendCards(moreNew)}>
+              Keep going: {moreNew.length} more new card{moreNew.length !== 1 ? 's' : ''}
+            </Button>
+          )}
+          <Button variant={moreNew.length > 0 ? 'secondary' : 'primary'} onClick={onExit}>Back to Dashboard</Button>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <Button variant="primary" onClick={onRestart}>Restart Deck</Button>
+          <Button variant="secondary" onClick={onExit}>Back to Decks</Button>
+        </div>
+      )}
 
       {showUpgradeCTA && (
         <div style={{ marginTop: '40px', maxWidth: '440px', width: '100%' }}>
@@ -116,7 +166,7 @@ export function SessionComplete({ onRestart, onExit, sectionId }) {
             theme="blue"
             icon="unlock"
             title="That's Your Free Preview!"
-            description={`Subscribe to unlock ${getPremiumCardCount()}+ flashcards across all 12 subspecialties, track your progress, and flag cards for review.`}
+            description={`Subscribe to unlock ${getPremiumCardCount()}+ flashcards across all 12 subspecialties, and track your progress on every card.`}
             buttonText="Unlock Unlimited Access →"
             note="Plans from $59"
             onButtonClick={() => navigate('/pricing')}

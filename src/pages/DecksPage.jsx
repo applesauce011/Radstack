@@ -7,6 +7,7 @@ import { useAuthStore } from '../store/authStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
 import { Navbar } from '../components/layout/Navbar'
 import { TriProgressBar } from '../components/ui/ProgressBar'
+import { CoachTeaser } from '../components/coach/CoachTeaser'
 import { StartStudyModal } from '../components/cards/StartStudyModal'
 import { Modal } from '../components/ui/Modal'
 import { Button } from '../components/ui/Button'
@@ -34,7 +35,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
   const accessibleCards = isPremiumLocked ? [] : allCards
   const stats = getStatsForCards(accessibleCards.length > 0 ? accessibleCards : allCards)
   const pct   = stats.total ? Math.round((stats.gotIt / stats.total) * 100) : 0
-  const hasProgress = stats.gotIt > 0 || stats.flagged > 0
+  const hasProgress = stats.gotIt > 0 || stats.partial > 0 || stats.missed > 0
 
   const handleStudyClick = () => {
     onStudy(accessibleCards, { type: 'subsection', id: section.id, label: section.label })
@@ -69,7 +70,8 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
             <>
               <TriProgressBar
                 gotIt={isPremiumLocked ? 0 : stats.gotIt}
-                flagged={isPremiumLocked ? 0 : stats.flagged}
+                partial={isPremiumLocked ? 0 : stats.partial}
+                missed={isPremiumLocked ? 0 : stats.missed}
                 total={allCards.length}
               />
               <div style={{ display: 'flex', gap: '10px', marginTop: '6px', fontSize: '11px' }}>
@@ -78,9 +80,10 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
                 </span>
                 {!isPremiumLocked && (
                   <>
-                    <span style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt}</span>
-                    <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="flag" />{stats.flagged}</span>
-                    <span style={{ color: 'var(--text-muted)' }}>● {stats.unseen}</span>
+                    <span title="Got it" style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt}</span>
+                    <span title="Partial" style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="half-circle" />{stats.partial}</span>
+                    <span title="Missed" style={{ color: 'var(--accent-rose)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="x" />{stats.missed}</span>
+                    <span title="Unseen" style={{ color: 'var(--text-muted)' }}>● {stats.unseen}</span>
                   </>
                 )}
               </div>
@@ -220,7 +223,7 @@ export function DecksPage() {
   const [modalSource, setModalSource] = useState(null)
   const [resetModalOpen, setResetModalOpen] = useState(false)
 
-  const hasProgress = stats.gotIt > 0 || stats.flagged > 0
+  const hasProgress = stats.gotIt > 0 || stats.partial > 0 || stats.missed > 0
 
   // Whether any visible section is premium-locked (for contextual upgrade note)
   const hasPremiumLocked = !hasAccess && !hasAnatomyAccess &&
@@ -283,7 +286,8 @@ export function DecksPage() {
                 )}
               </span>
               <span style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt} got it</span>
-              <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="flag" />{stats.flagged} flagged</span>
+              <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="half-circle" />{stats.partial} partial</span>
+              <span style={{ color: 'var(--accent-rose)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="x" />{stats.missed} missed</span>
             </div>
           </div>
 
@@ -329,7 +333,7 @@ export function DecksPage() {
 
         {/* Whole deck progress bar */}
         <div style={{ marginBottom: '24px' }}>
-          <TriProgressBar gotIt={stats.gotIt} flagged={stats.flagged} total={accessibleCards.length || allCards.length} />
+          <TriProgressBar gotIt={stats.gotIt} partial={stats.partial} missed={stats.missed} total={accessibleCards.length || allCards.length} />
         </div>
 
         {/* Combined premium / sign-in prompt */}
@@ -361,6 +365,10 @@ export function DecksPage() {
             style={{ marginBottom: '24px' }}
           />
         )}
+
+        {/* Study Coach teaser — free signed-in users never see the Dashboard
+            (it's Premium), so this is where they learn the coach exists. */}
+        {isAuthenticated && !hasAccess && <CoachTeaser />}
 
         {/* Subsections */}
         <div style={{
@@ -397,7 +405,7 @@ export function DecksPage() {
           This will reset all cards in <strong style={{ color: 'var(--text-primary)' }}>{activeSub.label}</strong> back to <strong style={{ color: 'var(--text-primary)' }}>Unseen</strong>.
         </p>
         <p style={{ color: 'var(--text-muted)', fontSize: '13px', marginBottom: '24px' }}>
-          All Got It and Flagged states will be cleared. This cannot be undone.
+          All Got It, Partial and Missed ratings will be cleared, along with the Study Coach's schedule for these cards. This cannot be undone.
         </p>
         <div style={{ display: 'flex', gap: '10px' }}>
           <Button variant="secondary" onClick={() => setResetModalOpen(false)} fullWidth>Cancel</Button>
