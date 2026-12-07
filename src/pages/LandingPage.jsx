@@ -218,10 +218,33 @@ export function LandingPage() {
 
         <p style={{
           fontSize: '18px', color: 'var(--text-secondary)', lineHeight: '1.65',
-          maxWidth: '580px', margin: '0 auto 40px',
+          maxWidth: '520px', margin: '0 auto 24px',
         }}>
-          High-yield flashcards, rapid board-style differential diagnosis practice, and daily-review Cheat Sheets across every radiology subspecialty, with a Study Coach that plans your reviews around your exam date. Built for Canadian Royal College and ABR exam prep.
+          Everything you need to pass your radiology boards.
         </p>
+
+        <div style={{
+          display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap',
+          marginBottom: '40px',
+        }}>
+          {[
+            { icon: 'cards', label: 'Flashcards', color: 'var(--accent-cyan)' },
+            { icon: 'bolt', label: 'Differential Sprint', color: '#8B5CF6' },
+            { icon: 'clipboard', label: 'Cheat Sheets', color: '#10B981' },
+            { icon: 'compass', label: 'Study Coach', color: 'var(--accent-amber)' },
+          ].map(f => (
+            <div key={f.label} style={{
+              display: 'flex', alignItems: 'center', gap: '7px',
+              padding: '8px 14px', borderRadius: '999px',
+              background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
+              fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)',
+              whiteSpace: 'nowrap',
+            }}>
+              <Icon name={f.icon} size={15} color={f.color} />
+              {f.label}
+            </div>
+          ))}
+        </div>
 
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button
@@ -286,56 +309,77 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section style={{ maxWidth: '480px', margin: '0 auto', padding: '0 24px 60px' }}>
-        <p style={{
-          textAlign: 'center', fontSize: '13px', color: 'var(--text-muted)',
-          letterSpacing: '0.01em', marginBottom: '24px',
+      {/* See it in action — real screenshots/recordings of the app */}
+      <section style={{ maxWidth: '1040px', margin: '0 auto', padding: '0 24px 80px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+          <h2 style={{
+            fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 4vw, 32px)',
+            fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em',
+            marginBottom: '12px',
+          }}>
+            See it in action
+          </h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '15px', maxWidth: '520px', margin: '0 auto' }}>
+            Real screens from the real app.
+          </p>
+        </div>
+
+        <div style={{
+          borderRadius: 'var(--radius-xl)', overflow: 'hidden',
+          border: '1px solid var(--border-default)', marginBottom: '20px',
+          boxShadow: '0 12px 40px rgba(0,0,0,0.35)',
         }}>
-          What residents are saying
+          <img
+            src="/images/marketing/dashboard-demo.webp"
+            alt="Dashboard with Study Coach: today's plan, cards due, and a 7-day activity timeline"
+            style={{ width: '100%', display: 'block' }}
+          />
+        </div>
+        <p style={{ textAlign: 'center', fontSize: '13px', color: 'var(--text-muted)', marginBottom: '32px' }}>
+          Your daily plan: what's due, a Differential Sprint, and your week at a glance.
         </p>
+
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-          gap: '16px',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '20px',
         }}>
           {[
             {
-              quote: 'I was struggling to keep up with MSK and neuro. RadiologyStack\'s high-yield cards helped me focus on what actually shows up on the boards.',
-              initials: 'N.M.',
-              role: 'Radiology Resident',
-              location: 'Toronto, Canada',
+              src: '/images/marketing/flashcards-demo.gif',
+              title: 'Flashcards',
+              desc: 'Flip a card, rate it Missed, Partial, or Got it.',
             },
-          ].map(t => (
-            <div key={t.initials} style={{
-              padding: '24px', background: 'var(--bg-card)',
-              border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-lg)',
-              display: 'flex', flexDirection: 'column', gap: '16px',
+            {
+              src: '/images/marketing/cheatsheet-demo.gif',
+              title: 'Cheat Sheets',
+              desc: 'Quick reference to the high-yield facts you need to know for every subspecialty.',
+            },
+            {
+              src: '/images/marketing/sprint-demo.gif',
+              title: 'Differential Sprint',
+              desc: 'Type a differential, reveal the answer, self-grade.',
+            },
+          ].map(item => (
+            <div key={item.title} style={{
+              background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
+              borderRadius: 'var(--radius-lg)', overflow: 'hidden',
             }}>
-              <p style={{
-                fontSize: '14px', lineHeight: '1.65', color: 'var(--text-secondary)',
-                fontStyle: 'italic', margin: 0, flex: 1,
-              }}>
-                "{t.quote}"
-              </p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div style={{
-                  width: '36px', height: '36px', borderRadius: '50%',
-                  background: 'linear-gradient(135deg, var(--accent-cyan), var(--accent-blue))',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '12px', fontWeight: '700', color: 'var(--bg-primary)',
-                  flexShrink: 0,
-                }}>
-                  {t.initials}
-                </div>
-                <div>
-                  <div style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>
-                    {t.role}
-                  </div>
-                  <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                    {t.location}
-                  </div>
-                </div>
+              <div style={{ aspectRatio: '1.4', overflow: 'hidden' }}>
+                <img
+                  src={item.src}
+                  alt={`${item.title} in RadiologyStack`}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
+                />
+              </div>
+              <div style={{ padding: '16px 18px' }}>
+                <h3 style={{
+                  fontFamily: 'var(--font-display)', fontSize: '15px',
+                  fontWeight: '700', color: 'var(--text-primary)', marginBottom: '4px',
+                }}>{item.title}</h3>
+                <p style={{ fontSize: '13px', lineHeight: '1.55', color: 'var(--text-muted)' }}>
+                  {item.desc}
+                </p>
               </div>
             </div>
           ))}
@@ -444,6 +488,62 @@ export function LandingPage() {
               <p style={{ fontSize: '14px', lineHeight: '1.6', color: 'var(--text-muted)' }}>
                 {f.desc}
               </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section style={{ maxWidth: '480px', margin: '0 auto', padding: '0 24px 60px' }}>
+        <p style={{
+          textAlign: 'center', fontSize: '13px', color: 'var(--text-muted)',
+          letterSpacing: '0.01em', marginBottom: '24px',
+        }}>
+          What residents are saying
+        </p>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gap: '16px',
+        }}>
+          {[
+            {
+              quote: 'I was struggling to keep up with MSK and neuro. RadiologyStack\'s high-yield cards helped me focus on what actually shows up on the boards.',
+              initials: 'N.M.',
+              role: 'Radiology Resident',
+              location: 'Toronto, Canada',
+            },
+          ].map(t => (
+            <div key={t.initials} style={{
+              padding: '24px', background: 'var(--bg-card)',
+              border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-lg)',
+              display: 'flex', flexDirection: 'column', gap: '16px',
+            }}>
+              <p style={{
+                fontSize: '14px', lineHeight: '1.65', color: 'var(--text-secondary)',
+                fontStyle: 'italic', margin: 0, flex: 1,
+              }}>
+                "{t.quote}"
+              </p>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div style={{
+                  width: '36px', height: '36px', borderRadius: '50%',
+                  background: 'linear-gradient(135deg, var(--accent-cyan), var(--accent-blue))',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: '12px', fontWeight: '700', color: 'var(--bg-primary)',
+                  flexShrink: 0,
+                }}>
+                  {t.initials}
+                </div>
+                <div>
+                  <div style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>
+                    {t.role}
+                  </div>
+                  <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                    {t.location}
+                  </div>
+                </div>
+              </div>
             </div>
           ))}
         </div>

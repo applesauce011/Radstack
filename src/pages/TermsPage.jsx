@@ -34,7 +34,7 @@ export function TermsPage() {
           Terms of Service
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '36px' }}>
-          Last updated: July 2026
+          Last updated: December 2026
         </p>
 
         <H2>1. Acceptance of Terms</H2>
