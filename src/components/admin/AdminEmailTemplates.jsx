@@ -73,7 +73,7 @@ The RadiologyStack Team`,
 
 Noticed your RadiologyStack access expired. A lot has been added since, and I'd love to have you back.
 
-Use code RENEW20 for 20% off if you want to pick up where you left off: radiologystack.com/pricing
+Use code RENEW_20_9090 for 20% off if you want to pick up where you left off: radiologystack.com/pricing
 
 The RadiologyStack Team`,
   },

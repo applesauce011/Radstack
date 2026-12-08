@@ -145,6 +145,17 @@ function recordVisit(userId) {
     })
 }
 
+// Fire-and-forget welcome email. The endpoint is idempotent (checks
+// email_log before sending), so calling this on every explicit sign-in
+// (not just the very first one) is safe — it only ever actually sends
+// once per account, whether email confirmation is on or off.
+function maybeSendWelcomeEmail(accessToken) {
+  fetch('/api/send-welcome-email', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${accessToken}` },
+  }).catch(err => console.warn('[app] welcome email request failed:', err?.message))
+}
+
 // ── App ───────────────────────────────────────────────────────
 
 export default function App() {
@@ -198,6 +209,7 @@ export default function App() {
             loadSubscription(user.id)
             loadMsqbAccess(user.id)
             recordVisit(user.id)
+            if (event === 'SIGNED_IN') maybeSendWelcomeEmail(session.access_token)
           } else {
             // Re-fire (tab focus / token edge case) — only sync if stale.
             const { isSynced } = useProgressStore.getState()

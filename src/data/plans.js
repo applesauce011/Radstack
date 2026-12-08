@@ -1,4 +1,4 @@
-import { getPremiumCardCount } from './index'
+import { getPremiumCardCount } from './index.js'
 
 const CARD_COUNT = `${getPremiumCardCount()}+ flashcards`
 
