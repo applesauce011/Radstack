@@ -1,4 +1,3 @@
-// GET /api/cron-lifecycle-emails
 // Runs once a day via Vercel Cron (see vercel.json). Sends the two
 // no-purchase nudges (day 3 and day 12, both include the 20%
 // welcome-back discount), the three expiring-soon reminders, and the
@@ -9,9 +8,9 @@
 // Gated by the lifecycle_emails_enabled row in app_settings (toggle in
 // /admin) — ships OFF so a deploy never silently starts emailing real
 // users before you're ready. This switch does NOT cover the welcome
-// email (api/send-welcome-email.js, fires on real signups and is useful
-// to keep working while testing) or the admin broadcast (already has
-// its own confirm dialog per send).
+// email (welcomeHandler.js, fires on real signups and is useful to
+// keep working while testing) or the admin broadcast (already has its
+// own confirm dialog per send).
 //
 // Auth: Vercel automatically sends `Authorization: Bearer <CRON_SECRET>`
 // on requests it makes for a configured Cron Job, as long as the
@@ -26,12 +25,12 @@
 // sending history.
 
 import { createClient } from '@supabase/supabase-js'
-import { sendEmail } from './_lib/resend.js'
-import { noPurchaseNudgeEmail, noPurchaseNudgeEmail2, expiringSoonEmail, winBackEmail } from './_lib/emailTemplates.js'
-import { buildUnsubscribeUrl } from './_lib/unsubscribe.js'
-import { listAllUsers } from './_lib/subscriptionStatus.js'
-import { isLifecycleEmailsEnabled } from './_lib/emailSettings.js'
-import { getAllAccessibleCards } from '../src/data/index.js'
+import { sendEmail } from './resend.js'
+import { noPurchaseNudgeEmail, noPurchaseNudgeEmail2, expiringSoonEmail, winBackEmail } from './emailTemplates.js'
+import { buildUnsubscribeUrl } from './unsubscribe.js'
+import { listAllUsers } from './subscriptionStatus.js'
+import { isLifecycleEmailsEnabled } from './emailSettings.js'
+import { getAllAccessibleCards } from '../../src/data/index.js'
 
 const supabaseAdmin = createClient(
   process.env.VITE_SUPABASE_URL,
@@ -59,7 +58,7 @@ async function mapWithConcurrency(items, limit, fn) {
   return results
 }
 
-export default async function handler(req, res) {
+export async function cronHandler(req, res) {
   if (!checkAuthorized(req)) {
     return res.status(401).json({ error: 'Unauthorized' })
   }
@@ -201,7 +200,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ ok: true, summary })
   } catch (err) {
-    console.error('[cron-lifecycle-emails] error:', err.message)
+    console.error('[cronHandler] error:', err.message)
     return res.status(500).json({ error: err.message })
   }
 }

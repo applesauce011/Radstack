@@ -1,9 +1,9 @@
-// GET  /api/admin-email-settings              → { enabled }
-// POST /api/admin-email-settings { enabled }   → sets the kill switch
+// GET  → { enabled }
+// POST { enabled } → sets the kill switch
 // Protected by X-Admin-Secret, same pattern as every other admin-*.js file.
 
 import { createClient } from '@supabase/supabase-js'
-import { isLifecycleEmailsEnabled, setLifecycleEmailsEnabled } from './_lib/emailSettings.js'
+import { isLifecycleEmailsEnabled, setLifecycleEmailsEnabled } from './emailSettings.js'
 
 const supabaseAdmin = createClient(
   process.env.VITE_SUPABASE_URL,
@@ -17,7 +17,7 @@ function checkAdmin(req) {
   return secret === process.env.ADMIN_SECRET
 }
 
-export default async function handler(req, res) {
+export async function settingsHandler(req, res) {
   if (!checkAdmin(req)) {
     return res.status(401).json({ error: 'Unauthorized' })
   }
@@ -37,7 +37,7 @@ export default async function handler(req, res) {
     }
     return res.status(405).json({ error: 'Method not allowed' })
   } catch (err) {
-    console.error('[admin-email-settings] error:', err.message)
+    console.error('[settingsHandler] error:', err.message)
     return res.status(500).json({ error: err.message })
   }
 }

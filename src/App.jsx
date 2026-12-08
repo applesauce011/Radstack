@@ -31,8 +31,6 @@ import { MedStudentQuestionBankPage } from './pages/medstudents/MedStudentQuesti
 import { MedStudentCheatSheetsPage } from './pages/medstudents/MedStudentCheatSheetsPage'
 import { MedStudentPricingPage } from './pages/medstudents/MedStudentPricingPage'
 import { MedStudentHowToReadPage } from './pages/medstudents/MedStudentHowToReadPage'
-import { GroupPage } from './pages/GroupPage'
-import { GroupSuccessPage } from './pages/GroupSuccessPage'
 import { RedeemPage } from './pages/RedeemPage'
 import { SUBSPECIALTIES } from './data/index'
 import { Analytics } from '@vercel/analytics/react'
@@ -289,8 +287,6 @@ export default function App() {
       <Route path="/terms"     element={<TermsPage />} />
       <Route path="/privacy"   element={<PrivacyPage />} />
       <Route path="/admin"     element={<AdminPage />} />
-      <Route path="/group"         element={<GroupPage />} />
-      <Route path="/group/success" element={<GroupSuccessPage />} />
       <Route path="/redeem"        element={<RedeemPage />} />
 
       {/* Med-student track — a parallel section, no resident routes touched.

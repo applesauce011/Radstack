@@ -1,10 +1,9 @@
-// GET /api/email-unsubscribe?u=<user_id>&sig=<hmac>
 // One-click unsubscribe link in every lifecycle email's footer. No
 // login required, by design, the signature is what proves the link
 // came from an email actually sent to that user.
 
 import { createClient } from '@supabase/supabase-js'
-import { verifyUnsubscribeSignature } from './_lib/unsubscribe.js'
+import { verifyUnsubscribeSignature } from './unsubscribe.js'
 
 const supabaseAdmin = createClient(
   process.env.VITE_SUPABASE_URL,
@@ -21,7 +20,7 @@ function page(message) {
 </html>`
 }
 
-export default async function handler(req, res) {
+export async function unsubscribeHandler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).send(page('Method not allowed.'))
   }
@@ -43,7 +42,7 @@ export default async function handler(req, res) {
     : await supabaseAdmin.from('user_meta').insert({ user_id: u, email_opt_out: true })
 
   if (error) {
-    console.error('[email-unsubscribe] error:', error.message)
+    console.error('[unsubscribeHandler] error:', error.message)
     return res.status(500).send(page('Something went wrong unsubscribing you, please email team@radiologystack.com and we\'ll do it manually.'))
   }
 
