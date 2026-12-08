@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 
 // Master on/off for the daily lifecycle-email cron (no-purchase nudges,
 // expiry reminders, win-back) — not the welcome email or the broadcast
-// below, see api/cron-lifecycle-emails.js's top comment for why.
+// below, see api/_lib/cronHandler.js's top comment for why.
 export function AdminEmailKillSwitch({ secret }) {
   const [enabled, setEnabled] = useState(null)
   const [busy, setBusy] = useState(false)

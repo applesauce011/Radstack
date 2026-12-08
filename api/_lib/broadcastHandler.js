@@ -1,4 +1,3 @@
-// POST /api/admin-broadcast-email
 // Body: { subject, body, audience }  audience: 'active_residents' | 'all_users'
 // Protected by X-Admin-Secret, same pattern as every other api/admin-*.js
 // file. Lets the admin send the one-off "we shipped a new feature" email
@@ -6,10 +5,10 @@
 // per announcement.
 
 import { createClient } from '@supabase/supabase-js'
-import { sendEmail } from './_lib/resend.js'
-import { featureAnnouncementEmail } from './_lib/emailTemplates.js'
-import { buildUnsubscribeUrl } from './_lib/unsubscribe.js'
-import { listAllUsers } from './_lib/subscriptionStatus.js'
+import { sendEmail } from './resend.js'
+import { featureAnnouncementEmail } from './emailTemplates.js'
+import { buildUnsubscribeUrl } from './unsubscribe.js'
+import { listAllUsers } from './subscriptionStatus.js'
 
 const supabaseAdmin = createClient(
   process.env.VITE_SUPABASE_URL,
@@ -32,7 +31,7 @@ async function mapWithConcurrency(items, limit, fn) {
   return results
 }
 
-export default async function handler(req, res) {
+export async function broadcastHandler(req, res) {
   if (!checkAdmin(req)) {
     return res.status(401).json({ error: 'Unauthorized' })
   }
@@ -81,10 +80,10 @@ export default async function handler(req, res) {
 
     const sent = outcomes.filter(o => o.status === 'fulfilled').length
     const failed = outcomes.length - sent
-    console.log(`[admin-broadcast-email] sent=${sent} failed=${failed} audience=${audience}`)
+    console.log(`[broadcastHandler] sent=${sent} failed=${failed} audience=${audience}`)
     return res.status(200).json({ sent, failed, totalRecipients: recipients.length })
   } catch (err) {
-    console.error('[admin-broadcast-email] error:', err.message)
+    console.error('[broadcastHandler] error:', err.message)
     return res.status(500).json({ error: err.message })
   }
 }

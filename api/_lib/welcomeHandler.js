@@ -1,15 +1,13 @@
-// POST /api/send-welcome-email
-// Headers: Authorization: Bearer <supabase access token>
 // Called once, fire-and-forget, right after a successful signUp (see
-// src/store/authStore.js's register()). The access token is a genuine
+// src/App.jsx's maybeSendWelcomeEmail). The access token is a genuine
 // Supabase-issued JWT from that signUp call, so this can't be used to
 // send a welcome email to an arbitrary address, it can only ever
 // resolve to the user who just signed up.
 
 import { createClient } from '@supabase/supabase-js'
-import { sendEmail } from './_lib/resend.js'
-import { welcomeEmail } from './_lib/emailTemplates.js'
-import { buildUnsubscribeUrl } from './_lib/unsubscribe.js'
+import { sendEmail } from './resend.js'
+import { welcomeEmail } from './emailTemplates.js'
+import { buildUnsubscribeUrl } from './unsubscribe.js'
 
 const supabaseAdmin = createClient(
   process.env.VITE_SUPABASE_URL,
@@ -17,7 +15,7 @@ const supabaseAdmin = createClient(
   { auth: { persistSession: false } }
 )
 
-export default async function handler(req, res) {
+export async function welcomeHandler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' })
   }
@@ -53,7 +51,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ sent: true })
   } catch (err) {
-    console.error('[send-welcome-email] error:', err.message)
+    console.error('[welcomeHandler] error:', err.message)
     // Never surface this as a failure to the signup flow, it's best-effort.
     return res.status(200).json({ sent: false })
   }

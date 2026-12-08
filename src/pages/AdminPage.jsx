@@ -73,11 +73,6 @@ export function AdminPage() {
   const [analyticsLoading, setAnalyticsLoading] = useState(false)
   const [analyticsError, setAnalyticsError]     = useState(null)
 
-  // ── Group orders state ────────────────────────────────────
-  const [groupOrders, setGroupOrders]           = useState([])
-  const [groupLoading, setGroupLoading]         = useState(false)
-  const [groupError, setGroupError]             = useState(null)
-
   // ── Overview dashboard state ──────────────────────────────
   const [overview, setOverview]                 = useState(null)
   const [overviewLoading, setOverviewLoading]   = useState(false)
@@ -130,21 +125,6 @@ export function AdminPage() {
     }
   }, [secret])
 
-  const loadGroupOrders = useCallback(async () => {
-    setGroupLoading(true)
-    setGroupError(null)
-    try {
-      const res = await fetch('/api/admin-group', { headers: { 'X-Admin-Secret': secret } })
-      const json = await res.json()
-      if (!res.ok) throw new Error(json.error || 'Failed to load group orders')
-      setGroupOrders(json.orders)
-    } catch (err) {
-      setGroupError(err.message)
-    } finally {
-      setGroupLoading(false)
-    }
-  }, [secret])
-
   const handleLogin = async (e) => {
     e.preventDefault()
     setAuthError(null)
@@ -158,10 +138,6 @@ export function AdminPage() {
     const anRes = await fetch('/api/admin-analytics', { headers: { 'X-Admin-Secret': secret } })
     const anJson = await anRes.json()
     if (anRes.ok) setAnalytics(anJson)
-    // Load group orders
-    const grRes = await fetch('/api/admin-group', { headers: { 'X-Admin-Secret': secret } })
-    const grJson = await grRes.json()
-    if (grRes.ok) setGroupOrders(grJson.orders)
     // Load overview dashboard
     const ovRes = await fetch('/api/admin-analytics?view=overview', { headers: { 'X-Admin-Secret': secret } })
     const ovJson = await ovRes.json()
@@ -512,106 +488,6 @@ export function AdminPage() {
           </>
         )}
 
-        {/* ── Section 3: Group Orders ──────────────────────── */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '48px', marginBottom: '12px', paddingTop: '12px', borderTop: '1px solid var(--border-subtle)' }}>
-          <h1 style={{
-            fontFamily: 'var(--font-display)', fontSize: '26px',
-            fontWeight: '800', color: 'var(--text-primary)',
-          }}>
-            Group Orders
-          </h1>
-          <button
-            onClick={loadGroupOrders}
-            style={{
-              background: 'none', border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-sm)', padding: '5px 12px',
-              color: 'var(--text-muted)', cursor: 'pointer', fontSize: '12px',
-              fontFamily: 'var(--font-body)',
-            }}
-          >
-            ↺ Refresh
-          </button>
-        </div>
-        <p style={{ color: 'var(--text-muted)', fontSize: '13px', marginBottom: '24px' }}>
-          Automated multi-seat purchases from /group. Codes are generated instantly on payment.
-        </p>
-
-        {groupError && (
-          <div style={{ color: 'var(--accent-rose)', fontSize: '14px', marginBottom: '16px' }}>{groupError}</div>
-        )}
-        {groupLoading && (
-          <div style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '16px' }}>Loading…</div>
-        )}
-        {!groupLoading && groupOrders.length === 0 && !groupError && (
-          <div style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '16px' }}>No group orders yet.</div>
-        )}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {groupOrders.map(order => (
-            <div key={order.id} style={{
-              background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-lg)', padding: '20px',
-            }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
-                <div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)' }}>
-                    {order.program_name}
-                  </div>
-                  <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                    {order.institution}
-                  </div>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span style={{
-                    padding: '3px 12px', borderRadius: '999px', fontSize: '12px',
-                    fontWeight: '700', background: 'rgba(52,211,153,0.12)',
-                    color: 'var(--accent-emerald)', border: '1px solid rgba(52,211,153,0.3)',
-                  }}>
-                    {order.num_seats} seats
-                  </span>
-                  <span style={{
-                    fontFamily: 'var(--font-display)', fontSize: '15px',
-                    fontWeight: '700', color: 'var(--text-primary)',
-                  }}>
-                    ${((order.amount_paid ?? 0) / 100).toFixed(2)}
-                  </span>
-                </div>
-              </div>
-              <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', fontSize: '12px', color: 'var(--text-muted)', marginBottom: '12px' }}>
-                <span>
-                  Contact:{' '}
-                  <a href={`mailto:${order.contact_email}`} style={{ color: 'var(--accent-cyan)' }}>
-                    {order.contact_name} ({order.contact_email})
-                  </a>
-                </span>
-                {order.start_year && <span>Start year: {order.start_year}</span>}
-                <span>Paid: {new Date(order.created_at).toLocaleDateString()}</span>
-              </div>
-              {order.codes?.length > 0 && (
-                <details>
-                  <summary style={{ fontSize: '12px', color: 'var(--text-muted)', cursor: 'pointer', marginBottom: '8px' }}>
-                    View {order.codes.length} codes
-                  </summary>
-                  <div style={{
-                    display: 'flex', flexWrap: 'wrap', gap: '6px',
-                    marginTop: '8px', maxHeight: '120px', overflowY: 'auto',
-                  }}>
-                    {order.codes.map(code => (
-                      <span key={code} style={{
-                        fontFamily: 'var(--font-display)', fontSize: '12px',
-                        fontWeight: '600', letterSpacing: '0.04em',
-                        padding: '3px 10px', background: 'var(--bg-elevated)',
-                        border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-sm)',
-                        color: 'var(--text-primary)',
-                      }}>
-                        {code}
-                      </span>
-                    ))}
-                  </div>
-                </details>
-              )}
-            </div>
-          ))}
-        </div>
       </div>
     </div>
   )
