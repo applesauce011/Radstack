@@ -56,9 +56,19 @@ export default async function handler(req, res) {
   // Welcome-back discount eligibility is always re-derived here — the
   // client's `applyWelcomeDiscount` flag (and the localStorage check behind
   // it) is only a UI hint and is never trusted on its own. Eligible means:
-  // never purchased, AND has a `pricing_page_viewed` analytics event from
-  // more than ~2 minutes ago (so the very first visit, which just logged
-  // this same event, never qualifies).
+  // never purchased, AND either
+  //   (a) has a `pricing_page_viewed` analytics event from more than ~2
+  //       minutes ago (so the very first visit, which just logged this
+  //       same event, never qualifies), or
+  //   (b) has a no_purchase_nudge/_2 row in email_log — those are only
+  //       ever written by the cron job to an account that's already 3+
+  //       days old and never purchased (see cronHandler.js), so receiving
+  //       one is itself a server-controlled signal. Without this, someone
+  //       clicking "See Plans" straight from that email — often their
+  //       first-ever pricing visit, often a different device than they
+  //       signed up on — would never clear the 2-minute-old-view check,
+  //       so the "applied automatically" discount the email promised
+  //       would silently fail to apply.
   //
   // Suppressed entirely while a sitewide promo (e.g. Black Friday) is
   // active: Stripe can't combine `discounts` with `allow_promotion_codes`
@@ -67,15 +77,24 @@ export default async function handler(req, res) {
   let discountEligible = false
   if (applyWelcomeDiscount && !existingSub && process.env.STRIPE_COUPON_WELCOME20 && !isPromoActive()) {
     const twoMinutesAgo = new Date(Date.now() - 2 * 60 * 1000).toISOString()
-    const { data: priorView } = await supabaseAdmin
-      .from('analytics_events')
-      .select('id')
-      .eq('user_id', user.id)
-      .eq('event_name', 'pricing_page_viewed')
-      .lt('created_at', twoMinutesAgo)
-      .limit(1)
-      .maybeSingle()
-    discountEligible = !!priorView
+    const [{ data: priorView }, { data: nudgeEmailSent }] = await Promise.all([
+      supabaseAdmin
+        .from('analytics_events')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('event_name', 'pricing_page_viewed')
+        .lt('created_at', twoMinutesAgo)
+        .limit(1)
+        .maybeSingle(),
+      supabaseAdmin
+        .from('email_log')
+        .select('id')
+        .eq('user_id', user.id)
+        .in('email_type', ['no_purchase_nudge', 'no_purchase_nudge_2'])
+        .limit(1)
+        .maybeSingle(),
+    ])
+    discountEligible = !!priorView || !!nudgeEmailSent
   }
 
   let session

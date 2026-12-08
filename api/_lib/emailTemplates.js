@@ -199,6 +199,30 @@ export function winBackEmail({ firstName, pricingUrl, unsubscribeUrl }) {
   }
 }
 
+// ── Inactivity re-engagement (paying user gone quiet) ───────────
+// Only ever sent to someone with real, non-expiring-soon access (see
+// cronHandler.js) — so this never competes with the expiring/win-back
+// copy, which already covers the "access is about to lapse" angle.
+export function inactivityNudgeEmail({ firstName, cardsRemaining, dashboardUrl, unsubscribeUrl }) {
+  const subject = `${firstName}, haven't seen you in a while`
+  const cardsLine = cardsRemaining > 0
+    ? `You've still got ${cardsRemaining} card${cardsRemaining === 1 ? '' : 's'} sitting untouched, might be worth picking back up.`
+    : `Looks like you've gotten through the deck already, nice work, could be worth a review pass before boards.`
+  const bodyLines = [
+    `Hi ${escapeHtml(firstName)},`,
+    `It's been a couple weeks since you last studied on RadiologyStack. Your access and all your progress are still there, nothing's lost.`,
+    cardsLine,
+    `If you don't want to think about what to review, Study Coach will just tell you.`,
+  ]
+  const closingLines = [`Any questions at all, just hit reply.`, SIGNOFF]
+  const cta = { label: 'Resume Studying', url: dashboardUrl }
+  return {
+    subject,
+    html: wrapHtml({ bodyLines, cta, closingLines, unsubscribeUrl }),
+    text: wrapText({ bodyLines, cta, closingLines, unsubscribeUrl }),
+  }
+}
+
 // ── Feature announcement (admin-triggered broadcast) ─────────────
 // `bodyText` is free text written by the admin in /admin, one
 // paragraph per line — this just applies the same wrapper/signoff/

@@ -1,9 +1,12 @@
 // Runs once a day via Vercel Cron (see vercel.json). Sends the two
 // no-purchase nudges (day 3 and day 12, both include the 20%
-// welcome-back discount), the three expiring-soon reminders, and the
-// post-expiry win-back — one email per user per type, ever, enforced
-// by email_log. Resident subscriptions only for now; the same pattern
-// extends to medstudent_qb_access later if wanted.
+// welcome-back discount), the three expiring-soon reminders, the
+// post-expiry win-back, and an inactivity re-engagement for paying
+// users who've gone quiet — one email per user per type, ever (the
+// inactivity one can fire again, but only after user_meta.last_seen_at
+// shows they actually came back in between — see its candidate loop
+// below), enforced by email_log. Resident subscriptions only for now;
+// the same pattern extends to medstudent_qb_access later if wanted.
 //
 // Gated by the lifecycle_emails_enabled row in app_settings (toggle in
 // /admin) — ships OFF so a deploy never silently starts emailing real
@@ -26,7 +29,7 @@
 
 import { createClient } from '@supabase/supabase-js'
 import { sendEmail } from './resend.js'
-import { noPurchaseNudgeEmail, noPurchaseNudgeEmail2, expiringSoonEmail, winBackEmail } from './emailTemplates.js'
+import { noPurchaseNudgeEmail, noPurchaseNudgeEmail2, expiringSoonEmail, winBackEmail, inactivityNudgeEmail } from './emailTemplates.js'
 import { buildUnsubscribeUrl } from './unsubscribe.js'
 import { listAllUsers } from './subscriptionStatus.js'
 import { isLifecycleEmailsEnabled } from './emailSettings.js'
@@ -40,6 +43,7 @@ const supabaseAdmin = createClient(
 
 const MAX_PER_TYPE_PER_RUN = 15
 const DAY_MS = 24 * 60 * 60 * 1000
+const INACTIVITY_DAYS = 14
 
 function checkAuthorized(req) {
   const auth = req.headers['authorization']
@@ -70,8 +74,8 @@ export async function cronHandler(req, res) {
     const [users, subsResult, metaResult, logResult] = await Promise.all([
       listAllUsers(supabaseAdmin),
       supabaseAdmin.from('subscriptions').select('*'),
-      supabaseAdmin.from('user_meta').select('user_id, email_opt_out'),
-      supabaseAdmin.from('email_log').select('user_id, email_type'),
+      supabaseAdmin.from('user_meta').select('user_id, email_opt_out, last_seen_at'),
+      supabaseAdmin.from('email_log').select('user_id, email_type, sent_at'),
     ])
     if (subsResult.error) throw subsResult.error
     if (metaResult.error) throw metaResult.error
@@ -79,14 +83,43 @@ export async function cronHandler(req, res) {
 
     const subByUser = new Map(subsResult.data.map(r => [r.user_id, r]))
     const optedOut = new Set(metaResult.data.filter(r => r.email_opt_out).map(r => r.user_id))
+    const lastSeenByUser = new Map(metaResult.data.map(r => [r.user_id, r.last_seen_at]))
     const alreadySent = new Set(logResult.data.map(r => `${r.user_id}:${r.email_type}`))
     const sentThisRun = new Set() // user_id:type sent earlier in *this* run, so a batch cap never double-counts
 
+    // Most recent sent_at per user+type, for the inactivity email only —
+    // that's the one type allowed to fire more than once ever, so it
+    // needs an actual timestamp to compare against, not just a boolean.
+    const lastSentAtByUserType = new Map()
+    for (const r of logResult.data) {
+      const key = `${r.user_id}:${r.email_type}`
+      const prev = lastSentAtByUserType.get(key)
+      if (!prev || new Date(r.sent_at) > new Date(prev)) lastSentAtByUserType.set(key, r.sent_at)
+    }
+
     const pricingUrl = `${process.env.VITE_APP_URL}/pricing`
+    const nudgePricingUrl = `${pricingUrl}?welcome20=1`
+    const dashboardUrl = `${process.env.VITE_APP_URL}/dashboard`
     const now = Date.now()
 
     const wasSent = (userId, type) => alreadySent.has(`${userId}:${type}`) || sentThisRun.has(`${userId}:${type}`)
     const markSent = (userId, type) => sentThisRun.add(`${userId}:${type}`)
+
+    // A paying user with real, non-expiring-soon access who's gone quiet
+    // for INACTIVITY_DAYS. Allowed to fire more than once ever (unlike
+    // every other type here): re-eligible once last_seen_at shows they
+    // actually came back after the previous nudge and have since gone
+    // quiet again. If they never come back at all, last_seen_at never
+    // moves past the previous send, so this naturally stops re-sending —
+    // no extra cooldown logic needed.
+    function isInactivityCandidate(user) {
+      const lastSeenAt = lastSeenByUser.get(user.id)
+      const referenceTime = lastSeenAt ? new Date(lastSeenAt).getTime() : new Date(user.created_at).getTime()
+      if (now - referenceTime < INACTIVITY_DAYS * DAY_MS) return false
+      const lastNudgeSentAt = lastSentAtByUserType.get(`${user.id}:inactivity_nudge`)
+      if (lastNudgeSentAt && (!lastSeenAt || new Date(lastSeenAt).getTime() <= new Date(lastNudgeSentAt).getTime())) return false
+      return true
+    }
 
     // ── Build each type's candidate list ───────────────────────
     const noPurchaseCandidates1 = []
@@ -95,6 +128,7 @@ export async function cronHandler(req, res) {
     const expiring3d = []
     const expiringToday = []
     const winbackCandidates = []
+    const inactivityCandidates = []
 
     for (const u of users) {
       if (optedOut.has(u.id)) continue
@@ -114,12 +148,19 @@ export async function cronHandler(req, res) {
         continue
       }
 
-      // 'lifetime' never expires; 'none' means no real purchase to speak
-      // of (shouldn't normally coexist with a current_period_end, but
-      // guard anyway). 'active'/'canceled'/'past_due' all still carry a
-      // real current_period_end, which is what the date math below uses
-      // — the status label doesn't change when the access actually lapses.
-      if (sub.status === 'lifetime' || sub.status === 'none' || !sub.current_period_end) continue
+      // 'lifetime' never expires, so it only ever competes for the
+      // inactivity nudge, never expiring/win-back.
+      if (sub.status === 'lifetime') {
+        if (isInactivityCandidate(u)) inactivityCandidates.push({ user: u, sub })
+        continue
+      }
+
+      // 'none' means no real purchase to speak of (shouldn't normally
+      // coexist with a current_period_end, but guard anyway).
+      // 'active'/'canceled'/'past_due' all still carry a real
+      // current_period_end, which is what the date math below uses — the
+      // status label doesn't change when the access actually lapses.
+      if (sub.status === 'none' || !sub.current_period_end) continue
 
       const daysRemaining = Math.ceil((new Date(sub.current_period_end).getTime() - now) / DAY_MS)
       const ctx = { user: u, sub, daysRemaining }
@@ -128,17 +169,19 @@ export async function cronHandler(req, res) {
       else if (daysRemaining <= 5 && daysRemaining >= 1 && !wasSent(u.id, 'expiring_3d')) expiring3d.push(ctx)
       else if (daysRemaining === 0 && !wasSent(u.id, 'expiring_today')) expiringToday.push(ctx)
       else if (daysRemaining <= -3 && daysRemaining >= -60 && !wasSent(u.id, 'winback')) winbackCandidates.push(ctx)
+      else if (daysRemaining > 14 && isInactivityCandidate(u)) inactivityCandidates.push(ctx)
     }
 
     // ── Cards-remaining personalization, batched in one query ──
-    const expiringUserIds = [...expiring14d, ...expiring3d, ...expiringToday].map(c => c.user.id)
+    // (expiring*, winback doesn't use it, and inactivity reuses it too)
+    const cardsPersonalizationUserIds = [...expiring14d, ...expiring3d, ...expiringToday, ...inactivityCandidates].map(c => c.user.id)
     const gotItByUser = new Map()
-    if (expiringUserIds.length > 0) {
+    if (cardsPersonalizationUserIds.length > 0) {
       const { data: progressRows, error: progressError } = await supabaseAdmin
         .from('card_progress')
         .select('user_id')
         .eq('state', 'got_it')
-        .in('user_id', expiringUserIds)
+        .in('user_id', cardsPersonalizationUserIds)
       if (progressError) throw progressError
       for (const row of progressRows) {
         gotItByUser.set(row.user_id, (gotItByUser.get(row.user_id) || 0) + 1)
@@ -171,10 +214,10 @@ export async function cronHandler(req, res) {
     }
 
     await sendBatch('no_purchase_nudge', noPurchaseCandidates1, u =>
-      noPurchaseNudgeEmail({ firstName: firstNameOf(u), pricingUrl, unsubscribeUrl: buildUnsubscribeUrl(u.id) })
+      noPurchaseNudgeEmail({ firstName: firstNameOf(u), pricingUrl: nudgePricingUrl, unsubscribeUrl: buildUnsubscribeUrl(u.id) })
     )
     await sendBatch('no_purchase_nudge_2', noPurchaseCandidates2, u =>
-      noPurchaseNudgeEmail2({ firstName: firstNameOf(u), pricingUrl, unsubscribeUrl: buildUnsubscribeUrl(u.id) })
+      noPurchaseNudgeEmail2({ firstName: firstNameOf(u), pricingUrl: nudgePricingUrl, unsubscribeUrl: buildUnsubscribeUrl(u.id) })
     )
 
     function buildExpiringEmail(ctx) {
@@ -197,6 +240,17 @@ export async function cronHandler(req, res) {
     await sendBatch('winback', winbackCandidates, ctx =>
       winBackEmail({ firstName: firstNameOf(ctx.user), pricingUrl, unsubscribeUrl: buildUnsubscribeUrl(ctx.user.id) })
     )
+
+    await sendBatch('inactivity_nudge', inactivityCandidates, ctx => {
+      const total = ctx.sub.has_anatomy_access ? totalCardsWithAnatomy : totalCardsWithoutAnatomy
+      const cardsRemaining = Math.max(0, total - (gotItByUser.get(ctx.user.id) || 0))
+      return inactivityNudgeEmail({
+        firstName: firstNameOf(ctx.user),
+        cardsRemaining,
+        dashboardUrl,
+        unsubscribeUrl: buildUnsubscribeUrl(ctx.user.id),
+      })
+    })
 
     return res.status(200).json({ ok: true, summary })
   } catch (err) {

@@ -34,13 +34,20 @@ export function PricingPage() {
 
     // Welcome-back discount: optimistic, cosmetic-only client check — the
     // real gate is server-side in api/create-checkout.js (this localStorage
-    // flag is trivially spoofable, so it only controls whether the banner
-    // *shows*, never whether the discount is actually applied).
+    // flag, and the welcome20 param below, are trivially spoofable, so they
+    // only control whether the banner *shows*, never whether the discount
+    // is actually applied).
     try {
       const seenBefore = localStorage.getItem(PRICING_SEEN_KEY)
-      if (seenBefore) {
+      // Set by the no-purchase nudge emails' CTA link — lets the banner
+      // show on that click even though it's often someone's first-ever
+      // pricing visit (see api/create-checkout.js for the matching
+      // server-side signal this mirrors).
+      const fromNudgeEmail = new URLSearchParams(window.location.search).get('welcome20') === '1'
+      if (seenBefore || fromNudgeEmail) {
         setEligibleForWelcomeDiscount(true)
-      } else {
+      }
+      if (!seenBefore) {
         localStorage.setItem(PRICING_SEEN_KEY, '1')
       }
     } catch {}
