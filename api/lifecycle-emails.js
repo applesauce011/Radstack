@@ -16,23 +16,32 @@
 //   /api/email-unsubscribe       (the link in every lifecycle email)
 //   /api/admin-broadcast-email   (AdminBroadcastEmail.jsx)
 //   /api/admin-email-settings    (AdminEmailKillSwitch.jsx)
+//
+// Each handler is dynamically imported (not imported at module top
+// level) so only the module the request actually needs loads, and so
+// any failure — even one at that module's own import time — is caught
+// here instead of crashing before this function body ever runs.
 
-import { cronHandler } from './_lib/cronHandler.js'
-import { welcomeHandler } from './_lib/welcomeHandler.js'
-import { unsubscribeHandler } from './_lib/unsubscribeHandler.js'
-import { broadcastHandler } from './_lib/broadcastHandler.js'
-import { settingsHandler } from './_lib/settingsHandler.js'
-
-const ACTIONS = {
-  cron: cronHandler,
-  welcome: welcomeHandler,
-  unsubscribe: unsubscribeHandler,
-  broadcast: broadcastHandler,
-  settings: settingsHandler,
+const LOADERS = {
+  cron: () => import('./_lib/cronHandler.js').then(m => m.cronHandler),
+  welcome: () => import('./_lib/welcomeHandler.js').then(m => m.welcomeHandler),
+  unsubscribe: () => import('./_lib/unsubscribeHandler.js').then(m => m.unsubscribeHandler),
+  broadcast: () => import('./_lib/broadcastHandler.js').then(m => m.broadcastHandler),
+  settings: () => import('./_lib/settingsHandler.js').then(m => m.settingsHandler),
 }
 
 export default async function handler(req, res) {
-  const fn = ACTIONS[req.query.action]
-  if (!fn) return res.status(404).json({ error: 'Unknown action' })
-  return fn(req, res)
+  const load = LOADERS[req.query.action]
+  if (!load) return res.status(404).json({ error: 'Unknown action' })
+
+  try {
+    const fn = await load()
+    return await fn(req, res)
+  } catch (err) {
+    console.error('[lifecycle-emails] fatal:', err)
+    // TEMP: surfacing the real error while we diagnose the
+    // FUNCTION_INVOCATION_FAILED seen right after this consolidation
+    // first went live — strip the `stack` field once resolved.
+    return res.status(500).json({ error: err.message, stack: err.stack })
+  }
 }
