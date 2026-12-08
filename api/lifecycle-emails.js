@@ -39,9 +39,6 @@ export default async function handler(req, res) {
     return await fn(req, res)
   } catch (err) {
     console.error('[lifecycle-emails] fatal:', err)
-    // TEMP: surfacing the real error while we diagnose the
-    // FUNCTION_INVOCATION_FAILED seen right after this consolidation
-    // first went live — strip the `stack` field once resolved.
-    return res.status(500).json({ error: err.message, stack: err.stack })
+    return res.status(500).json({ error: err.message })
   }
 }
