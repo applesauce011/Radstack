@@ -11,21 +11,21 @@
 //   3. Import the subsections here and add to DECK_MODULES
 // ============================================================
 
-import { SUBSPECIALTY_CONFIG, ANATOMY_SECTIONS, FREE_SECTIONS } from './config'
+import { SUBSPECIALTY_CONFIG, ANATOMY_SECTIONS, FREE_SECTIONS } from './config.js'
 
 // ── Import card content from each subspecialty deck ──────────
-import { neuroSubsections }      from './decks/neuro'
-import { chestSubsections }      from './decks/chest'
-import { mskSubsections }        from './decks/msk'
-import { abdominalSubsections }  from './decks/abdominal'
-import { breastSubsections }     from './decks/breast'
-import { guSubsections }         from './decks/gu'
-import { pediatricSubsections }  from './decks/pediatric'
-import { nucsSubsections }       from './decks/nucs'
-import { irSubsections }         from './decks/ir'
-import { obstetricsSubsections } from './decks/obstetrics'
-import { cardiacSubsections }    from './decks/cardiac'
-import { physicsSubsections }    from './decks/physics'
+import { neuroSubsections }      from './decks/neuro.js'
+import { chestSubsections }      from './decks/chest.js'
+import { mskSubsections }        from './decks/msk.js'
+import { abdominalSubsections }  from './decks/abdominal.js'
+import { breastSubsections }     from './decks/breast.js'
+import { guSubsections }         from './decks/gu.js'
+import { pediatricSubsections }  from './decks/pediatric.js'
+import { nucsSubsections }       from './decks/nucs.js'
+import { irSubsections }         from './decks/ir.js'
+import { obstetricsSubsections } from './decks/obstetrics.js'
+import { cardiacSubsections }    from './decks/cardiac.js'
+import { physicsSubsections }    from './decks/physics.js'
 
 // ── Map: subspecialty id → its subsections array ─────────────
 const DECK_MODULES = {
