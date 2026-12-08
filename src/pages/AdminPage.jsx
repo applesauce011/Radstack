@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react'
 import { Navbar } from '../components/layout/Navbar'
 import { OverviewSection, ExpiringSoonSection, UsersDirectorySection } from '../components/admin/AdminOverview'
 import { EmailTemplatesSection } from '../components/admin/AdminEmailTemplates'
+import { AdminBroadcastEmail } from '../components/admin/AdminBroadcastEmail'
+import { AdminEmailKillSwitch } from '../components/admin/AdminEmailKillSwitch'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 const FUNNEL_STEPS = [
@@ -280,6 +282,8 @@ export function AdminPage() {
           </>
         )}
 
+        <AdminEmailKillSwitch secret={secret} />
+        <AdminBroadcastEmail secret={secret} />
         <EmailTemplatesSection />
 
         {/* ── Section 1: Anatomy Access ───────────────────── */}
