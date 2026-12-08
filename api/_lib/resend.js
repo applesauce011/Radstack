@@ -25,7 +25,7 @@ export async function sendEmail({ to, subject, html, text }) {
   if (!from) throw new Error('EMAIL_FROM_ADDRESS is not set.')
 
   const { data, error } = await getClient().emails.send({
-    from: `RadStack <${from}>`,
+    from: `RadiologyStack <${from}>`,
     to,
     replyTo: replyTo || undefined,
     subject,
