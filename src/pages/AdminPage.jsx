@@ -4,6 +4,7 @@ import { OverviewSection, ExpiringSoonSection, UsersDirectorySection } from '../
 import { EmailTemplatesSection } from '../components/admin/AdminEmailTemplates'
 import { AdminBroadcastEmail } from '../components/admin/AdminBroadcastEmail'
 import { AdminEmailKillSwitch } from '../components/admin/AdminEmailKillSwitch'
+import { AdminEmailLog } from '../components/admin/AdminEmailLog'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 const FUNNEL_STEPS = [
@@ -260,6 +261,7 @@ export function AdminPage() {
 
         <AdminEmailKillSwitch secret={secret} />
         <AdminBroadcastEmail secret={secret} />
+        <AdminEmailLog secret={secret} />
         <EmailTemplatesSection />
 
         {/* ── Section 1: Anatomy Access ───────────────────── */}
