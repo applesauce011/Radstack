@@ -32,7 +32,7 @@ import { sendEmail } from './resend.js'
 import { noPurchaseNudgeEmail, noPurchaseNudgeEmail2, expiringSoonEmail, winBackEmail, inactivityNudgeEmail } from './emailTemplates.js'
 import { buildUnsubscribeUrl } from './unsubscribe.js'
 import { listAllUsers } from './subscriptionStatus.js'
-import { isLifecycleEmailsEnabled } from './emailSettings.js'
+import { isLifecycleEmailsEnabled, recordLastRun } from './emailSettings.js'
 import { getAllAccessibleCards } from '../../src/data/index.js'
 
 const supabaseAdmin = createClient(
@@ -63,12 +63,25 @@ async function mapWithConcurrency(items, limit, fn) {
 }
 
 export async function cronHandler(req, res) {
+  const trigger = (req.headers['user-agent'] || '').startsWith('vercel-cron') ? 'cron' : 'manual'
+
   if (!checkAuthorized(req)) {
+    // Record rejected Vercel Cron calls (not random unauthenticated
+    // hits) so /admin shows it when the daily job is being turned away,
+    // almost always because CRON_SECRET isn't set in Vercel.
+    if (trigger === 'cron') {
+      const detail = process.env.CRON_SECRET
+        ? 'Vercel Cron called but its Authorization header did not match CRON_SECRET.'
+        : 'Vercel Cron called but CRON_SECRET is not set in Vercel env vars, so the request was rejected.'
+      console.error('[cronHandler] unauthorized:', detail)
+      await recordLastRun(supabaseAdmin, { trigger, result: 'unauthorized', detail })
+    }
     return res.status(401).json({ error: 'Unauthorized' })
   }
 
   try {
     if (!(await isLifecycleEmailsEnabled(supabaseAdmin))) {
+      await recordLastRun(supabaseAdmin, { trigger, result: 'disabled', detail: 'Kill switch is OFF, nothing sent.' })
       return res.status(200).json({ ok: true, skipped: 'lifecycle_emails_enabled is off' })
     }
     const [users, subsResult, metaResult, logResult] = await Promise.all([
@@ -198,18 +211,24 @@ export async function cronHandler(req, res) {
 
     async function sendBatch(label, items, buildEmail) {
       const capped = items.slice(0, MAX_PER_TYPE_PER_RUN)
-      const outcomes = await mapWithConcurrency(capped, 5, async item => {
+      // 2 at a time keeps well under Resend's per-second API rate
+      // limit (a 429 there used to fail silently, never reaching
+      // email_log, so it looked like nothing was attempted).
+      const outcomes = await mapWithConcurrency(capped, 2, async item => {
         const user = item.user ?? item
         const { subject, html, text } = buildEmail(item)
         await sendEmail({ to: user.email, subject, html, text })
-        await supabaseAdmin.from('email_log').insert({ user_id: user.id, email_type: label })
         markSent(user.id, label)
+        const { error: logError } = await supabaseAdmin.from('email_log').insert({ user_id: user.id, email_type: label })
+        if (logError) console.error(`[cronHandler] email_log insert failed (${label}, ${user.id}):`, logError.message)
       })
+      const failed = outcomes.filter(o => o.status === 'rejected').map(o => o.reason?.message)
+      if (failed.length) console.error(`[cronHandler] ${label}: ${failed.length} send(s) failed:`, failed)
       summary[label] = {
         candidates: items.length,
         attempted: capped.length,
         sent: outcomes.filter(o => o.status === 'fulfilled').length,
-        failed: outcomes.filter(o => o.status === 'rejected').map(o => o.reason?.message),
+        failed,
       }
     }
 
@@ -252,9 +271,12 @@ export async function cronHandler(req, res) {
       })
     })
 
+    const anyFailed = Object.values(summary).some(s => s.failed.length > 0)
+    await recordLastRun(supabaseAdmin, { trigger, result: anyFailed ? 'partial' : 'ok', summary })
     return res.status(200).json({ ok: true, summary })
   } catch (err) {
     console.error('[cronHandler] error:', err.message)
+    await recordLastRun(supabaseAdmin, { trigger, result: 'error', detail: err.message })
     return res.status(500).json({ error: err.message })
   }
 }
