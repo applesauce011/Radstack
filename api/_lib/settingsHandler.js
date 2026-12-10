@@ -1,9 +1,9 @@
-// GET  → { enabled }
+// GET  → { enabled, lastRun }  (lastRun: the cron's most recent outcome, see emailSettings.js)
 // POST { enabled } → sets the kill switch
 // Protected by X-Admin-Secret, same pattern as every other admin-*.js file.
 
 import { createClient } from '@supabase/supabase-js'
-import { isLifecycleEmailsEnabled, setLifecycleEmailsEnabled } from './emailSettings.js'
+import { isLifecycleEmailsEnabled, setLifecycleEmailsEnabled, getLastRun } from './emailSettings.js'
 
 const supabaseAdmin = createClient(
   process.env.VITE_SUPABASE_URL,
@@ -24,8 +24,11 @@ export async function settingsHandler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const enabled = await isLifecycleEmailsEnabled(supabaseAdmin)
-      return res.status(200).json({ enabled })
+      const [enabled, lastRun] = await Promise.all([
+        isLifecycleEmailsEnabled(supabaseAdmin),
+        getLastRun(supabaseAdmin),
+      ])
+      return res.status(200).json({ enabled, lastRun })
     }
     if (req.method === 'POST') {
       const { enabled } = req.body || {}

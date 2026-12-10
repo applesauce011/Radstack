@@ -11,7 +11,8 @@
 // unsubscribe link — needed to change.
 //
 // Original paths, still exactly what everything calls:
-//   /api/cron-lifecycle-emails   (Vercel Cron + manual test trigger)
+//   /api/cron-lifecycle-emails   (manual trigger, the Run now button in /admin;
+//                                Vercel Cron itself calls /api/lifecycle-emails)
 //   /api/send-welcome-email      (src/App.jsx, right after signup)
 //   /api/email-unsubscribe       (the link in every lifecycle email)
 //   /api/admin-broadcast-email   (AdminBroadcastEmail.jsx)
@@ -32,8 +33,22 @@ const LOADERS = {
   log: () => import('./_lib/logHandler.js').then(m => m.logHandler),
 }
 
+// The Vercel Cron job (vercel.json "crons") calls this file's real path,
+// /api/lifecycle-emails, with no ?action, rather than the rewritten
+// /api/cron-lifecycle-emails: Vercel doesn't document cron requests as
+// going through rewrites, so pointing the cron at a rewrite risked it
+// silently never reaching this function. It's recognized by the
+// user-agent Vercel sends ("vercel-cron/1.0"); cronHandler still
+// requires the CRON_SECRET bearer token, so the user-agent alone grants
+// nothing.
+function resolveAction(req) {
+  if (req.query.action) return req.query.action
+  if ((req.headers['user-agent'] || '').startsWith('vercel-cron')) return 'cron'
+  return undefined
+}
+
 export default async function handler(req, res) {
-  const load = LOADERS[req.query.action]
+  const load = LOADERS[resolveAction(req)]
   if (!load) return res.status(404).json({ error: 'Unknown action' })
 
   try {
