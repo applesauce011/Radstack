@@ -19,6 +19,7 @@ import { MCQCard } from '../../components/medstudents/questionBank/MCQCard'
 import { AnswerExplanationPanel } from '../../components/medstudents/questionBank/AnswerExplanationPanel'
 import { startMedStudentCheckout, storePendingMedStudentPurchase, storeAuthTrack } from '../../utils/medStudentCheckout'
 import { Icon } from '../../components/ui/Icon'
+import { trackPurchaseForCheckoutSession } from '../../utils/metaPixel'
 
 // Free preview: a deterministic (not random — refreshing can't farm new
 // content for free) sample spread across every clerkship, so an anonymous
@@ -409,7 +410,10 @@ export function MedStudentQuestionBankPage() {
   // Returning from Stripe Checkout (success_url=/medstudents/questions?purchased=1) —
   // the webhook may take a few seconds, so re-check access a couple of times.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('purchased') !== '1') return
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('purchased') !== '1') return
+    // Meta Pixel Purchase, once per order (see src/utils/metaPixel.js).
+    trackPurchaseForCheckoutSession(params.get('session_id'))
     let attempts = 0
     const poll = async () => {
       await refreshAccess()

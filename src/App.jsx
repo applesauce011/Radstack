@@ -34,6 +34,7 @@ import { MedStudentHowToReadPage } from './pages/medstudents/MedStudentHowToRead
 import { RedeemPage } from './pages/RedeemPage'
 import { SUBSPECIALTIES } from './data/index'
 import { Analytics } from '@vercel/analytics/react'
+import { safeFbq } from './utils/metaPixel'
 import { Footer } from './components/layout/Footer'
 import { PromoBanner } from './components/layout/PromoBanner'
 
@@ -77,6 +78,23 @@ function ScrollToTop() {
     }
     window.scrollTo(0, 0)
   }, [pathname, hash])
+  return null
+}
+
+// ── Meta Pixel PageView on client-side navigation ─────────────
+// index.html's inline Meta Pixel snippet fires the PageView for the first
+// page load. The pixel's own history-based SPA tracking doesn't reliably
+// fire for this app, so this sends one PageView per in-app route change.
+// Tracking the last-sent path (rather than "skip the first run") keeps it
+// from double-firing under StrictMode's dev double-effect.
+let lastPixelPath = typeof window !== 'undefined' ? window.location.pathname : null
+function MetaPixelPageView() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (pathname === lastPixelPath) return
+    lastPixelPath = pathname
+    safeFbq('track', 'PageView')
+  }, [pathname])
   return null
 }
 
@@ -255,6 +273,7 @@ export default function App() {
     <>
     <Analytics />
     <ScrollToTop />
+    <MetaPixelPageView />
     <PromoBannerWithGuard />
     <Routes>
       <Route path="/"          element={<LandingPage />} />

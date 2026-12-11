@@ -17,6 +17,24 @@
     <link rel="icon" type="image/jpeg" href="/logo-mark.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Meta Pixel Code (Meta ads). Later in-app route changes send their
+         PageView from MetaPixelPageView in src/App.jsx. Don't set
+         fbq.disablePushState: it makes the pixel drop every PageView after
+         the first. -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1199332749632359');
+    fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+
     <!-- Primary SEO — defaults only: this is the shared app shell used by
          every route before client JS mounts. Each public page overrides
          title/description/canonical/OG/Twitter via usePageMeta (see
@@ -204,6 +222,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1199332749632359&amp;ev=PageView&amp;noscript=1" /></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
