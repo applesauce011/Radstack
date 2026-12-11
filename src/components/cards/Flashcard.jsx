@@ -384,7 +384,7 @@ function CardBack({ card, onFlip, cardState, onRate, previews }) {
   return (
     <div
       ref={scrollRef}
-      className="card-face card-back"
+      className="card-face card-back card-back-face"
       style={{
         background: 'var(--bg-card)',
         border: '1px solid var(--border-default)',
@@ -554,7 +554,7 @@ function CardBack({ card, onFlip, cardState, onRate, previews }) {
       </div>
 
       {/* Rating buttons */}
-      <div style={{
+      <div className="rating-row" style={{
         display: 'flex', gap: '8px', marginTop: '16px',
         paddingTop: '16px', borderTop: '1px solid var(--border-subtle)',
       }}>
@@ -564,8 +564,9 @@ function CardBack({ card, onFlip, cardState, onRate, previews }) {
             <button
               key={b.state}
               onClick={(e) => { e.stopPropagation(); onRate(b.state) }}
+              className="rating-btn"
               style={{
-                flex: 1, padding: previews ? '8px 6px' : '10px 6px', borderRadius: 'var(--radius-md)',
+                flex: 1, minWidth: 0, padding: previews ? '8px 6px' : '10px 6px', borderRadius: 'var(--radius-md)',
                 border: `2px solid ${active ? b.color : 'var(--border-default)'}`,
                 background: active ? b.dim : 'var(--bg-elevated)',
                 color: active ? b.color : 'var(--text-secondary)',
@@ -574,9 +575,9 @@ function CardBack({ card, onFlip, cardState, onRate, previews }) {
                 display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px',
               }}
             >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <span className="rating-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                 <Icon name={b.icon} size={14} color={b.color} /> {b.label}
-                <span style={{ fontSize: '11px', opacity: 0.6 }}>({b.key})</span>
+                <span className="rating-key" style={{ fontSize: '11px', opacity: 0.6 }}>({b.key})</span>
               </span>
               {previews && (
                 <span style={{ fontSize: '11px', fontWeight: '500', color: 'var(--text-muted)' }}>
@@ -588,8 +589,10 @@ function CardBack({ card, onFlip, cardState, onRate, previews }) {
         })}
         <button
           onClick={(e) => { e.stopPropagation(); onFlip() }}
+          className="rating-flip-btn"
+          title="Flip back"
           style={{
-            padding: '10px 14px', borderRadius: 'var(--radius-md)',
+            flexShrink: 0, padding: '10px 14px', borderRadius: 'var(--radius-md)',
             border: '1px solid var(--border-default)', background: 'var(--bg-elevated)',
             color: 'var(--text-muted)', cursor: 'pointer', fontSize: '13px',
             fontFamily: 'var(--font-body)', transition: 'all var(--transition)',

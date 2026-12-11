@@ -192,6 +192,19 @@ a { text-decoration: none; color: inherit; }
   .section-actions > button[title] { padding: 9px 14px !important; }
 }
 
+/* Flashcard rating row: keep all four buttons inside the card on phones.
+   Keyboard hints (A/S/D) are hidden where there is no keyboard. */
+@media (max-width: 600px), (hover: none) {
+  .rating-key { display: none; }
+}
+@media (max-width: 600px) {
+  .rating-row { gap: 6px !important; }
+  .rating-btn { padding-left: 4px !important; padding-right: 4px !important; }
+  .rating-flip-btn { padding-left: 10px !important; padding-right: 10px !important; }
+  .rating-label { flex-direction: column; gap: 3px !important; white-space: nowrap; }
+  .card-back-face { padding-left: 18px !important; padding-right: 18px !important; }
+}
+
 /* Dashboard "Today's Plan" split: action rows (flexible) + This Week
    timeline (fixed width, sized to its own content, not half the card) */
 .dashboard-split {
