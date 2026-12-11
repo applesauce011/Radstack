@@ -202,7 +202,40 @@ a { text-decoration: none; color: inherit; }
   .rating-btn { padding-left: 4px !important; padding-right: 4px !important; }
   .rating-flip-btn { padding-left: 10px !important; padding-right: 10px !important; }
   .rating-label { flex-direction: column; gap: 3px !important; white-space: nowrap; }
-  .card-back-face { padding-left: 18px !important; padding-right: 18px !important; }
+}
+
+/* Study page on phones: slimmer card. Near edge-to-edge, smaller corners,
+   less inner padding, and the card grows to fill the screen height
+   instead of a fixed 460px box. Keyboard hints hidden on touch screens. */
+@media (hover: none) {
+  .kbd-hint { display: none !important; }
+}
+@media (max-width: 600px) {
+  .study-wrap { padding: 14px 10px 0 !important; }
+  .study-card-slot { margin-top: 14px !important; }
+  .card-face { border-radius: 16px; }
+  .card-front-face, .card-back-face { padding: 20px 16px !important; }
+  /* Differential Sprint uses the same slim card treatment mid-sprint */
+  .sprint-wrap--active { padding: 14px 10px 40px !important; }
+  .sprint-card { border-radius: 16px !important; padding: 20px 16px !important; }
+  .card-stage, .card-stage .card-inner {
+    min-height: max(460px, calc(100vh - 200px)) !important;
+    min-height: max(460px, calc(100dvh - 200px)) !important;
+  }
+}
+
+/* Card scrollbars: where scrollbars are always visible (e.g. Windows),
+   keep them thin and stop them short of the rounded corners. Phones use
+   overlay scrollbars that only show while scrolling. */
+.card-scroll::-webkit-scrollbar,
+.card-table-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.card-scroll::-webkit-scrollbar-track,
+.card-table-scroll::-webkit-scrollbar-track { background: transparent; }
+.card-scroll::-webkit-scrollbar-track { margin: 22px 0; }
+.card-scroll::-webkit-scrollbar-thumb,
+.card-table-scroll::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 999px; }
+@supports (-moz-appearance: none) {
+  .card-scroll, .card-table-scroll { scrollbar-width: thin; scrollbar-color: var(--border-default) transparent; }
 }
 
 /* Dashboard "Today's Plan" split: action rows (flexible) + This Week

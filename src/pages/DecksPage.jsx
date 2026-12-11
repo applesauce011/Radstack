@@ -55,16 +55,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
             <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)' }}>
               {section.label}
             </div>
-            {isPremiumLocked && (
-              <span style={{
-                fontSize: '10px', fontWeight: '600', letterSpacing: '0.05em',
-                textTransform: 'uppercase', color: 'var(--accent-cyan)',
-                background: 'rgba(34,211,238,0.08)', border: '1px solid rgba(34,211,238,0.25)',
-                borderRadius: '999px', padding: '2px 8px', whiteSpace: 'nowrap',
-              }}>
-                Premium
-              </span>
-            )}
+            {/* Locked sections show only the Unlock button on the right (no separate Premium badge) */}
             {/* On phones the % sits beside the title so the Study button can take a full-width row */}
             {!isEmpty && !isPremiumLocked && (
               <span className="section-pct-mobile" style={{

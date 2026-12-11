@@ -28,7 +28,7 @@ function BulletSection({ title, items, color = 'var(--accent-cyan)' }) {
 
 export function AnswerRevealPanel({ question }) {
   return (
-    <div style={{
+    <div className="sprint-card" style={{
       background: 'var(--bg-card)', border: '1px solid var(--border-default)',
       borderRadius: 'var(--radius-xl)', padding: '28px', marginTop: '16px',
       animation: 'fadeIn 0.3s ease',
