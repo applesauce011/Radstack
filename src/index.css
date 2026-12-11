@@ -150,6 +150,31 @@ a { text-decoration: none; color: inherit; }
   .navbar-mobile-toggle { display: flex !important; }
 }
 
+/* Modal: never taller than the screen; scroll inside if content is long */
+@media (max-width: 600px), (max-height: 900px) {
+  .modal-overlay { padding: 12px !important; }
+  .modal-panel { padding: 20px !important; }
+  .modal-title { font-size: 18px !important; margin-bottom: 14px !important; }
+}
+
+/* Start Study modal: compact layout on phones and short laptop screens */
+@media (max-width: 600px), (max-height: 900px) {
+  .study-stats { margin-bottom: 14px !important; }
+  .study-section { margin-bottom: 14px !important; }
+  .study-section-label { margin-bottom: 8px !important; }
+  .study-modes {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px !important;
+  }
+  .study-mode-btn { padding: 9px 10px !important; gap: 6px; }
+  .study-mode-label { font-size: 13px !important; line-height: 1.25; }
+  .study-mode-desc { display: none; }
+  .study-count-box { padding: 8px 12px !important; }
+  .study-shuffle { padding: 9px 12px !important; margin-bottom: 16px !important; }
+  .study-shuffle-desc { display: none; }
+}
+
 /* Dashboard "Today's Plan" split: action rows (flexible) + This Week
    timeline (fixed width, sized to its own content, not half the card) */
 .dashboard-split {

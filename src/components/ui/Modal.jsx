@@ -13,6 +13,7 @@ export function Modal({ isOpen, onClose, children, title, maxWidth = '480px' }) 
   return (
     <div
       onClick={onClose}
+      className="modal-overlay"
       style={{
         position: 'fixed', inset: 0, zIndex: 1000,
         background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)',
@@ -23,8 +24,12 @@ export function Modal({ isOpen, onClose, children, title, maxWidth = '480px' }) 
     >
       <div
         onClick={e => e.stopPropagation()}
+        className="modal-panel"
         style={{
           width: '100%', maxWidth,
+          // Never taller than the visible screen: scroll inside instead of
+          // pushing the title and buttons off the top and bottom.
+          maxHeight: '100%', overflowY: 'auto', overscrollBehavior: 'contain',
           background: 'var(--bg-card)',
           border: '1px solid var(--border-default)',
           borderRadius: 'var(--radius-xl)',
@@ -33,7 +38,7 @@ export function Modal({ isOpen, onClose, children, title, maxWidth = '480px' }) 
         }}
       >
         {title && (
-          <h2 style={{
+          <h2 className="modal-title" style={{
             fontFamily: 'var(--font-display)', fontSize: '20px',
             marginBottom: '24px', color: 'var(--text-primary)',
           }}>
