@@ -6,6 +6,7 @@
     { "source": "/api/admin-broadcast-email", "destination": "/api/lifecycle-emails?action=broadcast" },
     { "source": "/api/admin-email-settings", "destination": "/api/lifecycle-emails?action=settings" },
     { "source": "/api/admin-email-log", "destination": "/api/lifecycle-emails?action=log" },
+    { "source": "/api/welcome-discount", "destination": "/api/create-checkout" },
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/(.*)", "destination": "/spa-shell.html" }
   ],

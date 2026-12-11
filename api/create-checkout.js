@@ -1,7 +1,9 @@
 // ============================================================
 // Create Stripe Checkout Session
 // POST /api/create-checkout
-// Body: { priceId: string }
+// Body: { priceId: string, applyWelcomeDiscount?: boolean }
+//
+// GET /api/welcome-discount (rewrite) → { eligible: boolean }
 // Auth: Authorization: Bearer <supabase-jwt>
 //
 // Verifies the user's Supabase JWT, creates a Stripe Checkout
@@ -12,7 +14,7 @@
 
 import Stripe from 'stripe'
 import { createClient } from '@supabase/supabase-js'
-import { isPromoActive } from '../src/data/promo.js'
+import { isWelcomeDiscountEligible } from './_lib/welcomeDiscount.js'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
 
@@ -29,7 +31,7 @@ const VALID_PRICE_IDS = () => [
 ].filter(Boolean)
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
+  if (req.method !== 'POST' && req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
@@ -39,6 +41,15 @@ export default async function handler(req, res) {
 
   const { data: { user }, error: authError } = await supabaseAdmin.auth.getUser(token)
   if (authError || !user) return res.status(401).json({ error: 'Unauthorized' })
+
+  // GET /api/welcome-discount (rewritten here in vercel.json, to stay
+  // under the serverless function limit): tells the pricing page whether
+  // to show the 20% off banner, using the exact check the POST below uses
+  // to attach the coupon.
+  if (req.method === 'GET') {
+    const eligible = await isWelcomeDiscountEligible(supabaseAdmin, user.id)
+    return res.status(200).json({ eligible })
+  }
 
   // Parse body (Vercel parses JSON bodies automatically)
   const { priceId, applyWelcomeDiscount } = req.body
@@ -53,49 +64,12 @@ export default async function handler(req, res) {
     .eq('user_id', user.id)
     .maybeSingle()
 
-  // Welcome-back discount eligibility is always re-derived here — the
-  // client's `applyWelcomeDiscount` flag (and the localStorage check behind
-  // it) is only a UI hint and is never trusted on its own. Eligible means:
-  // never purchased, AND either
-  //   (a) has a `pricing_page_viewed` analytics event from more than ~2
-  //       minutes ago (so the very first visit, which just logged this
-  //       same event, never qualifies), or
-  //   (b) has a no_purchase_nudge/_2 row in email_log — those are only
-  //       ever written by the cron job to an account that's already 3+
-  //       days old and never purchased (see cronHandler.js), so receiving
-  //       one is itself a server-controlled signal. Without this, someone
-  //       clicking "See Plans" straight from that email — often their
-  //       first-ever pricing visit, often a different device than they
-  //       signed up on — would never clear the 2-minute-old-view check,
-  //       so the "applied automatically" discount the email promised
-  //       would silently fail to apply.
-  //
-  // Suppressed entirely while a sitewide promo (e.g. Black Friday) is
-  // active: Stripe can't combine `discounts` with `allow_promotion_codes`
-  // on one session, so an auto-applied welcome discount would hide the
-  // promo-code box from exactly the visitors the promo banner targets.
-  let discountEligible = false
-  if (applyWelcomeDiscount && !existingSub && process.env.STRIPE_COUPON_WELCOME20 && !isPromoActive()) {
-    const twoMinutesAgo = new Date(Date.now() - 2 * 60 * 1000).toISOString()
-    const [{ data: priorView }, { data: nudgeEmailSent }] = await Promise.all([
-      supabaseAdmin
-        .from('analytics_events')
-        .select('id')
-        .eq('user_id', user.id)
-        .eq('event_name', 'pricing_page_viewed')
-        .lt('created_at', twoMinutesAgo)
-        .limit(1)
-        .maybeSingle(),
-      supabaseAdmin
-        .from('email_log')
-        .select('id')
-        .eq('user_id', user.id)
-        .in('email_type', ['no_purchase_nudge', 'no_purchase_nudge_2'])
-        .limit(1)
-        .maybeSingle(),
-    ])
-    discountEligible = !!priorView || !!nudgeEmailSent
-  }
+  // Welcome-back discount: re-derived server-side with the same check the
+  // pricing page's banner uses (GET above), so the banner and the charge
+  // always agree. The client's `applyWelcomeDiscount` flag only means "the
+  // banner was shown"; it is never trusted on its own.
+  const discountEligible = !!applyWelcomeDiscount && !existingSub
+    && await isWelcomeDiscountEligible(supabaseAdmin, user.id)
 
   let session
   try {

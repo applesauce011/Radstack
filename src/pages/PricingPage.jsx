@@ -12,7 +12,7 @@ import { Button } from '../components/ui/Button'
 import { startCheckout, storePendingPlan } from '../utils/checkout'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { trackEvent } from '../utils/analytics'
-import { PRICING_SEEN_KEY } from '../utils/welcomeDiscount'
+import { fetchWelcomeDiscountEligibility } from '../utils/welcomeDiscount'
 import { isPromoActive } from '../data/promo'
 import { previewRenewalExpiry } from '../utils/subscriptionDates'
 import { Icon } from '../components/ui/Icon'
@@ -31,34 +31,30 @@ export function PricingPage() {
 
   useEffect(() => {
     trackEvent('pricing_page_viewed')
-
-    // Welcome-back discount: optimistic, cosmetic-only client check — the
-    // real gate is server-side in api/create-checkout.js (this localStorage
-    // flag, and the welcome20 param below, are trivially spoofable, so they
-    // only control whether the banner *shows*, never whether the discount
-    // is actually applied).
-    try {
-      const seenBefore = localStorage.getItem(PRICING_SEEN_KEY)
-      // Set by the no-purchase nudge emails' CTA link — lets the banner
-      // show on that click even though it's often someone's first-ever
-      // pricing visit (see api/create-checkout.js for the matching
-      // server-side signal this mirrors).
-      const fromNudgeEmail = new URLSearchParams(window.location.search).get('welcome20') === '1'
-      if (seenBefore || fromNudgeEmail) {
-        setEligibleForWelcomeDiscount(true)
-      }
-      if (!seenBefore) {
-        localStorage.setItem(PRICING_SEEN_KEY, '1')
-      }
-    } catch {}
   }, [])
 
+  // Welcome-back discount: the server decides (api/_lib/welcomeDiscount.js),
+  // using the same check checkout uses to attach the coupon, so the banner
+  // only shows when the discount will really apply. Only asked for signed-in
+  // users who haven't bought; the promo check is repeated server-side.
+  const mightBeEligible = isAuthenticated && !hasAccess && !subscription && !isPromoActive()
+  useEffect(() => {
+    if (!mightBeEligible) {
+      setEligibleForWelcomeDiscount(false)
+      return
+    }
+    let cancelled = false
+    fetchWelcomeDiscountEligibility().then(eligible => {
+      if (!cancelled) setEligibleForWelcomeDiscount(eligible)
+    })
+    return () => { cancelled = true }
+  }, [mightBeEligible])
+
   const isExpiredUser = !hasAccess && !!subscription
-  // Suppressed while a sitewide promo (e.g. Black Friday) is active — mirrors
-  // api/create-checkout.js, which does the same on the server. Showing a
-  // crossed-out 20% here while the Black Friday banner is advertising 40%
-  // would be confusing, and the 20% wouldn't even be the one that applies.
-  const showWelcomeDiscount = isAuthenticated && !hasAccess && !subscription && eligibleForWelcomeDiscount && !isPromoActive()
+  // Suppressed while a sitewide promo (e.g. Black Friday) is active (via
+  // mightBeEligible): a crossed-out 20% next to a banner advertising 40%
+  // would be confusing, and the 20% wouldn't be the one that applies.
+  const showWelcomeDiscount = mightBeEligible && eligibleForWelcomeDiscount
 
   const expiredStats = isExpiredUser ? getStatsForCards(getAllAccessibleCards(true, false)) : null
 
