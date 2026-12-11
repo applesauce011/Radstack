@@ -4,6 +4,7 @@ import { Navbar } from '../../components/layout/Navbar'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { Button } from '../../components/ui/Button'
 import { UnlockPrompt } from '../../components/paywall/UnlockPrompt'
+import { PreviewBar } from '../../components/paywall/PreviewBar'
 import { MedStudentExpiringSoonBanner } from '../../components/paywall/MedStudentExpiringSoonBanner'
 import { useAuthStore } from '../../store/authStore'
 import { useMedStudentAccessStore } from '../../store/medStudentAccessStore'
@@ -226,19 +227,13 @@ function Setup({ onStart }) {
 
       {!hasQbAccess && (
         <>
-          <UnlockPrompt
+          <PreviewBar
             theme="amber"
-            icon="lock"
-            title={isAuthenticated ? 'This Is a Free Preview' : 'Sign Up to Unlock the Question Bank'}
-            description={
-              isAuthenticated
-                ? `This is a free preview with access to ${FREE_PREVIEW_LIMIT} questions. Unlock full access to all ${getMsqbQuestionCount()} questions across every clerkship, with progress tracking.`
-                : `Try ${FREE_PREVIEW_LIMIT} free questions below, or create a free account and unlock all ${getMsqbQuestionCount()} questions for $12: 4 months of full access.`
-            }
-            buttonText={isAuthenticated ? 'Unlock Full Access →' : 'Sign Up & Unlock →'}
-            note={isAuthenticated ? '$12 for 4 months' : null}
+            headline={`${FREE_PREVIEW_LIMIT} free questions.`}
+            description={`Unlock all ${getMsqbQuestionCount()} questions across every clerkship for $12 (4 months).`}
+            buttonText={isAuthenticated ? 'Unlock →' : 'Sign up & unlock →'}
             onButtonClick={() => handleUnlockClick({ isAuthenticated, navigate, setCheckoutError })}
-            style={{ marginBottom: '20px' }}
+            style={{ marginBottom: '16px' }}
           />
           {checkoutError && (
             <div style={{ fontSize: '13px', color: 'var(--accent-rose)', marginBottom: '16px' }}>{checkoutError}</div>

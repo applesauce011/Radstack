@@ -11,6 +11,7 @@ import { DS_POOL, DS_STATUS } from '../data/differentialSprint/types'
 import { Navbar } from '../components/layout/Navbar'
 import { Button } from '../components/ui/Button'
 import { UnlockPrompt } from '../components/paywall/UnlockPrompt'
+import { PreviewBar } from '../components/paywall/PreviewBar'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { SprintSetupControls } from '../components/differentialSprint/SprintSetupControls'
@@ -59,6 +60,7 @@ function SprintLanding() {
   } = useDifferentialSprintStore()
   const { progress, isSynced } = useDifferentialSprintProgressStore()
   const { hasAccess } = useSubscriptionStore()
+  const { isAuthenticated } = useAuthStore()
   const { sprintOn } = useCoachStatus()
   const plan = useSprintPlan()
   const countCap = hasAccess ? null : FREE_PREVIEW_LIMIT
@@ -131,12 +133,12 @@ function SprintLanding() {
 
       {!hasAccess && (
         <>
-          <UnlockPrompt
+          <PreviewBar
             theme="purple"
-            icon="lock"
-            title="This Is a Free Preview"
-            description={`This is a free preview with access to ${FREE_PREVIEW_LIMIT} questions. Subscribe to unlock unlimited questions across every subspecialty, customize your sprints, and track your progress by specialty on your Stats page.`}
-            style={{ marginBottom: '20px' }}
+            headline={`${FREE_PREVIEW_LIMIT} free questions.`}
+            description="Subscribe for unlimited sprints across every subspecialty, custom setups and per-specialty stats."
+            showSignIn={!isAuthenticated}
+            style={{ marginBottom: '16px' }}
           />
           <Button variant="primary" fullWidth onClick={handleStart} style={{ marginBottom: '24px' }}>
             Start Sprint
