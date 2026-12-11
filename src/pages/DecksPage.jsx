@@ -43,7 +43,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
 
   return (
     <>
-      <div style={{
+      <div className="section-row" style={{
         padding: '16px 20px', background: 'var(--bg-elevated)',
         border: '1px solid var(--border-subtle)',
         borderRadius: 'var(--radius-md)',
@@ -64,6 +64,12 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
               }}>
                 Premium
               </span>
+            )}
+            {/* On phones the % sits beside the title so the Study button can take a full-width row */}
+            {!isEmpty && !isPremiumLocked && (
+              <span className="section-pct-mobile" style={{
+                marginLeft: 'auto', fontSize: '13px', fontWeight: '700', color: subspecialtyColor,
+              }}>{pct}%</span>
             )}
           </div>
           {!isEmpty && (
@@ -91,9 +97,9 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
           )}
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <div className={`section-actions${!isEmpty && !isPremiumLocked ? ' section-actions--full' : ''}`} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           {!isEmpty && !isPremiumLocked && (
-            <span style={{
+            <span className="section-pct-desktop" style={{
               fontSize: '13px', fontWeight: '700',
               color: subspecialtyColor, minWidth: '36px', textAlign: 'right',
             }}>{pct}%</span>
@@ -140,6 +146,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
           ) : (
             <button
               onClick={handleStudyClick}
+              className="section-main-btn"
               style={{
                 padding: '8px 16px', borderRadius: 'var(--radius-sm)',
                 background: 'var(--accent-cyan)', border: 'none',

@@ -175,6 +175,23 @@ a { text-decoration: none; color: inherit; }
   .study-shuffle-desc { display: none; }
 }
 
+/* Decks page section rows: on phones, % beside the title and a
+   full-width action row (reset + Study), like the deck header above */
+.section-pct-mobile { display: none; }
+@media (max-width: 600px) {
+  .section-row { gap: 12px !important; }
+  .section-pct-mobile { display: inline; }
+  .section-pct-desktop { display: none; }
+  .section-actions--full { width: 100%; }
+  .section-main-btn {
+    flex: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+  }
+  .section-actions > button[title] { padding: 9px 14px !important; }
+}
+
 /* Dashboard "Today's Plan" split: action rows (flexible) + This Week
    timeline (fixed width, sized to its own content, not half the card) */
 .dashboard-split {
