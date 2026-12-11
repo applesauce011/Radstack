@@ -114,7 +114,7 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={`Study: ${source?.label || 'Deck'}`}>
       {/* Stats row */}
-      <div style={{ marginBottom: '24px' }}>
+      <div className="study-stats" style={{ marginBottom: '24px' }}>
         <TriProgressBar gotIt={stats.gotIt} partial={stats.partial} missed={stats.missed} total={stats.total} />
         <div style={{
           display: 'flex', justifyContent: 'space-between', marginTop: '8px',
@@ -131,18 +131,19 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
       </div>
 
       {/* Study mode */}
-      <div style={{ marginBottom: '20px' }}>
-        <label style={{
+      <div className="study-section" style={{ marginBottom: '20px' }}>
+        <label className="study-section-label" style={{
           display: 'block', fontSize: '12px', fontWeight: '600',
           letterSpacing: '0.06em', textTransform: 'uppercase',
           color: 'var(--text-muted)', marginBottom: '10px',
         }}>Study Mode</label>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <div className="study-modes" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {modeOptions.map(opt => (
             <button
               key={opt.value}
               onClick={() => selectMode(opt.value)}
               disabled={opt.count === 0}
+              className="study-mode-btn"
               style={{
                 padding: '12px 16px', borderRadius: 'var(--radius-md)',
                 border: `2px solid ${mode === opt.value ? 'var(--accent-cyan)' : 'var(--border-default)'}`,
@@ -155,10 +156,10 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
               }}
             >
               <div>
-                <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)' }}>
+                <div className="study-mode-label" style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)' }}>
                   {opt.label}
                 </div>
-                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
+                <div className="study-mode-desc" style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
                   {opt.desc}
                 </div>
               </div>
@@ -174,13 +175,13 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
       </div>
 
       {/* Card count */}
-      <div style={{ marginBottom: '20px' }}>
-        <label style={{
+      <div className="study-section" style={{ marginBottom: '20px' }}>
+        <label className="study-section-label" style={{
           display: 'block', fontSize: '12px', fontWeight: '600',
           letterSpacing: '0.06em', textTransform: 'uppercase',
           color: 'var(--text-muted)', marginBottom: '10px',
         }}>Number of Cards</label>
-        <div style={{
+        <div className="study-count-box" style={{
           padding: '12px 16px', borderRadius: 'var(--radius-md)',
           border: '1px solid var(--border-default)', background: 'var(--bg-elevated)',
           display: 'flex', alignItems: 'center', gap: '12px',
@@ -220,6 +221,7 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
       {/* Shuffle toggle */}
       <button
         onClick={() => setShuffle(!shuffle)}
+        className="study-shuffle"
         style={{
           width: '100%', padding: '12px 16px', borderRadius: 'var(--radius-md)',
           border: `2px solid ${shuffle ? 'var(--accent-cyan)' : 'var(--border-default)'}`,
@@ -233,7 +235,7 @@ export function StartStudyModal({ isOpen, onClose, cards, source }) {
           <Icon name="shuffle" size={18} color="var(--accent-cyan)" />
           <div style={{ textAlign: 'left' }}>
             <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)' }}>Shuffle</div>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Randomize card order</div>
+            <div className="study-shuffle-desc" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Randomize card order</div>
           </div>
         </div>
         <div style={{
