@@ -8,7 +8,7 @@ import { CHEAT_SHEETS, isCheatSheetFree } from '../data/cheatSheets'
 import { useCheatSheetViewStore } from '../store/cheatSheetViewStore'
 import { loadSheetRuntime, loadSearchIndex } from '../utils/sheetLoader'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
-import { UnlockPrompt } from '../components/paywall/UnlockPrompt'
+import { PreviewBar } from '../components/paywall/PreviewBar'
 import '../styles/cheatSheetTheme.css'
 import '../styles/cheatSheetIcons.css'
 import { iconizeSheetData, iconizeSheetChrome, prepareSheetContainer, STAR_TOGGLE_LABEL } from '../utils/sheetIcons'
@@ -342,31 +342,12 @@ export function CheatSheetsPage() {
         {isRealSheet && accessReady && !locked && (
           <>
             {isFree && !hasAccess && (
-              <UnlockPrompt
+              <PreviewBar
                 theme="blue"
-                icon="unlock"
-                title="This Is a Free Preview"
-                description={
-                  <>
-                    The Nuclear Medicine cheat sheet is free to explore. Subscribe to unlock every subspecialty's cheat sheets, Differential Sprint, and the full flashcard library.
-                    {!isAuthenticated && (
-                      <>
-                        {' '}Already have an account?{' '}
-                        <button
-                          onClick={() => navigate('/login')}
-                          style={{
-                            background: 'none', border: 'none', color: 'var(--accent-cyan)',
-                            cursor: 'pointer', fontSize: 'inherit', fontFamily: 'inherit',
-                            fontWeight: '600', padding: 0, textDecoration: 'underline',
-                          }}
-                        >
-                          Sign in
-                        </button>
-                      </>
-                    )}
-                  </>
-                }
-                style={{ marginBottom: '24px' }}
+                headline={`${activeSheet.label} is free.`}
+                description="Subscribe to unlock all 12 subspecialties, Differential Sprint and every flashcard."
+                showSignIn={!isAuthenticated}
+                style={{ marginBottom: '20px' }}
               />
             )}
             {renderState === 'error' && (

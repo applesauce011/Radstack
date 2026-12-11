@@ -11,7 +11,7 @@ import { CoachTeaser } from '../components/coach/CoachTeaser'
 import { StartStudyModal } from '../components/cards/StartStudyModal'
 import { Modal } from '../components/ui/Modal'
 import { Button } from '../components/ui/Button'
-import { UnlockPrompt } from '../components/paywall/UnlockPrompt'
+import { PreviewBar } from '../components/paywall/PreviewBar'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { Icon } from '../components/ui/Icon'
@@ -338,30 +338,11 @@ export function DecksPage() {
 
         {/* Combined premium / sign-in prompt */}
         {hasPremiumLocked && (
-          <UnlockPrompt
+          <PreviewBar
             theme="blue"
-            icon="lock"
-            title="This Is a Free Preview"
-            description={
-              <>
-                This is a free preview with access to one free deck per subspecialty. Subscribe to unlock {getPremiumCardCount()}+ cards across all 12 subspecialties.
-                {!isAuthenticated && (
-                  <>
-                    {' '}Already have an account?{' '}
-                    <button
-                      onClick={() => navigate('/login')}
-                      style={{
-                        background: 'none', border: 'none', color: 'var(--accent-cyan)',
-                        cursor: 'pointer', fontSize: 'inherit', fontFamily: 'inherit',
-                        fontWeight: '600', padding: 0, textDecoration: 'underline',
-                      }}
-                    >
-                      Sign in
-                    </button>
-                  </>
-                )}
-              </>
-            }
+            headline="One free deck per subspecialty."
+            description={`Subscribe to unlock ${getPremiumCardCount()}+ cards across all 12 subspecialties.`}
+            showSignIn={!isAuthenticated}
             style={{ marginBottom: '24px' }}
           />
         )}
