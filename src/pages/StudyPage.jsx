@@ -112,10 +112,10 @@ export function StudyPage() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '0 0 40px' }}>
-      <div style={{ maxWidth: '680px', margin: '0 auto', padding: '24px' }}>
+      <div className="study-wrap" style={{ maxWidth: '680px', margin: '0 auto', padding: '24px' }}>
         <StudyControls onExit={() => navigate(exitUrl)} />
 
-        <div style={{ marginTop: '20px' }}>
+        <div className="study-card-slot" style={{ marginTop: '20px' }}>
           <Flashcard card={currentCard} />
         </div>
 
@@ -148,7 +148,7 @@ export function StudyPage() {
         )}
 
         {/* Keyboard shortcut hint */}
-        <div style={{
+        <div className="kbd-hint" style={{
           textAlign: 'center', marginTop: '16px',
           fontSize: '12px', color: 'var(--text-muted)',
           display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap',

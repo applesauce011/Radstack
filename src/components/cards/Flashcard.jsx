@@ -157,6 +157,55 @@ function FindingsList({ findings }) {
 // Typed back-of-card renderers (one per question type). Each returns just
 // the body content; the "Answer" label and pearl box are rendered once by
 // the caller so every type shares the same header/footer treatment.
+// Wide tables scroll sideways inside the card instead of being clipped.
+// While the table is wider than the card, a "Swipe for more" hint stays
+// visible (it does not vanish at the end, which made the content jump),
+// and a right-edge fade shows while there is more to the right.
+export function ScrollableTable({ children, fadeColor = 'var(--bg-card)' }) {
+  const ref = useRef(null)
+  const [overflows, setOverflows] = useState(false)
+  const [moreRight, setMoreRight] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const update = () => {
+      setOverflows(el.scrollWidth > el.clientWidth + 4)
+      setMoreRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+    }
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null
+    ro?.observe(el)
+    return () => { el.removeEventListener('scroll', update); ro?.disconnect() }
+  }, [])
+
+  return (
+    <div style={{ marginBottom: '16px' }}>
+      <div style={{ position: 'relative' }}>
+        <div
+          ref={ref}
+          className="card-table-scroll"
+          style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}
+        >
+          {children}
+        </div>
+        {moreRight && (
+          <div aria-hidden style={{
+            position: 'absolute', top: 0, right: 0, bottom: 0, width: '36px', pointerEvents: 'none',
+            background: `linear-gradient(to right, transparent, ${fadeColor})`,
+          }} />
+        )}
+      </div>
+      {overflows && (
+        <div style={{ marginTop: '6px', fontSize: '11px', color: 'var(--text-muted)', textAlign: 'right' }}>
+          Swipe for more →
+        </div>
+      )}
+    </div>
+  )
+}
+
 function TypedBack({ card }) {
   const b = card.back
   if (b.questionType === 'define') {
@@ -219,12 +268,14 @@ function TypedBack({ card }) {
     return (
       <>
         {b.parts?.length > 0 && <PartsBlock parts={b.parts} />}
-        <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '16px', fontSize: '13px' }}>
+        <ScrollableTable>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
         <tbody>
           <tr>
             <th style={{ padding: '8px 10px', borderBottom: '1px solid var(--border-subtle)' }}></th>
             {b.comparisonTable.columns.map((c, i) => (
               <th key={i} style={{
+                minWidth: '120px',
                 textAlign: 'left', padding: '8px 10px', borderBottom: '1px solid var(--border-subtle)',
                 color: 'var(--text-muted)', fontWeight: '700', textTransform: 'uppercase',
                 fontSize: '10.5px', letterSpacing: '0.04em',
@@ -247,6 +298,7 @@ function TypedBack({ card }) {
           ))}
         </tbody>
         </table>
+        </ScrollableTable>
         {b.findings?.length > 0 && <FindingsList findings={b.findings} />}
       </>
     )
@@ -316,7 +368,7 @@ function ProblemBadge({ lapses }) {
 function CardFront({ card, onFlip, problemLapses }) {
   return (
     <div
-      className="card-face"
+      className="card-face card-front-face"
       style={{
         background: 'var(--bg-card)',
         border: '1px solid var(--border-default)',
@@ -384,7 +436,7 @@ function CardBack({ card, onFlip, cardState, onRate, previews }) {
   return (
     <div
       ref={scrollRef}
-      className="card-face card-back card-back-face"
+      className="card-face card-back card-back-face card-scroll"
       style={{
         background: 'var(--bg-card)',
         border: '1px solid var(--border-default)',
@@ -635,7 +687,7 @@ export function Flashcard({ card }) {
   // still counts toward "Cards Done Today".
   return (
     <div
-      className="perspective"
+      className="perspective card-stage"
       style={{ width: '100%', minHeight: '460px', position: 'relative' }}
     >
       <div className={`card-inner ${isFlipped ? 'flipped' : ''}`} style={{ minHeight: '460px' }}>

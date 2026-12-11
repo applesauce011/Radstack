@@ -13,15 +13,16 @@ const OPTIONS = [
 // previews (optional, Study Coach): { [status]: 'tomorrow' | '11 days' | … }
 export function SelfRatingButtons({ value, onRate, previews = null }) {
   return (
-    <div style={{ display: 'flex', gap: '8px' }}>
+    <div className="rating-row" style={{ display: 'flex', gap: '8px' }}>
       {OPTIONS.map(opt => {
         const active = value === opt.status
         return (
           <button
             key={opt.status}
             onClick={() => onRate(opt.status)}
+            className="rating-btn"
             style={{
-              flex: 1, padding: previews ? '9px 8px' : '12px 8px', borderRadius: 'var(--radius-md)',
+              flex: 1, minWidth: 0, padding: previews ? '9px 8px' : '12px 8px', borderRadius: 'var(--radius-md)',
               border: `2px solid ${active ? opt.color : 'var(--border-default)'}`,
               background: active ? opt.bg : 'var(--bg-elevated)',
               color: active ? opt.color : 'var(--text-secondary)',
@@ -30,9 +31,9 @@ export function SelfRatingButtons({ value, onRate, previews = null }) {
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '2px',
             }}
           >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <span className="rating-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
               <Icon name={opt.icon} size={16} /> {opt.label}
-              <span style={{ fontSize: '11px', opacity: 0.6 }}>({opt.key})</span>
+              <span className="rating-key" style={{ fontSize: '11px', opacity: 0.6 }}>({opt.key})</span>
             </span>
             {previews && (
               <span style={{ fontSize: '11px', fontWeight: '500', color: 'var(--text-muted)' }}>

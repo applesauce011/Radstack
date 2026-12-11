@@ -18,7 +18,7 @@ function Tag({ children, color, bg }) {
 
 export function QuestionCard({ question, typedAnswer, onTypedAnswerChange, disabled }) {
   return (
-    <div style={{
+    <div className="sprint-card" style={{
       background: 'var(--bg-card)', border: '1px solid var(--border-default)',
       borderRadius: 'var(--radius-xl)', padding: '28px',
     }}>

@@ -134,7 +134,7 @@ export function StudyControls({ onExit }) {
       </div>
 
       {/* Keyboard hint */}
-      <div style={{
+      <div className="kbd-hint" style={{
         textAlign: 'center', marginTop: '16px',
         fontSize: '12px', color: 'var(--text-muted)',
       }}>

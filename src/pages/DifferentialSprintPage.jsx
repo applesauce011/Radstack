@@ -287,7 +287,7 @@ function SprintSession() {
           >
             {progress.current === progress.total ? 'Finish Sprint' : 'Next Question'}
           </Button>
-          <div style={{
+          <div className="kbd-hint" style={{
             textAlign: 'center', marginTop: '12px', fontSize: '12px', color: 'var(--text-muted)',
             display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap',
           }}>
@@ -468,7 +468,10 @@ export function DifferentialSprintPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <Navbar />
-      <div style={{ maxWidth: '680px', margin: '0 auto', padding: '24px 24px 60px' }}>
+      <div
+        className={phase === DS_PHASE.ACTIVE ? 'sprint-wrap--active' : undefined}
+        style={{ maxWidth: '680px', margin: '0 auto', padding: '24px 24px 60px' }}
+      >
         {/* Hidden mid-sprint (DS_PHASE.ACTIVE) — a user answering a question
             shouldn't have their flow interrupted by a renewal nudge. */}
         {phase !== DS_PHASE.ACTIVE && <ExpiringSoonBanner />}
