@@ -5,6 +5,7 @@ import { Navbar } from '../components/layout/Navbar'
 import { clearPendingPlan } from '../utils/checkout'
 import { getPlanById } from '../data/plans'
 import { fireGoogleAdsPurchaseConversion } from '../utils/googleAds'
+import { trackPurchaseForCheckoutSession } from '../utils/metaPixel'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { Icon } from '../components/ui/Icon'
 
@@ -16,6 +17,12 @@ export function CheckoutSuccessPage() {
 
   useEffect(() => {
     clearPendingPlan()
+
+    // Meta Pixel Purchase: confirmed with Stripe and sent once per order
+    // (see src/utils/metaPixel.js). Independent of the access poll below,
+    // so it still fires if the webhook is slow and the page ends 'pending'.
+    trackPurchaseForCheckoutSession(new URLSearchParams(window.location.search).get('session_id'))
+
     let attempts = 0
 
     const poll = async () => {

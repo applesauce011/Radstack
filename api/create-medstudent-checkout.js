@@ -56,7 +56,9 @@ export default async function handler(req, res) {
       line_items: [{ price: priceId, quantity: 1 }],
       mode: 'payment',
 
-      success_url: `${process.env.VITE_APP_URL}/medstudents/questions?purchased=1`,
+      // session_id lets the page confirm the paid amount for the Meta Pixel
+      // Purchase event (api/checkout-session.js).
+      success_url: `${process.env.VITE_APP_URL}/medstudents/questions?purchased=1&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url:  `${process.env.VITE_APP_URL}/medstudents/questions`,
 
       // type distinguishes this from the resident checkout + the group

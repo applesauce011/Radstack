@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { supabase } from '../lib/supabase'
+import { trackCompleteRegistration } from '../utils/metaPixel'
 
 // ─────────────────────────────────────────────────────────────
 // Auth Store
@@ -75,6 +76,11 @@ export const useAuthStore = create((set) => ({
       options: { data: { name, account_type: accountType === 'medstudent' ? 'medstudent' : 'resident' } },
     })
     if (error) return { success: false, error: error.message }
+    // Meta Pixel: Supabase has confirmed the account was created. With email
+    // confirmation on, signing up with an already-registered email returns
+    // no error but a placeholder user with an empty `identities` list, so
+    // only count it when a real identity was created.
+    if (data.user?.identities?.length > 0) trackCompleteRegistration()
     // Email confirmation required → data.session is null until verified.
     if (data.user && !data.session) return { success: true, needsConfirmation: true }
     // Confirmation disabled → session is live immediately.

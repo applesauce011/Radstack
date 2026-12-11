@@ -109,7 +109,14 @@ async function main() {
       // just gives any route-param-driven lookup (e.g. an article slug)
       // a beat to settle before we snapshot the DOM.
       await page.waitForTimeout(150)
-      const html = await page.content()
+      // The inline Meta Pixel snippet in index.html injects its own
+      // <script src=".../fbevents.js"> at runtime; strip that injected tag
+      // so the snapshot keeps only the inline snippet (which re-injects it
+      // for real visitors) instead of loading the library twice.
+      const html = (await page.content()).replace(
+        /<script\b[^>]*\bsrc="https:\/\/connect\.facebook\.net\/[^"]*fbevents\.js"[^>]*>\s*<\/script>/g,
+        ''
+      )
       const outPath = outPathFor(routePath)
       mkdirSync(dirname(outPath), { recursive: true })
       writeFileSync(outPath, html)
