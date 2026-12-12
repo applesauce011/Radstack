@@ -128,7 +128,7 @@ function SprintLanding() {
         Differential Sprint
       </h1>
       <p style={{ color: 'var(--text-muted)', fontSize: '15px', marginBottom: '20px' }}>
-        Rapid Core-style differential diagnosis practice for the ABR Core Exam and Royal College (FRCPC) boards.
+        Rapid differential diagnosis practice questions for the ABR Core Exam and Royal College (FRCPC) boards.
       </p>
 
       {!hasAccess && (
@@ -453,7 +453,7 @@ function SprintSummary() {
 export function DifferentialSprintPage() {
   usePageMeta({
     title: 'Differential Sprint: Core Exam & FRCPC Practice | RadiologyStack',
-    description: 'Rapid differential diagnosis practice for the radiology Core Exam and FRCPC boards. Sharpen pattern recognition across all 12 subspecialties. Free preview.',
+    description: 'Radiology Core Exam practice questions for rapid differential diagnosis. Sharpen pattern recognition for the ABR Core and FRCPC boards. Free preview.',
     canonical: 'https://radiologystack.com/differential-sprint',
   })
 

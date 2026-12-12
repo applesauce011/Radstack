@@ -178,7 +178,7 @@ export function LandingPage() {
   const { isAuthenticated } = useAuthStore()
 
   usePageMeta({
-    title: 'Radiology Core Exam & FRCPC Board Prep | RadiologyStack',
+    title: 'Radiology Core Exam Flashcards & Board Prep | RadiologyStack',
     description: 'Radiology Core Exam prep for residents: 1000+ high-yield flashcards, differential diagnosis practice and cheat sheets. Built for the ABR Core and FRCPC boards.',
     canonical: 'https://radiologystack.com/',
   })
@@ -317,7 +317,7 @@ export function LandingPage() {
             fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em',
             marginBottom: '12px',
           }}>
-            See it in action
+            Core Exam study resources in one place
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '15px', maxWidth: '520px', margin: '0 auto' }}>
             Real screens from the real app.
