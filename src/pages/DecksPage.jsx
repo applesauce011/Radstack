@@ -11,6 +11,7 @@ import { CoachTeaser } from '../components/coach/CoachTeaser'
 import { StartStudyModal } from '../components/cards/StartStudyModal'
 import { Modal } from '../components/ui/Modal'
 import { Button } from '../components/ui/Button'
+import { LinkButton } from '../components/ui/LinkButton'
 import { PreviewBar } from '../components/paywall/PreviewBar'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -166,10 +167,10 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
   )
 }
 
-function SubspecialtyTab({ sub, isActive, onClick }) {
+function SubspecialtyTab({ sub, isActive }) {
   return (
-    <button
-      onClick={onClick}
+    <LinkButton
+      to={`/decks/${sub.id}`}
       style={{
         padding: '8px 16px', borderRadius: 'var(--radius-md)',
         border: `1px solid ${isActive ? sub.color + '50' : 'var(--border-subtle)'}`,
@@ -183,7 +184,7 @@ function SubspecialtyTab({ sub, isActive, onClick }) {
     >
       <Icon name={sub.icon} size={16} />
       <span>{sub.label}</span>
-    </button>
+    </LinkButton>
   )
 }
 
@@ -253,7 +254,6 @@ export function DecksPage() {
                 key={sub.id}
                 sub={sub}
                 isActive={sub.id === activeSub.id}
-                onClick={() => navigate(`/decks/${sub.id}`)}
               />
             ))}
           </div>

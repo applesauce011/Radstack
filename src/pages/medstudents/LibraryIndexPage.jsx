@@ -1,8 +1,8 @@
 import React from 'react'
-import { useNavigate } from 'react-router-dom'
 import { Navbar } from '../../components/layout/Navbar'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { JsonLd } from '../../components/seo/JsonLd'
+import { LinkButton } from '../../components/ui/LinkButton'
 import { LIBRARY_GROUPS, getArticleCount } from '../../data/library'
 import { LIBRARY_DISCLAIMER_FULL } from '../../data/library/disclaimer'
 
@@ -11,8 +11,6 @@ function groupAnchor(groupId) {
 }
 
 export function LibraryIndexPage() {
-  const navigate = useNavigate()
-
   usePageMeta({
     title: 'Free Radiology Library for Med Students | RadiologyStack',
     description: 'Free radiology articles for medical students: imaging physics, contrast safety, cross-sectional anatomy, ordering and communicating, and pre-rotation prep, built for clerkships, shelf exams, and USMLE.',
@@ -98,12 +96,14 @@ export function LibraryIndexPage() {
                 </p>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '8px' }}>
                   {section.articles.map(article => (
-                    <button
+                    <LinkButton
                       key={article.slug}
-                      type="button"
-                      onClick={() => navigate(`/medstudents/library/${article.slug}`)}
+                      to={`/medstudents/library/${article.slug}`}
                       style={{
-                        display: 'block', width: '100%', textAlign: 'left',
+                        // Column + center: a shorter card in a row keeps its text
+                        // vertically centred, as a <button> does.
+                        display: 'flex', flexDirection: 'column', justifyContent: 'center',
+                        width: '100%', textAlign: 'left',
                         background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
                         borderRadius: 'var(--radius-md)', padding: '14px 16px',
                         cursor: 'pointer',
@@ -117,7 +117,7 @@ export function LibraryIndexPage() {
                       <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
                         {article.dek}
                       </div>
-                    </button>
+                    </LinkButton>
                   ))}
                 </div>
               </div>

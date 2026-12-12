@@ -2,15 +2,16 @@ import React, { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../../store/authStore'
 import { storeAuthTrack } from '../../utils/medStudentCheckout'
+import { LinkButton } from '../ui/LinkButton'
 
 function isPathActive(pathname, target) {
   return pathname === target || pathname.startsWith(target + '/')
 }
 
-function TopNavLink({ label, active, onClick, accent = 'var(--accent-cyan)' }) {
+function TopNavLink({ label, to, active, onClick, accent = 'var(--accent-cyan)' }) {
   return (
-    <button
-      type="button"
+    <LinkButton
+      to={to}
       onClick={onClick}
       style={{
         background: 'none', border: 'none', cursor: 'pointer',
@@ -24,7 +25,7 @@ function TopNavLink({ label, active, onClick, accent = 'var(--accent-cyan)' }) {
       onMouseLeave={e => { if (!active) e.currentTarget.style.color = 'var(--text-muted)' }}
     >
       {label}
-    </button>
+    </LinkButton>
   )
 }
 
@@ -73,10 +74,14 @@ export function Navbar() {
     navigate('/')
   }
 
-  const go = (path) => {
-    navigate(path)
+  const closeMenus = () => {
     setMenuOpen(false)
     setMobileOpen(false)
+  }
+
+  const go = (path) => {
+    navigate(path)
+    closeMenus()
   }
 
   const isActive = (path) => isPathActive(location.pathname, path)
@@ -103,9 +108,9 @@ export function Navbar() {
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       }}>
       {/* Logo — goes "home" for whichever track you're currently on */}
-      <button
-        type="button"
-        onClick={() => go(isMedStudent ? '/medstudents' : (isAuthenticated ? '/dashboard' : '/'))}
+      <LinkButton
+        to={isMedStudent ? '/medstudents' : (isAuthenticated ? '/dashboard' : '/')}
+        onClick={closeMenus}
         style={{
           background: 'none', border: 'none', cursor: 'pointer',
           display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0,
@@ -137,28 +142,29 @@ export function Navbar() {
             </span>
           )}
         </div>
-      </button>
+      </LinkButton>
 
       {/* Desktop nav — hidden below the mobile breakpoint (see index.css) */}
       <div className="navbar-desktop" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
         {isMedStudent ? (
           <>
-            <TopNavLink label="Library" active={isActive('/medstudents/library')} onClick={() => go('/medstudents/library')} accent={accent} />
-            <TopNavLink label="Question Bank" active={isActive('/medstudents/questions')} onClick={() => go('/medstudents/questions')} accent={accent} />
-            <TopNavLink label="Cheat Sheets" active={isActive('/medstudents/cheat-sheets')} onClick={() => go('/medstudents/cheat-sheets')} accent={accent} />
-            <TopNavLink label="How to Read" active={isActive('/medstudents/how-to-read')} onClick={() => go('/medstudents/how-to-read')} accent={accent} />
+            <TopNavLink label="Library" to="/medstudents/library" active={isActive('/medstudents/library')} onClick={closeMenus} accent={accent} />
+            <TopNavLink label="Question Bank" to="/medstudents/questions" active={isActive('/medstudents/questions')} onClick={closeMenus} accent={accent} />
+            <TopNavLink label="Cheat Sheets" to="/medstudents/cheat-sheets" active={isActive('/medstudents/cheat-sheets')} onClick={closeMenus} accent={accent} />
+            <TopNavLink label="How to Read" to="/medstudents/how-to-read" active={isActive('/medstudents/how-to-read')} onClick={closeMenus} accent={accent} />
           </>
         ) : (
           <>
-            <TopNavLink label="Decks" active={isActive('/decks')} onClick={() => go('/decks')} />
-            <TopNavLink label="Cheat Sheets" active={isActive('/cheat-sheets')} onClick={() => go('/cheat-sheets')} />
+            <TopNavLink label="Decks" to="/decks" active={isActive('/decks')} onClick={closeMenus} />
+            <TopNavLink label="Cheat Sheets" to="/cheat-sheets" active={isActive('/cheat-sheets')} onClick={closeMenus} />
             <TopNavLink
               label="Differential Sprint"
+              to="/differential-sprint"
               active={isActive('/differential-sprint')}
-              onClick={() => go('/differential-sprint')}
+              onClick={closeMenus}
             />
-            <TopNavLink label="Procedures" active={isActive('/procedures')} onClick={() => go('/procedures')} />
-            <TopNavLink label="Pricing" active={isActive('/pricing')} onClick={() => go('/pricing')} />
+            <TopNavLink label="Procedures" to="/procedures" active={isActive('/procedures')} onClick={closeMenus} />
+            <TopNavLink label="Pricing" to="/pricing" active={isActive('/pricing')} onClick={closeMenus} />
           </>
         )}
 
