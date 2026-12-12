@@ -47,7 +47,7 @@ function Disclaimer() {
       fontSize: '11px', color: 'var(--text-muted)', textAlign: 'center',
       marginTop: '32px', lineHeight: '1.5',
     }}>
-      Differential Sprint is for educational board preparation only and should not be used for clinical decision-making.
+      Differential Sprint is for educational exam preparation only and should not be used for clinical decision-making.
     </p>
   )
 }
@@ -128,7 +128,7 @@ function SprintLanding() {
         Differential Sprint
       </h1>
       <p style={{ color: 'var(--text-muted)', fontSize: '15px', marginBottom: '20px' }}>
-        Rapid board-style differential diagnosis practice.
+        Rapid Core-style differential diagnosis practice for the ABR Core Exam and Royal College (FRCPC) boards.
       </p>
 
       {!hasAccess && (
@@ -452,8 +452,8 @@ function SprintSummary() {
 // ── Page ─────────────────────────────────────────────────────
 export function DifferentialSprintPage() {
   usePageMeta({
-    title: 'Differential Sprint: FRCPC & ABR Practice | RadiologyStack',
-    description: 'Rapid board-style differential diagnosis practice for FRCPC and ABR exam prep. Sharpen pattern recognition and speed across all 12 radiology subspecialties. Free preview available.',
+    title: 'Differential Sprint: Core Exam & FRCPC Practice | RadiologyStack',
+    description: 'Rapid differential diagnosis practice for the radiology Core Exam and FRCPC boards. Sharpen pattern recognition across all 12 subspecialties. Free preview.',
     canonical: 'https://radiologystack.com/differential-sprint',
   })
 

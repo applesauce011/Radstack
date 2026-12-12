@@ -120,7 +120,7 @@ export function noPurchaseNudgeEmail({ firstName, pricingUrl, unsubscribeUrl }) 
   const bodyLines = [
     `Hi ${escapeHtml(firstName)},`,
     `You signed up for RadiologyStack a few days ago but haven't picked up a plan yet.`,
-    `Right now you're missing the full library of 1300+ flashcards, unlimited Differential Sprint, and Study Coach's daily review plan, the stuff that actually moves the needle before boards.`,
+    `Right now you're missing the full library of 1300+ flashcards, unlimited Differential Sprint, and Study Coach's daily review plan, the stuff that actually moves the needle before the Core.`,
     `The exam date isn't moving, so the sooner you start, the less you're cramming at the end.`,
     `Here's ${WELCOME_DISCOUNT_PERCENT}% off for a limited time, applied automatically at checkout, no code needed:`,
     priceLines.join('<br>'),
@@ -144,7 +144,7 @@ export function noPurchaseNudgeEmail2({ firstName, pricingUrl, unsubscribeUrl })
   const bodyLines = [
     `Hi ${escapeHtml(firstName)},`,
     `It's been a couple weeks since you signed up and there's still no plan on your account. No judgment, residency is busy, but here's what you're sitting on the sidelines for: 1300+ flashcards, unlimited Differential Sprint, Study Coach's daily plan, and every Cheat Sheet.`,
-    `Boards get closer every day whether or not you've started reviewing. The 20% discount is still on the table for a limited time, applied automatically at checkout, no code needed:`,
+    `The Core gets closer every day whether or not you've started reviewing. The 20% discount is still on the table for a limited time, applied automatically at checkout, no code needed:`,
     priceLines.join('<br>'),
   ]
   const closingLines = [`Any questions at all, just hit reply.`, SIGNOFF]
@@ -207,7 +207,7 @@ export function inactivityNudgeEmail({ firstName, cardsRemaining, dashboardUrl, 
   const subject = `${firstName}, haven't seen you in a while`
   const cardsLine = cardsRemaining > 0
     ? `You've still got ${cardsRemaining} card${cardsRemaining === 1 ? '' : 's'} sitting untouched, might be worth picking back up.`
-    : `Looks like you've gotten through the deck already, nice work, could be worth a review pass before boards.`
+    : `Looks like you've gotten through the deck already, nice work, could be worth a review pass before the Core.`
   const bodyLines = [
     `Hi ${escapeHtml(firstName)},`,
     `It's been a couple weeks since you last studied on RadiologyStack. Your access and all your progress are still there, nothing's lost.`,

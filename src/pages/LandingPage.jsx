@@ -178,8 +178,8 @@ export function LandingPage() {
   const { isAuthenticated } = useAuthStore()
 
   usePageMeta({
-    title: 'Radiology Board Study Platform for FRCPC & ABR | RadiologyStack',
-    description: 'The complete radiology board studying platform for Canadian Royal College (FRCPC) and ABR exam prep. 1000+ high-yield flashcards, Differential Sprint rapid board-style differential diagnosis practice, and Cheat Sheets for daily review, across 12 subspecialties. Free preview available.',
+    title: 'Radiology Core Exam & FRCPC Board Prep | RadiologyStack',
+    description: 'Radiology Core Exam prep for residents: 1000+ high-yield flashcards, differential diagnosis practice and cheat sheets. Built for the ABR Core and FRCPC boards.',
     canonical: 'https://radiologystack.com/',
   })
 
@@ -201,7 +201,7 @@ export function LandingPage() {
           textTransform: 'uppercase', color: 'var(--accent-cyan)',
           marginBottom: '28px',
         }}>
-          <Icon name="grad-cap" size={15} style={{ marginRight: '6px' }} /> Royal College · ABR Prep
+          <Icon name="grad-cap" size={15} style={{ marginRight: '6px' }} /> ABR Core · Royal College Prep
         </div>
 
         <h1 style={{
@@ -213,14 +213,14 @@ export function LandingPage() {
           <span style={{
             background: 'linear-gradient(135deg, var(--accent-cyan), var(--accent-blue))',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-          }}>built for the boards</span>
+          }}>built for the <span style={{ whiteSpace: 'nowrap' }}>Core Exam</span></span>
         </h1>
 
         <p style={{
           fontSize: '18px', color: 'var(--text-secondary)', lineHeight: '1.65',
           maxWidth: '520px', margin: '0 auto 24px',
         }}>
-          Everything you need to pass your radiology boards.
+          Everything you need to pass the ABR Core Exam and your Royal College (FRCPC) boards.
         </p>
 
         <div style={{
@@ -397,7 +397,7 @@ export function LandingPage() {
             Everything the exams test
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '15px', maxWidth: '520px', margin: '0 auto' }}>
-            Built specifically for the Royal College (FRCPC) and ABR written boards. Every card is mapped to high-yield exam objectives.
+            Built specifically for the ABR Core Exam and Royal College (FRCPC) boards. Every card is mapped to high-yield exam objectives.
           </p>
         </div>
 
@@ -448,12 +448,12 @@ export function LandingPage() {
             {
               icon: 'bulb',
               title: 'High-yield key facts',
-              desc: 'Each card surfaces the single most testable fact: exactly what you need to know for boards.',
+              desc: 'Each card surfaces the single most testable fact: exactly what you need to know for the Core.',
             },
             {
               icon: 'bolt',
               title: 'Differential Sprint',
-              desc: 'Rapid, board-style prompts tailored to mimic real exam thinking, sharpening differential diagnosis instincts, not just recall.',
+              desc: 'Rapid, Core-style prompts tailored to mimic real exam thinking, sharpening differential diagnosis instincts, not just recall.',
             },
             {
               icon: 'bar-chart',
@@ -608,7 +608,7 @@ export function LandingPage() {
                 Differential Sprint
               </h3>
               <p style={{ fontSize: '14px', color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '20px' }}>
-                Try up to 4 board-style differential questions across any subspecialty.
+                Try up to 4 Core-style differential questions across any subspecialty.
               </p>
               <button
                 onClick={() => navigate('/differential-sprint')}

@@ -175,7 +175,7 @@ export function MedStudentPricingPage() {
         />
         <FaqItem
           q="Is this the same as the resident platform?"
-          a="No. This is a separate, med-student-specific question bank at shelf exam / USMLE Step 2 level. Residents studying for FRCPC/ABR boards should use the full RadiologyStack platform instead."
+          a="No. This is a separate, med-student-specific question bank at shelf exam / USMLE Step 2 level. Residents studying for the Core Exam or FRCPC boards should use the full RadiologyStack platform instead."
         />
       </section>
 

@@ -54,7 +54,7 @@ export function UpgradePromptBanner({ compact = false, title, description }) {
           {title ?? <><Icon name="lock" style={{ marginRight: '6px' }} />Subscribe to unlock this deck</>}
         </div>
         <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
-          {description ?? 'Get full access to all 12 subspecialties. Plans from $59.'}
+          {description ?? 'Get full access to all 12 subspecialties. Plans from $49.'}
         </div>
       </div>
       <button

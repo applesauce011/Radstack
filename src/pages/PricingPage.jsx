@@ -62,8 +62,8 @@ export function PricingPage() {
     iso ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null
 
   usePageMeta({
-    title: 'Pricing for FRCPC & ABR Radiology Board Prep | RadiologyStack',
-    description: 'Unlock all 12 radiology subspecialty decks, unlimited Differential Sprint, and every Cheat Sheet. One-time payment, no subscription. Plans from $59. Built for FRCPC and ABR board exam prep.',
+    title: 'Radiology Core Exam Prep Pricing | RadiologyStack',
+    description: 'Radiology Core Exam and FRCPC board prep from $49. Every flashcard deck, unlimited Differential Sprint and all Cheat Sheets. One-time payment, no subscription.',
     canonical: 'https://radiologystack.com/pricing',
   })
 
@@ -190,7 +190,7 @@ export function PricingPage() {
             maxWidth: '540px', margin: '0 auto',
           }}>
             {getPremiumCardCount()}+ high-yield flashcards across all 12 radiology subspecialties, unlimited Differential Sprint:
-            rapid board-style differential diagnosis practice, and every Cheat Sheet for daily review. Built for Royal College and ABR exam prep.
+            rapid Core-style differential diagnosis practice, and every Cheat Sheet for daily review. Built for the ABR Core Exam and Royal College (FRCPC) boards.
           </p>
         </div>
 
