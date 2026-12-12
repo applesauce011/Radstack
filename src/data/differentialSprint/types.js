@@ -36,7 +36,7 @@ export const DIFFERENTIAL_SPRINT_QUESTION_TYPE_LABELS = {
   diagnosis_to_complication: 'Diagnosis → Complication',
   diagnosis_to_management: 'Diagnosis → Management',
   modality_crossover: 'Modality Crossover',
-  mixed_board_style: 'Board-Style Mixed',
+  mixed_board_style: 'Core-Style Mixed',
 }
 
 // ── Persistent self-rating status ───────────────────────────────

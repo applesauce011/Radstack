@@ -54,7 +54,7 @@ The RadiologyStack Team`,
   {
     id: 'refer-a-friend',
     title: 'Refer a Friend (30% Off)',
-    subject: 'Know someone studying for boards? Give them 30% off',
+    subject: 'Know someone studying for the Core? Give them 30% off',
     body: `Hi [First Name],
 
 If you know a resident or med student who could use RadiologyStack, here's a code for 30% off their first purchase: [COUPON CODE]

@@ -20,7 +20,7 @@ export function TermsPage() {
   const navigate = useNavigate()
   usePageMeta({
     title: 'Terms of Service | RadiologyStack',
-    description: 'The Terms of Service governing use of RadiologyStack, the radiology board studying platform for FRCPC and ABR exam prep.',
+    description: 'The Terms of Service governing use of RadiologyStack, the radiology study platform for ABR Core Exam and FRCPC board prep.',
     canonical: 'https://radiologystack.com/terms',
   })
   return (

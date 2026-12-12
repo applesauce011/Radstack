@@ -26,7 +26,7 @@ export const PLANS = [
   {
     id: '12month',
     label: '12 Months',
-    tagline: 'The Board Year',
+    tagline: 'The Core Year',
     price: '$129',
     period: 'one-time',
     perDay: '$0.35 / day',

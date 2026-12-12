@@ -197,8 +197,8 @@ export function DecksPage() {
   const activeSub = SUBSPECIALTIES.find(s => s.id === subspecialtyId) || SUBSPECIALTIES[0]
 
   usePageMeta({
-    title: `${activeSub.label}: FRCPC & ABR Flashcards | RadiologyStack`,
-    description: `High-yield ${activeSub.label} flashcards for Canadian Royal College (FRCPC) and ABR board exam prep. Study key facts, track progress, and ace your radiology boards.`,
+    title: `${activeSub.label}: Core Exam & FRCPC Flashcards | RadiologyStack`,
+    description: `High-yield ${activeSub.label} flashcards for ABR Core Exam prep and Royal College (FRCPC) boards. Learn the key facts, track your progress, and try a free deck.`,
     canonical: `https://radiologystack.com/decks/${activeSub.id}`,
   })
 
@@ -274,6 +274,9 @@ export function DecksPage() {
                 {activeSub.label}
               </h1>
             </div>
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: '0 0 10px' }}>
+              High-yield {activeSub.label} flashcards for the ABR Core Exam and Royal College (FRCPC) boards.
+            </p>
             <div style={{ display: 'flex', gap: '12px', fontSize: '13px' }}>
               <span style={{ color: 'var(--text-muted)' }}>
                 {accessibleCards.length} card{accessibleCards.length !== 1 ? 's' : ''}
