@@ -317,7 +317,7 @@ export function LandingPage() {
             fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em',
             marginBottom: '12px',
           }}>
-            Core Exam study resources in one place
+            Your study coach for the Core
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '15px', maxWidth: '520px', margin: '0 auto' }}>
             Real screens from the real app.
