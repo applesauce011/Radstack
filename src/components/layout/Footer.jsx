@@ -1,6 +1,7 @@
 import React from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { LAST_UPDATED } from '../../data/config'
+import { LinkButton } from '../ui/LinkButton'
 
 export function Footer() {
   const navigate = useNavigate()
@@ -44,20 +45,18 @@ export function Footer() {
         >
           {isMedStudent ? 'For residents' : 'For med students'}
         </a>
-        <button
-          type="button"
-          onClick={() => navigate('/terms')}
+        <LinkButton
+          to="/terms"
           style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '12px', color: 'var(--text-muted)' }}
         >
           Terms of Service
-        </button>
-        <button
-          type="button"
-          onClick={() => navigate('/privacy')}
+        </LinkButton>
+        <LinkButton
+          to="/privacy"
           style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '12px', color: 'var(--text-muted)' }}
         >
           Privacy Policy
-        </button>
+        </LinkButton>
         <a
           href="mailto:team@radiologystack.com"
           style={{ fontSize: '12px', color: 'var(--text-muted)', textDecoration: 'none' }}

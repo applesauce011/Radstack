@@ -9,6 +9,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { startCheckout, storePendingPlan } from '../utils/checkout'
 import { trackEvent } from '../utils/analytics'
 import { Icon } from '../components/ui/Icon'
+import { LinkButton } from '../components/ui/LinkButton'
 
 function StatPill({ value, label }) {
   return (
@@ -25,7 +26,7 @@ function StatPill({ value, label }) {
 
 function SubspecialtyPill({ sub }) {
   return (
-    <div style={{
+    <LinkButton to={`/decks/${sub.id}`} style={{
       display: 'flex', alignItems: 'center', gap: '8px',
       padding: '8px 16px', borderRadius: '999px',
       background: sub.colorDim,
@@ -35,7 +36,7 @@ function SubspecialtyPill({ sub }) {
     }}>
       <Icon name={sub.icon} size={16} />
       {sub.label}
-    </div>
+    </LinkButton>
   )
 }
 
@@ -247,9 +248,10 @@ export function LandingPage() {
         </div>
 
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <button
-            onClick={() => navigate(isAuthenticated ? '/dashboard' : '/decks/neuro')}
+          <LinkButton
+            to={isAuthenticated ? '/dashboard' : '/decks/neuro'}
             style={{
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               padding: '14px 32px', borderRadius: 'var(--radius-md)',
               background: 'var(--accent-cyan)', border: 'none',
               color: 'var(--bg-primary)', fontSize: '16px', fontWeight: '700',
@@ -262,9 +264,9 @@ export function LandingPage() {
             onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
           >
             {isAuthenticated ? 'Go to Dashboard →' : 'Try Free →'}
-          </button>
-          <button
-            onClick={() => navigate('/pricing')}
+          </LinkButton>
+          <LinkButton
+            to="/pricing"
             style={{
               padding: '14px 32px', borderRadius: 'var(--radius-md)',
               background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
@@ -274,7 +276,7 @@ export function LandingPage() {
             }}
           >
             View Pricing
-          </button>
+          </LinkButton>
         </div>
 
         {/* Stats */}
@@ -582,8 +584,8 @@ export function LandingPage() {
               <p style={{ fontSize: '14px', color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '20px' }}>
                 Try a free deck from every subspecialty: {getPremiumCardCount()}+ cards total once unlocked.
               </p>
-              <button
-                onClick={() => navigate('/decks')}
+              <LinkButton
+                to="/decks"
                 style={{
                   width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
                   background: 'var(--accent-cyan)', border: 'none',
@@ -592,7 +594,7 @@ export function LandingPage() {
                 }}
               >
                 Try Flashcards Free →
-              </button>
+              </LinkButton>
             </div>
 
             <div style={{
@@ -610,8 +612,8 @@ export function LandingPage() {
               <p style={{ fontSize: '14px', color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '20px' }}>
                 Try up to 4 Core-style differential questions across any subspecialty.
               </p>
-              <button
-                onClick={() => navigate('/differential-sprint')}
+              <LinkButton
+                to="/differential-sprint"
                 style={{
                   width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
                   background: '#8B5CF6', border: 'none',
@@ -620,7 +622,7 @@ export function LandingPage() {
                 }}
               >
                 Try Differential Sprint Free →
-              </button>
+              </LinkButton>
             </div>
 
             <div style={{
@@ -646,8 +648,8 @@ export function LandingPage() {
               <p style={{ fontSize: '14px', color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '20px' }}>
                 Compact daily-review sheets with quiz mode and a <Icon name="star" color="var(--accent-amber)" />-only filter. Try Nuclear Medicine free.
               </p>
-              <button
-                onClick={() => navigate('/cheat-sheets')}
+              <LinkButton
+                to="/cheat-sheets"
                 style={{
                   width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
                   background: '#10B981', border: 'none',
@@ -656,7 +658,7 @@ export function LandingPage() {
                 }}
               >
                 Try Cheat Sheets Free →
-              </button>
+              </LinkButton>
             </div>
           </div>
 
