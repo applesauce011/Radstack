@@ -3,6 +3,8 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../../store/authStore'
 import { storeAuthTrack } from '../../utils/medStudentCheckout'
 import { LinkButton } from '../ui/LinkButton'
+import { SUBSPECIALTY_CONFIG } from '../../data/config'
+import { CHEAT_SHEETS } from '../../data/cheatSheets'
 
 function isPathActive(pathname, target) {
   return pathname === target || pathname.startsWith(target + '/')
@@ -59,6 +61,11 @@ function AudienceLink({ isMedStudent, destination, onSelect, destinationAccent, 
     </a>
   )
 }
+
+// /decks and /cheat-sheets only redirect in the browser, so a crawler that
+// follows them gets an empty page. Link straight to where they end up.
+const DECKS_PATH = `/decks/${SUBSPECIALTY_CONFIG[0].id}`
+const CHEAT_SHEETS_PATH = `/cheat-sheets/${CHEAT_SHEETS[0].id}`
 
 export function Navbar() {
   const { user, isAuthenticated, logout } = useAuthStore()
@@ -155,8 +162,8 @@ export function Navbar() {
           </>
         ) : (
           <>
-            <TopNavLink label="Decks" to="/decks" active={isActive('/decks')} onClick={closeMenus} />
-            <TopNavLink label="Cheat Sheets" to="/cheat-sheets" active={isActive('/cheat-sheets')} onClick={closeMenus} />
+            <TopNavLink label="Decks" to={DECKS_PATH} active={isActive('/decks')} onClick={closeMenus} />
+            <TopNavLink label="Cheat Sheets" to={CHEAT_SHEETS_PATH} active={isActive('/cheat-sheets')} onClick={closeMenus} />
             <TopNavLink
               label="Differential Sprint"
               to="/differential-sprint"

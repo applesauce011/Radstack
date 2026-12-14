@@ -1,10 +1,11 @@
 import React from 'react'
-import { useParams, useNavigate, Navigate } from 'react-router-dom'
+import { useParams, Link, Navigate } from 'react-router-dom'
 import { Navbar } from '../../components/layout/Navbar'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { JsonLd } from '../../components/seo/JsonLd'
 import { LibraryBlocks } from '../../components/library/LibraryBlocks'
-import { getArticleBySlug } from '../../data/library'
+import { LinkButton } from '../../components/ui/LinkButton'
+import { getArticleBySlug, getRelatedArticles } from '../../data/library'
 import { LIBRARY_DISCLAIMER_SHORT } from '../../data/library/disclaimer'
 
 // Builds FAQPage schema directly from an article's already-parsed Q:/A:
@@ -71,7 +72,6 @@ function buildBreadcrumbSchema(article) {
 
 export function LibraryArticlePage() {
   const { slug } = useParams()
-  const navigate = useNavigate()
   const article = getArticleBySlug(slug)
 
   // usePageMeta must run unconditionally (hooks can't be called after an
@@ -88,6 +88,7 @@ export function LibraryArticlePage() {
   }
 
   const faqSchema = buildFaqSchema(article)
+  const related = getRelatedArticles(article)
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
@@ -98,9 +99,8 @@ export function LibraryArticlePage() {
       <Navbar />
 
       <article style={{ maxWidth: '680px', margin: '0 auto', padding: '48px 24px 80px' }}>
-        <button
-          type="button"
-          onClick={() => navigate('/medstudents/library')}
+        <LinkButton
+          to="/medstudents/library"
           style={{
             background: 'none', border: 'none', cursor: 'pointer',
             color: 'var(--text-muted)', fontSize: '13px', fontFamily: 'var(--font-body)',
@@ -108,7 +108,7 @@ export function LibraryArticlePage() {
           }}
         >
           ← Back to Library
-        </button>
+        </LinkButton>
 
         <div style={{
           fontSize: '12px', fontWeight: '700', letterSpacing: '0.06em', textTransform: 'uppercase',
@@ -130,6 +130,37 @@ export function LibraryArticlePage() {
         </p>
 
         <LibraryBlocks blocks={article.blocks} />
+
+        {related.length > 0 && (
+          <nav aria-label="Related articles" style={{ marginTop: '40px' }}>
+            <h2 style={{
+              fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: '800',
+              color: 'var(--text-primary)', letterSpacing: '-0.02em', marginBottom: '14px',
+            }}>
+              Related articles
+            </h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {related.map(a => (
+                <Link
+                  key={a.slug}
+                  to={`/medstudents/library/${a.slug}`}
+                  style={{
+                    display: 'block', padding: '14px 18px', textDecoration: 'none',
+                    background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
+                    borderRadius: 'var(--radius-md)',
+                  }}
+                >
+                  <div style={{ fontSize: '15px', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '4px' }}>
+                    {a.title}
+                  </div>
+                  <div style={{ fontSize: '13px', lineHeight: '1.5', color: 'var(--text-secondary)' }}>
+                    {a.dek}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
 
         <p style={{
           marginTop: '12px', paddingTop: '20px', borderTop: '1px solid var(--border-subtle)',

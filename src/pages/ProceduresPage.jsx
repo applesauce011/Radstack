@@ -8,6 +8,8 @@ export function ProceduresPage() {
     title: 'Procedures: RadiologyStack | Coming Soon',
     description: 'A step-by-step encyclopedia of radiology procedures every radiologist should know how to do. Coming soon to RadiologyStack.',
     canonical: 'https://radiologystack.com/procedures',
+    // Placeholder page: keep it out of search until there is real content.
+    noindex: true,
   })
 
   return (

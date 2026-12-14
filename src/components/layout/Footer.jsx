@@ -45,6 +45,14 @@ export function Footer() {
         >
           {isMedStudent ? 'For residents' : 'For med students'}
         </a>
+        {isMedStudent && (
+          <LinkButton
+            to="/medstudents/pricing"
+            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '12px', color: 'var(--text-muted)' }}
+          >
+            Pricing
+          </LinkButton>
+        )}
         <LinkButton
           to="/terms"
           style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '12px', color: 'var(--text-muted)' }}

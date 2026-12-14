@@ -6,6 +6,7 @@ import { JsonLd } from '../../components/seo/JsonLd'
 import { LIBRARY_GROUPS, getArticleCount } from '../../data/library'
 import { getMsqbQuestionCount } from '../../data/medstudents/questionBank'
 import { Icon } from '../../components/ui/Icon'
+import { LinkButton } from '../../components/ui/LinkButton'
 
 function StatPill({ value, label }) {
   return (
@@ -20,12 +21,11 @@ function StatPill({ value, label }) {
   )
 }
 
-function WhatsHereCard({ title, desc, status, onClick }) {
+function WhatsHereCard({ title, desc, status, to }) {
   const live = status === 'live'
   return (
-    <button
-      type="button"
-      onClick={onClick}
+    <LinkButton
+      to={to}
       style={{
         flex: 1, minWidth: '220px', textAlign: 'left',
         padding: '24px', borderRadius: 'var(--radius-xl)',
@@ -52,7 +52,7 @@ function WhatsHereCard({ title, desc, status, onClick }) {
       <p style={{ fontSize: '13px', lineHeight: '1.6', color: 'var(--text-secondary)', margin: 0 }}>
         {desc}
       </p>
-    </button>
+    </LinkButton>
   )
 }
 
@@ -116,10 +116,10 @@ export function MedStudentsLandingPage() {
         </p>
 
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <button
-            onClick={() => navigate('/medstudents/questions')}
+          <LinkButton
+            to="/medstudents/questions"
             style={{
-              padding: '14px 32px', borderRadius: 'var(--radius-md)',
+              padding: '14px 32px', borderRadius: 'var(--radius-md)', lineHeight: '20px',
               background: 'var(--accent-amber)', border: 'none',
               color: 'var(--bg-primary)', fontSize: '16px', fontWeight: '700',
               cursor: 'pointer', fontFamily: 'var(--font-display)',
@@ -128,18 +128,18 @@ export function MedStudentsLandingPage() {
             }}
           >
             Try the Question Bank →
-          </button>
-          <button
-            onClick={() => navigate('/medstudents/library')}
+          </LinkButton>
+          <LinkButton
+            to="/medstudents/library"
             style={{
-              padding: '14px 32px', borderRadius: 'var(--radius-md)',
+              padding: '14px 32px', borderRadius: 'var(--radius-md)', lineHeight: '20px',
               background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
               color: 'var(--text-primary)', fontSize: '16px', fontWeight: '600',
               cursor: 'pointer', fontFamily: 'var(--font-body)',
             }}
           >
             Browse the Free Library →
-          </button>
+          </LinkButton>
         </div>
         <a
           href="/"
@@ -170,10 +170,9 @@ export function MedStudentsLandingPage() {
           maxWidth: '800px', margin: '0 auto',
         }}>
           {LIBRARY_GROUPS.map(group => (
-            <button
+            <LinkButton
               key={group.id}
-              type="button"
-              onClick={() => navigate(`/medstudents/library#group-${group.id}`)}
+              to={`/medstudents/library#group-${group.id}`}
               style={{
                 padding: '8px 16px', borderRadius: '999px',
                 background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
@@ -182,7 +181,7 @@ export function MedStudentsLandingPage() {
               }}
             >
               {group.label}
-            </button>
+            </LinkButton>
           ))}
         </div>
       </section>
@@ -207,25 +206,25 @@ export function MedStudentsLandingPage() {
             title="Question Bank"
             desc={`${getMsqbQuestionCount()}+ shelf exam and Step 2 questions by clerkship, with full explanations. Free preview, then $12 for 4 months of full access.`}
             status="live"
-            onClick={() => navigate('/medstudents/questions')}
+            to="/medstudents/questions"
           />
           <WhatsHereCard
             title="Library"
             desc={`${getArticleCount()} free articles on physics, safety, anatomy, ordering, and reports, written for med students. Always free.`}
             status="live"
-            onClick={() => navigate('/medstudents/library')}
+            to="/medstudents/library"
           />
           <WhatsHereCard
             title="Cheat Sheets"
             desc="High-yield, must-know quick-reference sheets for the wards."
             status="live"
-            onClick={() => navigate('/medstudents/cheat-sheets')}
+            to="/medstudents/cheat-sheets"
           />
           <WhatsHereCard
             title="How to Read a Study"
             desc="A systematic search pattern for chest X-ray, CT, MSK, and spine. Free, no anatomy diagrams needed."
             status="live"
-            onClick={() => navigate('/medstudents/how-to-read')}
+            to="/medstudents/how-to-read"
           />
         </div>
       </section>

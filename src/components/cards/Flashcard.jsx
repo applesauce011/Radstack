@@ -206,7 +206,7 @@ export function ScrollableTable({ children, fadeColor = 'var(--bg-card)' }) {
   )
 }
 
-function TypedBack({ card }) {
+export function TypedBack({ card }) {
   const b = card.back
   if (b.questionType === 'define') {
     return (
