@@ -26,13 +26,10 @@ function BulletSection({ title, items, color = 'var(--accent-cyan)' }) {
   )
 }
 
-export function AnswerRevealPanel({ question }) {
+// Answer body without the card around it, shared with the public samples.
+export function AnswerContent({ question }) {
   return (
-    <div className="sprint-card" style={{
-      background: 'var(--bg-card)', border: '1px solid var(--border-default)',
-      borderRadius: 'var(--radius-xl)', padding: '28px', marginTop: '16px',
-      animation: 'fadeIn 0.3s ease',
-    }}>
+    <>
       <BulletSection title="Expected Differential" items={question.expectedAnswers} color="var(--accent-cyan)" />
       <BulletSection title="Must-Not-Miss" items={question.mustNotMiss} color="var(--accent-rose)" />
       <BulletSection title="Key Discriminators" items={question.keyDiscriminators} color="var(--text-secondary)" />
@@ -52,6 +49,18 @@ export function AnswerRevealPanel({ question }) {
       )}
 
       <BulletSection title="Common Traps" items={question.commonTraps} color="var(--accent-amber)" />
+    </>
+  )
+}
+
+export function AnswerRevealPanel({ question }) {
+  return (
+    <div className="sprint-card" style={{
+      background: 'var(--bg-card)', border: '1px solid var(--border-default)',
+      borderRadius: 'var(--radius-xl)', padding: '28px', marginTop: '16px',
+      animation: 'fadeIn 0.3s ease',
+    }}>
+      <AnswerContent question={question} />
     </div>
   )
 }

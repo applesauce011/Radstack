@@ -1,6 +1,7 @@
 import React from 'react'
 import { TypedBack } from './Flashcard'
 import { Icon } from '../ui/Icon'
+import { SampleDetails } from '../ui/SampleDetails'
 
 // ============================================================
 // SampleCards
@@ -36,34 +37,17 @@ export function SampleCards({ cards, sectionLabel, subspecialtyLabel, color }) {
       </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {samples.map((card, i) => (
-          <details
-            key={card.id}
-            open={i === 0}
-            style={{
-              background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-md)', padding: '16px 20px',
-            }}
-          >
-            <summary style={{ cursor: 'pointer', color }}>
-              <h3 style={{
-                display: 'inline', fontSize: '15px', fontWeight: '600', lineHeight: '1.5',
-                color: 'var(--text-primary)', fontFamily: 'var(--font-body)',
-              }}>
-                {card.front.question}
-              </h3>
-            </summary>
-            <div style={{ marginTop: '16px' }}>
-              <TypedBack card={card} />
-              {card.back.pearl && (
-                <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                  <Icon name="bulb" size={18} color="var(--accent-amber)" style={{ marginTop: '1px', flexShrink: 0 }} />
-                  <p style={{ fontSize: '14px', lineHeight: '1.55', color: 'var(--text-primary)', fontWeight: '500', margin: 0 }}>
-                    {card.back.pearl}
-                  </p>
-                </div>
-              )}
-            </div>
-          </details>
+          <SampleDetails key={card.id} question={card.front.question} color={color} defaultOpen={i === 0}>
+            <TypedBack card={card} />
+            {card.back.pearl && (
+              <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                <Icon name="bulb" size={18} color="var(--accent-amber)" style={{ marginTop: '1px', flexShrink: 0 }} />
+                <p style={{ fontSize: '14px', lineHeight: '1.55', color: 'var(--text-primary)', fontWeight: '500', margin: 0 }}>
+                  {card.back.pearl}
+                </p>
+              </div>
+            )}
+          </SampleDetails>
         ))}
       </div>
     </section>
