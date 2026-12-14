@@ -5,7 +5,7 @@ import { useSubscriptionStore } from '../store/subscriptionStore'
 import { useDifferentialSprintStore, DS_PHASE } from '../store/differentialSprintStore'
 import { useDifferentialSprintProgressStore } from '../store/differentialSprintProgressStore'
 import { DIFFERENTIAL_SPRINT_QUESTION_BANK, FREE_PREVIEW_QUESTION_IDS } from '../data/differentialSprint/questionBank'
-import { getDifferentialSprintSubspecialty } from '../data/differentialSprint/subspecialties'
+import { getDifferentialSprintSubspecialty, DIFFERENTIAL_SPRINT_SUBSPECIALTIES } from '../data/differentialSprint/subspecialties'
 import { selectDifferentialSprintQuestions } from '../data/differentialSprint/selectQuestions'
 import { DS_POOL, DS_STATUS } from '../data/differentialSprint/types'
 import { Navbar } from '../components/layout/Navbar'
@@ -18,6 +18,7 @@ import { SprintSetupControls } from '../components/differentialSprint/SprintSetu
 import { SprintProgressHeader } from '../components/differentialSprint/SprintProgressHeader'
 import { QuestionCard } from '../components/differentialSprint/QuestionCard'
 import { AnswerRevealPanel } from '../components/differentialSprint/AnswerRevealPanel'
+import { SprintIntro } from '../components/differentialSprint/SprintIntro'
 import { SelfRatingButtons } from '../components/differentialSprint/SelfRatingButtons'
 import { Icon } from '../components/ui/Icon'
 import { useCoachStatus, useSprintPlan } from '../hooks/useCoach'
@@ -39,6 +40,9 @@ const FREE_PREVIEW_LIMIT = FREE_PREVIEW_QUESTION_IDS.length
 const FREE_PREVIEW_QUESTIONS = DIFFERENTIAL_SPRINT_QUESTION_BANK.filter(
   q => FREE_PREVIEW_QUESTION_IDS.includes(q.id)
 )
+// Worked examples shown to signed-out visitors. Only half of the free set,
+// so the free sprint still has questions they haven't seen answered.
+const SAMPLE_QUESTIONS = FREE_PREVIEW_QUESTIONS.slice(0, 2)
 
 // ── Disclaimer ───────────────────────────────────────────────
 function Disclaimer() {
@@ -177,6 +181,14 @@ function SprintLanding() {
         <Button variant="primary" fullWidth onClick={handleStart} style={{ marginTop: '20px' }}>
           Start Sprint
         </Button>
+      )}
+
+      {!isAuthenticated && (
+        <SprintIntro
+          samples={SAMPLE_QUESTIONS}
+          questionCount={DIFFERENTIAL_SPRINT_QUESTION_BANK.length}
+          subspecialtyCount={DIFFERENTIAL_SPRINT_SUBSPECIALTIES.length}
+        />
       )}
 
       <Disclaimer />
