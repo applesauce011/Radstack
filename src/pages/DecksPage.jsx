@@ -9,6 +9,7 @@ import { Navbar } from '../components/layout/Navbar'
 import { TriProgressBar } from '../components/ui/ProgressBar'
 import { CoachTeaser } from '../components/coach/CoachTeaser'
 import { StartStudyModal } from '../components/cards/StartStudyModal'
+import { SampleCards } from '../components/cards/SampleCards'
 import { Modal } from '../components/ui/Modal'
 import { Button } from '../components/ui/Button'
 import { LinkButton } from '../components/ui/LinkButton'
@@ -213,6 +214,9 @@ export function DecksPage() {
     .filter(s => isSectionAccessible(s.id, hasAccess, hasAnatomyAccess))
     .flatMap(s => getCardsBySubsection(s.id))
 
+  // Free section used for the public sample cards (signed-out visitors only)
+  const freeSection = activeSub.subsections.find(s => FREE_SECTIONS.has(s.id))
+
   // Total cards (all, for display context on locked sections)
   const allCards = getCardsBySubspecialty(activeSub.id)
   const stats = getStatsForCards(accessibleCards)
@@ -373,6 +377,16 @@ export function DecksPage() {
             />
           ))}
         </div>
+
+        {!isAuthenticated && freeSection && (
+          <SampleCards
+            key={activeSub.id}
+            cards={getCardsBySubsection(freeSection.id)}
+            sectionLabel={freeSection.label}
+            subspecialtyLabel={activeSub.label}
+            color={activeSub.color}
+          />
+        )}
       </div>
 
       <StartStudyModal

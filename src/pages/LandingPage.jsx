@@ -585,7 +585,7 @@ export function LandingPage() {
                 Try a free deck from every subspecialty: {getPremiumCardCount()}+ cards total once unlocked.
               </p>
               <LinkButton
-                to="/decks"
+                to={`/decks/${SUBSPECIALTIES[0].id}`}
                 style={{
                   width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
                   background: 'var(--accent-cyan)', border: 'none',
@@ -649,7 +649,7 @@ export function LandingPage() {
                 Compact daily-review sheets with quiz mode and a <Icon name="star" color="var(--accent-amber)" />-only filter. Try Nuclear Medicine free.
               </p>
               <LinkButton
-                to="/cheat-sheets"
+                to="/cheat-sheets/nucs"
                 style={{
                   width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
                   background: '#10B981', border: 'none',
