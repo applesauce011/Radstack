@@ -139,7 +139,7 @@ export const cardiacSubsections = [
           findings: [
             'It is associated with obesity and advanced age, and is usually asymptomatic but can rarely cause supraventricular arrhythmia.',
           ],
-          pearl: 'Distinguish from a lipoma, which does NOT spare the fossa ovalis.',
+          pearl: 'A true lipoma is rare, encapsulated and does NOT spare the fossa ovalis. Multiple lipomas suggest tuberous sclerosis.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/lipomatous-hypertrophy-of-the-interatrial-septum',
           tags: ['CT', 'MRI', 'PET', 'cardiac anatomy', 'interatrial septum', 'fat'],
         },
@@ -200,6 +200,37 @@ export const cardiacSubsections = [
           pearl: 'HCM does NOT typically enlarge the external cardiac contour, despite causing myocardial hypertrophy.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiothoracic-ratio',
           tags: ['XR', 'cardiac anatomy', 'cardiomegaly', 'measurement', 'CXR'],
+        },
+      },
+      {
+        id: 'cardiac-anatomy-011',
+        front: {
+          question: 'Three features tell the morphologic right ventricle from the left. What are they?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Right ventricle', 'Left ventricle'],
+          rows: [
+            { label: 'Septal attachments', values: ['Tricuspid chordae attach to the septum', 'Mitral papillary muscles never attach to the septum'] },
+            { label: 'Inflow vs outflow valve', values: ['Separated by muscle (crista supraventricularis)', 'Mitral and aortic valves touch'] },
+            { label: 'Trabeculation', values: ['Coarse, with a moderator band', 'Fine, no moderator band'] },
+          ],
+          },
+        },
+      },
+      {
+        id: 'cardiac-anatomy-012',
+        front: {
+          question: 'The cardiac silhouette is abnormally small. What three causes should you think of?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Addison disease', clarifier: '' },
+            { label: 'Cachexia', clarifier: '' },
+            { label: 'Constrictive pericarditis', clarifier: '' },
+          ],
         },
       },
     ],
@@ -402,6 +433,88 @@ export const cardiacSubsections = [
           pearl: 'It is usually asymptomatic and an incidental finding with no clinical significance.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/bovine-arch',
           tags: ['CT', 'coronary arteries', 'aortic arch', 'normal variant', 'anatomy'],
+        },
+      },
+      {
+        id: 'cardiac-coronary-011',
+        front: {
+          question: 'Which coronary artery arises from each of the three aortic cusps?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Right cusp', value: 'RCA' },
+          { label: 'Left cusp', value: 'Left main' },
+          { label: 'Non-coronary (posterior) cusp', value: 'None' },
+          ],
+        },
+      },
+      {
+        id: 'cardiac-coronary-012',
+        front: {
+          question: 'How often does the RCA supply the SA node, and the AV node?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'SA node', value: '~60%' },
+          { label: 'AV node', value: '~90%' },
+          ],
+          pearl: 'This is why heart block goes with inferior (RCA) MI.',
+        },
+      },
+      {
+        id: 'cardiac-coronary-013',
+        front: {
+          question: 'Two coronaries arise from the wrong sinus and run between the aorta and PA. Which one is always repaired?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Left coronary from the right sinus', value: 'Always repair' },
+          { label: 'Right coronary from the left sinus', value: 'Repair only if symptomatic' },
+          ],
+          findings: [
+            'The left supplies far more myocardium, so compressing it is more dangerous.',
+          ],
+        },
+      },
+      {
+        id: 'cardiac-coronary-014',
+        front: {
+          question: 'What stenosis defines each CAD-RADS category?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Stenosis'],
+          rows: [
+            { label: '0', values: ['None'] },
+            { label: '1', values: ['1-24%'] },
+            { label: '2', values: ['25-49%'] },
+            { label: '3', values: ['50-69%'] },
+            { label: '4', values: ['70-99%, or left main 50% or more'] },
+            { label: '5', values: ['Occluded'] },
+          ],
+          },
+          findings: [
+            '50% or more is obstructive and needs further testing.',
+          ],
+        },
+      },
+      {
+        id: 'cardiac-coronary-015',
+        front: {
+          question: 'Which CT features mark a coronary plaque as high risk?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Low attenuation', clarifier: 'under 30 HU' },
+            { label: 'Napkin-ring sign', clarifier: 'dark core, brighter rim' },
+            { label: 'Positive remodeling', clarifier: 'vessel bulges outward at the plaque' },
+            { label: 'Spotty calcification', clarifier: '' },
+          ],
         },
       },
     ],
@@ -813,6 +926,36 @@ export const cardiacSubsections = [
           tags: ['MRI', 'cardiac MRI', 'contraindications', 'safety', 'pacemaker'],
         },
       },
+      {
+        id: 'cardiac-mri-010',
+        front: {
+          question: 'Diffuse subendocardial LGE that ignores coronary territories. Differential?',
+        },
+        back: {
+          questionType: 'differential',
+          ranked: [
+            { label: 'Amyloidosis', clarifier: 'myocardium hard to null' },
+            { label: 'Hypereosinophilic (Loeffler) syndrome', clarifier: 'with ventricular thrombus' },
+            { label: 'Systemic sclerosis', clarifier: '' },
+            { label: 'Heart transplant', clarifier: '' },
+          ],
+        },
+      },
+      {
+        id: 'cardiac-mri-011',
+        front: {
+          question: 'LGE at the LV apex that spares the subendocardium, in a patient from Latin America. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Chagas cardiomyopathy' },
+          ],
+          findings: [
+            'The subendocardium is spared, so it is not an LAD infarct.',
+          ],
+        },
+      },
     ],
   },
   {
@@ -918,6 +1061,7 @@ export const cardiacSubsections = [
           ],
           findings: [
             'Amyloid deposits in the myocardium cause stiff, non-compliant ventricles with abnormal diastolic function. Amyloid alters gadolinium kinetics, so a very long TI is needed to null the myocardium, and sometimes the blood pool appears darker than the myocardium.',
+            'Other restrictive causes: hemochromatosis and endocardial fibroelastosis.',
           ],
           pearl: 'Cardiac amyloidosis carries a poor prognosis.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-amyloidosis',
@@ -1083,6 +1227,32 @@ export const cardiacSubsections = [
           tags: ['MRI', 'LGE', 'muscular dystrophy', 'Duchenne', 'dilated cardiomyopathy'],
         },
       },
+      {
+        id: 'cardiac-cardiomyopathy-011',
+        front: {
+          question: 'Which HCM variant gives a spade-shaped LV cavity?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Variant', value: 'Apical HCM' },
+          ],
+          findings: [
+            'More common in Asian patients.',
+          ],
+        },
+      },
+      {
+        id: 'cardiac-cardiomyopathy-012',
+        front: {
+          question: 'What LV wall thickness defines HCM?',
+        },
+        back: {
+          questionType: 'threshold',
+          rule: { pre: 'End-diastolic LV wall thickness of', value: '≥ 15 mm' },
+          pearl: '30 mm or more is a major sudden death risk factor and supports ICD placement.',
+        },
+      },
     ],
   },
   {
@@ -1128,7 +1298,7 @@ export const cardiacSubsections = [
           { label: 'Imaging-relevant associations', value: [
               'Aortic aneurysm, with risk independent of stenosis severity',
               'Turner syndrome',
-              'Coarctation of the aorta (the most common associated defect, ~80%)',
+              'Coarctation of the aorta',
               'Cystic medial necrosis',
               'Autosomal dominant polycystic kidney disease',
             ] },
@@ -1283,6 +1453,68 @@ export const cardiacSubsections = [
             'Pulmonary stenosis also occurs in valvular (most common), subvalvular, and supravalvular forms generally; Williams syndrome causes supravalvular aortic stenosis and may also cause supravalvular pulmonary stenosis.',
           ],
           tags: ['CT', 'valvular disease', 'pulmonary stenosis', 'Noonan', 'congenital'],
+        },
+      },
+      {
+        id: 'cardiac-valves-011',
+        front: {
+          question: 'Name five causes of aortic regurgitation.',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Causes', value: [
+              'Bicuspid valve',
+              'Endocarditis',
+              'Marfan syndrome',
+              'Aortic root dilation from hypertension',
+              'Aortic dissection',
+            ] },
+          ],
+          findings: [
+            'Sudden AR is much worse than gradual AR because the LV has no time to adapt.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/aortic-regurgitation',
+        },
+      },
+      {
+        id: 'cardiac-valves-012',
+        front: {
+          question: 'What causes acute versus chronic mitral regurgitation?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Acute', value: [
+              'Papillary muscle or chordal rupture after MI',
+              'Endocarditis',
+            ] },
+          { label: 'Chronic', value: [
+              'Myxomatous valve degeneration',
+              'Annular dilation from a dilated LV',
+            ] },
+          ],
+          pearl: 'Acute MR gives pulmonary edema with a normal-size heart. Chronic MR enlarges the LA and LV.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/mitral-regurgitation',
+        },
+      },
+      {
+        id: 'cardiac-valves-013',
+        front: {
+          question: 'On chest film, how do heart size and an enlarged LA or aorta point to a valve lesion?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Big heart', 'Normal-size heart'],
+          rows: [
+            { label: 'Big LA', values: ['Mitral regurgitation', 'Mitral stenosis'] },
+            { label: 'Big aorta', values: ['Aortic regurgitation', 'Aortic stenosis'] },
+          ],
+          },
+          findings: [
+            'Regurgitation dilates the heart (volume load). Stenosis thickens the wall (pressure load), so the silhouette stays normal.',
+          ],
         },
       },
     ],
@@ -1472,7 +1704,7 @@ export const cardiacSubsections = [
           { label: 'Associated syndrome', value: 'Tuberous sclerosis.' },
           ],
           findings: [
-            'Multiple tumors are typical. Most regress spontaneously. On MRI, rhabdomyoma is T2 bright (compare to fibroma, which is T2 dark).',
+            'Multiple tumors are typical. Most regress spontaneously; those without tuberous sclerosis are less likely to regress. On MRI, rhabdomyoma is T2 bright (compare to fibroma, which is T2 dark).',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-rhabdomyoma',
           tags: ['CT', 'MRI', 'rhabdomyoma', 'pediatric cardiac', 'tuberous sclerosis'],
@@ -1511,6 +1743,9 @@ export const cardiacSubsections = [
           parts: [
           { label: 'Papillary fibroelastoma', value: 'The most common neoplasm of the cardiac valves (80% aortic or mitral); small (<1 cm) and highly mobile on SSFP cine, usually an incidental finding in adults aged 50-60.' },
           { label: 'Clinical significance', value: 'Risk of systemic emboli (stroke/TIA), especially from left-sided lesions.' },
+          ],
+          findings: [
+            'Second most common primary cardiac tumor in adults, after myxoma.',
           ],
           pearl: 'A distinguishing point from vegetations: vegetations involve the free edges of valve leaflets, while fibroelastomas do not.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/papillary-fibroelastoma',
@@ -1564,6 +1799,26 @@ export const cardiacSubsections = [
             'It is a relatively common prenatal ultrasound finding (~3-5% of fetuses), and in isolation is usually benign.',
           ],
           tags: ['ultrasound', 'fetal cardiac', 'Down syndrome', 'prenatal', 'normal variant'],
+        },
+      },
+      {
+        id: 'cardiac-masses-010',
+        front: {
+          question: 'Where does each cardiac mass classically sit?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Classic location'],
+          rows: [
+            { label: 'Myxoma', values: ['Interatrial septum, in the LA'] },
+            { label: 'Papillary fibroelastoma', values: ['Valves, aortic most often'] },
+            { label: 'Rhabdomyoma', values: ['Ventricular myocardium'] },
+            { label: 'Angiosarcoma', values: ['Right atrium'] },
+            { label: 'Metastases', values: ['Pericardium'] },
+            { label: 'Thrombus', values: ['LA appendage (AF) or LV apex (old MI)'] },
+          ],
+          },
         },
       },
     ],
@@ -1667,7 +1922,7 @@ export const cardiacSubsections = [
           findings: [
             'Type III (infracardiac) drains below the diaphragm via a descending vertical vein; obstruction at the diaphragm causes pulmonary edema in the newborn.',
           ],
-          pearl: 'Asplenia is almost always associated with TAPVR.',
+          pearl: 'About half of asplenia patients have congenital heart disease, and nearly all of those have TAPVR.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/total-anomalous-pulmonary-venous-return',
           tags: ['XR', 'CT', 'TAPVR', 'congenital heart disease', 'cyanotic'],
         },
@@ -1726,7 +1981,7 @@ export const cardiacSubsections = [
           findings: [
             'Coarctation is a narrowing of the aorta, most commonly at the isthmus near the ductus arteriosus. In pre-ductal coarctation, PDA flow keeps the distal aorta perfused, so closure of the duct causes cardiovascular collapse. In post-ductal coarctation, rib notching affects the 4th-8th ribs, NOT the 1st/2nd.',
           ],
-          pearl: 'Strongly associated with Turner syndrome and bicuspid aortic valve.',
+          pearl: 'Associations: bicuspid aortic valve (~80%), Turner syndrome (15-20%), intracranial berry aneurysms.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/coarctation-of-the-aorta',
           tags: ['XR', 'CT', 'coarctation', 'congenital heart disease', 'Turner syndrome'],
         },
@@ -1776,12 +2031,13 @@ export const cardiacSubsections = [
           comparisonTable: {
           columns: ['Mirror-image branching', 'Aberrant left subclavian'],
           rows: [
-            { label: 'Branching pattern', values: ['Brachiocephalic and left common carotid arise first, from the left', 'The subclavian is the last branch, arising from the posterior arch'] },
+            { label: 'Branching pattern', values: ['First branch is a left brachiocephalic artery; nothing comes off the back of the arch', 'The subclavian is the last branch, arising from the posterior arch'] },
             { label: 'Association', values: ['~90% have CHD (TOF most common by prevalence; truncus most closely linked)', 'Forms a vascular ring with the ligamentum arteriosum encircling the trachea'] },
           ],
           },
           findings: [
             'Right aortic arch terminology is based on which bronchus the arch crosses.',
+            'Quick tell: find where the left subclavian starts. Front of the arch = mirror image (the one tied to congenital heart disease). Back of the arch = aberrant.',
           ],
           pearl: 'Double aortic arch (right larger and higher) is the most common vascular ring overall.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/right-sided-aortic-arch',
@@ -1802,6 +2058,9 @@ export const cardiacSubsections = [
               'Bidirectional Glenn (3-6 months): SVC to PA connection, eliminating the BT/Sano shunt',
               'Fontan (18 months-5 years): total cavopulmonary connection, directing IVC flow to the PAs as well',
             ] },
+          ],
+          findings: [
+            'Presents with pulmonary edema. Linked to coarctation and endocardial fibroelastosis.',
           ],
           pearl: 'Plastic bronchitis is a known complication of the Fontan procedure.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/hypoplastic-left-heart-syndrome',
@@ -1864,6 +2123,123 @@ export const cardiacSubsections = [
           pearl: 'A cause of unexplained pulmonary hypertension in children; it is surgically correctable.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cor-triatriatum',
           tags: ['CT', 'MRI', 'cor triatriatum', 'congenital heart disease', 'left atrium'],
+        },
+      },
+      {
+        id: 'cardiac-congenital-016',
+        front: {
+          question: 'Which congenital heart lesions cause cyanosis?',
+        },
+        back: {
+          questionType: 'findings',
+          answer: 'The 5 Ts:',
+          terms: [
+            { label: 'Tetralogy of Fallot', clarifier: '' },
+            { label: 'TAPVR', clarifier: '' },
+            { label: 'Transposition', clarifier: '' },
+            { label: 'Truncus arteriosus', clarifier: '' },
+            { label: 'Tricuspid atresia', clarifier: '' },
+          ],
+          findings: [
+            'Acyanotic: ASD, VSD, PDA, PAPVR, adult-type coarctation. A chest film cannot show cyanosis, so the question stem must tell you.',
+          ],
+        },
+      },
+      {
+        id: 'cardiac-congenital-017',
+        front: {
+          question: 'In tricuspid atresia, what defect is needed for survival, and what does pulmonary vascularity look like?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Needed defect', value: 'ASD or PFO' },
+          { label: 'Vascularity', value: 'Usually decreased (pulmonary stenosis usually coexists); increased if there is no PS' },
+          ],
+          findings: [
+            'RV hypoplasia; associated with asplenia.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/tricuspid-atresia',
+        },
+      },
+      {
+        id: 'cardiac-congenital-018',
+        front: {
+          question: 'A newborn has congestive heart failure. What is the differential?',
+        },
+        back: {
+          questionType: 'findings',
+          answer: 'All obstruct left-sided flow:',
+          terms: [
+            { label: 'Infracardiac TAPVR (type III)', clarifier: '' },
+            { label: 'Critical aortic or mitral stenosis', clarifier: '' },
+            { label: 'Hypoplastic left heart', clarifier: '' },
+            { label: 'Cor triatriatum', clarifier: '' },
+            { label: 'Infantile (pre-ductal) coarctation', clarifier: '' },
+          ],
+        },
+      },
+      {
+        id: 'cardiac-congenital-019',
+        front: {
+          question: 'Which cyanotic lesions survive only because blood mixes through another defect, and which defect?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'TAPVR', clarifier: 'PFO or ASD' },
+            { label: 'Transposition', clarifier: 'VSD, ASD or PDA' },
+            { label: 'Tetralogy of Fallot', clarifier: 'VSD' },
+            { label: 'Tricuspid atresia', clarifier: 'ASD/PFO plus VSD' },
+            { label: 'Hypoplastic left heart', clarifier: 'ASD plus PDA' },
+          ],
+        },
+      },
+      {
+        id: 'cardiac-congenital-020',
+        front: {
+          question: 'Newborn with a massive box-shaped heart. Cardiac cause, and two non-cardiac causes?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Ebstein anomaly', clarifier: 'the cardiac cause' },
+            { label: 'Vein of Galen malformation', clarifier: 'high-output failure' },
+            { label: 'Infantile hepatic hemangioma (hemangioendothelioma)', clarifier: 'high-output failure' },
+          ],
+          findings: [
+            'If the heart looks structurally normal, look at the head and liver for a large shunt.',
+          ],
+        },
+      },
+      {
+        id: 'cardiac-congenital-021',
+        front: {
+          question: 'ASD plus thumb or radial ray anomalies. Syndrome?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Syndrome', value: 'Holt-Oram' },
+          ],
+          pearl: 'Other ASD pairings: primum with Down syndrome; sinus venosus with PAPVR.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/holt-oram-syndrome',
+        },
+      },
+      {
+        id: 'cardiac-congenital-022',
+        front: {
+          question: 'An unroofed coronary sinus: what two problems does it cause, and what venous anomaly goes with it?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Problems', value: [
+              'Paradoxical emboli',
+              'Right heart volume overload',
+            ] },
+          { label: 'Associated anomaly', value: 'Persistent left SVC' },
+          ],
         },
       },
     ],
@@ -2092,6 +2468,54 @@ export const cardiacSubsections = [
             'In orthotopic transplant, only the posterior LA (with pulmonary vein orifices) is retained from the native heart. In heterotopic transplant, the donor heart is placed alongside in the right pleural space, creating anatomic complexity.',
           ],
           tags: ['CT', 'cardiac surgery', 'heart transplant', 'post-operative', 'orthotopic'],
+        },
+      },
+      {
+        id: 'cardiac-surgery-009',
+        front: {
+          question: 'Glenn vs Blalock-Taussig shunt: what does each connect?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Glenn', 'Blalock-Taussig'],
+          rows: [
+            { label: 'Connection', values: ['SVC to PA', 'Subclavian artery to PA'] },
+            { label: 'Type', values: ['Vein to artery', 'Artery to artery'] },
+          ],
+          },
+          findings: [
+            'The BT shunt boosts lung blood flow. The Glenn sends venous blood to the lungs without passing through a ventricle.',
+          ],
+        },
+      },
+      {
+        id: 'cardiac-surgery-010',
+        front: {
+          question: 'How does the Sano version of the Norwood differ, and why?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Difference', value: 'RV-to-PA conduit instead of a BT shunt' },
+          { label: 'Why', value: 'BT shunts can steal blood into the low-pressure lungs' },
+          ],
+        },
+      },
+      {
+        id: 'cardiac-surgery-011',
+        front: {
+          question: 'Pulmonary artery banding: what is the pressure target, and what is the most common lesion banded?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Target', value: 'PA pressure about one third of systemic' },
+          { label: 'Most common lesion', value: 'Single ventricle' },
+          ],
+          findings: [
+            'Used for infant heart failure from excess lung flow when full repair must wait.',
+          ],
         },
       },
     ],
