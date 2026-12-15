@@ -1775,7 +1775,7 @@ export const mskSubsections = [
           findings: [
             'Lisfranc injuries range from subtle ligamentous tears to frank dislocations. Weight-bearing views are most sensitive.',
           ],
-          pearl: 'If the gap between the 1st and 2nd metatarsal bases is >2 mm on weight-bearing, suspect Lisfranc injury. Missed Lisfranc = debilitating osteoarthritis. Always surgical.',
+          pearl: 'If the gap between the 1st and 2nd metatarsal bases is >2 mm on weight-bearing, suspect Lisfranc injury. Missed Lisfranc = debilitating osteoarthritis. Unstable injuries need surgical fixation.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/lisfranc-fracture-dislocation',
           tags: ['trauma', 'foot', 'midfoot', 'eponym'],
         },
@@ -1846,10 +1846,10 @@ export const mskSubsections = [
           questionType: 'define',
           parts: [
           { label: 'Segond fracture', value: 'Avulsion fracture of the lateral tibial plateau.' },
-          { label: 'Critical association', value: 'ACL tear (present in >90% of Segond fractures) and iliotibial band injury.' },
+          { label: 'Critical association', value: 'ACL tear (about 75%) and iliotibial band injury.' },
           ],
           findings: [
-            'The Segond fracture is a small elliptical or curvilinear bone fragment avulsed from the lateral tibial plateau, just distal to the Gerdy tubercle, representing avulsion of the lateral capsular ligament/ALL (anterolateral ligament) under internal rotation and varus stress. It is pathognomonic for ACL disruption; MRI must be obtained to evaluate the full extent of injury.',
+            'The Segond fracture is a small elliptical or curvilinear bone fragment avulsed from the lateral tibial plateau, just distal to the Gerdy tubercle, representing avulsion of the lateral capsular ligament/ALL (anterolateral ligament) under internal rotation and varus stress. It is a strong marker of ACL disruption; MRI must be obtained to evaluate the full extent of injury.',
           ],
           pearl: 'Segond fracture on knee radiograph = ACL tear until proven otherwise. Reverse Segond (medial tibial plateau avulsion) is associated with PCL and posteromedial capsule injury.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/segond-fracture',
@@ -2011,9 +2011,9 @@ export const mskSubsections = [
             { label: 'SER Stage IV', clarifier: 'deltoid ligament tear or medial malleolar fracture' },
           ],
           findings: [
-            'Knowing SER staging predicts co-existing ligamentous injuries. A stage IV SER injury (widened medial clear space) implies anterior AND posterior syndesmotic ligament disruption.',
+            'Knowing SER staging predicts co-existing ligamentous injuries. A stage IV SER injury (widened medial clear space) implies the anterior tibiofibular ligament and the posterior tibiofibular ligament (or posterior malleolus) are also injured.',
           ],
-          pearl: 'SER Stage IV = medial clear space widening = both syndesmotic ligaments disrupted. You can predict posterior malleolus fracture presence whenever deltoid/medial malleolus is injured (Stage IV).',
+          pearl: 'SER IV (medial clear space widening or medial malleolus fracture) means stage III also happened: a posterior tibiofibular ligament tear or a posterior malleolus fracture.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/weber-classification-of-ankle-fractures',
           tags: ['trauma', 'ankle', 'classification', 'syndesmosis'],
         },
@@ -2124,7 +2124,7 @@ export const mskSubsections = [
           findings: [
             'The terrible triad represents a highly unstable elbow injury pattern. Posterior dislocation is by far the most common elbow dislocation (>90%). If even a tiny coronoid fracture is present with a radial head fracture in the setting of instability, CT should be performed.',
           ],
-          pearl: 'Terrible triad = posterior dislocation + radial head fracture + coronoid fracture = surgical emergency. Lateral UCL is first structure torn in posterior elbow dislocation (LUCL → LCL → capsule → MCL).',
+          pearl: 'Terrible triad = posterior dislocation + radial head fracture + coronoid fracture = unstable, usually needs surgery. Lateral UCL is first structure torn in posterior elbow dislocation (LUCL → LCL → capsule → MCL).',
           radiopaediaUrl: 'https://radiopaedia.org/articles/terrible-triad-of-the-elbow',
           tags: ['trauma', 'elbow', 'dislocation', 'eponym'],
         },
@@ -2149,6 +2149,430 @@ export const mskSubsections = [
           pearl: 'Neer 4-part fracture = highest AVN risk = usually arthroplasty in elderly. 1-part = conservative.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/neer-classification-of-proximal-humeral-fractures-1',
           tags: ['trauma', 'shoulder', 'humerus', 'classification'],
+        },
+      },
+      {
+        id: 'msk-trauma-named-024',
+        front: {
+          question: 'Distal radius fracture with the distal fragment tipped toward the palm. Name and mechanism?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Fracture', value: 'Smith fracture ("reverse Colles")' },
+          { label: 'Mechanism', value: 'Fall onto a flexed wrist' },
+          ],
+          pearl: 'Colles tips dorsal (dinner-fork look). Smith tips volar (garden-spade look).',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/smith-fracture',
+        },
+      },
+      {
+        id: 'msk-trauma-named-025',
+        front: {
+          question: 'Intra-articular fracture of the distal radial rim, with the carpus displaced along with the fragment. Name?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Fracture', value: 'Barton fracture (dorsal rim)' },
+          { label: 'Volar rim version', value: 'Reverse Barton' },
+          ],
+          findings: [
+            'The carpus moves with the rim fragment, so this is a radiocarpal fracture-dislocation and is unstable.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/barton-fracture',
+        },
+      },
+      {
+        id: 'msk-trauma-named-026',
+        front: {
+          question: 'Oblique fracture through the radial styloid into the radiocarpal joint. Name, and which ligament should you check?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Fracture', value: 'Chauffeur (Hutchinson) fracture' },
+          { label: 'Check', value: 'Scapholunate ligament' },
+          ],
+          findings: [
+            'Named for old crank-start engines that kicked back into drivers\' wrists.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/chauffeur-fracture',
+        },
+      },
+      {
+        id: 'msk-trauma-named-027',
+        front: {
+          question: 'Bennett vs Rolando: how do these thumb-base fractures differ?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Bennett', 'Rolando'],
+          rows: [
+            { label: 'Pattern', values: ['Two parts: small volar-ulnar fragment, shaft dislocates', 'Comminuted, Y or T shape'] },
+            { label: 'Prognosis', values: ['Better', 'Worse'] },
+          ],
+          },
+          findings: [
+            'Both are intra-articular fractures of the 1st metacarpal base.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/rolando-fracture',
+        },
+      },
+      {
+        id: 'msk-trauma-named-028',
+        front: {
+          question: 'Radial head fracture plus DRUJ dislocation. Name, and what else is torn?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Injury', value: 'Essex-Lopresti' },
+          { label: 'Also torn', value: 'Interosseous membrane' },
+          ],
+          pearl: 'The forearm fails as a ring. With a radial head fracture and wrist pain, image the wrist.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/essex-lopresti-fracture-dislocation',
+        },
+      },
+      {
+        id: 'msk-trauma-named-029',
+        front: {
+          question: 'Can\'t bend the fingertip after grabbing a jersey. Injury, and the classic finger?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Injury', value: 'FDP tendon avulsion from the volar base of the distal phalanx' },
+          { label: 'Classic finger', value: 'Ring finger' },
+          ],
+          pearl: 'Jersey finger can\'t flex. Mallet finger can\'t extend.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/jersey-finger',
+        },
+      },
+      {
+        id: 'msk-trauma-named-030',
+        front: {
+          question: 'Adolescent ankle fracture that looks like Salter-Harris III on the AP view but Salter-Harris II on the lateral. Name?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Fracture', value: 'Triplane fracture' },
+          { label: 'Behaves like', value: 'Salter-Harris IV; get CT' },
+          ],
+          findings: [
+            'Three planes: sagittal through the epiphysis, axial through the physis, coronal through the metaphysis.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/triplane-fracture',
+        },
+      },
+      {
+        id: 'msk-trauma-named-031',
+        front: {
+          question: 'Bilateral calcaneal fractures after a jump or fall from height. What do you check next?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Next', value: 'Thoracolumbar spine (T12 to L2) for a compression or burst fracture' },
+          ],
+          pearl: 'Nicknamed the lover\'s (Casanova) fracture: jumping out of a window lands on both heels.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/lovers-fracture-2',
+        },
+      },
+      {
+        id: 'msk-trauma-named-032',
+        front: {
+          question: 'New military recruit with forefoot pain after long marches. Fracture, and the usual bone?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Fracture', value: 'March fracture (metatarsal stress fracture)' },
+          { label: 'Usual bone', value: '2nd metatarsal shaft, then the 3rd' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/march-fracture',
+        },
+      },
+      {
+        id: 'msk-trauma-named-033',
+        front: {
+          question: 'Lisfranc injury: homolateral vs divergent?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Homolateral', 'Divergent'],
+          rows: [
+            { label: '1st metatarsal', values: ['Shifts lateral', 'Shifts medial'] },
+            { label: '2nd to 5th metatarsals', values: ['Shift lateral', 'Shift lateral'] },
+          ],
+          },
+          findings: [
+            'Homolateral means all five move the same way. Divergent means the 1st splits away from the rest.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/lisfranc-injury',
+        },
+      },
+      {
+        id: 'msk-trauma-named-034',
+        front: {
+          question: 'Midfoot fracture-dislocation through the talonavicular and calcaneocuboid joints. Name?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Injury', value: 'Chopart (midtarsal) fracture-dislocation' },
+          ],
+          pearl: 'Lisfranc = tarsometatarsal joints. Chopart = the joint line one row further back.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/chopart-fracture-dislocation-1',
+        },
+      },
+      {
+        id: 'msk-trauma-named-035',
+        front: {
+          question: 'Dashboard injury to the hip: which way does it dislocate, and which fracture goes with it?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Direction', value: 'Posterior (about 90%)' },
+          { label: 'Fracture', value: 'Posterior acetabular wall' },
+          ],
+          pearl: 'Hips go posterior, shoulders go anterior.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/posterior-dislocation-of-the-hip',
+        },
+      },
+      {
+        id: 'msk-trauma-named-036',
+        front: {
+          question: 'Teen athlete with a pelvic apophyseal avulsion. Which muscle pulls off each site?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Muscle'],
+          rows: [
+            { label: 'ASIS', values: ['Sartorius'] },
+            { label: 'AIIS', values: ['Rectus femoris'] },
+            { label: 'Ischial tuberosity', values: ['Hamstrings'] },
+            { label: 'Lesser trochanter', values: ['Iliopsoas'] },
+            { label: 'Greater trochanter', values: ['Gluteus medius and minimus'] },
+            { label: 'Inferior pubic ramus', values: ['Adductors'] },
+          ],
+          },
+          findings: [
+            'In children the apophysis is weaker than the tendon, so bone pulls off. Adults tear the tendon instead.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/apophyseal-avulsion-fractures-of-the-pelvis-and-hip',
+        },
+      },
+      {
+        id: 'msk-trauma-named-037',
+        front: {
+          question: 'Adult with an isolated lesser trochanter avulsion after minor trauma. What must you exclude?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Exclude', value: 'Pathologic fracture, usually from a metastasis' },
+          ],
+          findings: [
+            'Adult bone is stronger than tendon, so a bony avulsion means the bone is weakened.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/apophyseal-avulsion-fractures-of-the-pelvis-and-hip',
+        },
+      },
+      {
+        id: 'msk-trauma-named-038',
+        front: {
+          question: 'Avulsion fracture off the medial tibial plateau. Name, and two associated injuries?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Reverse Segond fracture' },
+          { label: 'Associated', value: 'PCL tear; medial meniscus tear' },
+          ],
+          pearl: 'Segond = lateral plateau, internal rotation, ACL. Reverse Segond = medial plateau, external rotation, PCL.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/reverse-segond-fracture',
+        },
+      },
+      {
+        id: 'msk-trauma-named-039',
+        front: {
+          question: 'Small fragment avulsed from the fibular head (styloid). Sign, and what does it mean?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Sign', value: 'Arcuate sign' },
+          { label: 'Meaning', value: 'Posterolateral corner injury; a cruciate tear in about 90%, usually the PCL' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/arcuate-sign-knee',
+        },
+      },
+      {
+        id: 'msk-trauma-named-040',
+        front: {
+          question: 'On a lateral knee film, the notch in the lateral femoral condyle is too deep. Which ligament is torn, and why?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Ligament', value: 'ACL' },
+          { label: 'Why', value: 'The condyle slams into the posterior tibial plateau during the pivot injury' },
+          ],
+          findings: [
+            'A depth over about 1.5 mm is the usual cutoff.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/lateral-femoral-notch-sign-knee',
+        },
+      },
+      {
+        id: 'msk-trauma-named-041',
+        front: {
+          question: 'Scaphoid waist fracture: which pole is at risk of AVN, and why?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'At risk', value: 'Proximal pole' },
+          { label: 'Why', value: 'Blood enters distally and flows backward (retrograde)' },
+          ],
+          findings: [
+            'The waist is the most common site (about 70%). The first sign of AVN is a sclerotic proximal pole.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/scaphoid-fracture',
+        },
+      },
+      {
+        id: 'msk-trauma-named-042',
+        front: {
+          question: 'Distal phalanx tuft fracture with a torn nail bed. How is it managed?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Managed as', value: 'An open fracture (antibiotics)' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/distal-phalanx-fracture',
+        },
+      },
+      {
+        id: 'msk-trauma-named-043',
+        front: {
+          question: 'Fatigue vs insufficiency stress fracture?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Fatigue', 'Insufficiency'],
+          rows: [
+            { label: 'Stress', values: ['Abnormal', 'Normal'] },
+            { label: 'Bone', values: ['Normal', 'Weakened'] },
+            { label: 'Classic patient', values: ['Runner or recruit', 'Elderly woman with osteoporosis'] },
+          ],
+          },
+          findings: [
+            'Fatigue = too much load on good bone. Insufficiency = ordinary load on bad bone.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/stress-fracture-2',
+        },
+      },
+      {
+        id: 'msk-trauma-named-044',
+        front: {
+          question: 'Stress fractures on the compressive vs tensile side: where are they, and which heals poorly?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Compressive side', 'Tensile side'],
+          rows: [
+            { label: 'Tibia', values: ['Posteromedial cortex', 'Anterior cortex ("dreaded black line")'] },
+            { label: 'Femoral neck', values: ['Medial (inferior)', 'Lateral (superior)'] },
+            { label: 'Healing', values: ['Usually heals', 'Prone to nonunion'] },
+          ],
+          },
+          findings: [
+            'Compression pushes the fracture edges together; tension pulls them apart.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/stress-fracture-2',
+        },
+      },
+      {
+        id: 'msk-trauma-named-045',
+        front: {
+          question: 'Why does a report suggest repeat films in 7 to 10 days for a possible occult fracture?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Reason', value: 'The fracture edges resorb over 1 to 2 weeks, so the line gets more lucent and easier to see' },
+          ],
+        },
+      },
+      {
+        id: 'msk-trauma-named-046',
+        front: {
+          question: 'Which fractures heal fastest and slowest, and roughly how long do they take?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Fastest', value: 'Phalanges, about 3 weeks' },
+          { label: 'Slowest', value: 'Tibia, about 10 weeks' },
+          ],
+          findings: [
+            'Most other bones heal in 6 to 8 weeks.',
+          ],
+        },
+      },
+      {
+        id: 'msk-trauma-named-047',
+        front: {
+          question: 'Name the classic nonunion sites.',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Scaphoid' },
+            { label: 'Anterior tibial cortex' },
+            { label: 'Lateral femoral neck' },
+          ],
+          findings: [
+            'Risk factors: smoking, NSAIDs, steroids, vitamin D deficiency, gastric bypass.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/fracture-non-union-1',
+        },
+      },
+      {
+        id: 'msk-trauma-named-048',
+        front: {
+          question: 'Tiny fragment off the volar base of the middle phalanx after a hyperextended finger. Injury?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Injury', value: 'Volar plate avulsion fracture' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/volar-plate-avulsion-injury',
+        },
+      },
+      {
+        id: 'msk-trauma-named-049',
+        front: {
+          question: 'Knee dislocation: which structure is most at risk, and what imaging comes next?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'At risk', value: 'Popliteal artery' },
+          { label: 'Next', value: 'CT angiography' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/knee-dislocation',
         },
       },
     ],
@@ -2483,6 +2907,76 @@ export const mskSubsections = [
           tags: ['arthritis', 'scleroderma', 'hand', 'acro-osteolysis'],
         },
       },
+      {
+        id: 'msk-arthritis-016',
+        front: {
+          question: 'Long-term dialysis patient with disc space loss and endplate erosions in the cervical spine that mimic infection. Diagnosis and cause?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Destructive spondyloarthropathy' },
+          { label: 'Cause', value: 'Amyloid deposition' },
+          ],
+          findings: [
+            'A low T2 disc signal favors amyloid over infection. Amyloid also erodes both shoulders and hips.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/dialysis-related-spondyloarthropathy',
+        },
+      },
+      {
+        id: 'msk-arthritis-017',
+        front: {
+          question: 'Psoriatic vs reactive arthritis?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Psoriatic', 'Reactive (Reiter)'],
+          rows: [
+            { label: 'Favors', values: ['Hands (DIPs)', 'Feet'] },
+            { label: 'Classic clue', values: ['Pencil-in-cup, nail disease', 'Heel enthesitis, fluffy calcaneal periostitis'] },
+          ],
+          },
+          findings: [
+            'Both cause asymmetric sacroiliitis.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/reactive-arthritis',
+        },
+      },
+      {
+        id: 'msk-arthritis-018',
+        front: {
+          question: 'DIP erosions: erosive OA vs psoriatic arthritis?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Erosive OA', 'Psoriatic'],
+          rows: [
+            { label: 'Erosion position', values: ['Central ("gull wing")', 'Marginal ("mouse ears", then pencil-in-cup)'] },
+            { label: 'Other clues', values: ['Osteophytes, middle-aged woman', 'Periostitis, sausage digit'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/erosive-osteoarthritis',
+        },
+      },
+      {
+        id: 'msk-arthritis-019',
+        front: {
+          question: 'In rheumatoid arthritis, where do the earliest foot erosions appear?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Site', value: 'Lateral side of the 5th metatarsal head' },
+          ],
+          findings: [
+            'The feet can erode before the hands, so image both.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/rheumatoid-arthritis',
+        },
+      },
     ],
   },
 
@@ -2642,9 +3136,9 @@ export const mskSubsections = [
             ] },
           ],
           findings: [
-            'Osteochondromas are cartilage-capped bony outgrowths, typically pedunculated or sessile. A cap thickness >2 cm on MRI raises concern for malignant transformation to chondrosarcoma (as does new pain in the absence of fracture, or a new soft-tissue mass). Multiple hereditary exostoses (MHE) is an autosomal dominant condition with higher malignant transformation risk.',
+            'Osteochondromas are cartilage-capped bony outgrowths, typically pedunculated or sessile. A cartilage cap thicker than 1.5 to 2 cm in an adult raises concern for malignant transformation to chondrosarcoma (sources differ on the exact cutoff) (as does new pain in the absence of fracture, or a new soft-tissue mass). Multiple hereditary exostoses (MHE) is an autosomal dominant condition with higher malignant transformation risk.',
           ],
-          pearl: 'Osteochondroma: cortical and medullary continuity with host bone. Cartilage cap >2 cm on MRI = suspect chondrosarcoma. Points away from epiphysis. MHE = familial, autosomal dominant.',
+          pearl: 'Osteochondroma: cortical and medullary continuity with host bone. Cartilage cap thicker than 1.5 to 2 cm in an adult = suspect chondrosarcoma (sources differ on the exact cutoff). Points away from epiphysis. MHE = familial, autosomal dominant.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/osteochondroma',
           tags: ['tumor', 'bone', 'benign', 'chondroid'],
         },
@@ -2743,7 +3237,7 @@ export const mskSubsections = [
           findings: [
             'Bone metastases are 10× more common than primary bone tumors. They preferentially occur in the red marrow distribution (vertebrae, pelvis, ribs, skull, proximal long bones). Vertebral pedicle involvement on a frontal radiograph (the "winking owl" sign: one pedicle absent) suggests metastatic disease. Breast cancer mets are the most common cause of blastic mets in women; prostate is the most common cause in men.',
           ],
-          pearl: 'Lytic mets: Lung, Kidney, Thyroid, GI = "Look Killer, This Gives" (or BLT + Kidney + Thyroid). Sclerotic: Prostate (and Breast) are most common. Absent pedicle on frontal radiograph (winking owl) = met until proven otherwise.',
+          pearl: 'Classic purely lytic: renal and thyroid (often expansile, "blown out"). Classic sclerotic: prostate, also breast. Absent pedicle on the frontal view (winking owl) = met until proven otherwise.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/skeletal-metastases',
           tags: ['tumor', 'bone', 'metastasis', 'lytic', 'sclerotic'],
         },
@@ -2912,6 +3406,266 @@ export const mskSubsections = [
           tags: ['tumor', 'soft-tissue', 'malignant', 'knee'],
         },
       },
+      {
+        id: 'msk-tumors-021',
+        front: {
+          question: 'Bone lesion containing a sequestrum. Differential?',
+        },
+        back: {
+          questionType: 'differential',
+          ranked: [
+            { label: 'Osteomyelitis', clarifier: '' },
+            { label: 'Eosinophilic granuloma', clarifier: '' },
+            { label: 'Lymphoma', clarifier: '' },
+            { label: 'Fibrosarcoma', clarifier: '' },
+          ],
+          pearl: 'An osteoid osteoma nidus can mimic a sequestrum.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/bony-sequestrum',
+        },
+      },
+      {
+        id: 'msk-tumors-022',
+        front: {
+          question: 'Bone lesion with fluid-fluid levels on MRI. Differential?',
+        },
+        back: {
+          questionType: 'differential',
+          ranked: [
+            { label: 'Aneurysmal bone cyst', clarifier: 'the most common cause' },
+            { label: 'Telangiectatic osteosarcoma', clarifier: 'thick nodular enhancing tissue' },
+            { label: 'Giant cell tumor', clarifier: 'often with secondary ABC change' },
+          ],
+        },
+      },
+      {
+        id: 'msk-tumors-023',
+        front: {
+          question: 'Lucent epiphyseal lesion. Differential?',
+        },
+        back: {
+          questionType: 'differential',
+          ranked: [
+            { label: 'Chondroblastoma', clarifier: 'physis still open' },
+            { label: 'Giant cell tumor', clarifier: 'physis closed, reaches the articular surface' },
+            { label: 'Infection', clarifier: 'any age' },
+            { label: 'Clear cell chondrosarcoma', clarifier: 'the malignant one, in adults' },
+          ],
+          pearl: 'Epiphyseal equivalents carry the same differential: carpals, patella, greater trochanter, calcaneus.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/epiphyseal-lesions-differential',
+        },
+      },
+      {
+        id: 'msk-tumors-024',
+        front: {
+          question: 'Vertebra plana. Differential?',
+        },
+        back: {
+          questionType: 'differential',
+          ranked: [
+            { label: 'Mets / Myeloma', clarifier: '' },
+            { label: 'Eosinophilic granuloma', clarifier: 'the top choice in a child' },
+            { label: 'Lymphoma / Leukemia', clarifier: '' },
+            { label: 'Trauma / TB', clarifier: '' },
+          ],
+          pearl: 'Mnemonic MELT.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/vertebra-plana',
+        },
+      },
+      {
+        id: 'msk-tumors-025',
+        front: {
+          question: 'Eccentric, expansile lytic lesion with fluid-fluid levels in someone under 30. Diagnosis, and what can it arise within?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Aneurysmal bone cyst' },
+          { label: 'Can arise within', value: 'Another lesion (GCT, osteoblastoma, chondroblastoma, fibrous dysplasia)' },
+          ],
+          findings: [
+            'Sites in order: tibia, spine (posterior elements), femur, humerus.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/aneurysmal-bone-cyst',
+        },
+      },
+      {
+        id: 'msk-tumors-026',
+        front: {
+          question: 'Ollier disease vs Maffucci syndrome?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Ollier', 'Maffucci'],
+          rows: [
+            { label: 'Lesions', values: ['Multiple enchondromas', 'Multiple enchondromas + soft-tissue venous malformations (phleboliths)'] },
+            { label: 'Malignant risk', values: ['Raised', 'Higher'] },
+          ],
+          },
+          findings: [
+            'Maffucci = More: extra vascular lesions and more cancer risk.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/maffucci-syndrome',
+        },
+      },
+      {
+        id: 'msk-tumors-027',
+        front: {
+          question: 'Lucent, bubbly lesion in the anterior tibial cortex: child vs adult?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Child (10 or under)', 'Adult'],
+          rows: [
+            { label: 'Diagnosis', values: ['Osteofibrous dysplasia', 'Adamantinoma'] },
+            { label: 'Behavior', values: ['Benign, with anterior bowing', 'Low-grade malignant'] },
+          ],
+          },
+          findings: [
+            'Imaging can\'t reliably tell them apart.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/osteofibrous-dysplasia-2',
+        },
+      },
+      {
+        id: 'msk-tumors-028',
+        front: {
+          question: 'Scoop-like irregularity of the posteromedial distal femoral metaphysis, often on both sides, in a teenager. Diagnosis, and what do you do?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Cortical desmoid (tendon tug lesion)' },
+          { label: 'Action', value: 'Leave it alone; no biopsy, no MRI' },
+          ],
+          findings: [
+            'Caused by the pull of the adductor magnus or medial gastrocnemius.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/cortical-desmoid',
+        },
+      },
+      {
+        id: 'msk-tumors-029',
+        front: {
+          question: 'Name the classic "don\'t touch" lesions that can look aggressive.',
+        },
+        back: {
+          questionType: 'findings',
+          answer: 'Leave these alone, since their histology can mimic sarcoma:',
+          terms: [
+            { label: 'Myositis ossificans' },
+            { label: 'Healing avulsion injury' },
+            { label: 'Cortical desmoid' },
+            { label: 'Synovial herniation pit' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/leave-alone-lesions-skeletal',
+        },
+      },
+      {
+        id: 'msk-tumors-030',
+        front: {
+          question: 'Lucent lesion in the anterior calcaneus containing fat and a central calcification. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Intraosseous lipoma' },
+          ],
+          findings: [
+            'Shares its spot with the simple bone cyst (no fat) and the normal pseudocyst (thin trabeculae still cross it).',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/intraosseous-lipoma',
+        },
+      },
+      {
+        id: 'msk-tumors-031',
+        front: {
+          question: 'Small sclerotic focus in a man with prostate cancer: bone island or met? Best next test, and how does a bone island look on it?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Test', value: 'Bone scan' },
+          { label: 'Bone island', value: 'Little or no uptake (a met is usually hot)' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/bone-island',
+        },
+      },
+      {
+        id: 'msk-tumors-032',
+        front: {
+          question: 'Older adult with a "spontaneous hematoma" in the thigh and no trauma. What must you exclude, and how?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Exclude', value: 'Hemorrhagic sarcoma, classically undifferentiated pleomorphic sarcoma (old name MFH)' },
+          { label: 'How', value: 'Contrast MRI for enhancing nodules; follow it until it resolves' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/undifferentiated-pleomorphic-sarcoma-1',
+        },
+      },
+      {
+        id: 'msk-tumors-033',
+        front: {
+          question: 'Bone tumor biopsy: what is the key rule for the needle path?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Rule', value: 'Plan it with the orthopedic surgeon so the tract stays in one compartment and inside the planned resection' },
+          ],
+          pearl: 'Don\'t cross into the knee joint. At the shoulder, go through the anterior deltoid, because the axillary nerve runs back to front.',
+        },
+      },
+      {
+        id: 'msk-tumors-034',
+        front: {
+          question: 'Osteochondroma-like growth arising from an epiphysis, deforming the ankle or knee. Name?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Trevor disease (dysplasia epiphysealis hemimelica)' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/dysplasia-epiphysealis-hemimelica-1',
+        },
+      },
+      {
+        id: 'msk-tumors-035',
+        front: {
+          question: 'Finger mass: glomus tumor vs giant cell tumor of the tendon sheath?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Glomus tumor', 'GCT of tendon sheath'],
+          rows: [
+            { label: 'Site', values: ['Under the nail', 'Along a flexor tendon (volar)'] },
+            { label: 'T2 signal', values: ['Very bright', 'Dark (hemosiderin)'] },
+            { label: 'Clue', values: ['Painful, cold sensitive', 'Painless'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/glomangioma',
+        },
+      },
+      {
+        id: 'msk-tumors-036',
+        front: {
+          question: 'Young adult thigh mass that is T2 bright and T1 dark like a cyst, but it enhances and shows little fat. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Myxoid liposarcoma' },
+          ],
+          findings: [
+            'The most common liposarcoma under age 20. An enhancing "cyst" is never just a cyst.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/myxoid-liposarcoma',
+        },
+      },
     ],
   },
 
@@ -3069,6 +3823,27 @@ export const mskSubsections = [
           tags: ['infection', 'soft-tissue', 'necrotizing-fasciitis', 'ct'],
         },
       },
+      {
+        id: 'msk-infection-008',
+        front: {
+          question: 'Chronic osteomyelitis: what are a sequestrum, an involucrum and a cloaca?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Meaning'],
+          rows: [
+            { label: 'Sequestrum', values: ['Fragment of dead bone'] },
+            { label: 'Involucrum', values: ['Shell of new periosteal bone around it'] },
+            { label: 'Cloaca', values: ['Opening in the involucrum where pus drains out'] },
+          ],
+          },
+          findings: [
+            'A sequestrum (best seen on CT) means the chronic infection is still active.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/bony-sequestrum',
+        },
+      },
     ],
   },
 
@@ -3184,7 +3959,7 @@ export const mskSubsections = [
           findings: [
             'Anterior dislocation (>95% of all dislocations) causes the posterolateral humeral head to impact the anteroinferior glenoid. A bony Bankart increases risk of recurrence and often requires surgical glenoid reconstruction. HAGL is associated with subscapularis tendon tears.',
           ],
-          pearl: 'Anterior dislocation injuries: Hill-Sachs (humerus) + Bankart (glenoid). HAGL = humeral side IGHL avulsion (associated with subscapularis tear). ALPSA = Bankart with intact periosteum (labrum rolled medially, not superiorly like GLOM sign).',
+          pearl: 'Anterior dislocation injuries: Hill-Sachs (humerus) + Bankart (glenoid). HAGL = humeral side IGHL avulsion (associated with subscapularis tear). ALPSA = Bankart variant with intact periosteum; the labrum rolls medially and scars onto the glenoid neck.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/bankart-lesion',
           tags: ['sports', 'shoulder', 'instability', 'labrum'],
         },
@@ -3199,13 +3974,13 @@ export const mskSubsections = [
           answer: 'Posterior dislocation accounts for 2-3% of all shoulder dislocations; caused by seizure, electrocution, or direct blow.',
           terms: [
             { label: 'Lightbulb sign', clarifier: 'fixed internal rotation gives the humeral head a round appearance' },
-            { label: 'Rim sign', clarifier: 'loss of overlap between the humeral head and glenoid on the AP/Grashey view' },
+            { label: 'Rim sign', clarifier: 'widened gap (over 6 mm) between the humeral head and the anterior glenoid rim on the AP view' },
             { label: 'Trough sign (reverse Hill-Sachs)', clarifier: 'anteromedial humeral head impaction fracture' },
           ],
           findings: [
             'Posterior dislocation is commonly missed because the standard frontal radiograph may appear near-normal. The axillary or transscapular Y view is most definitive for confirming posterior dislocation. The reverse Bankart (posterior glenoid fracture) is the counterpart to the Bankart lesion.',
           ],
-          pearl: 'Posterior dislocation = seizure or electrocution. Lightbulb sign on AP = fixed internal rotation. Rim sign on Grashey = overlap of head and glenoid. Trough sign = reverse Hill-Sachs (anteromedial humeral head impaction).',
+          pearl: 'Posterior dislocation = seizure or electrocution. Lightbulb sign on AP = fixed internal rotation. Rim sign = widened head-to-glenoid gap on AP. Trough sign = reverse Hill-Sachs (anteromedial humeral head impaction).',
           radiopaediaUrl: 'https://radiopaedia.org/articles/posterior-glenohumeral-dislocation',
           tags: ['sports', 'shoulder', 'dislocation', 'posterior'],
         },
@@ -3313,6 +4088,438 @@ export const mskSubsections = [
           tags: ['sports', 'ankle', 'anatomy', 'mnemonic'],
         },
       },
+      {
+        id: 'msk-sports-012',
+        front: {
+          question: 'ACL tear, MCL tear and medial meniscus tear together. Name?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'O\'Donoghue unhappy triad' },
+          ],
+          findings: [
+            'In acute ACL injury, the lateral meniscus actually tears more often than the medial.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/odonoghue-unhappy-triad-1',
+        },
+      },
+      {
+        id: 'msk-sports-013',
+        front: {
+          question: 'Match the knee bone-bruise pattern to the injury.',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Bruise pattern'],
+          rows: [
+            { label: 'Pivot shift (ACL tear)', values: ['Lateral femoral condyle + posterolateral tibial plateau'] },
+            { label: 'Dashboard (PCL tear)', values: ['Anterior proximal tibia'] },
+            { label: 'Hyperextension', values: ['Anterior femur + anterior tibia ("kissing")'] },
+            { label: 'Clip injury (MCL tear)', values: ['Lateral femoral condyle, from the direct blow'] },
+            { label: 'Lateral patellar dislocation', values: ['Medial patella + anterolateral femoral condyle'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/bone-bruise-1',
+        },
+      },
+      {
+        id: 'msk-sports-014',
+        front: {
+          question: 'Shoulder dislocation with the arm stuck straight overhead. Type, and what is injured in about 60%?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Type', value: 'Inferior dislocation (luxatio erecta)' },
+          { label: 'Injured', value: 'A nerve, usually the axillary' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/inferior-shoulder-dislocation',
+        },
+      },
+      {
+        id: 'msk-sports-015',
+        front: {
+          question: 'Posterior shoulder instability has its own lesions. Name four.',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Reverse bony Bankart', clarifier: 'posteroinferior glenoid rim fracture' },
+            { label: 'POLPSA', clarifier: 'posterior labrum stripped with the periosteum intact (reverse ALPSA)' },
+            { label: 'Kim lesion', clarifier: 'flattened, partly torn posteroinferior labrum' },
+            { label: 'Bennett lesion', clarifier: 'curved calcification at the posteroinferior glenoid in throwers' },
+          ],
+          findings: [
+            'The reverse Hill-Sachs (trough) is the humeral-side partner.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/reverse-bankart-lesion-1',
+        },
+      },
+      {
+        id: 'msk-sports-016',
+        front: {
+          question: 'Superficial anteroinferior labral tear with a glenoid cartilage defect, in a stable shoulder. Name?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Lesion', value: 'GLAD (glenolabral articular disruption)' },
+          ],
+          findings: [
+            'The mildest anterior labral lesion. No instability.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/glenolabral-articular-disruption-lesion',
+        },
+      },
+      {
+        id: 'msk-sports-017',
+        front: {
+          question: 'Three normal labral variants can mimic tears. What defines each?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Key feature'],
+          rows: [
+            { label: 'Sublabral recess', values: ['Smooth cleft under the superior labrum at 12 o\'clock (SLAP mimic)'] },
+            { label: 'Sublabral foramen', values: ['Detached anterosuperior labrum, 1 to 3 o\'clock; never below 3 o\'clock'] },
+            { label: 'Buford complex', values: ['Absent anterosuperior labrum + thick, cordlike middle GH ligament'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/buford-complex',
+        },
+      },
+      {
+        id: 'msk-sports-018',
+        front: {
+          question: 'The long head of biceps is dislocated medially out of its groove. Which tendon is torn?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Torn', value: 'Subscapularis' },
+          ],
+          findings: [
+            'Subscapularis fibers form the roof over the groove that holds the biceps in place.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/subscapularis-tendon-tear',
+        },
+      },
+      {
+        id: 'msk-sports-019',
+        front: {
+          question: 'Which cuff tendon does each type of impingement damage?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Tendon damaged'],
+          rows: [
+            { label: 'Subacromial (most common)', values: ['Supraspinatus'] },
+            { label: 'Subcoracoid', values: ['Subscapularis'] },
+            { label: 'Posterosuperior (internal), in throwers', values: ['Infraspinatus'] },
+          ],
+          },
+          findings: [
+            'Sub-coracoid pinches the sub-scapularis: both "sub", both in front.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/shoulder-impingement',
+        },
+      },
+      {
+        id: 'msk-sports-020',
+        front: {
+          question: 'Isolated teres minor atrophy. Diagnosis, and which nerve?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Quadrilateral space syndrome' },
+          { label: 'Nerve', value: 'Axillary' },
+          ],
+          findings: [
+            'Borders: teres minor above, teres major below, humerus laterally, long head of triceps medially.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/quadrangular-space-syndrome',
+        },
+      },
+      {
+        id: 'msk-sports-021',
+        front: {
+          question: 'Sudden shoulder pain, then weakness. MRI shows denervation edema in muscles supplied by two different nerves, with no mass. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Parsonage-Turner syndrome (brachial neuritis)' },
+          ],
+          findings: [
+            'Idiopathic brachial plexus inflammation. Supraspinatus and infraspinatus are often involved.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/parsonage-turner-syndrome-2',
+        },
+      },
+      {
+        id: 'msk-sports-022',
+        front: {
+          question: 'Lateral vs medial epicondylitis?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Lateral', 'Medial'],
+          rows: [
+            { label: 'Nickname', values: ['Tennis elbow', 'Golfer\'s elbow'] },
+            { label: 'Tendon', values: ['Common extensor (mainly ECRB)', 'Common flexor'] },
+            { label: 'How common', values: ['More common', 'Less common'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/lateral-epicondylitis',
+        },
+      },
+      {
+        id: 'msk-sports-023',
+        front: {
+          question: 'Young pitcher with medial elbow pain and a widened or fragmented medial epicondyle apophysis. Diagnosis, and which force?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Little Leaguer elbow' },
+          { label: 'Force', value: 'Repeated valgus stress' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/little-leaguers-elbow',
+        },
+      },
+      {
+        id: 'msk-sports-024',
+        front: {
+          question: 'On MR arthrography in a thrower, contrast tracks under the distal UCL along the medial coronoid, forming a T. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Partial undersurface tear of the UCL anterior bundle (T sign)' },
+          ],
+          findings: [
+            'The anterior bundle is the key stabilizer and attaches to the sublime tubercle.',
+          ],
+        },
+      },
+      {
+        id: 'msk-sports-025',
+        front: {
+          question: 'Panner disease vs capitellar OCD?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Panner disease', 'Capitellar OCD'],
+          rows: [
+            { label: 'Age', values: ['5 to 10', '12 to 16'] },
+            { label: 'Extent', values: ['Whole capitellum', 'Focal, anterior capitellum'] },
+            { label: 'Loose bodies', values: ['No', 'Can form'] },
+          ],
+          },
+          findings: [
+            'Panner sounds like Peter Pan, the younger one. A normal posterior capitellar "pseudodefect" can mimic both.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/panner-disease-1',
+        },
+      },
+      {
+        id: 'msk-sports-026',
+        front: {
+          question: 'Three types of snapping hip: what snaps in each?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['What snaps'],
+          rows: [
+            { label: 'External (most common)', values: ['IT band over the greater trochanter'] },
+            { label: 'Internal', values: ['Iliopsoas tendon over the iliopectineal eminence (seen on dynamic US)'] },
+            { label: 'Intra-articular', values: ['Labral tear or loose body'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/snapping-hip-syndrome',
+        },
+      },
+      {
+        id: 'msk-sports-027',
+        front: {
+          question: 'Achilles tendon: why "paratendinitis" rather than tenosynovitis, and where does it usually tear?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'No tenosynovitis', value: 'It has no true sheath, only a paratenon' },
+          { label: 'Usual tear site', value: 'About 2 to 6 cm above the insertion, in a poorly supplied zone' },
+          ],
+          pearl: 'Fluoroquinolones raise rupture risk.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/achilles-tendon-tear',
+        },
+      },
+      {
+        id: 'msk-sports-028',
+        front: {
+          question: '"Achilles rupture", yet the patient can still plantarflex. MRI shows fluid between soleus and medial gastrocnemius. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Plantaris rupture ("tennis leg")' },
+          ],
+          findings: [
+            'About 10% of people have no plantaris.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/tennis-leg',
+        },
+      },
+      {
+        id: 'msk-sports-029',
+        front: {
+          question: 'Most commonly injured ankle ligament, and the usual mechanism?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Ligament', value: 'Anterior talofibular ligament (ATFL), the weakest' },
+          { label: 'Mechanism', value: 'Inversion' },
+          ],
+          findings: [
+            'With more force: ATFL, then calcaneofibular, then posterior talofibular.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/anterior-talofibular-ligament-injury',
+        },
+      },
+      {
+        id: 'msk-sports-030',
+        front: {
+          question: 'What plantar fascia thickness supports plantar fasciitis?',
+        },
+        back: {
+          questionType: 'threshold',
+          rule: { pre: 'Over', value: '4 mm', post: 'at the calcaneal origin' },
+          pearl: 'Usually the central band. Pain is worst with the first steps in the morning.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/plantar-fasciitis',
+        },
+      },
+      {
+        id: 'msk-sports-031',
+        front: {
+          question: 'Morton neuroma vs intermetatarsal bursitis on MRI?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Morton neuroma', 'Intermetatarsal bursitis'],
+          rows: [
+            { label: 'Relation to transverse ligament', values: ['Below (plantar)', 'Above (dorsal)'] },
+            { label: 'Signal', values: ['Low T1, low to intermediate T2; teardrop', 'Fluid'] },
+          ],
+          },
+          findings: [
+            'Classic site: 3rd intermetatarsal space, between the 3rd and 4th metatarsal heads.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/morton-neuroma-1',
+        },
+      },
+      {
+        id: 'msk-sports-032',
+        front: {
+          question: 'Prominent posterosuperior calcaneus, retrocalcaneal bursitis and a thick distal Achilles. Name?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Haglund syndrome ("pump bump")' },
+          ],
+          findings: [
+            'The bump alone is the deformity. Add bursitis and tendinopathy and it\'s the syndrome. High heels are a risk.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/haglund-syndrome',
+        },
+      },
+      {
+        id: 'msk-sports-033',
+        front: {
+          question: 'Ballet dancer with posterior ankle pain on pointe; edema in an accessory ossicle and fluid around a tendon. Diagnosis, and which tendon?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Os trigonum syndrome (posterior impingement)' },
+          { label: 'Tendon', value: 'Flexor hallucis longus' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/posterior-ankle-impingement-syndrome',
+        },
+      },
+      {
+        id: 'msk-sports-034',
+        front: {
+          question: 'On ultrasound, a normal tendon looks dark when the beam isn\'t perpendicular. Name, and the fix?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Artifact', value: 'Anisotropy' },
+          { label: 'Fix', value: 'Tilt (heel-toe) the probe until the beam is perpendicular' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/anisotropy',
+        },
+      },
+      {
+        id: 'msk-sports-035',
+        front: {
+          question: 'Bigliani acromion types: which one predisposes to impingement?',
+        },
+        back: {
+          questionType: 'findings',
+          answer: 'Type III (hooked):',
+          terms: [
+            { label: 'Type I', clarifier: 'flat' },
+            { label: 'Type II', clarifier: 'curved' },
+            { label: 'Type III', clarifier: 'hooked' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/bigliani-classification-of-acromial-types',
+        },
+      },
+      {
+        id: 'msk-sports-036',
+        front: {
+          question: 'Thick Achilles tendon (over 7 mm): partial tear vs xanthoma?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Partial tear', 'Xanthoma'],
+          rows: [
+            { label: 'Sides', values: ['One', 'Usually both'] },
+            { label: 'Clue', values: ['Weekend athlete', 'Very high cholesterol'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/achilles-tendon-xanthoma',
+        },
+      },
+      {
+        id: 'msk-sports-037',
+        front: {
+          question: 'Peroneus brevis shaped like a C or boomerang, wrapping around the longus behind the fibula. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Longitudinal split tear of peroneus brevis' },
+          ],
+          findings: [
+            'Occurs at the lateral malleolus. It can look like three peroneal tendons instead of two.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/peroneus-brevis-tendon-tear',
+        },
+      },
     ],
   },
 
@@ -3353,12 +4560,12 @@ export const mskSubsections = [
           questionType: 'define',
           parts: [
           { label: 'Looser zone', value: 'An incomplete stress fracture (pseudofracture) filled with poorly mineralized osteoid, appearing as a radiolucent cortical line perpendicular to the bone cortex.' },
-          { label: 'Condition it occurs in', value: 'Osteomalacia (vitamin D deficiency). Classic locations: medial proximal femur, pubic rami, distal scapulae.' },
+          { label: 'Condition it occurs in', value: 'Osteomalacia (vitamin D deficiency). Classic locations: medial femoral neck, pubic rami, lateral border of the scapula.' },
           ],
           findings: [
             'Osteomalacia (adults) and rickets (children) are caused by impaired bone matrix mineralization, usually from vitamin D deficiency. Looser zones are highly specific for osteomalacia when bilateral and symmetric. Insufficiency fractures complicate severe osteomalacia.',
           ],
-          pearl: 'Looser zone = radiolucent band perpendicular to cortex = osteomalacia (pseudofracture). Classic sites: medial femoral neck, pubic ramus, lateral scapular border. Looser zone is NOT seen in osteoporosis or renal osteodystrophy (latter has rugger jersey spine instead).',
+          pearl: 'Looser zone = radiolucent band perpendicular to cortex = osteomalacia (pseudofracture). Classic sites: medial femoral neck, pubic ramus, lateral scapular border. Not a feature of osteoporosis, and uncommon in renal osteodystrophy (which shows rugger jersey spine instead).',
           radiopaediaUrl: 'https://radiopaedia.org/articles/looser-zones',
           tags: ['metabolic', 'osteomalacia', 'vitamin-d', 'fracture'],
         },
@@ -3451,7 +4658,7 @@ export const mskSubsections = [
           findings: [
             'The femoral head is the most common site for AVN due to its precarious blood supply (medial femoral circumflex artery via posterosuperior epiphyseal branches). Bilateral AVN suggests a systemic cause. Bone marrow edema occurs in 50% and correlates with pain.',
           ],
-          pearl: 'AVN double line sign on T2 = pathognomonic. Anterosuperior femoral head (10 o\'clock and 2 o\'clock positions on coronal MRI) = most common location. Bilateral AVN = systemic cause (steroids, sickle cell, Gaucher). Early AVN: core decompression. Late AVN (subchondral collapse): arthroplasty.',
+          pearl: 'AVN double line sign on T2 = pathognomonic. Most common site: the anterosuperior, weight-bearing femoral head. Bilateral AVN = systemic cause (steroids, sickle cell, Gaucher). Early AVN: core decompression. Late AVN (subchondral collapse): arthroplasty.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/avascular-necrosis',
           tags: ['metabolic', 'avn', 'hip', 'mri'],
         },
@@ -3519,18 +4726,18 @@ export const mskSubsections = [
         back: {
           questionType: 'findings',
           terms: [
-            { label: 'Femoral head (adults)', clarifier: 'Legg-Calvé-Perthes (children)' },
-            { label: 'Navicular (foot)', clarifier: 'Köhler disease (children), Müeller-Weiss disease (adults)' },
+            { label: 'Femoral head (child)', clarifier: 'Legg-Calvé-Perthes' },
+            { label: 'Navicular (foot)', clarifier: 'Köhler disease (children), Müller-Weiss disease (adults)' },
             { label: 'Lunate (wrist)', clarifier: 'Kienbock disease' },
-            { label: 'Scaphoid (proximal pole)', clarifier: 'post-fracture' },
+            { label: 'Scaphoid', clarifier: 'Preiser disease (idiopathic); proximal pole AVN also follows waist fractures' },
             { label: 'Second metatarsal head', clarifier: 'Freiberg infraction' },
             { label: 'Capitellum', clarifier: 'Panner disease (children)' },
-            { label: 'Vertebral body endplate', clarifier: 'Kümmell disease (post-traumatic)' },
+            { label: 'Vertebral body', clarifier: 'Kümmell disease (delayed collapse after a compression fracture)' },
           ],
           findings: [
             'Each named AVN condition involves epiphyseal or subarticular bone with tenuous blood supply. Kienbock disease is associated with negative ulnar variance. Freiberg infraction occurs in young women from repetitive stress (high-heel shoes). Legg-Calvé-Perthes disease affects boys 4-10 years and must be distinguished from transient synovitis (the most common cause of acute hip pain in children).',
           ],
-          pearl: 'Kienbock = lunate AVN + negative ulnar variance. Freiberg = 2nd metatarsal head AVN (young women). Köhler = navicular AVN (children, self-limited). Müeller-Weiss = navicular AVN (adult women, progressive). Kümmell = AVN of compression fracture (gas in vertebral body).',
+          pearl: 'Kienbock = lunate AVN + negative ulnar variance. Freiberg = 2nd metatarsal head AVN (young women). Köhler = navicular AVN (children, self-limited). Müller-Weiss = navicular AVN (adult women, progressive). Kümmell = AVN of compression fracture (gas in vertebral body).',
           radiopaediaUrl: 'https://radiopaedia.org/articles/avascular-necrosis',
           tags: ['avn', 'bone-marrow', 'eponymous', 'named'],
         },
@@ -3552,6 +4759,66 @@ export const mskSubsections = [
           pearl: 'Gas in intervertebral DISC = vacuum phenomenon = degenerative (benign). Gas in VERTEBRAL BODY compression fracture = Kümmell disease = osteonecrosis (serious). Key distinction tested on boards.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/kummell-disease',
           tags: ['avn', 'vertebra', 'spine', 'fracture'],
+        },
+      },
+      {
+        id: 'msk-avn-marrow-003',
+        front: {
+          question: 'Hip marrow edema: transient osteoporosis vs AVN?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Transient osteoporosis', 'AVN'],
+          rows: [
+            { label: 'Radiograph', values: ['Marked osteopenia of the head', 'Patchy sclerosis, later a crescent'] },
+            { label: 'MRI', values: ['Diffuse edema, no focal line', 'Serpiginous dark line (double line)'] },
+            { label: 'Classic patient', values: ['Third-trimester pregnancy, or middle-aged man', 'Steroids, alcohol, sickle cell'] },
+          ],
+          },
+          findings: [
+            'Transient osteoporosis is self-limited and resolves in months.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/transient-osteoporosis-of-the-hip-1',
+        },
+      },
+      {
+        id: 'msk-avn-marrow-004',
+        front: {
+          question: 'Older woman with sudden medial knee pain after standing up; a low-T1 subchondral line in the medial femoral condyle. What is "SONK" really, and what is it linked to?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Really', value: 'A subchondral insufficiency fracture, not true osteonecrosis' },
+          { label: 'Linked to', value: 'Medial meniscal tears (especially root tears) and meniscal surgery' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/subchondral-insufficiency-fracture-of-the-knee',
+        },
+      },
+      {
+        id: 'msk-avn-marrow-005',
+        front: {
+          question: 'On T1, when is marrow signal abnormal?',
+        },
+        back: {
+          questionType: 'threshold',
+          rule: { pre: 'Darker than', value: 'normal disc or skeletal muscle' },
+          pearl: 'Red marrow is darker than fat but should never be darker than muscle.',
+        },
+      },
+      {
+        id: 'msk-avn-marrow-006',
+        front: {
+          question: 'In what order does red marrow turn yellow, and how does reconversion proceed?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Conversion', value: 'Epiphyses first, then distal to proximal (hands and feet before the axial skeleton); in a long bone, diaphysis before metaphysis' },
+          { label: 'Reconversion', value: 'The exact reverse, starting in the axial skeleton' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/bone-marrow-reconversion',
         },
       },
     ],
@@ -3644,9 +4911,9 @@ export const mskSubsections = [
             { label: 'Zone 3 (diaphysis)', clarifier: 'stress fracture in athletes; highest non-union risk; often requires surgical fixation' },
           ],
           findings: [
-            'The proximal fifth metatarsal is an area of watershed blood supply. The Jones fracture starts at the medial cortex, distinguishing it from zone 1 avulsions that do not cross the medial cortex. Zone 3 diaphyseal stress fractures in high-level athletes typically require intramedullary screw fixation to allow a return to sport.',
+            'The proximal fifth metatarsal is an area of watershed blood supply. Zone 1 avulsions enter the cuboid-5th MT joint; a zone 2 Jones fracture enters the 4th-5th intermetatarsal joint. Zone 3 diaphyseal stress fractures in high-level athletes typically require intramedullary screw fixation to allow a return to sport.',
           ],
-          pearl: 'Zone 1 (avulsion) = conservative. Zone 2 (Jones) = variable, possible surgery. Zone 3 (stress) = highest non-union risk, often surgical. The Jones fracture starts at the MEDIAL cortex, distinguishing it from zone 1 avulsions.',
+          pearl: 'Zone 1 (avulsion) = conservative. Zone 2 (Jones) = variable, possible surgery. Zone 3 (stress) = highest non-union risk, often surgical. Zone 1 avulsions enter the cuboid-5th MT joint; a zone 2 Jones fracture enters the 4th-5th intermetatarsal joint.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/dameron-lawrence-botte-classification-of-proximal-5th-metatarsal-fractures',
           tags: ['trauma', 'foot', '5th-metatarsal', 'zones'],
         },
@@ -3684,7 +4951,7 @@ export const mskSubsections = [
           findings: [
             'The lateral CE angle quantifies the degree of femoral head coverage by the acetabulum on the AP pelvis radiograph. The measurement is performed on a properly positioned AP pelvis radiograph with the coccyx pointing toward the pubic symphysis.',
           ],
-          pearl: 'CE angle <20° = acetabular dysplasia = undercoverage. 20-40° = normal. >40° = overcoverage = pincer FAI. CE angle is measured on the AP pelvis with the coccyx pointing toward the pubic symphysis.',
+          pearl: 'Under 20° = dysplasia; 20-25° = borderline; 25-40° = normal; over 40° = overcoverage (pincer). CE angle is measured on the AP pelvis with the coccyx pointing toward the pubic symphysis.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/lateral-centre-edge-angle-1',
           tags: ['hip', 'measurement', 'dysplasia', 'fai'],
         },
@@ -3848,7 +5115,7 @@ export const mskSubsections = [
       {
         id: 'msk-joints-014',
         front: {
-          question: 'What is the Hawkins impingement test finding on radiograph, and what is the significance of os acromiale?',
+          question: 'What is an os acromiale, and why does it matter?',
         },
         back: {
           questionType: 'define',
@@ -3881,6 +5148,263 @@ export const mskSubsections = [
           pearl: 'Cobb angle: measured between end-plate lines of most tilted superior and inferior vertebrae. >10° = scoliosis. Surgical threshold ~40-50° in growing patient. PA projection (not AP) used to minimize breast dose.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/cobb-angle',
           tags: ['spine', 'scoliosis', 'measurement', 'cobb'],
+        },
+      },
+      {
+        id: 'msk-joints-016',
+        front: {
+          question: 'De Quervain tenosynovitis vs intersection syndrome?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['De Quervain', 'Intersection syndrome'],
+          rows: [
+            { label: 'Site', values: ['1st extensor compartment at the radial styloid', 'More proximal, where the 1st compartment crosses the 2nd'] },
+            { label: 'Tendons', values: ['APL + EPB', 'APL/EPB over ECRL/ECRB'] },
+            { label: 'Classic patient', values: ['New mother lifting a baby', 'Rower'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/de-quervain-tenosynovitis',
+        },
+      },
+      {
+        id: 'msk-joints-017',
+        front: {
+          question: 'DISI vs VISI?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['DISI', 'VISI'],
+          rows: [
+            { label: 'Lunate tilts', values: ['Dorsal', 'Volar'] },
+            { label: 'Scapholunate angle', values: ['Over 60°', 'Under 30°'] },
+            { label: 'Ligament torn', values: ['Scapholunate', 'Lunotriquetral'] },
+          ],
+          },
+          findings: [
+            'Normal scapholunate angle is 30 to 60°. VISI makes a narrow "V".',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/volar-intercalated-segment-instability',
+        },
+      },
+      {
+        id: 'msk-joints-018',
+        front: {
+          question: 'In SLAC or SNAC wrist, which joint degenerates first, and which is spared?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'First', value: 'Radioscaphoid' },
+          { label: 'Spared', value: 'Radiolunate' },
+          ],
+          findings: [
+            'Later the capitate drops between the scaphoid and lunate. SLAC follows a scapholunate tear (or CPPD). SNAC follows scaphoid nonunion.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/scapholunate-advanced-collapse',
+        },
+      },
+      {
+        id: 'msk-joints-019',
+        front: {
+          question: 'Perilunate injuries: lesser arc vs greater arc?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Lesser arc', 'Greater arc'],
+          rows: [
+            { label: 'Injury', values: ['Ligaments only', 'Fractures through the bones around the lunate'] },
+            { label: 'Example', values: ['Pure perilunate dislocation', 'Trans-scaphoid perilunate dislocation'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/perilunate-dislocation',
+        },
+      },
+      {
+        id: 'msk-joints-020',
+        front: {
+          question: 'What do positive and negative ulnar variance predispose to?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Positive (long ulna)', 'Negative (short ulna)'],
+          rows: [
+            { label: 'Linked to', values: ['Ulnar impaction: lunate cysts, TFCC tear', 'Kienböck disease (lunate AVN)'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/ulnar-variance',
+        },
+      },
+      {
+        id: 'msk-joints-021',
+        front: {
+          question: 'On an AP pelvis, which line follows the anterior column, and which the posterior?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Anterior column', value: 'Iliopectineal line' },
+          { label: 'Posterior column', value: 'Ilioischial line' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/iliopectineal-line',
+        },
+      },
+      {
+        id: 'msk-joints-022',
+        front: {
+          question: 'Name the main radiographic complications of hip arthroplasty.',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Aseptic loosening', clarifier: 'lucency over 2 mm, or growing; most common reason for revision' },
+            { label: 'Particle disease', clarifier: 'osteolysis from polyethylene wear debris' },
+            { label: 'Stress shielding', clarifier: 'proximal femoral bone loss around a stiff stem' },
+            { label: 'Heterotopic ossification' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/total-hip-arthroplasty',
+        },
+      },
+      {
+        id: 'msk-joints-023',
+        front: {
+          question: 'Meniscofemoral ligaments: where does each run relative to the PCL?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Humphry', 'Wrisberg'],
+          rows: [
+            { label: 'Position', values: ['In front of the PCL', 'Behind the PCL'] },
+          ],
+          },
+          findings: [
+            'Alphabetical: H comes before W, front before back. Both can mimic a tear of the lateral meniscus posterior horn.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/meniscofemoral-ligament',
+        },
+      },
+      {
+        id: 'msk-joints-024',
+        front: {
+          question: 'On sagittal MRI, how many bow-tie slices suggest a discoid meniscus?',
+        },
+        back: {
+          questionType: 'threshold',
+          rule: { value: '3 or more', post: 'contiguous bow-tie slices (normal is 2)' },
+          pearl: 'Almost always lateral, and prone to tearing.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/discoid-meniscus',
+        },
+      },
+      {
+        id: 'msk-joints-025',
+        front: {
+          question: 'After ACL reconstruction, the knee won\'t fully extend, and a low-signal nodule sits in front of the graft. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Cyclops lesion (focal arthrofibrosis)' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/cyclops-lesion-knee',
+        },
+      },
+      {
+        id: 'msk-joints-026',
+        front: {
+          question: 'Thick ACL with striated "celery stalk" signal, intact fibers and no bone bruises. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Mucoid degeneration of the ACL' },
+          ],
+          findings: [
+            'It mimics a partial tear and often comes with ACL ganglion cysts.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/anterior-cruciate-ligament-mucoid-degeneration',
+        },
+      },
+      {
+        id: 'msk-joints-027',
+        front: {
+          question: 'Patella alta vs baja?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Patella alta', 'Patella baja'],
+          rows: [
+            { label: 'Tendon torn', values: ['Patellar tendon', 'Quadriceps tendon'] },
+            { label: 'Insall-Salvati ratio', values: ['Over 1.2', 'Under 0.8'] },
+          ],
+          },
+          findings: [
+            'The intact tendon pulls the patella its way. Patellar tendon tears are linked to SLE, and bilateral ruptures suggest chronic steroids.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/patella-alta',
+        },
+      },
+      {
+        id: 'msk-joints-028',
+        front: {
+          question: 'A popliteal "cyst" that does NOT sit between the medial gastrocnemius and semimembranosus. Concern, and next step?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Concern', value: 'Synovial sarcoma' },
+          { label: 'Next step', value: 'MRI with contrast' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/synovial-sarcoma',
+        },
+      },
+      {
+        id: 'msk-joints-029',
+        front: {
+          question: 'Knee osteochondritis dissecans: classic location, and the MRI sign of an unstable fragment?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Location', value: 'Lateral side of the medial femoral condyle' },
+          { label: 'Unstable', value: 'Fluid-bright T2 line (or cysts) undercutting the fragment' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/osteochondritis-dissecans',
+        },
+      },
+      {
+        id: 'msk-joints-030',
+        front: {
+          question: 'Most common location of a hip labral tear, and the nearby finding that hints at one?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Location', value: 'Anterosuperior' },
+          { label: 'Hint', value: 'Paralabral cyst' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/acetabular-labral-tear-1',
+        },
+      },
+      {
+        id: 'msk-joints-031',
+        front: {
+          question: 'Frond-like fatty growth of the synovium in the suprapatellar bursa of an older adult. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Lipoma arborescens' },
+          ],
+          findings: [
+            'Follows fat on every sequence. Often comes with OA or RA.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/lipoma-arborescens-1',
         },
       },
     ],
@@ -3999,6 +5523,63 @@ export const mskSubsections = [
           tags: ['developmental', 'metabolic', 'endocrine', 'hand'],
         },
       },
+      {
+        id: 'msk-developmental-006',
+        front: {
+          question: 'Name the osteochondrosis at each site.',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Name'],
+          rows: [
+            { label: 'Tibial tubercle', values: ['Osgood-Schlatter'] },
+            { label: 'Inferior pole of the patella', values: ['Sinding-Larsen-Johansson'] },
+            { label: 'Calcaneal apophysis', values: ['Sever (often a normal variant)'] },
+            { label: 'Thoracic vertebral endplates', values: ['Scheuermann (3 wedged levels, kyphosis over 40°)'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/osteochondrosis',
+        },
+      },
+      {
+        id: 'msk-developmental-007',
+        front: {
+          question: 'Match each sclerosing bone dysplasia to its look.',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Look'],
+          rows: [
+            { label: 'Osteopoikilosis', values: ['Many small bone islands clustered around joints'] },
+            { label: 'Osteopathia striata', values: ['Vertical stripes in the metaphyses'] },
+            { label: 'Melorheostosis', values: ['Flowing "dripping candle wax" along one side of a bone'] },
+            { label: 'Osteopetrosis', values: ['Diffusely dense bone, bone-in-bone, sandwich vertebrae'] },
+          ],
+          },
+          findings: [
+            'Osteopoikilosis vs blastic mets: the islands cluster around joints, while mets are scattered at random.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/sclerosing-bone-dysplasia-overview',
+        },
+      },
+      {
+        id: 'msk-developmental-008',
+        front: {
+          question: 'Toddler with unilateral anterolateral tibial bowing and a fibular pseudarthrosis. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Neurofibromatosis type 1' },
+          ],
+          findings: [
+            'Posteromedial bowing, by contrast, is usually benign and corrects with growth.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/neurofibromatosis-type-1',
+        },
+      },
     ],
   },
 
@@ -4113,6 +5694,37 @@ export const mskSubsections = [
           pearl: 'A diffusely sclerotic (ivory) vertebra can reflect Paget disease, lymphoma, or blastic metastasis.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/rugger-jersey-spine',
           tags: ['systemic', 'spine', 'renal-osteodystrophy', 'paget'],
+        },
+      },
+      {
+        id: 'msk-systemic-006',
+        front: {
+          question: 'Hair-on-end skull, expanded marrow and paraspinal soft-tissue masses. Diagnosis, and what are the masses?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Thalassemia' },
+          { label: 'Masses', value: 'Extramedullary hematopoiesis' },
+          ],
+          findings: [
+            'Marrow expansion can fill in the maxillary sinuses.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/thalassaemia-1',
+        },
+      },
+      {
+        id: 'msk-systemic-007',
+        front: {
+          question: 'Poorly controlled diabetic with a painful, swollen thigh. MRI shows muscle edema with nonenhancing areas. Diagnosis, and should you biopsy?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Diabetic myonecrosis (muscle infarction)' },
+          { label: 'Biopsy', value: 'No; it slows recovery and has a high complication rate' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/diabetic-myonecrosis',
         },
       },
     ],
