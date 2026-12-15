@@ -20,7 +20,7 @@ export const chestSubsections = [
           questionType: 'define',
           parts: [
           { label: 'Right lung', value: '10 segments (3 upper, 2 middle, 5 lower).' },
-          { label: 'Left lung', value: '8-10 segments (4 upper/lingula, 4-5 lower, with the medial basal often combined).' },
+          { label: 'Left lung', value: '8 segments (4 upper lobe and lingula, 4 lower), because two pairs of segments fuse.' },
           ],
           findings: [
             'The right upper lobe has apical, posterior, and anterior segments. The right middle lobe has lateral and medial. The right lower lobe has superior, medial basal, anterior basal, lateral basal, and posterior basal. On the left, the apical and posterior upper lobe segments are typically fused (apicoposterior), and the anteromedial basal segments may be fused.',
@@ -50,8 +50,8 @@ export const chestSubsections = [
       {
         id: 'chest-anatomy-003',
         front: {
-          question: 'What are the three fissures of the right lung, and which lobes does each separate?',
-          hint: 'One horizontal, two oblique.',
+          question: 'What are the two fissures of the right lung, and which lobes does each separate?',
+          hint: 'One horizontal, one oblique.',
         },
         back: {
           questionType: 'define',
@@ -233,7 +233,7 @@ export const chestSubsections = [
             { label: 'Mitral valve', clarifier: 'posterior and inferior on lateral view' },
           ],
           findings: [
-            'On the frontal view, valves project on or near the midline. A mechanical valve lead passing through a valve identifies it as the tricuspid (leads go to the RV through the tricuspid).',
+            'On the frontal view, valves project on or near the midline. A pacemaker lead passing through a valve marks it as the tricuspid (the lead ends in the RV).',
           ],
           pearl: 'Lateral view: Pulmonic = most superior. Aortic = in front of Mitral. Tricuspid = most anterior. A pacemaker lead crossing a valve = tricuspid.',
           tags: ['anatomy', 'XR', 'chest', 'cardiac'],
@@ -274,6 +274,79 @@ export const chestSubsections = [
           ],
           pearl: 'Mass visible above the clavicles on CXR = posterior mediastinum. Anterior masses never rise above the clavicle level.',
           tags: ['anatomy', 'XR', 'chest', 'mediastinum'],
+        },
+      },
+      {
+        id: 'chest-anatomy-014',
+        front: {
+          question: 'A child has recurrent right upper lobe pneumonia, and CT shows a bronchus coming straight off the trachea above the carina. Name?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Tracheal bronchus ("pig bronchus")' },
+          ],
+          findings: [
+            'Usually harmless, but it can trap air or cause repeat infections. A cardiac bronchus is different: it comes off the bronchus intermedius and usually ends blindly.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/tracheal-bronchus',
+        },
+      },
+      {
+        id: 'chest-anatomy-015',
+        front: {
+          question: 'One hemithorax is small, and CT shows only one main pulmonary artery. Diagnosis, and which side is the aortic arch on?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Proximal interruption (unilateral absence) of the pulmonary artery' },
+          { label: 'Aortic arch', value: 'Opposite the missing artery' },
+          ],
+          findings: [
+            'The lung beyond is fed by systemic collaterals. An interrupted left PA goes with tetralogy of Fallot and truncus.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/unilateral-absence-of-a-pulmonary-artery',
+        },
+      },
+      {
+        id: 'chest-anatomy-016',
+        front: {
+          question: 'A mass touches the mediastinum on CXR. How do you tell whether it arises from the lung or the mediastinum?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Lung', 'Mediastinum'],
+          rows: [
+            { label: 'Angle with the lung', values: ['Acute', 'Obtuse'] },
+            { label: 'Air bronchograms', values: ['Can be present', 'Never'] },
+          ],
+          },
+          findings: [
+            'Air bronchograms settle it, because only a lung mass can contain them.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/mediastinal-mass',
+        },
+      },
+      {
+        id: 'chest-anatomy-017',
+        front: {
+          question: 'Anterior vs posterior junction line on a frontal CXR?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Anterior junction line', 'Posterior junction line'],
+          rows: [
+            { label: 'Level', values: ['Below the clavicles, over the sternum', 'Rises above the clavicles, through the trachea'] },
+            { label: 'Displaced by', values: ['Prevascular (anterior) mass', 'Paravertebral mass or aortic aneurysm'] },
+          ],
+          },
+          findings: [
+            'Both are 4 layers of pleura where the two lungs meet.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/anterior-junction-line',
         },
       },
     ],
@@ -423,6 +496,23 @@ export const chestSubsections = [
           pearl: 'Juxtaphrenic peak = tenting of the diaphragm from upward traction, associated with any cause of upper lobe volume loss.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/juxtaphrenic-peak-sign',
           tags: ['atelectasis', 'XR', 'chest', 'diaphragm'],
+        },
+      },
+      {
+        id: 'chest-atelectasis-008',
+        front: {
+          question: 'Left lower lobe collapse is easy to miss on a frontal CXR. Where is the opacity, and what is the flat waist sign?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Opacity', value: 'A triangle behind the heart (retrocardiac)' },
+          { label: 'Flat waist sign', value: 'Flattened contour of the left heart border and hilum' },
+          ],
+          findings: [
+            'Look for loss of the descending aorta and medial left hemidiaphragm outlines. The lateral view shows a posterior triangle.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/left-lower-lobe-collapse',
         },
       },
     ],
@@ -682,6 +772,157 @@ export const chestSubsections = [
           tags: ['Swyer-James', 'CT', 'XR', 'chest', 'airways', 'congenital'],
         },
       },
+      {
+        id: 'chest-airways-013',
+        front: {
+          question: 'Hyperlucent, hypovascular segment of the left upper lobe with a branching tubular "nodule" near the hilum. Diagnosis, and why is the lung lucent?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Bronchial atresia (mucus fills the blind-ending bronchus)' },
+          { label: 'Why lucent', value: 'Air gets in through collateral channels but can\'t get out' },
+          ],
+          findings: [
+            'The classic site is the apicoposterior segment of the left upper lobe. If the "nodule" isn\'t clearly low-density mucus, bronchoscopy rules out an endobronchial tumor.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/bronchial-atresia',
+        },
+      },
+      {
+        id: 'chest-airways-014',
+        front: {
+          question: 'Subpleural cysts: paraseptal emphysema or honeycombing?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Paraseptal emphysema', 'Honeycombing'],
+          rows: [
+            { label: 'Rows of cysts', values: ['One', 'Two or three, stacked'] },
+            { label: 'Zone', values: ['Upper lobes', 'Lower lobes'] },
+            { label: 'Lung around them', values: ['Normal', 'Fibrotic (reticulation, traction bronchiectasis)'] },
+          ],
+          },
+          findings: [
+            'Honeycombing should make you think UIP.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/paraseptal-emphysema',
+        },
+      },
+      {
+        id: 'chest-airways-015',
+        front: {
+          question: 'Young man with giant upper lobe bullae filling over a third of a hemithorax. Name, and the main complication?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Vanishing lung syndrome (giant bullous emphysema)' },
+          { label: 'Complication', value: 'Pneumothorax, which can become tension' },
+          ],
+          findings: [
+            'Smoking is the main risk. About 20% have alpha-1 antitrypsin deficiency.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/idiopathic-giant-bullous-emphysema',
+        },
+      },
+      {
+        id: 'chest-airways-016',
+        front: {
+          question: 'What is the most reliable CXR sign of emphysema?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Sign', value: 'Flattened hemidiaphragms' },
+          ],
+          findings: [
+            'Other signs: a bigger AP diameter and retrosternal clear space, and pruned, sparse vessels.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-emphysema',
+        },
+      },
+      {
+        id: 'chest-airways-017',
+        front: {
+          question: 'Focal, circumferential subglottic narrowing with an hourglass shape, after a long ICU stay. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Post-intubation tracheal stenosis' },
+          ],
+          findings: [
+            'GPA also favors the subglottic trachea, but its wall thickening is often longer, and the patient is c-ANCA positive.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/tracheal-stenosis',
+        },
+      },
+      {
+        id: 'chest-airways-018',
+        front: {
+          question: 'What is the most common benign tracheal tumor, and what does one vs many suggest?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Tumor', value: 'Squamous papilloma' },
+          { label: 'One vs many', value: 'One = smoker; many = HPV (papillomatosis)' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/recurrent-respiratory-papillomatosis',
+        },
+      },
+      {
+        id: 'chest-airways-019',
+        front: {
+          question: 'Mosaic attenuation on CT. On the expiratory scan, how does small airways disease differ from vascular disease?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Small airways disease', value: 'Dark areas stay dark (air trapping)' },
+          { label: 'Vascular disease (e.g. chronic PE)', value: 'Dark areas get denser normally (no air trapping)' },
+          ],
+          findings: [
+            'Call air trapping only on an expiratory scan. Classic exam causes: bronchiolitis obliterans after transplant, asthma, bronchiolitis.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/mosaic-attenuation-pattern-in-lung',
+        },
+      },
+      {
+        id: 'chest-airways-020',
+        front: {
+          question: 'Follicular vs constrictive bronchiolitis?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Follicular', 'Constrictive'],
+          rows: [
+            { label: 'Seen with', values: ['RA, Sjögren', 'Viral infection, transplant, drugs, inhalation, DIPNECH'] },
+            { label: 'CT', values: ['Centrilobular ground glass nodules', 'Air trapping (mosaic attenuation)'] },
+          ],
+          },
+          findings: [
+            'Constrictive bronchiolitis after a childhood viral infection causes the Swyer-James lung.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/obliterative-bronchiolitis',
+        },
+      },
+      {
+        id: 'chest-airways-021',
+        front: {
+          question: 'IV injection of crushed methylphenidate (Ritalin) tablets causes which type of emphysema?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Type', value: 'Panlobular, lower lobe predominant (like alpha-1 antitrypsin deficiency)' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/methylphenidate-lung-1',
+        },
+      },
     ],
   },
   {
@@ -934,7 +1175,7 @@ export const chestSubsections = [
             { label: 'Stage 4', clarifier: 'end-stage fibrosis (upper lobe)' },
           ],
           findings: [
-            'The 1-2-3 sign (right paratracheal "1", right hilar "2", left hilar "3") produces the classic "pawn shop" or lambda appearance on plain film. The galaxy sign is confluent nodules with surrounding satellite nodules. Aspergillomas can colonize cavities in stage 4 sarcoidosis.',
+            'The 1-2-3 sign (Garland triad) is right paratracheal, right hilar and left hilar nodes. The lambda sign is the same pattern on a gallium scan. The galaxy sign is confluent nodules with surrounding satellite nodules. Aspergillomas can colonize cavities in stage 4 sarcoidosis.',
           ],
           pearl: 'Sarcoidosis: 1-2-3 sign = right paratracheal + bilateral hilar adenopathy. Upper lobe perilymphatic nodules. Stage 4 = upper lobe fibrosis (opposite of IPF).',
           radiopaediaUrl: 'https://radiopaedia.org/articles/sarcoidosis-pulmonary-manifestations',
@@ -977,14 +1218,13 @@ export const chestSubsections = [
           rows: [
             { label: 'Distribution', values: ['Peripheral and upper lobe ("reverse bat-wing")', 'Peripheral, less upper lobe predominant'] },
             { label: 'Blood eosinophilia', values: ['Present', 'Absent'] },
-            { label: 'Crosses fissures', values: ['Can cross fissures', 'Rarely crosses fissures'] },
-            { label: 'Relapse on steroid withdrawal', values: ['Frequent', 'Less frequent'] },
+            { label: 'Clue', values: ['Asthma in about half', 'Reverse halo sign (about 30%)'] },
           ],
           },
           findings: [
             'Both CEP and COP present as peripheral consolidations that can mimic each other. CEP has an upper lobe predilection (reverse of pulmonary edema\'s lower lobe predominance).',
           ],
-          pearl: 'CEP = peripheral upper lobe consolidation + blood eosinophilia + rapid steroid response + frequent relapse. COP = no eosinophilia + reverse halo sign more common.',
+          pearl: 'CEP = peripheral upper lobe consolidation + blood eosinophilia + asthma history. COP = no eosinophilia; reverse halo sign. Both respond to steroids and both can come back when steroids stop.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/chronic-eosinophilic-pneumonia',
           tags: ['CEP', 'ILD', 'CT', 'chest'],
         },
@@ -1001,7 +1241,8 @@ export const chestSubsections = [
             { label: 'Immediate (<24h)', clarifier: 'hyperacute rejection, donor-recipient size mismatch' },
             { label: 'Early (24h-1wk)', clarifier: 'reperfusion injury (peaks day 4), air leak' },
             { label: 'Intermediate (8d-2mo)', clarifier: 'acute rejection (GGO + septal thickening), anastomotic complications' },
-            { label: 'Late (>4mo)', clarifier: 'CMV (most common opportunistic infection), bronchiolitis obliterans (chronic rejection)' },
+            { label: 'Infection (2-4mo)', clarifier: 'CMV (most common opportunistic infection)' },
+            { label: 'Late (>4mo)', clarifier: 'bronchiolitis obliterans (chronic rejection)' },
           ],
           findings: [
             'Bronchiolitis obliterans syndrome is characterized by CT findings of bronchiectasis, bronchial wall thickening, and air trapping, particularly on expiratory imaging. Air trapping in a lung transplant patient at or after 6 months = chronic rejection until proven otherwise. PTLD typically occurs within the first year and is EBV-related (90%).',
@@ -1009,6 +1250,144 @@ export const chestSubsections = [
           pearl: 'Lung transplant: air trapping at ≥6 months = chronic rejection/bronchiolitis obliterans (50% at 5 years). Acute rejection = GGO + septal thickening, responds to steroids.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/lung-transplant-complications',
           tags: ['transplant', 'ILD', 'CT', 'chest'],
+        },
+      },
+      {
+        id: 'chest-ild-015',
+        front: {
+          question: 'Cancer in a fibrotic lung: where does it tend to arise, and what change around a cyst is suspicious?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Where', value: 'Lower lobes, at the edge between fibrotic and normal lung' },
+          { label: 'Suspicious', value: 'A thickening cyst wall, or a growing nodule next to a cyst' },
+          ],
+          findings: [
+            'Fibrosis raises lung cancer risk, more so in smokers.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/idiopathic-pulmonary-fibrosis',
+        },
+      },
+      {
+        id: 'chest-ild-016',
+        front: {
+          question: 'Fibrosis that favors the upper lobes. Name the main causes.',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Sarcoidosis (end stage)' },
+            { label: 'Silicosis / coal workers\' pneumoconiosis' },
+            { label: 'Chronic hypersensitivity pneumonitis' },
+            { label: 'Old TB' },
+            { label: 'Ankylosing spondylitis' },
+          ],
+          findings: [
+            'UIP/IPF is the opposite: basal and subpleural.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/upper-lobe-pulmonary-fibrosis',
+        },
+      },
+      {
+        id: 'chest-ild-017',
+        front: {
+          question: 'Pulmonary alveolar proteinosis: which superinfection are these patients prone to, and what habit is strongly linked to it?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Infection', value: 'Nocardia (can spread to the brain)' },
+          { label: 'Strong link', value: 'Smoking' },
+          ],
+          findings: [
+            'About 90% of cases are primary. Secondary causes include heavy dust inhalation (silicoproteinosis) and cancer.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-alveolar-proteinosis',
+        },
+      },
+      {
+        id: 'chest-ild-018',
+        front: {
+          question: 'Silicosis patient with a new upper lobe mass. On T2 MRI, how do you tell progressive massive fibrosis (PMF) from cancer?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'PMF', value: 'Dark on T2' },
+          { label: 'Cancer', value: 'Bright on T2' },
+          ],
+          findings: [
+            'If PMF cavitates, think TB first. Silicosis raises TB risk about 3 times.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/progressive-massive-fibrosis',
+        },
+      },
+      {
+        id: 'chest-ild-019',
+        front: {
+          question: 'Match each inhalational exposure to its CT look.',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Look'],
+          rows: [
+            { label: 'Berylliosis (aerospace metal)', values: ['Sarcoid-like: hilar nodes + upper lobe reticulation'] },
+            { label: 'Silo filler\'s disease (nitrogen dioxide)', values: ['Pulmonary edema pattern'] },
+            { label: 'Talcosis (injected pills in IV drug users)', values: ['High-density micronodules, PMF-like masses'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/chronic-beryllium-lung-disease-1',
+        },
+      },
+      {
+        id: 'chest-ild-020',
+        front: {
+          question: 'Young man with hemoptysis, renal failure and bilateral airspace opacities that clear within about 2 weeks. Diagnosis, and what are the opacities?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Goodpasture syndrome (anti-GBM disease)' },
+          { label: 'Opacities', value: 'Alveolar hemorrhage' },
+          ],
+          findings: [
+            'Repeated bleeds can lead to fibrosis and hemosiderosis.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/goodpasture-syndrome',
+        },
+      },
+      {
+        id: 'chest-ild-021',
+        front: {
+          question: 'Which primary disease most often comes back in a transplanted lung?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Disease', value: 'Sarcoidosis (about 35%)' },
+          ],
+          findings: [
+            'The remaining native lung can still develop cancer, most often when it is fibrotic.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/lung-transplant-complications-1',
+        },
+      },
+      {
+        id: 'chest-ild-022',
+        front: {
+          question: 'Dialysis patient with fluffy, partly calcified centrilobular nodules in the upper lobes. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Metastatic pulmonary calcification' },
+          ],
+          findings: [
+            'Seen with renal failure and high calcium. The apices are favored.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/metastatic-pulmonary-calcification',
         },
       },
     ],
@@ -1078,6 +1457,37 @@ export const chestSubsections = [
           tags: ['BHD', 'CT', 'chest', 'cyst', 'renal'],
         },
       },
+      {
+        id: 'chest-cystic-004',
+        front: {
+          question: 'Woman of childbearing age with diffuse, uniform, thin-walled round cysts and a milky pleural effusion. Diagnosis, and which syndrome do you look for?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Lymphangioleiomyomatosis (LAM)' },
+          { label: 'Look for', value: 'Tuberous sclerosis (check the kidneys for angiomyolipomas)' },
+          ],
+          findings: [
+            'LAM is estrogen dependent. The effusion is a chylothorax.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/lymphangioleiomyomatosis-1',
+        },
+      },
+      {
+        id: 'chest-cystic-005',
+        front: {
+          question: 'Which two diffuse lung diseases classically spare the costophrenic angles?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Langerhans cell histiocytosis' },
+            { label: 'Hypersensitivity pneumonitis' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-langerhans-cell-histiocytosis',
+        },
+      },
     ],
   },
   {
@@ -1108,7 +1518,7 @@ export const chestSubsections = [
       {
         id: 'chest-infection-002',
         front: {
-          question: 'What are the imaging features distinguishing a pulmonary abscess from an empyema on CT?',
+          question: 'How do you tell a lung abscess from an empyema on imaging?',
         },
         back: {
           questionType: 'compare',
@@ -1316,10 +1726,168 @@ export const chestSubsections = [
             { label: 'CD4 <100', clarifier: 'CMV, disseminated fungal (Cryptococcus, Histoplasma), Mycobacterium avium complex (disseminated)' },
           ],
           findings: [
-            'Streptococcus pneumoniae remains the most common cause of focal airspace opacity in AIDS patients at any CD4 count. Kaposi sarcoma (flame-shaped perihilar opacities) and AIDS-related lymphoma (nodules, adenopathy, effusion) are neoplasms seen in AIDS patients with low CD4 counts (<200).',
+            'Streptococcus pneumoniae remains the most common cause of focal airspace opacity in AIDS patients at any CD4 count. Kaposi sarcoma (flame-shaped perihilar opacities, CD4 under 200) and AIDS-related lymphoma (nodules, adenopathy, effusion, CD4 under 100) are the AIDS lung tumors.',
           ],
           pearl: 'AIDS and pulmonary disease: CD4 >200 = bacteria/TB. CD4 <200 = PCP. CD4 <100 = CMV + disseminated fungal/MAC. GGO on CT in AIDS = PCP until proven otherwise.',
           tags: ['AIDS', 'infection', 'CT', 'XR', 'chest'],
+        },
+      },
+      {
+        id: 'chest-infection-012',
+        front: {
+          question: 'Lung complications after bone marrow transplant: which ones in each phase?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Typical complications'],
+          rows: [
+            { label: 'Neutropenic (0 to 30 days)', values: ['Edema, hemorrhage, drug toxicity, invasive aspergillosis'] },
+            { label: 'Early (30 to 90 days)', values: ['PCP, CMV'] },
+            { label: 'Late (over 90 days)', values: ['Bronchiolitis obliterans (chronic GVHD), organizing pneumonia'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/haematopoietic-stem-cell-transplantation',
+        },
+      },
+      {
+        id: 'chest-infection-013',
+        front: {
+          question: 'TB in HIV: how does the pattern change with the CD4 count?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Pattern'],
+          rows: [
+            { label: 'CD4 over 200', values: ['Reactivation type: upper lobe cavities'] },
+            { label: 'CD4 under 200', values: ['Primary type: adenopathy, consolidation, miliary spread; cavities uncommon'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/tuberculosis-pulmonary-manifestations-1',
+        },
+      },
+      {
+        id: 'chest-infection-014',
+        front: {
+          question: 'Patient with TB and AIDS gets worse soon after starting antiretroviral therapy. Diagnosis and treatment?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Immune reconstitution inflammatory syndrome (IRIS)' },
+          { label: 'Treatment', value: 'Steroids' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/immune-reconstitution-inflammatory-syndrome',
+        },
+      },
+      {
+        id: 'chest-infection-015',
+        front: {
+          question: 'Ghon lesion vs Ranke complex?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['What it is'],
+          rows: [
+            { label: 'Ghon lesion', values: ['Calcified granuloma from primary TB'] },
+            { label: 'Ranke complex', values: ['Ghon lesion + calcified hilar node (healed primary TB)'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/ranke-complex-tuberculosis',
+        },
+      },
+      {
+        id: 'chest-infection-016',
+        front: {
+          question: 'Empyema that breaks out through the chest wall into the soft tissues. Name, and the two classic organisms?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Empyema necessitans' },
+          { label: 'Organisms', value: 'TB (most common); Actinomyces' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/empyema-necessitans',
+        },
+      },
+      {
+        id: 'chest-infection-017',
+        front: {
+          question: 'Lower lobe consolidation that crosses the pleura into the chest wall and destroys a rib, in a patient with bad teeth. Organism?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Organism', value: 'Actinomyces' },
+          ],
+          findings: [
+            'It ignores tissue planes. Mucormycosis can also invade the chest wall and mediastinum, in immunocompromised or diabetic patients.',
+          ],
+        },
+      },
+      {
+        id: 'chest-infection-018',
+        front: {
+          question: 'After a bioterrorism exposure, CXR shows a widened mediastinum and pleural effusions. Organism, and what widens the mediastinum?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Organism', value: 'Inhalational anthrax (Bacillus anthracis)' },
+          { label: 'Widening', value: 'Hemorrhagic (high-density) mediastinal lymph nodes' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/anthrax',
+        },
+      },
+      {
+        id: 'chest-infection-019',
+        front: {
+          question: 'Thin-walled air cyst after pneumonia. Two classic organisms?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Organisms', value: 'Staph aureus; Pneumocystis (PCP)' },
+          ],
+          findings: [
+            'A lung laceration from trauma can look the same.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pneumatocele-1',
+        },
+      },
+      {
+        id: 'chest-infection-020',
+        front: {
+          question: 'Many tiny calcified lung nodules in an adult who once had chickenpox pneumonia. Cause, and two other causes of this look?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Cause', value: 'Healed varicella pneumonia' },
+          { label: 'Others', value: 'Healed histoplasmosis; healed TB' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/varicella-pneumonia',
+        },
+      },
+      {
+        id: 'chest-infection-021',
+        front: {
+          question: 'Aspiration: what does each aspirated material do to the lung?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Result'],
+          rows: [
+            { label: 'Gastric acid (Mendelson syndrome)', values: ['Airspace disease; if massive, looks like edema'] },
+            { label: 'Water or neutralized stomach contents', values: ['Fleeting opacity, gone in hours'] },
+            { label: 'Mouth bacteria', values: ['True pneumonia; abscess or empyema'] },
+            { label: 'Mineral oil', values: ['Lipoid pneumonia (fat-density consolidation)'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/aspiration-pneumonia',
         },
       },
     ],
@@ -1379,7 +1947,7 @@ export const chestSubsections = [
         back: {
           questionType: 'define',
           parts: [
-          { label: 'Lung-RADS', value: 'Applies to low-dose CT lung cancer screening in eligible patients (age 50-80 per USPSTF, 30 pack-year history, current/former smoker within 15 years).' },
+          { label: 'Lung-RADS', value: 'Applies to low-dose CT lung cancer screening in eligible patients (age 50-80, 20 pack-years, current smoker or quit within 15 years).' },
           { label: 'How it differs from Fleischner', value: 'Fleischner applies to incidental nodules in non-screening patients >35 without known malignancy. Lung-RADS\' "growth" threshold is 1.5 mm/year.' },
           ],
           findings: [
@@ -1428,6 +1996,148 @@ export const chestSubsections = [
           pearl: 'Adenocarcinoma spectrum: GGN (pure) = least invasive → solid component growing = increasingly invasive. Part-solid nodule with solid component = most suspicious morphology. Often cold on PET.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/adenocarcinoma-in-situ-of-lung',
           tags: ['adenocarcinoma', 'AIS', 'nodule', 'CT', 'chest', 'tumor'],
+        },
+      },
+      {
+        id: 'chest-nodules-006',
+        front: {
+          question: 'Which doubling time of a solid nodule suggests infection or inflammation rather than cancer?',
+        },
+        back: {
+          questionType: 'threshold',
+          rule: { pre: 'Doubling in under', value: '20 days' },
+          pearl: 'Classic teaching: cancers double in about 20 to 400 days. Ground glass and part-solid adenocarcinomas grow more slowly, which is why they are followed for 5 years.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/volume-doubling-time',
+        },
+      },
+      {
+        id: 'chest-nodules-007',
+        front: {
+          question: 'PET for lung nodules: what do hot and cold mean for a solid vs a ground glass nodule?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Solid nodule', 'Ground glass nodule'],
+          rows: [
+            { label: 'Hot', values: ['Suspect cancer', 'Usually infection'] },
+            { label: 'Cold', values: ['Likely benign', 'Can still be cancer'] },
+          ],
+          },
+          findings: [
+            'PET is only reliable for solid nodules of about 8 to 10 mm or more. Carcinoid and slow-growing adenocarcinomas can be cold.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/solitary-pulmonary-nodule-1',
+        },
+      },
+      {
+        id: 'chest-nodules-008',
+        front: {
+          question: 'Name four features that make a lung nodule more suspicious for cancer.',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Spiculated margin' },
+            { label: 'Part solid (a solid part inside ground glass)' },
+            { label: 'Air bronchograms or bubbly lucencies' },
+            { label: 'Upper lobe location' },
+          ],
+          findings: [
+            'Fat or a benign calcification pattern points to a benign nodule.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/solitary-pulmonary-nodule-1',
+        },
+      },
+      {
+        id: 'chest-nodules-009',
+        front: {
+          question: 'A lung lesion is shown on a soft-tissue window because it contains fat. Two classic diagnoses?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnoses', value: 'Hamartoma (often with popcorn calcification); lipoid pneumonia' },
+          ],
+          findings: [
+            'A lung finding shown on a non-lung window is a clue. A bone window may be hinting at alveolar microlithiasis.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-hamartoma-1',
+        },
+      },
+      {
+        id: 'chest-nodules-010',
+        front: {
+          question: 'Multiple large, round "cannonball" lung metastases. Two classic primaries?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Primaries', value: 'Renal cell carcinoma; choriocarcinoma (testicular)' },
+          ],
+          findings: [
+            'Blood-borne mets favor the lower lobes and may show a feeding vessel.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/cannonball-metastases-lungs',
+        },
+      },
+      {
+        id: 'chest-nodules-011',
+        front: {
+          question: 'Halo sign vs reverse halo (atoll) sign?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Halo', 'Reverse halo'],
+          rows: [
+            { label: 'Look', values: ['Nodule with a rim of ground glass', 'Ground glass center with a ring of consolidation'] },
+            { label: 'Classic cause', values: ['Angioinvasive aspergillosis', 'Organizing pneumonia (COP)'] },
+            { label: 'Others', values: ['Other fungi, hemorrhagic mets, adenocarcinoma, GPA', 'TB, infarct, invasive fungi, GPA'] },
+          ],
+          },
+          radiopaediaUrl: 'https://radiopaedia.org/articles/atoll-sign-lungs',
+        },
+      },
+      {
+        id: 'chest-nodules-012',
+        front: {
+          question: 'At what size does a lung nodule become a mass?',
+        },
+        back: {
+          questionType: 'threshold',
+          rule: { pre: 'Over', value: '3 cm', post: '= mass' },
+          pearl: 'Under 3 cm is a nodule.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-nodule-1',
+        },
+      },
+      {
+        id: 'chest-nodules-013',
+        front: {
+          question: 'The Fleischner guidelines do not apply to which patients?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Under age 35' },
+            { label: 'Known or suspected cancer' },
+            { label: 'Immunocompromised' },
+            { label: 'Lung cancer screening CT (use Lung-RADS)' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/fleischner-society-pulmonary-nodule-recommendations-1',
+        },
+      },
+      {
+        id: 'chest-nodules-014',
+        front: {
+          question: 'How is a nodule\'s size reported for Fleischner follow-up?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Method', value: 'Average of the long and short axes, in the same plane, on thin slices (1.5 mm or less)' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/fleischner-society-pulmonary-nodule-recommendations-1',
         },
       },
     ],
@@ -1619,6 +2329,97 @@ export const chestSubsections = [
           tags: ['PTLD', 'lymphoma', 'CT', 'chest', 'transplant'],
         },
       },
+      {
+        id: 'chest-tumors-009',
+        front: {
+          question: 'Supraclavicular (station 1) nodes are N3. What landmark marks the bottom of station 1, and why does it matter?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Landmark', value: 'Lower edge of the clavicles (top of the manubrium in the midline)' },
+          { label: 'Why it matters', value: 'N3 makes it stage IIIB, usually unresectable' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/thoracic-lymph-node-stations',
+        },
+      },
+      {
+        id: 'chest-tumors-010',
+        front: {
+          question: 'Part-solid lung cancer: what do you measure for the T stage?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Measure', value: 'The solid part only, not the ground glass' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/lung-cancer-staging-iaslc-8th-edition',
+        },
+      },
+      {
+        id: 'chest-tumors-011',
+        front: {
+          question: 'Lung involvement in non-Hodgkin vs Hodgkin lymphoma?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Non-Hodgkin', 'Hodgkin'],
+          rows: [
+            { label: 'Share of lymphomas', values: ['Most (80 to 90%)', 'Fewer'] },
+            { label: 'Lung disease without chest nodes', values: ['Common', 'Rare'] },
+          ],
+          },
+          findings: [
+            'Hodgkin lung disease almost always comes with enlarged chest nodes.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-lymphoma',
+        },
+      },
+      {
+        id: 'chest-tumors-012',
+        front: {
+          question: 'AIDS patient (CD4 under 100) with multiple lung nodules, pleural effusion and adenopathy. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'AIDS-related lymphoma (high-grade non-Hodgkin, EBV linked)' },
+          ],
+          findings: [
+            'Kaposi sarcoma is the most common AIDS lung tumor; lymphoma is second.',
+          ],
+        },
+      },
+      {
+        id: 'chest-tumors-013',
+        front: {
+          question: 'Lung cancer: which symptom points to a central tumor, and which to a peripheral one?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Central', value: 'Hemoptysis' },
+          { label: 'Peripheral', value: 'Pleuritic chest pain' },
+          ],
+        },
+      },
+      {
+        id: 'chest-tumors-014',
+        front: {
+          question: 'What is the most common type of primary lung lymphoma?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Type', value: 'Low-grade MALT lymphoma (non-Hodgkin)' },
+          ],
+          findings: [
+            'Primary means no disease outside the chest for 3 months. Spread from systemic lymphoma is far more common.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/primary-pulmonary-lymphoma',
+        },
+      },
     ],
   },
   {
@@ -1761,6 +2562,53 @@ export const chestSubsections = [
           pearl: 'Pulmonary AVM = HHT association. Right-to-left shunt → stroke + brain abscess. Treatment when afferent vessel ≥3 mm. Lower lobe predominant.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-arteriovenous-malformation',
           tags: ['AVM', 'HHT', 'CT', 'chest', 'vascular'],
+        },
+      },
+      {
+        id: 'chest-pulm-vascular-007',
+        front: {
+          question: 'Pulmonary artery aneurysm or pseudoaneurysm. Name the classic causes.',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Swan-Ganz catheter', clarifier: 'most common (the ICU patient)' },
+            { label: 'Behçet disease', clarifier: 'oral and genital ulcers' },
+            { label: 'Rasmussen aneurysm', clarifier: 'next to a TB cavity' },
+            { label: 'Chronic PE' },
+          ],
+          findings: [
+            'Hughes-Stovin syndrome (venous thrombosis + PA aneurysms) may be a form of Behçet disease.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-arterial-aneurysm',
+        },
+      },
+      {
+        id: 'chest-pulm-vascular-008',
+        front: {
+          question: 'Cirrhotic patient who gets short of breath when sitting up, with dilated vessels running to the pleura at the lung bases. Diagnosis, and how is the shunt proven?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Hepatopulmonary syndrome' },
+          { label: 'Proof', value: 'Tc-99m MAA scan shows tracer in the brain' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/hepatopulmonary-syndrome',
+        },
+      },
+      {
+        id: 'chest-pulm-vascular-009',
+        front: {
+          question: 'What is the carina crossover sign, and what does it suggest?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Sign', value: 'The right PA crosses in front of the carina at its level (it normally crosses lower)' },
+          { label: 'Suggests', value: 'An enlarged PA from pulmonary hypertension' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/carina-crossover-sign',
         },
       },
     ],
@@ -1969,7 +2817,7 @@ export const chestSubsections = [
           columns: ['Bochdalek', 'Morgagni'],
           rows: [
             { label: 'Location', values: ['Posterior', 'Anterior (paracardiac)'] },
-            { label: 'Side', values: ['Most common on the left (liver buffers right)', 'Right-sided'] },
+            { label: 'Side', values: ['Usually left (the left pleuroperitoneal canal closes later)', 'Right-sided'] },
             { label: 'Clue', values: ['Congenital, presents in infancy', 'Omentum/bowel; anterior mediastinal mass with fat + bowel gas is diagnostic'] },
           ],
           },
@@ -2005,6 +2853,205 @@ export const chestSubsections = [
           tags: ['GPA', 'vasculitis', 'CT', 'chest'],
         },
       },
+      {
+        id: 'chest-pleura-012',
+        front: {
+          question: 'Asbestos exposure: in what order do the pleural findings appear?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Typical latency'],
+          rows: [
+            { label: 'Benign pleural effusion', values: ['Earliest'] },
+            { label: 'Pleural plaques', values: ['About 20 to 30 years (calcify later)'] },
+            { label: 'Mesothelioma', values: ['About 30 to 40 years'] },
+          ],
+          },
+          findings: [
+            'Plaques spare the apices and costophrenic angles. "Asbestosis" means the lung fibrosis, not the exposure.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/asbestos-related-diseases-2',
+        },
+      },
+      {
+        id: 'chest-pleura-013',
+        front: {
+          question: 'Calcified pleural thickening. Differential?',
+        },
+        back: {
+          questionType: 'differential',
+          ranked: [
+            { label: 'Asbestos plaques', clarifier: 'often both sides; spare the apices and costophrenic angles' },
+            { label: 'Old hemothorax', clarifier: 'usually one side' },
+            { label: 'Old empyema, especially TB', clarifier: 'usually one side' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pleural-calcification',
+        },
+      },
+      {
+        id: 'chest-pleura-014',
+        front: {
+          question: 'What is the most common pleural malignancy, and its most common primary?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Malignancy', value: 'Metastasis (usually adenocarcinoma)' },
+          { label: 'Primary', value: 'Lung, then breast and lymphoma' },
+          ],
+          findings: [
+            'An effusion is the most common sign.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pleural-metastases',
+        },
+      },
+      {
+        id: 'chest-pleura-015',
+        front: {
+          question: 'Name four CT features that favor malignant pleural thickening.',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Nodular' },
+            { label: 'Thicker than 1 cm' },
+            { label: 'Circumferential (rind)' },
+            { label: 'Involves the mediastinal pleura' },
+          ],
+          findings: [
+            'Seen in both mesothelioma and pleural mets.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pleural-thickening',
+        },
+      },
+      {
+        id: 'chest-pleura-016',
+        front: {
+          question: 'Roughly how much pleural fluid is needed to see an effusion on an upright frontal vs lateral CXR?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Frontal', value: 'About 175 mL' },
+          { label: 'Lateral', value: 'About 75 mL' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pleural-effusion',
+        },
+      },
+      {
+        id: 'chest-pleura-017',
+        front: {
+          question: 'Subpulmonic effusion on an upright frontal CXR: what is the clue on the right, and on the left?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Right', value: 'The peak of the "diaphragm" shifts laterally' },
+          { label: 'Left', value: 'A wider gap between the stomach bubble and the lung base' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/subpulmonic-effusion',
+        },
+      },
+      {
+        id: 'chest-pleura-018',
+        front: {
+          question: 'Suspected one-sided diaphragm paralysis: what does the fluoroscopic sniff test show, and what cause do exams want?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Sniff test', value: 'The paralyzed side moves up (paradoxical motion)' },
+          { label: 'Exam cause', value: 'Phrenic nerve invasion by lung cancer' },
+          ],
+          findings: [
+            'In practice most cases (about 70%) are idiopathic. The right hemidiaphragm is normally higher, so a high left side deserves a look.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/diaphragmatic-paralysis-1',
+        },
+      },
+      {
+        id: 'chest-pleura-019',
+        front: {
+          question: 'Enlarged thymus after chemotherapy: rebound or lymphoma?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Thymic rebound', 'Lymphoma'],
+          rows: [
+            { label: 'Opposed-phase MRI', values: ['Signal drops out (contains fat)', 'No drop-out'] },
+            { label: 'PET', values: ['Can be mildly hot', 'Hotter'] },
+          ],
+          },
+          findings: [
+            'Rebound can make the thymus about 1.5 times its normal size.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/thymic-rebound-hyperplasia',
+        },
+      },
+      {
+        id: 'chest-pleura-020',
+        front: {
+          question: 'Anterior mediastinal mass in a young adult containing fluid, fat and calcification (even a tooth). Diagnosis, and the most specific sign?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Mature teratoma (the most common mediastinal germ cell tumor)' },
+          { label: 'Specific sign', value: 'Fat-fluid level' },
+          ],
+          findings: [
+            'Malignant germ cell tumors (seminoma is the most common) occur almost only in young men. Klinefelter syndrome raises the risk.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/mediastinal-teratoma',
+        },
+      },
+      {
+        id: 'chest-pleura-021',
+        front: {
+          question: 'Avidly enhancing mediastinal lymph nodes. Name the classic causes.',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Castleman disease' },
+            { label: 'Kaposi sarcoma' },
+            { label: 'Hypervascular mets', clarifier: 'renal cell, thyroid, melanoma' },
+          ],
+          findings: [
+            'Multicentric Castleman disease is linked to AIDS and HHV-8.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/castleman-disease',
+        },
+      },
+      {
+        id: 'chest-pleura-022',
+        front: {
+          question: 'Large, soft, fatty anterior mediastinal mass with strands of soft tissue, molding to the heart. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Thymolipoma' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/thymolipoma',
+        },
+      },
+      {
+        id: 'chest-pleura-023',
+        front: {
+          question: 'Smooth widening of the upper mediastinum by plain fat. Name, and the common causes?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Mediastinal lipomatosis' },
+          { label: 'Causes', value: 'Steroid treatment; Cushing syndrome; obesity' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/mediastinal-lipomatosis',
+        },
+      },
     ],
   },
   {
@@ -2023,7 +3070,7 @@ export const chestSubsections = [
           { label: 'Most common malposition', value: 'Right mainstem bronchus intubation (more vertical angle) → left lung collapse.' },
           ],
           findings: [
-            'Right mainstem intubation is an emergent finding requiring immediate correction. A tip too high risks inadvertent extubation. In ARDS patients with low pulmonary compliance, the tip is intentionally positioned slightly lower (closer to the carina) to reduce barotrauma risk. The carina typically overlies T5-T6.',
+            'Right mainstem intubation is an emergent finding requiring immediate correction. A tip too high risks inadvertent extubation. In massive bleeding from one lung, a mainstem bronchus can be intubated on purpose to protect the good lung. The carina typically overlies T5-T6.',
           ],
           pearl: 'ETT: 4-6 cm above carina, neutral neck. Right mainstem intubation (#1 malposition) = emergent → left lung collapse. "Hose goes where the nose goes."',
           radiopaediaUrl: 'https://radiopaedia.org/articles/evaluation-of-endotracheal-tube-position',
@@ -2033,18 +3080,18 @@ export const chestSubsections = [
       {
         id: 'chest-lines-002',
         front: {
-          question: 'Where should the tip of a central venous catheter (CVC) and PICC be positioned, and what is the most common PICC malposition?',
+          question: 'Where should a CVC or PICC tip sit, and which malposition hooks backward on the lateral view?',
         },
         back: {
           questionType: 'define',
           parts: [
           { label: 'CVC/PICC tip position', value: 'Lower SVC or cavoatrial junction.' },
-          { label: 'Most common PICC malposition', value: 'Azygous vein (~1% of bedside PICCs); seen on frontal CXR as the catheter coursing medially at the SVC-brachiocephalic junction, then on lateral curving anteriorly then posteriorly into the azygous vein. Requires repositioning due to risk of venous perforation and thrombosis.' },
+          { label: 'Azygos malposition', value: 'Azygos vein (~1% of bedside PICCs); seen on frontal CXR as the catheter coursing medially at the SVC-brachiocephalic junction, then on lateral curving anteriorly then posteriorly into the azygos vein. Requires repositioning due to risk of venous perforation and thrombosis.' },
           ],
           findings: [
-            'A PICC tip in the azygous vein is a subtle malposition that can be missed. On the frontal view it appears to take an unexpected medial turn. On the lateral view it curves anteriorly then posteriorly (unusual). A dialysis catheter tip should instead be positioned in the right atrium. A right-sided course along the left cardiac border should raise suspicion for a persistent left SVC (draining to coronary sinus) or arterial malposition.',
+            'A PICC tip in the azygos vein is a subtle malposition that can be missed. On the frontal view it appears to take an unexpected medial turn. On the lateral view it curves anteriorly then posteriorly (unusual). A dialysis catheter tip should instead be positioned in the right atrium. A line running down the left side of the mediastinum suggests a persistent left SVC (draining to the coronary sinus) or an arterial line.',
           ],
-          pearl: 'CVC/PICC tip = lower SVC or cavoatrial junction (dialysis catheter = RA instead). Azygous malposition (~1% PICCs) = repositioning required. Lateral view shows anterior-then-posterior hook.',
+          pearl: 'CVC/PICC tip = lower SVC or cavoatrial junction (dialysis catheter = RA instead). Azygos malposition (~1% PICCs) = repositioning required. Lateral view shows anterior-then-posterior hook.',
           tags: ['CVC', 'PICC', 'lines', 'XR', 'chest'],
         },
       },
@@ -2092,11 +3139,11 @@ export const chestSubsections = [
         back: {
           questionType: 'define',
           parts: [
-          { label: 'Correct IABP position', value: 'Balloon tip in the proximal descending aorta, just distal to the origin of the left subclavian artery (just above the splanchnic vessels).' },
+          { label: 'Correct IABP position', value: 'Balloon tip in the proximal descending aorta, just past the origin of the left subclavian artery. The lower end of the balloon should sit above the splanchnic and renal arteries.' },
           { label: 'Complications from malpositioning', value: 'If too high, the balloon can obstruct the left subclavian artery.' },
           ],
           findings: [
-            'The IABP inflates in diastole to augment coronary perfusion pressure (and myocardial perfusion) and deflates in systole to reduce LV afterload. It is used in cardiogenic shock and high-risk PCI. The balloon appears as a radiopaque sausage-shaped structure in the descending aorta; on CXR the tip should project at the level of the aortic knob (left subclavian artery takeoff).',
+            'The IABP inflates in diastole to augment coronary perfusion pressure (and myocardial perfusion) and deflates in systole to reduce LV afterload. It is used in cardiogenic shock and high-risk PCI. The balloon appears as a radiopaque sausage-shaped structure in the descending aorta; on CXR the tip should project about 2 cm below the top of the aortic knob.',
           ],
           pearl: 'IABP: just below left subclavian artery. Too high = left subclavian obstruction. Inflates in diastole (coronary perfusion), deflates in systole (↓afterload).',
           tags: ['IABP', 'devices', 'XR', 'chest', 'vascular'],
@@ -2124,6 +3171,239 @@ export const chestSubsections = [
           pearl: 'Traumatic aortic injury: isthmus (ligamentum arteriosum) = 90%. Ductus bump = normal variant mimic; look for mediastinal hematoma to distinguish. CTA is standard.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/traumatic-aortic-injury',
           tags: ['trauma', 'aorta', 'CT', 'chest', 'vascular'],
+        },
+      },
+      {
+        id: 'chest-lines-007',
+        front: {
+          question: 'A new central line runs down the left side of the mediastinum. Most likely cause, and where does that vein usually drain?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Cause', value: 'Persistent left SVC (the most common congenital venous anomaly in the chest)' },
+          { label: 'Drains to', value: 'Coronary sinus' },
+          ],
+          findings: [
+            'About 5% drain into the left atrium instead, giving a mild right-to-left shunt. A left-sided line can also be in an artery.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/left-sided-superior-vena-cava-1',
+        },
+      },
+      {
+        id: 'chest-lines-008',
+        front: {
+          question: 'Contrast CT shows a focal bright spot in the medial left liver lobe (segment 4) in a patient with a central line. Name the sign, and what does it mean?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Sign', value: 'Hot quadrate sign' },
+          { label: 'Meaning', value: 'SVC obstruction, with collateral flow into the liver' },
+          ],
+          findings: [
+            'Central lines are a risk factor for SVC occlusion.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/focal-hepatic-hot-spot-sign',
+        },
+      },
+      {
+        id: 'chest-lines-009',
+        front: {
+          question: 'Pacemaker leads: where should each one go?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Expected course'],
+          rows: [
+            { label: 'RA lead', values: ['Into the RA appendage: down, then curving up and forward'] },
+            { label: 'RV lead', values: ['Crosses the midline to the RV; anterior on the lateral view'] },
+            { label: 'LV lead', values: ['Through the coronary sinus to a lateral cardiac vein; posterior on the lateral view'] },
+          ],
+          },
+          findings: [
+            'Thick shock coils on a lead mean the device is an ICD. RV + LV leads = biventricular (cardiac resynchronization) device.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-conduction-devices',
+        },
+      },
+      {
+        id: 'chest-lines-010',
+        front: {
+          question: 'When should you suspect a pacemaker lead has perforated the heart?',
+        },
+        back: {
+          questionType: 'threshold',
+          rule: { pre: 'Lead tip', value: '3 mm or more', post: 'past the heart wall, into epicardial fat' },
+        },
+      },
+      {
+        id: 'chest-lines-011',
+        front: {
+          question: 'Pacemaker leads have pulled back and are wound around the generator. Name, and where do leads most often fracture?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Twiddler syndrome (the patient twists the generator in its pocket)' },
+          { label: 'Fracture site', value: 'Between the clavicle and the first rib' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-conduction-device-lead-dislodgement',
+        },
+      },
+      {
+        id: 'chest-lines-012',
+        front: {
+          question: 'Name two CT signs of traumatic diaphragm rupture.',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Collar sign', clarifier: 'waist-like narrowing of the organ squeezing through the tear' },
+            { label: 'Dependent viscera sign', clarifier: 'the liver or stomach lies against the back ribs with no lung behind it' },
+          ],
+          findings: [
+            'The left side tears about 3 times more often (the liver protects the right). Most tears are long and posterolateral.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/diaphragmatic-rupture-1',
+        },
+      },
+      {
+        id: 'chest-lines-013',
+        front: {
+          question: 'Blunt trauma with a tracheobronchial tear: where does it usually occur, and what air pattern does it cause?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Location', value: 'Within 2 cm of the carina' },
+          { label: 'Air pattern', value: 'Pneumomediastinum (more distal tears cause pneumothorax)' },
+          ],
+          findings: [
+            'Tracheal tears favor the junction of the cartilage and the posterior membrane.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/tracheobronchial-injury',
+        },
+      },
+      {
+        id: 'chest-lines-014',
+        front: {
+          question: 'What is the definition of flail chest, and its clinical sign?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Definition', value: '3 or more adjacent ribs each broken in 2 places, or more than 5 adjacent rib fractures' },
+          { label: 'Sign', value: 'Paradoxical chest wall motion with breathing' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/flail-chest',
+        },
+      },
+      {
+        id: 'chest-lines-015',
+        front: {
+          question: 'Which CXR signs tell you a pneumothorax is under tension?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Signs', value: 'Flattened or inverted hemidiaphragm on that side; mediastinal shift away' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/tension-pneumothorax',
+        },
+      },
+      {
+        id: 'chest-lines-016',
+        front: {
+          question: 'Trauma patient with pleural fluid. What attenuation means blood?',
+        },
+        back: {
+          questionType: 'threshold',
+          rule: { value: '35 to 70 HU', post: '= hemothorax' },
+          pearl: 'After trauma, pleural fluid is blood until proven otherwise.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/hemothorax-1',
+        },
+      },
+      {
+        id: 'chest-lines-017',
+        front: {
+          question: 'A chest wall fluid collection that persists after a chest tube, with the extrapleural fat pushed inward. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Extrapleural hematoma (the parietal pleura is intact)' },
+          ],
+          findings: [
+            'A biconvex shape suggests arterial bleeding that may keep growing.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/extrapleural-haematoma',
+        },
+      },
+      {
+        id: 'chest-lines-018',
+        front: {
+          question: 'Pulmonary contusion vs laceration?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Contusion', 'Laceration'],
+          rows: [
+            { label: 'Look', values: ['Non-segmental consolidation, often sparing the subpleural lung', 'Air or air-fluid filled cavity (traumatic pneumatocele)'] },
+            { label: 'Appears', values: ['Within 6 hours', 'Early, but can be hidden by blood'] },
+            { label: 'Resolves', values: ['Within 72 hours', 'Slowly, over weeks to months'] },
+          ],
+          },
+          findings: [
+            'An opacity lasting over 72 hours isn\'t a simple contusion: think aspiration, pneumonia or laceration.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-contusion',
+        },
+      },
+      {
+        id: 'chest-lines-019',
+        front: {
+          question: 'One to two days after a femur fracture: rash, confusion and hypoxia. CT shows diffuse ground glass and no clot. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Fat embolism syndrome' },
+          ],
+          findings: [
+            'If the patient survives, it clears in 1 to 3 weeks.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/fat-embolism-syndrome',
+        },
+      },
+      {
+        id: 'chest-lines-020',
+        front: {
+          question: 'On a ventilator, which lungs are most prone to barotrauma, and which are relatively protected?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Most prone', value: 'ARDS and COPD' },
+          { label: 'Protected', value: 'Pulmonary fibrosis (stiff lungs don\'t overstretch)' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/ventilator-induced-lung-injury',
+        },
+      },
+      {
+        id: 'chest-lines-021',
+        front: {
+          question: 'Pneumomediastinum and a left pleural effusion after forceful vomiting. Diagnosis, and the usual tear site?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Boerhaave syndrome (full-thickness esophageal rupture)' },
+          { label: 'Site', value: 'Left posterolateral wall of the distal esophagus' },
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/boerhaave-syndrome',
         },
       },
     ],
@@ -2169,13 +3449,41 @@ export const chestSubsections = [
               'NSIP',
               'UIP',
             ] },
-          { label: 'Most commonly implicated drug class', value: 'Cytotoxic chemotherapy agents (e.g., bleomycin, methotrexate, amiodarone, nitrofurantoin).' },
+          { label: 'Most commonly implicated drug class', value: 'Chemotherapy (bleomycin, methotrexate) is the classic group; amiodarone and nitrofurantoin are other common culprits.' },
           ],
           findings: [
             'Pulmonary drug toxicity is diagnosed by exclusion; there must be no other explanation. Amiodarone toxicity classically produces an NSIP or OP pattern but is notable for producing high-density pulmonary infiltrates on CT (from iodine content). Bleomycin causes a basilar NSIP-like or UIP-like pattern. The lung responds to drugs with a finite repertoire of injury patterns.',
           ],
           pearl: 'Drug toxicity: any ILD pattern possible. Amiodarone = high-density infiltrates (iodine). Bleomycin = NSIP/UIP-like. Diagnosis by exclusion; always consider drug history in ILD workup.',
           tags: ['drug toxicity', 'ILD', 'CT', 'chest', 'iatrogenic'],
+        },
+      },
+      {
+        id: 'chest-rad-003',
+        front: {
+          question: 'After a pneumonectomy, the empty space should slowly fill with fluid. What does new or increasing air in it mean?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Meaning', value: 'Bronchopleural fistula' },
+          ],
+          findings: [
+            'Ischemia of the bronchial stump is the main risk factor. A xenon ventilation scan would show gas entering the space.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/bronchopleural-fistula-2',
+        },
+      },
+      {
+        id: 'chest-rad-004',
+        front: {
+          question: 'Gas bubbles inside a lung tumor right after radiofrequency or microwave ablation. Is this concerning?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Answer', value: 'No, it is expected right after treatment' },
+          ],
         },
       },
     ],
