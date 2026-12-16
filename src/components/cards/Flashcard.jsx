@@ -368,11 +368,12 @@ function ProblemBadge({ lapses }) {
 function CardFront({ card, onFlip, problemLapses }) {
   return (
     <div
-      className="card-face card-front-face"
+      className="card-face card-front-face card-scroll"
       style={{
         background: 'var(--bg-card)',
         border: '1px solid var(--border-default)',
         display: 'flex', flexDirection: 'column',
+        overflowY: 'auto',
         padding: '28px',
         cursor: 'pointer',
       }}
@@ -426,25 +427,44 @@ const RATING_BUTTONS = [
   { state: CARD_STATE.GOT_IT,  label: 'Got it',  key: 'D', icon: 'check',       color: 'var(--accent-emerald)', dim: 'var(--accent-emerald-dim)' },
 ]
 
+// The answer scrolls in its own area; the rating buttons sit in a bar
+// pinned to the bottom of the card, so they are in the same place on
+// every card and never cover text. A fade at the bottom of the answer
+// area shows while more text is below.
 function CardBack({ card, onFlip, cardState, onRate, previews }) {
   const scrollRef = useRef(null)
+  const contentRef = useRef(null)
+  const [moreBelow, setMoreBelow] = useState(false)
 
   useEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollTop = 0
+    const el = scrollRef.current
+    if (!el) return
+    el.scrollTop = 0
+    const update = () => setMoreBelow(el.scrollTop + el.clientHeight < el.scrollHeight - 4)
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null
+    ro?.observe(el)
+    if (contentRef.current) ro?.observe(contentRef.current)
+    return () => { el.removeEventListener('scroll', update); ro?.disconnect() }
   }, [card.id])
 
   return (
     <div
-      ref={scrollRef}
-      className="card-face card-back card-back-face card-scroll"
+      className="card-face card-back card-back-face"
       style={{
         background: 'var(--bg-card)',
         border: '1px solid var(--border-default)',
         display: 'flex', flexDirection: 'column',
-        overflowY: 'auto',
-        padding: '28px',
       }}
     >
+      <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
+      <div
+        ref={scrollRef}
+        className="card-back-body card-scroll"
+        style={{ height: '100%', overflowY: 'auto', padding: '28px 28px 12px' }}
+      >
+      <div ref={contentRef}>
       {/* Answer */}
       <div style={{
         fontSize: '11px', fontWeight: '600', letterSpacing: '0.08em',
@@ -604,12 +624,22 @@ function CardBack({ card, onFlip, cardState, onRate, previews }) {
           </a>
         )}
       </div>
+      </div>
+      </div>
+      {moreBelow && (
+        <div aria-hidden style={{
+          position: 'absolute', left: 0, right: '8px', bottom: 0, height: '40px', pointerEvents: 'none',
+          background: 'linear-gradient(to bottom, transparent, var(--bg-card))',
+        }} />
+      )}
+      </div>
 
-      {/* Rating buttons */}
-      <div className="rating-row" style={{
-        display: 'flex', gap: '8px', marginTop: '16px',
-        paddingTop: '16px', borderTop: '1px solid var(--border-subtle)',
+      {/* Rating buttons: pinned to the bottom of the card */}
+      <div className="card-back-footer" style={{
+        flexShrink: 0, padding: '14px 28px 20px',
+        borderTop: '1px solid var(--border-subtle)',
       }}>
+      <div className="rating-row" style={{ display: 'flex', gap: '8px' }}>
         {RATING_BUTTONS.map(b => {
           const active = cardState === b.state
           return (
@@ -653,6 +683,7 @@ function CardBack({ card, onFlip, cardState, onRate, previews }) {
           ↩
         </button>
       </div>
+      </div>
     </div>
   )
 }
@@ -685,12 +716,14 @@ export function Flashcard({ card }) {
   // Every rating goes through studyStore.rate — the same path as the
   // A/S/D keys in StudyPage.jsx. A repeat rating of an already-rated card
   // still counts toward "Cards Done Today".
+  // The card's height comes from .card-stage in index.css (sized to the
+  // window, so the pinned rating bar stays on screen).
   return (
     <div
       className="perspective card-stage"
-      style={{ width: '100%', minHeight: '460px', position: 'relative' }}
+      style={{ width: '100%', position: 'relative' }}
     >
-      <div className={`card-inner ${isFlipped ? 'flipped' : ''}`} style={{ minHeight: '460px' }}>
+      <div className={`card-inner ${isFlipped ? 'flipped' : ''}`}>
         <CardFront card={card} onFlip={flip} problemLapses={problemLapses} />
         <CardBack card={card} onFlip={flip} cardState={cardState} onRate={rate} previews={previews} />
       </div>

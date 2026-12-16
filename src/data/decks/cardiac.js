@@ -217,6 +217,10 @@ export const cardiacSubsections = [
             { label: 'Trabeculation', values: ['Coarse, with a moderator band', 'Fine, no moderator band'] },
           ],
           },
+          findings: [
+            'Ventricles are named by their structure, not their position.',
+            'This matters in congenitally corrected transposition, where the morphologic RV sits on the left.',
+          ],
         },
       },
       {
@@ -230,6 +234,10 @@ export const cardiacSubsections = [
             { label: 'Addison disease', clarifier: '' },
             { label: 'Cachexia', clarifier: '' },
             { label: 'Constrictive pericarditis', clarifier: '' },
+          ],
+          findings: [
+            'Addison disease (low blood volume) and cachexia (lost muscle) truly shrink the heart.',
+            'In constriction, a stiff pericardium limits filling, so heart failure comes with a normal or small heart.',
           ],
         },
       },
@@ -447,6 +455,10 @@ export const cardiacSubsections = [
           { label: 'Left cusp', value: 'Left main' },
           { label: 'Non-coronary (posterior) cusp', value: 'None' },
           ],
+          findings: [
+            'The non-coronary cusp is the posterior one, lying next to the interatrial septum.',
+            'Right cusp gives the RCA, left cusp gives the left main.',
+          ],
         },
       },
       {
@@ -514,6 +526,10 @@ export const cardiacSubsections = [
             { label: 'Napkin-ring sign', clarifier: 'dark core, brighter rim' },
             { label: 'Positive remodeling', clarifier: 'vessel bulges outward at the plaque' },
             { label: 'Spotty calcification', clarifier: '' },
+          ],
+          findings: [
+            'These features mark a lipid-rich necrotic core that is prone to rupture.',
+            'Two or more earn the CAD-RADS "HRP" modifier.',
           ],
         },
       },
@@ -939,6 +955,7 @@ export const cardiacSubsections = [
             { label: 'Systemic sclerosis', clarifier: '' },
             { label: 'Heart transplant', clarifier: '' },
           ],
+          pearl: 'An infarct follows one coronary territory. Diffuse, circumferential subendocardial LGE points to an infiltrative or systemic cause, and amyloid is the classic one.',
         },
       },
       {
@@ -1238,7 +1255,8 @@ export const cardiacSubsections = [
           { label: 'Variant', value: 'Apical HCM' },
           ],
           findings: [
-            'More common in Asian patients.',
+            'The thickening is confined to the apex, squeezing the cavity tip into a spade.',
+            'Classic in Japanese patients, with giant inverted T waves on ECG.',
           ],
         },
       },
@@ -1819,6 +1837,10 @@ export const cardiacSubsections = [
             { label: 'Thrombus', values: ['LA appendage (AF) or LV apex (old MI)'] },
           ],
           },
+          findings: [
+            'Thrombus is the most common cardiac mass.',
+            'Metastases are far more common than any primary tumor.',
+          ],
         },
       },
     ],
@@ -2157,7 +2179,8 @@ export const cardiacSubsections = [
           { label: 'Vascularity', value: 'Usually decreased (pulmonary stenosis usually coexists); increased if there is no PS' },
           ],
           findings: [
-            'RV hypoplasia; associated with asplenia.',
+            'With no tricuspid valve, all RA blood must cross the atrial septum to reach the left heart.',
+            'The RV is small (hypoplastic), and asplenia is a known association.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/tricuspid-atresia',
         },
@@ -2177,6 +2200,10 @@ export const cardiacSubsections = [
             { label: 'Cor triatriatum', clarifier: '' },
             { label: 'Infantile (pre-ductal) coarctation', clarifier: '' },
           ],
+          findings: [
+            'Left-to-right shunts such as a VSD don\'t fail this early; they wait weeks until lung resistance falls.',
+            'In the first days of life, think of something blocking the left side.',
+          ],
         },
       },
       {
@@ -2192,6 +2219,10 @@ export const cardiacSubsections = [
             { label: 'Tetralogy of Fallot', clarifier: 'VSD' },
             { label: 'Tricuspid atresia', clarifier: 'ASD/PFO plus VSD' },
             { label: 'Hypoplastic left heart', clarifier: 'ASD plus PDA' },
+          ],
+          findings: [
+            'Without the second defect, blood can\'t reach the lungs or the body.',
+            'Many depend on the ductus, so prostaglandin keeps it open until surgery.',
           ],
         },
       },
@@ -2239,6 +2270,10 @@ export const cardiacSubsections = [
               'Right heart volume overload',
             ] },
           { label: 'Associated anomaly', value: 'Persistent left SVC' },
+          ],
+          findings: [
+            'The missing wall between the coronary sinus and the LA acts like an ASD.',
+            'A left SVC then empties into the LA, a right-to-left path for emboli.',
           ],
         },
       },
@@ -2499,6 +2534,10 @@ export const cardiacSubsections = [
           parts: [
           { label: 'Difference', value: 'RV-to-PA conduit instead of a BT shunt' },
           { label: 'Why', value: 'BT shunts can steal blood into the low-pressure lungs' },
+          ],
+          findings: [
+            'A BT shunt also flows in diastole, draining pressure away from the coronaries.',
+            'The Sano conduit flows only in systole, so coronary perfusion pressure stays higher.',
           ],
         },
       },
