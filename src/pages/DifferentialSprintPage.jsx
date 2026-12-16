@@ -22,8 +22,8 @@ import { SprintIntro } from '../components/differentialSprint/SprintIntro'
 import { SelfRatingButtons } from '../components/differentialSprint/SelfRatingButtons'
 import { Icon } from '../components/ui/Icon'
 import { useCoachStatus, useSprintPlan } from '../hooks/useCoach'
-import { moreNewItems } from '../utils/coach/plan'
-import { previewDays, formatInterval, effectiveMemory } from '../utils/coach/schedule'
+import { keepGoingOptions } from '../utils/coach/plan'
+import { previewDays, formatInterval, effectiveMemory, DAILY_LIMIT } from '../utils/coach/schedule'
 
 const RATING_COLORS = {
   [DS_STATUS.GOT_IT]:  'var(--accent-emerald)',
@@ -69,6 +69,13 @@ function SprintLanding() {
   const plan = useSprintPlan()
   const countCap = hasAccess ? null : FREE_PREVIEW_LIMIT
   const [error, setError] = useState('')
+  // The coach pool: today's list, or once that's done, the next "Keep
+  // going" batch (overdue questions first when behind, else new ones).
+  let coachList = plan.queue
+  if (coachList.length === 0) {
+    const { catchUp, fresh, primary } = keepGoingOptions(plan, DAILY_LIMIT.sprint)
+    coachList = primary === 'catchUp' ? catchUp : fresh
+  }
   // "Coach: due today" is only offered while the Sprint coach is on.
   const activePool = pool === DS_POOL.DUE && !sprintOn ? DS_POOL.ALL : pool
 
@@ -99,11 +106,11 @@ function SprintLanding() {
         setError('Still loading your progress. Try again in a moment.')
         return
       }
-      if (plan.queue.length === 0) {
+      if (coachList.length === 0) {
         setError("You're all caught up for today. Pick another question pool to keep practising.")
         return
       }
-      startSprint(plan.queue, { coach: true })
+      startSprint(coachList, { coach: true })
       return
     }
 
@@ -164,7 +171,7 @@ function SprintLanding() {
         onSetRandomOrder={setRandomOrder}
         countCap={countCap}
         locked={!hasAccess}
-        coachDueCount={hasAccess && sprintOn ? plan.queue.length : null}
+        coachDueCount={hasAccess && sprintOn ? coachList.length : null}
       />
 
       {error && (
@@ -326,9 +333,13 @@ function SprintSummary() {
   const summary = getSessionSummary()
 
   const hasRetry = summary.missedOrPartialQuestions.length > 0
-  // Study Coach sprint: no cap on new questions — "Keep going" adds more.
+  // Study Coach sprint: the rest of today's list if any is left, else
+  // "Keep going" batches past the daily limit (overdue first when behind).
   const coachSprint = isCoachSprint && sprintOn
-  const more = coachSprint ? moreNewItems(plan, 5, new Set(questions.map(q => q.id))) : []
+  const planLeft = coachSprint ? plan.queue : []
+  const keepGoing = coachSprint && planLeft.length === 0
+    ? keepGoingOptions(plan, DAILY_LIMIT.sprint, new Set(questions.map(q => q.id)))
+    : { catchUp: [], fresh: [], primary: null }
 
   return (
     <div>
@@ -429,11 +440,30 @@ function SprintSummary() {
         </div>
       )}
 
+      {coachSprint && planLeft.length === 0 && plan.limitReached && (
+        <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginBottom: '14px', lineHeight: 1.5 }}>
+          That's today's {plan.limit} done.
+          {plan.behind > 0
+            ? ` ${plan.behind} review${plan.behind === 1 ? ' is' : 's are'} still waiting. Keep going if you have time, or come back tomorrow.`
+            : ' Keep going with new questions if you have time.'}
+        </p>
+      )}
+
       {coachSprint ? (
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-          {more.length > 0 && (
-            <Button variant="primary" onClick={() => appendQuestions(more)}>
-              Keep going: {more.length} more new question{more.length === 1 ? '' : 's'}
+          {planLeft.length > 0 && (
+            <Button variant="primary" onClick={() => appendQuestions(planLeft)}>
+              Continue today's plan: {planLeft.length} left
+            </Button>
+          )}
+          {keepGoing.catchUp.length > 0 && (
+            <Button variant={keepGoing.primary === 'catchUp' ? 'primary' : 'secondary'} onClick={() => appendQuestions(keepGoing.catchUp)}>
+              Catch up: {keepGoing.catchUp.length} overdue question{keepGoing.catchUp.length === 1 ? '' : 's'}
+            </Button>
+          )}
+          {keepGoing.fresh.length > 0 && (
+            <Button variant={keepGoing.primary === 'fresh' ? 'primary' : 'secondary'} onClick={() => appendQuestions(keepGoing.fresh)}>
+              {keepGoing.fresh.length} new question{keepGoing.fresh.length === 1 ? '' : 's'}
             </Button>
           )}
           {hasRetry && (

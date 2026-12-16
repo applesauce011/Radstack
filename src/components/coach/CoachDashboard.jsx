@@ -1,7 +1,10 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCoachStore } from '../../store/coachStore'
-import { dateKey, addDays, formatDateKey, INTENSITY_LABELS } from '../../utils/coach/schedule'
+import {
+  dateKey, addDays, formatDateKey, formatMinutes, resolveDailyLimit,
+  INTENSITY_LABELS, DAILY_LIMIT, SECONDS_PER_CARD, SECONDS_PER_SPRINT_QUESTION,
+} from '../../utils/coach/schedule'
 import { Icon } from '../ui/Icon'
 
 // Study Coach pieces for the Dashboard: the welcome panel (and its one
@@ -52,6 +55,27 @@ function PanelHeader({ icon = 'compass', title, children }) {
   )
 }
 
+// "100 cards (~50 min)". Shared by the welcome panel and Settings.
+// A saved value that isn't one of the choices still shows.
+export function DailyLimitSelect({ id, value, onChange, kind = 'flashcards', style }) {
+  const cfg = DAILY_LIMIT[kind]
+  const noun = kind === 'sprint' ? 'questions' : 'cards'
+  const secondsEach = kind === 'sprint' ? SECONDS_PER_SPRINT_QUESTION : SECONDS_PER_CARD
+  const choices = cfg.choices.includes(value) ? cfg.choices : [...cfg.choices, value].sort((a, b) => a - b)
+  return (
+    <select
+      id={id}
+      value={String(value)}
+      onChange={e => onChange(Number(e.target.value))}
+      style={{ ...inputStyle, minWidth: '170px', ...style }}
+    >
+      {choices.map(n => (
+        <option key={n} value={n}>{n} {noun} (~{formatMinutes((n * secondsEach) / 60)})</option>
+      ))}
+    </select>
+  )
+}
+
 function Check({ checked, onChange, children }) {
   return (
     <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: 'var(--text-primary)', cursor: 'pointer' }}>
@@ -69,6 +93,7 @@ export function CoachWelcome({ variant = 'welcome' }) {
   const [noDate, setNoDate] = useState(false)
   const [flashcards, setFlashcards] = useState(true)
   const [sprint, setSprint] = useState(true)
+  const [dailyLimit, setDailyLimit] = useState(DAILY_LIMIT.flashcards.default)
 
   const tomorrow = addDays(dateKey(), 1)
   const dateOk = noDate || (!!examDate && examDate >= tomorrow)
@@ -79,6 +104,7 @@ export function CoachWelcome({ variant = 'welcome' }) {
     updateSettings({
       examDate: noDate ? null : examDate,
       flashcards, sprint,
+      dailyLimit,
       maintenance: false,
       welcomeDone: true,
       secondAskDone: true,
@@ -115,6 +141,16 @@ export function CoachWelcome({ variant = 'welcome' }) {
           <Check checked={flashcards} onChange={setFlashcards}>Coach my flashcards</Check>
           <Check checked={sprint} onChange={setSprint}>Coach my Differential Sprint</Check>
         </div>
+
+        {flashcards && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+            <label style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)' }} htmlFor="coach-daily-limit">
+              Cards a day
+            </label>
+            <DailyLimitSelect id="coach-daily-limit" value={dailyLimit} onChange={setDailyLimit} />
+            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>Reviews and new cards together. You can always do more.</span>
+          </div>
+        )}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <button onClick={start} disabled={!canStart} style={primaryBtn(canStart)}>Start</button>
@@ -204,6 +240,9 @@ export function CoachStatusLine({ ctx, settings, flashcardProblems = 0, sprintPr
       {INTENSITY_LABELS[ctx.intensity]} ({Math.round(ctx.retention * 100)}%{settings.intensity === 'auto' && !ctx.maintenance ? ', auto' : ''})
     </span>
   )
+  if (settings.flashcards) {
+    parts.push(<span key="l">{resolveDailyLimit(settings, 'flashcards')} cards a day</span>)
+  }
 
   if (flashcardProblems > 0) {
     parts.push(

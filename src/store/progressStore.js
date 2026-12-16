@@ -442,7 +442,11 @@ export const useProgressStore = create((set, get) => ({
     const dateSet = new Set(dates)
     let streak = 0
     const d = new Date()
-    // Walk backwards from today; stop at first missing day
+    // Today still counts as open: if you haven't studied yet today, the
+    // streak runs up to yesterday. It only breaks once a whole day passes
+    // with no studying.
+    if (!dateSet.has(localDateKey(d))) d.setDate(d.getDate() - 1)
+    // Walk backwards; stop at the first missing day
     while (true) {
       const key = localDateKey(d)
       if (dateSet.has(key)) {

@@ -5,12 +5,13 @@ import { ProgressBar } from '../ui/ProgressBar'
 import { Icon } from '../ui/Icon'
 
 export function StudyControls({ onExit }) {
-  const { currentIndex, cards, isShuffled, isFlipped, next, prev, toggleShuffle, reset, sessionSource, mode } = useStudyStore()
-  // Study Coach sessions follow a fixed order (riskiest first), so no shuffle.
+  const { currentIndex, cards, isShuffled, isFlipped, next, prev, toggleShuffle, reset, sessionSource, mode, getProgress } = useStudyStore()
+  // Study Coach sessions follow the coach's own order, so no shuffle.
   const isCoachOrder = mode === STUDY_MODE.COACH || mode === STUDY_MODE.DUE || mode === STUDY_MODE.PROBLEM
   const { getCardState } = useProgressStore()
 
-  const progress = { current: currentIndex + 1, total: cards.length }
+  // Retries of missed cards don't add to the total (see getProgress).
+  const progress = getProgress()
   const currentCard = cards[currentIndex]
   const cardState = currentCard ? getCardState(currentCard.id) : 'unseen'
 
@@ -52,6 +53,18 @@ export function StudyControls({ onExit }) {
           )}
         </div>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          {progress.isRetry && (
+            <span
+              title="You missed this card earlier in the session"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '4px',
+                fontSize: '11px', fontWeight: '700', color: 'var(--accent-rose)',
+                background: 'var(--accent-rose-dim)', padding: '2px 8px', borderRadius: '999px',
+              }}
+            >
+              <Icon name="repeat" size={11} /> Retry
+            </span>
+          )}
           <span style={{
             fontSize: '12px', fontWeight: '600',
             color: stateColors[cardState] || stateColors.unseen,
@@ -60,12 +73,13 @@ export function StudyControls({ onExit }) {
           </span>
           <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
             {progress.current} / {progress.total}
+            {progress.retries > 0 && ` · ${progress.retries} ${progress.retries === 1 ? 'retry' : 'retries'}`}
           </span>
         </div>
       </div>
 
-      {/* Progress bar */}
-      <ProgressBar value={currentIndex} max={cards.length} height={3} />
+      {/* Progress bar: the session's own cards, retries not counted */}
+      <ProgressBar value={progress.done} max={progress.total} height={3} />
 
       {/* Navigation */}
       <div style={{

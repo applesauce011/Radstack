@@ -15,9 +15,10 @@ import {
   buildDailyTimeline,
 } from '../utils/recommendation'
 import { Icon } from '../components/ui/Icon'
-import { useCoachStatus, useFlashcardPlan, useSprintPlan } from '../hooks/useCoach'
+import { useCoachStatus, useFlashcardPlan, useSprintPlan, useCatchUpEstimate } from '../hooks/useCoach'
 import { CoachWelcome, ExamPassedPrompt, CoachStatusLine, CoachOffLine } from '../components/coach/CoachDashboard'
-import { moreNewItems } from '../utils/coach/plan'
+import { keepGoingOptions } from '../utils/coach/plan'
+import { DAILY_LIMIT, formatMinutes } from '../utils/coach/schedule'
 import { startCoachFlashcards, startCoachSprint } from '../utils/coach/sessions'
 import { STUDY_MODE } from '../store/studyStore'
 
@@ -25,36 +26,83 @@ import { STUDY_MODE } from '../store/studyStore'
 // the coach welcome is asked once more.
 const SECOND_ASK_AFTER = 100
 
-// Today's Plan row for one half of the Study Coach.
-function coachAction({ plan, synced, kind, onStart, onMore }) {
+const plural = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`
+
+// "tomorrow", "Friday" or "Dec 29": the day you'll be caught up.
+function catchUpDay(caughtUpBy) {
+  const days = Math.round((new Date(caughtUpBy + 'T12:00:00') - new Date(localDateKey() + 'T12:00:00')) / 86400000)
+  if (days <= 1) return 'tomorrow'
+  return new Date(caughtUpBy + 'T12:00:00').toLocaleDateString('en-US',
+    days < 7 ? { weekday: 'long' } : { month: 'short', day: 'numeric' })
+}
+
+// "410 more reviews are overdue; at this pace you'll catch up by Dec 31."
+// Shown on the row's second line. The date comes from the coach's
+// simulation of the coming weeks at the daily limit (useCatchUpEstimate);
+// left out until it's ready.
+function behindSentence(plan, estimate) {
+  const base = plan.behind === 1 ? '1 more review is overdue' : `${plan.behind} more reviews are overdue`
+  if (!estimate) return `${base}.`
+  if (!estimate.caughtUpBy) return `${base}; at ${plan.limit} a day that takes more than 4 weeks.`
+  return `${base}; at this pace you'll catch up by ${catchUpDay(estimate.caughtUpBy)}.`
+}
+
+// Today's Plan row for one half of the Study Coach. Past the daily
+// limit (or with nothing due) it offers "Keep going" batches:
+// overdue reviews and/or new items (see keepGoingOptions).
+function coachAction({ plan, synced, kind, estimate, onStart, onCatchUp, onLearnNew }) {
   const isSprint = kind === 'sprint'
   const noun = isSprint ? 'question' : 'card'
   const label = isSprint ? 'Differential Sprint' : 'flashcards'
+  const Label = isSprint ? 'Differential Sprint' : 'Flashcards'
   if (!synced) {
     return { title: `Today's ${label}`, subtitle: 'Loading your progress…', cta: 'Start →', onClick: () => {} }
   }
   if (plan.queue.length > 0) {
-    const parts = []
-    if (plan.due.length) parts.push(`${plan.due.length} due`)
-    if (plan.fresh.length) parts.push(`${plan.fresh.length} new`)
+    // One count for the day: what's left out of today's total. The total
+    // is the daily limit unless there isn't that much to do.
+    const left = plan.queue.length
+    const dayTotal = Math.min(plan.limit, plan.doneToday + left)
+    const time = `about ${formatMinutes(plan.minutes)}`
+    const subtitle = plan.doneToday > 0
+      ? `${left}/${dayTotal} left, ${time}.`
+      : `${plural(left, noun)} today, ${time}.`
     return {
-      title: `Today's ${label}`,
-      subtitle: `${parts.join(' + ')} · ~${plan.minutes} min`,
-      cta: 'Start →',
-      onClick: onStart,
+      title: `Today's ${label}`, subtitle,
+      detail: plan.behind > 0 ? behindSentence(plan, estimate) : null,
+      cta: plan.doneToday > 0 ? 'Continue →' : 'Start →', onClick: onStart,
     }
   }
-  const moreCount = Math.min(plan.unseen.length, isSprint ? 5 : 10)
-  if (moreCount > 0) {
+
+  const { catchUp, fresh, primary } = keepGoingOptions(plan, DAILY_LIMIT[kind])
+  const catchUpBtn = catchUp.length > 0 && { cta: `Catch up: ${catchUp.length} →`, onClick: () => onCatchUp(catchUp) }
+  const freshBtn = fresh.length > 0 && { cta: `${fresh.length} new →`, onClick: () => onLearnNew(fresh) }
+  const [main, second] = primary === 'catchUp' ? [catchUpBtn, freshBtn] : [freshBtn, catchUpBtn]
+
+  if (plan.limitReached && main) {
     return {
-      title: `${isSprint ? 'Differential Sprint' : 'Flashcards'}: all caught up`,
-      subtitle: `Nothing due today. Keep going with ${moreCount} new ${noun}${moreCount === 1 ? '' : 's'} if you like.`,
-      cta: 'Keep going →',
-      onClick: () => onMore(moreCount),
+      title: `${Label}: done for today`,
+      subtitle: plan.behind > 0
+        ? `You've done today's ${plan.limit}.`
+        : `You've done today's ${plan.limit}. Want more? Learn some new ${noun}s.`,
+      detail: plan.behind > 0 ? behindSentence(plan, estimate) : null,
+      ...main,
+      secondary: second || null,
+    }
+  }
+  if (main) {
+    return {
+      title: `${Label}: all caught up`,
+      subtitle: plan.behind > 0
+        ? "Today's list is done."
+        : `Nothing due today. Keep going with ${plural(fresh.length, `new ${noun}`)} if you like.`,
+      detail: plan.behind > 0 ? behindSentence(plan, estimate) : null,
+      ...main,
+      secondary: second || null,
     }
   }
   return {
-    title: `${isSprint ? 'Differential Sprint' : 'Flashcards'}: all caught up`,
+    title: `${Label}: all caught up`,
     subtitle: `Nothing due today and you've seen every ${noun}.`,
     cta: isSprint ? 'Open Sprint' : 'Browse Decks',
     href: isSprint ? '/differential-sprint' : '/decks',
@@ -121,7 +169,7 @@ function ActionRow({ icon, iconBg, action, ctaBg, ctaColor }) {
   const navigate = useNavigate()
   return (
     <div style={{
-      display: 'flex', alignItems: 'center', gap: '14px',
+      display: 'flex', alignItems: 'center', gap: '14px', flexWrap: action.secondary ? 'wrap' : 'nowrap',
       background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
       borderRadius: 'var(--radius-md)', padding: '14px 18px',
     }}>
@@ -131,20 +179,38 @@ function ActionRow({ icon, iconBg, action, ctaBg, ctaColor }) {
       }}>
         <Icon name={icon} size={17} />
       </div>
-      <div style={{ flex: 1, minWidth: 0 }}>
+      <div style={{ flex: action.secondary ? '1 1 150px' : 1, minWidth: 0 }}>
         <div style={{ fontSize: '13.5px', fontWeight: '700', color: 'var(--text-primary)' }}>{action.title}</div>
         <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '1px' }}>{action.subtitle}</div>
+        {action.detail && (
+          <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>{action.detail}</div>
+        )}
       </div>
-      <button
-        onClick={() => (action.onClick ? action.onClick() : navigate(action.href))}
-        style={{
-          background: ctaBg, color: ctaColor, fontSize: '12.5px', fontWeight: '700',
-          padding: '9px 16px', borderRadius: '999px', border: 'none', cursor: 'pointer',
-          whiteSpace: 'nowrap', fontFamily: 'inherit', flexShrink: 0,
-        }}
-      >
-        {action.cta}
-      </button>
+      {/* Two buttons ("Keep going"): they move under the text on narrow screens. */}
+      <div style={{ display: 'flex', gap: '8px', flexShrink: 0, marginLeft: 'auto' }}>
+        {action.secondary && (
+          <button
+            onClick={action.secondary.onClick}
+            style={{
+              background: 'none', color: ctaBg, fontSize: '12.5px', fontWeight: '700',
+              padding: '8px 14px', borderRadius: '999px', border: `1px solid ${ctaBg}`, cursor: 'pointer',
+              whiteSpace: 'nowrap', fontFamily: 'inherit',
+            }}
+          >
+            {action.secondary.cta}
+          </button>
+        )}
+        <button
+          onClick={() => (action.onClick ? action.onClick() : navigate(action.href))}
+          style={{
+            background: ctaBg, color: ctaColor, fontSize: '12.5px', fontWeight: '700',
+            padding: '9px 16px', borderRadius: '999px', border: 'none', cursor: 'pointer',
+            whiteSpace: 'nowrap', fontFamily: 'inherit',
+          }}
+        >
+          {action.cta}
+        </button>
+      </div>
     </div>
   )
 }
@@ -297,6 +363,8 @@ export function DashboardPage() {
   const coach = useCoachStatus()
   const flashcardPlan = useFlashcardPlan()
   const sprintPlan = useSprintPlan()
+  const flashcardCatchUp = useCatchUpEstimate(flashcardPlan, coach.flashcardsOn)
+  const sprintCatchUp = useCatchUpEstimate(sprintPlan, coach.sprintOn)
   const cardsSynced = useProgressStore(s => s.isSynced)
   const cardsRated = useProgressStore(s => Object.keys(s.progress).length)
   const dsSynced = useDifferentialSprintProgressStore(s => s.isSynced)
@@ -372,16 +440,18 @@ export function DashboardPage() {
 
   const planFlashcardsAction = flashcardsOn
     ? coachAction({
-      plan: flashcardPlan, synced: cardsSynced, kind: 'flashcards',
+      plan: flashcardPlan, synced: cardsSynced, kind: 'flashcards', estimate: flashcardCatchUp,
       onStart: () => goFlashcards(flashcardPlan.queue),
-      onMore: (n) => goFlashcards(moreNewItems(flashcardPlan, n)),
+      onCatchUp: (cards) => goFlashcards(cards, { label: 'Study Coach: catch up' }),
+      onLearnNew: (cards) => goFlashcards(cards, { label: 'Study Coach: new cards' }),
     })
     : flashcardsAction
   const planSprintAction = sprintOn
     ? coachAction({
-      plan: sprintPlan, synced: dsSynced, kind: 'sprint',
+      plan: sprintPlan, synced: dsSynced, kind: 'sprint', estimate: sprintCatchUp,
       onStart: () => goSprint(sprintPlan.queue),
-      onMore: (n) => goSprint(moreNewItems(sprintPlan, n)),
+      onCatchUp: (questions) => goSprint(questions),
+      onLearnNew: (questions) => goSprint(questions),
     })
     : sprintAction
 
