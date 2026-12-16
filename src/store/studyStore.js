@@ -1,7 +1,16 @@
 import { create } from 'zustand'
 import { useProgressStore, CARD_STATE } from './progressStore'
 import { useAuthStore } from './authStore'
-import { hash32, MAX_SESSION_MISSES } from '../utils/coach/schedule'
+import {
+  hash32, dateKey, MAX_SESSION_MISSES, RETRY_GAP, MAX_PENDING_RETRIES,
+} from '../utils/coach/schedule'
+
+// Retries spawned after `index` that haven't been reached yet.
+function pendingRetries(cards, index) {
+  let n = 0
+  for (let i = index + 1; i < cards.length; i++) if (cards[i]._repeat) n++
+  return n
+}
 
 // ============================================================
 // Study Session Store
@@ -118,15 +127,20 @@ export const useStudyStore = create((set, get) => ({
     if (state === CARD_STATE.MISSED && repeatMissed) {
       const misses = (nextMiss[card.id] ?? 0) + 1
       nextMiss[card.id] = misses
-      if (misses < MAX_SESSION_MISSES) {
-        // Comes back 5–8 cards later (a fixed offset from the card id, not random).
-        const offset = 5 + (hash32(`${card.id}:${misses}`) % 4)
+      if (misses >= MAX_SESSION_MISSES) {
+        notice = "We'll come back to this one tomorrow."
+      } else if (pendingRetries(nextCards, currentIndex) >= MAX_PENDING_RETRIES) {
+        notice = 'Plenty of retries lined up already, so this one comes back tomorrow.'
+      } else {
+        // Comes back once, 15 to 25 cards later. The gap comes from a hash
+        // of the card id and the day (not random), so cards missed in a row
+        // come back in a different order. Near the end of the list it goes last.
+        const span = RETRY_GAP.max - RETRY_GAP.min + 1
+        const offset = RETRY_GAP.min + (hash32(`${card.id}:${misses}:${dateKey()}`) % span)
         const insertAt = Math.min(nextCards.length, currentIndex + offset)
         const copy = { ...card, _uid: ++_uid, _repeat: true }
         nextCards = [...nextCards.slice(0, insertAt), copy, ...nextCards.slice(insertAt)]
         spawnedUid = copy._uid
-      } else {
-        notice = "We'll come back to this one tomorrow."
       }
     }
 
@@ -193,12 +207,38 @@ export const useStudyStore = create((set, get) => ({
     return cards[currentIndex] || null
   },
 
+  // Would a Missed rating on this card bring it back later this session?
+  // (Shown under the Missed button.)
+  willRetry: (cardId) => {
+    const { repeatMissed, missCounts, cards, currentIndex } = get()
+    return repeatMissed
+      && (missCounts[cardId] ?? 0) + 1 < MAX_SESSION_MISSES
+      && pendingRetries(cards, currentIndex) < MAX_PENDING_RETRIES
+  },
+
+  // Progress through the session's own cards: retries don't add to the
+  // total, so missing a card never makes the end look further away.
+  //   current  this card's place among the session's cards (a retry
+  //            shows the place of the last card reached before it)
+  //   total    cards in the session, retries not counted
+  //   retries  retries added so far
+  //   done     session cards already passed (for the progress bar)
   getProgress: () => {
     const { currentIndex, cards } = get()
+    let total = 0, before = 0, retries = 0
+    cards.forEach((c, i) => {
+      if (c._repeat) { retries++; return }
+      total++
+      if (i < currentIndex) before++
+    })
+    const isRetry = !!cards[currentIndex]?._repeat
     return {
-      current: currentIndex + 1,
-      total: cards.length,
-      percent: cards.length ? Math.round(((currentIndex + 1) / cards.length) * 100) : 0,
+      current: isRetry ? before : before + 1,
+      total,
+      retries,
+      done: before,
+      isRetry,
+      percent: total ? Math.round((before / total) * 100) : 0,
     }
   },
 }))

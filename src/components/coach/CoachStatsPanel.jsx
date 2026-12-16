@@ -47,7 +47,9 @@ export function CoachStatsPanel({ plan, getMemory, nowMs, noun = 'cards' }) {
         <Figure
           value={plan.due.length}
           label="Due today"
-          sub={plan.newRemaining > 0 ? `+ ${plan.newRemaining} new suggested` : 'no new suggested'}
+          sub={plan.behind > 0
+            ? `${plan.behind} past today's limit of ${plan.limit}`
+            : plan.newRemaining > 0 ? `+ ${plan.newRemaining} new suggested` : 'no new suggested'}
           color="var(--accent-cyan)"
         />
         <Figure

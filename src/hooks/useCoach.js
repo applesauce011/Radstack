@@ -3,7 +3,7 @@ import { useCoachStore, isCoachOn } from '../store/coachStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
 import { useProgressStore } from '../store/progressStore'
 import { useDifferentialSprintProgressStore } from '../store/differentialSprintProgressStore'
-import { coachContext } from '../utils/coach/schedule'
+import { coachContext, resolveDailyLimit, simulateWorkload } from '../utils/coach/schedule'
 import {
   planToday, coachFlashcards, coachSprintQuestions, cardGroup, questionGroup,
 } from '../utils/coach/plan'
@@ -41,14 +41,19 @@ export function useFlashcardPlan() {
   return useMemo(() => {
     const ctx = coachContext(settings)
     const items = coachFlashcards(hasAccess, hasAnatomyAccess, settings)
+    const getRating = id => progress[id] ?? null
     return {
       items,
+      getRating,
+      getMem: getMemory,
+      kind: 'flashcards',
       ...planToday({
         items,
-        getRating: id => progress[id] ?? null,
+        getRating,
         getMem: getMemory,
         ctx,
         setting: settings.newPerDay,
+        limit: resolveDailyLimit(settings, 'flashcards'),
         newToday: dailyActivity[ctx.todayKey]?.new ?? 0,
         kind: 'flashcards',
         groupOf: cardGroup,
@@ -72,18 +77,40 @@ export function useSprintPlan() {
   return useMemo(() => {
     const ctx = coachContext(settings)
     const items = coachSprintQuestions(settings)
+    const getRating = id => progress[id] ?? null
     return {
       items,
+      getRating,
+      getMem: getMemory,
+      kind: 'sprint',
       ...planToday({
         items,
-        getRating: id => progress[id] ?? null,
+        getRating,
         getMem: getMemory,
         ctx,
         setting: settings.sprintNewPerDay,
+        limit: resolveDailyLimit(settings, 'sprint'),
         newToday: dailyActivity[ctx.todayKey]?.new ?? 0,
         kind: 'sprint',
         groupOf: questionGroup,
       }),
     }
   }, [settings, progress, memory, updatedAt, dailyActivity, getMemory, todayKey])
+}
+
+// When you're behind (due items past today's limit): the day you'd be
+// caught up if you follow the plan, from the coach's own simulation.
+// { caughtUpBy: 'YYYY-MM-DD' | null } — null means not within 4 weeks.
+// Only runs the simulation when `enabled` and there's a backlog.
+export function useCatchUpEstimate(plan, enabled = true) {
+  const settings = useCoachStore(s => s.settings)
+  return useMemo(() => {
+    if (!enabled || !plan.behind) return null
+    const result = simulateWorkload({
+      items: plan.items, getRating: plan.getRating, getMem: plan.getMem,
+      settings, kind: plan.kind, groupOf: plan.groupOf,
+      todayDone: plan.doneToday, todayNew: plan.newToday,
+    })
+    return { caughtUpBy: result.caughtUpBy }
+  }, [plan, settings, enabled])
 }

@@ -21,15 +21,24 @@ export const RATING = {
 
 const DAY_MS = 86400000
 
-export const SECONDS_PER_CARD = 20
+// Time estimates: about 30 seconds a card on average. New cards take
+// longer (reading the answer and explanation), reviews less.
+export const SECONDS_PER_CARD = 30
 export const SECONDS_PER_SPRINT_QUESTION = 60
 
 export const PROBLEM_LAPSES = 4
 export const PROBLEM_CLEAR_STREAK = 3
 
-// In-session repeats: a missed card comes back 5–8 cards later, at most
-// twice; the 3rd miss in one session ends repeats for that card.
-export const MAX_SESSION_MISSES = 3
+// In-session retries: a missed card comes back once, 15 to 25 cards
+// later (the gap is picked by a hash of the card id and the day, so
+// cards missed together don't come back in the same order). A second
+// miss in the same session sends it to tomorrow. One correct recall per
+// session is enough; the next day's review does the heavy lifting.
+export const MAX_SESSION_MISSES = 2
+export const RETRY_GAP = { min: 15, max: 25 }
+// At most this many retries wait at once; past that, a miss goes
+// straight to tomorrow so a bad stretch can't snowball.
+export const MAX_PENDING_RETRIES = 6
 
 // Ratings made before the coach was switched on (or before a schedule
 // reset) have no memory data, so most would all be due on day one.
@@ -45,6 +54,8 @@ export const DEFAULT_COACH_SETTINGS = {
   examDate: null,             // 'YYYY-MM-DD' or null
   newPerDay: 'auto',          // 'auto' or a number
   sprintNewPerDay: 'auto',    // 'auto' or a number
+  dailyLimit: 100,            // flashcards the coach plans a day (doing more is always allowed)
+  sprintDailyLimit: 20,       // Sprint questions the coach plans a day
   intensity: 'auto',          // 'auto' | 'light' | 'balanced' | 'intensive'
   repeatMissed: true,         // repeat missed flashcards later in the same session
   excludedSubspecialties: [], // subspecialty ids paused in the coach
@@ -68,6 +79,35 @@ export const INTENSITY_LABELS = {
 export const NEW_PER_DAY = {
   flashcards: { noExamDefault: 15, min: 1, cap: 50 },
   sprint:     { noExamDefault: 5,  min: 2, cap: 20 },
+}
+
+// Daily limit: how many items (reviews + new) the coach plans a day.
+// Past it, "Keep going" offers extra batches: overdue reviews first
+// (catchUpBatch), or new items (newBatch).
+export const DAILY_LIMIT = {
+  flashcards: { default: 100, choices: [50, 75, 100, 150, 200], catchUpBatch: 20, newBatch: 10 },
+  sprint:     { default: 20,  choices: [10, 15, 20, 30, 40],    catchUpBatch: 5,  newBatch: 5 },
+}
+
+// When reviews alone would fill the limit, new items still get this
+// share of it, so you keep moving through the deck while catching up.
+export const NEW_SHARE_WHEN_BEHIND = 0.2
+// When the limit can't fit every due item, items missed last time take
+// at most this share of the slots, so a day isn't all yesterday's misses.
+export const RELEARN_SHARE = 1 / 3
+
+export function resolveDailyLimit(settings, kind = 'flashcards') {
+  const v = kind === 'sprint' ? settings?.sprintDailyLimit : settings?.dailyLimit
+  return Number.isFinite(v) && v > 0 ? Math.round(v) : DAILY_LIMIT[kind].default
+}
+
+// "35 min", "1 h 5 min": rounded to 5 minutes (it's a rough guide).
+export function formatMinutes(minutes) {
+  const m = Math.max(5, Math.round(minutes / 5) * 5)
+  if (m < 60) return `${m} min`
+  const h = Math.floor(m / 60)
+  const rest = m % 60
+  return rest ? `${h} h ${rest} min` : `${h} h`
 }
 
 // ── Dates (local calendar days as 'YYYY-MM-DD') ──────────────
@@ -164,14 +204,16 @@ export function daysToExam(settings, todayKey) {
   return daysBetween(todayKey, settings.examDate)
 }
 
+// Auto: Light more than 3 months out, then Balanced. Auto never picks
+// Intensive: at 95% the gaps roughly halve and reviews about double,
+// more than a daily limit can absorb. Intensive is opt-in.
 export function resolveIntensity(settings, todayKey) {
   if (settings?.maintenance) return 'light'
   if (settings?.intensity && settings.intensity !== 'auto') return settings.intensity
   const left = daysToExam(settings, todayKey)
   if (left == null || left < 0) return 'balanced'
   if (left > 90) return 'light'
-  if (left > 42) return 'balanced'
-  return 'intensive'
+  return 'balanced'
 }
 
 /**
@@ -185,13 +227,17 @@ export function coachContext(settings, now = new Date()) {
   // Pre-coach ratings are spread out from the day the coach was switched
   // on, or from the last schedule reset if that's later.
   const backlogFrom = Math.max(settings?.startedAt ?? 0, settings?.scheduleResetAt ?? 0)
+  const dayStart = new Date(now)
+  dayStart.setHours(0, 0, 0, 0)
   return {
     todayKey,
     nowMs: now.getTime(),
+    dayStartMs: dayStart.getTime(),
     intensity,
     retention: INTENSITY_RETENTION[intensity],
     daysLeft: left,
     backlogStartKey: backlogFrom ? dateKey(new Date(backlogFrom)) : null,
+    backlogFromMs: backlogFrom || null,
     // Exam rules only apply while the exam is still ahead.
     examDate: left != null && left >= 0 ? settings.examDate : null,
     maintenance: !!settings?.maintenance,
@@ -206,9 +252,10 @@ export function coachContext(settings, now = new Date()) {
  *   • Otherwise → when predicted recall falls to the target retention,
  *     nudged ±5% by a hash of the item id so cards learned together
  *     don't all land on the same day.
- *   • Pre-coach ratings (mem.seeded): no earlier than a fixed day in the
- *     first 3 (Missed) or 10 (Partial / Got it) days after the coach was
- *     switched on, picked by a hash of the item id — see BACKLOG_DAYS.
+ *   • Pre-coach ratings (rated before the coach was switched on or the
+ *     schedule was reset): no earlier than a fixed day in the first 3
+ *     (Missed) or 10 (Partial / Got it) days after that, picked by a hash
+ *     of the item id — see BACKLOG_DAYS.
  *   • Exam rule: a review that would land in the final week (or after
  *     the exam) is pulled into the window 3 weeks → 1 week before the
  *     exam, spread by the item id, so every item gets a final pass.
@@ -236,8 +283,14 @@ export function dueKeyFor(id, mem, rating, ctx) {
   return backlogDue(id, mem, rating, ctx, due)
 }
 
+// Every rating saves a memory record, even with the coach off, so cards
+// studied before the coach was switched on aren't only the `seeded`
+// legacy rows: anything last rated before then is spread out too.
+// Otherwise a few hundred self-studied cards would all be due on day one.
 function backlogDue(id, mem, rating, ctx, due) {
-  if (!mem.seeded || !ctx.backlogStartKey) return due
+  if (!ctx.backlogStartKey) return due
+  const preCoach = mem.seeded || (ctx.backlogFromMs != null && mem.last < ctx.backlogFromMs)
+  if (!preCoach) return due
   const span = rating === RATING.MISSED ? BACKLOG_DAYS.missed : BACKLOG_DAYS.other
   const earliest = addDays(ctx.backlogStartKey, hash32(`${id}:backlog`) % span)
   return due > earliest ? due : earliest
@@ -288,27 +341,102 @@ export function suggestedNewPerDay({ setting, unseenCount, ctx, kind = 'flashcar
 // ── Building today's list ────────────────────────────────────
 
 /**
- * Splits items into due (riskiest first), unseen and problem items.
- * Relearning items (missed last time) come first, then lowest predicted
- * recall; ties broken by a hash of the id.
+ * Splits items into due (riskiest first), unseen and problem items, and
+ * counts the items already rated today (`doneToday`, from any source).
+ * Riskiest first: relearning items (missed last time), then lowest
+ * predicted recall; ties broken by a hash of the id. `dueEntries` is the
+ * same list as `due`, as { item, st } pairs.
  */
 export function partitionItems(items, { getRating, getMem, ctx }) {
-  const due = []
+  const dueEntries = []
   const unseen = []
   const problems = []
+  let doneToday = 0
   for (const item of items) {
     const mem = getMem(item.id)
     if (!mem) { unseen.push(item); continue }
+    if (ctx.dayStartMs != null && mem.last >= ctx.dayStartMs) doneToday++
     const st = itemStatus(item.id, mem, getRating(item.id), ctx)
-    if (st.isDue) due.push({ item, st })
+    if (st.isDue) dueEntries.push({ item, st })
     if (st.isProblem) problems.push(item)
   }
-  due.sort((a, b) =>
+  dueEntries.sort((a, b) =>
     (Number(b.st.relearning) - Number(a.st.relearning)) ||
     (a.st.recall - b.st.recall) ||
     (hash32(a.item.id) - hash32(b.item.id))
   )
-  return { due: due.map(x => x.item), unseen, problems }
+  return { due: dueEntries.map(x => x.item), dueEntries, unseen, problems, doneToday }
+}
+
+/**
+ * New items to aim for today under the daily limit. When reviews leave
+ * room: up to the suggested number. When they don't: still
+ * NEW_SHARE_WHEN_BEHIND of the limit, so the deck keeps moving while you
+ * catch up. Never more than suggested (0 in the last week / maintenance).
+ * `dayDue` is everything due today, including reviews already done.
+ */
+export function newTargetToday({ suggested, limit, dayDue }) {
+  if (suggested <= 0) return 0
+  const room = Math.max(0, limit - dayDue)
+  const floor = Math.round(limit * NEW_SHARE_WHEN_BEHIND)
+  return Math.min(suggested, Math.max(floor, room))
+}
+
+/**
+ * Picks `slots` of the due entries (sorted riskiest first). While other
+ * due items are waiting, relearning items take at most RELEARN_SHARE of
+ * the slots. Returns { picked, rest }, both still riskiest first.
+ */
+export function selectDue(entries, slots, isRelearning) {
+  if (slots >= entries.length) return { picked: entries, rest: [] }
+  if (slots <= 0) return { picked: [], rest: entries }
+  let relearnCount = 0
+  for (const e of entries) if (isRelearning(e)) relearnCount++
+  const otherCount = entries.length - relearnCount
+  const relearnSlots = Math.min(relearnCount, Math.max(Math.ceil(slots * RELEARN_SHARE), slots - otherCount))
+  let relearnLeft = relearnSlots
+  let otherLeft = slots - relearnSlots
+  const picked = []
+  const rest = []
+  for (const e of entries) {
+    if (isRelearning(e) ? relearnLeft-- > 0 : otherLeft-- > 0) picked.push(e)
+    else rest.push(e)
+  }
+  return { picked, rest }
+}
+
+// Puts `extras` evenly through `base` (e.g. 10 extras in 30 base items:
+// about one every 4th place), keeping each list's own order.
+export function spreadEvenly(base, extras) {
+  if (!extras.length) return base
+  if (!base.length) return extras
+  const total = base.length + extras.length
+  const gap = total / extras.length
+  const out = []
+  let b = 0, e = 0
+  for (let i = 0; i < total; i++) {
+    if (e < extras.length && i === Math.floor((e + 0.5) * gap)) out.push(extras[e++])
+    else out.push(base[b++])
+  }
+  return out
+}
+
+/**
+ * The order to study today's due items in (not the order they're picked
+ * in): shuffled by a hash of the id and the date, so it changes from day
+ * to day but stays put within a day; mixed across subspecialties; and
+ * relearning items spread through the session instead of all up front.
+ */
+export function orderDue(entries, { groupOf, todayKey, isRelearning }) {
+  const dayHash = e => hash32(`${e.item.id}:${todayKey}`)
+  const mix = list => rotateByGroup(
+    [...list].sort((a, b) => dayHash(a) - dayHash(b)).map(e => e.item),
+    groupOf,
+  )
+  return spreadEvenly(
+    mix(entries.filter(e => !isRelearning(e))),
+    mix(entries.filter(isRelearning)),
+  )
 }
 
 // Round-robin across subspecialties (in order of first appearance),
@@ -340,12 +468,6 @@ export function interleave(due, fresh, every = 4) {
     if (d >= due.length) while (f < fresh.length) out.push(fresh[f++])
   }
   return out
-}
-
-export function buildQueue({ items, getRating, getMem, ctx, newCount, groupOf, includeDue = true }) {
-  const { due, unseen } = partitionItems(items, { getRating, getMem, ctx })
-  const fresh = rotateByGroup(unseen, groupOf).slice(0, Math.max(0, newCount))
-  return interleave(includeDue ? due : [], fresh)
 }
 
 // ── Button previews ("Got it · 11 days") ─────────────────────
@@ -381,19 +503,40 @@ export function averageRecall(items, getMem, atMs) {
 
 /**
  * Deterministic simulation of the next `days` days if the user follows
- * the coach: every due item is reviewed, today's suggested new items
- * are added each day. Whether a review is remembered is decided by a
- * hash compared against FSRS's predicted recall — no randomness.
+ * the coach up to the daily limit: each day the riskiest due items that
+ * fit are reviewed (selectDue) plus the day's new items (newTargetToday);
+ * due items that don't fit wait for the next day. Whether a review is
+ * remembered is decided by a hash compared against FSRS's predicted
+ * recall — no randomness.
  *
- * Returns { perDay, allSeenBy } where perDay is the average number of
- * items shown per day (missed flashcards count twice, for the in-session
- * repeat) and allSeenBy is the day the last unseen item is introduced
- * (null if that's beyond the simulated range and can't be extrapolated).
+ * `todayDone` / `todayNew`: items (and new items) already rated today,
+ * which count toward today's limit.
+ *
+ * Returns:
+ *   perDay       average items shown a day (a missed flashcard counts
+ *                twice, for its in-session retry)
+ *   itemsPerDay  average items rated a day, retries not counted (what
+ *                the daily limit counts)
+ *   newPerDay    average new items a day
+ *   allSeenBy    day the last unseen item is introduced (extrapolated past
+ *                the simulated range; null if no new items are being added)
+ *   unseen       unseen items today
+ *   unseenAtExam items still unseen when new items stop, a week before
+ *                the exam (null without an exam date)
+ *   caughtUpBy   first day everything due fits in the limit (today if it
+ *                already does; null if not within the simulated range)
+ *   behindAtEnd  due items that don't fit on the last simulated day
  */
-export function simulateWorkload({ items, getRating, getMem, settings, kind, groupOf, days = 28, now = new Date() }) {
+export function simulateWorkload({
+  items, getRating, getMem, settings, kind, groupOf, days = 28, now = new Date(), todayDone = 0, todayNew = 0,
+}) {
   const startKey = dateKey(now)
   const repeatInSession = kind === 'flashcards' && settings.repeatMissed !== false
   const newSetting = kind === 'sprint' ? settings.sprintNewPerDay : settings.newPerDay
+  const limit = resolveDailyLimit(settings, kind)
+  const examDate = coachContext(settings, now).examDate
+  // New items stop for the final 7 days (suggestedNewPerDay).
+  const lastNewKey = examDate ? addDays(examDate, -8) : null
 
   const seen = []
   const unseenItems = []
@@ -407,11 +550,17 @@ export function simulateWorkload({ items, getRating, getMem, settings, kind, gro
   let shown = 0
   let allSeenBy = queue.length === 0 ? startKey : null
   let lastNewPerDay = 0
+  let totalNew = 0
+  let caughtUpBy = null
+  let behindAtEnd = 0
+  let unseenAtExam = lastNewKey && lastNewKey < startKey ? queue.length : null
 
+  let rated = 0
   const review = (entry, dayMs, outcome) => {
     entry.mem = rateMemory(entry.mem, outcome, dayMs)
     entry.rating = outcome
     shown++
+    rated++
     if (outcome === RATING.MISSED && repeatInSession) {
       entry.mem = rateMemory(entry.mem, RATING.GOT_IT, dayMs + 600000)
       entry.rating = RATING.GOT_IT
@@ -425,18 +574,31 @@ export function simulateWorkload({ items, getRating, getMem, settings, kind, gro
     const dayDate = keyToDate(dayKey)
     const dayMs = dayDate.getTime()
     const ctx = coachContext(settings, dayDate)
+    const doneBefore = day === 0 ? todayDone : 0
+    const newBefore = day === 0 ? todayNew : 0
+    const capacity = Math.max(0, limit - doneBefore)
 
+    const dueNow = []
     for (const entry of seen) {
       if (entry.due == null) entry.due = dueKeyFor(entry.id, entry.mem, entry.rating, ctx)
       if (entry.due > dayKey) continue
-      const p = recallAt(entry.mem, dayMs)
-      const outcome = hashUnit(`${entry.id}:${entry.mem.reps}:sim`) < p ? RATING.GOT_IT : RATING.MISSED
-      review(entry, dayMs, outcome)
+      dueNow.push({ entry, relearning: entry.rating === RATING.MISSED, recall: recallAt(entry.mem, dayMs) })
     }
+    dueNow.sort((a, b) => (Number(b.relearning) - Number(a.relearning)) || (a.recall - b.recall))
 
     const remaining = queue.length - nextNew
-    const n = suggestedNewPerDay({ setting: newSetting, unseenCount: remaining, ctx, kind })
-    if (day === 0) lastNewPerDay = n
+    const suggested = suggestedNewPerDay({ setting: newSetting, unseenCount: remaining + newBefore, ctx, kind })
+    const target = newTargetToday({ suggested, limit, dayDue: dueNow.length + Math.max(0, doneBefore - newBefore) })
+    const n = Math.min(remaining, capacity, Math.max(0, target - newBefore))
+
+    const { picked, rest } = selectDue(dueNow, capacity - n, x => x.relearning)
+    for (const { entry, recall } of picked) {
+      const outcome = hashUnit(`${entry.id}:${entry.mem.reps}:sim`) < recall ? RATING.GOT_IT : RATING.MISSED
+      review(entry, dayMs, outcome)
+    }
+    if (caughtUpBy == null && rest.length === 0) caughtUpBy = dayKey
+    if (day === days - 1) behindAtEnd = rest.length
+
     for (let k = 0; k < n; k++) {
       const item = queue[nextNew++]
       const entry = { id: item.id, mem: null, rating: null, due: null }
@@ -444,15 +606,32 @@ export function simulateWorkload({ items, getRating, getMem, settings, kind, gro
       review(entry, dayMs, outcome)
       seen.push(entry)
     }
+    totalNew += n
+    lastNewPerDay = n
     if (allSeenBy == null && nextNew >= queue.length) allSeenBy = dayKey
+    if (lastNewKey && dayKey === lastNewKey) unseenAtExam = queue.length - nextNew
   }
 
+  const lastKey = addDays(startKey, days - 1)
+  const stillUnseen = queue.length - nextNew
   if (allSeenBy == null && lastNewPerDay > 0) {
-    const remaining = queue.length - nextNew
-    allSeenBy = addDays(startKey, days - 1 + Math.ceil(remaining / lastNewPerDay))
+    allSeenBy = addDays(lastKey, Math.ceil(stillUnseen / lastNewPerDay))
+  }
+  if (lastNewKey && unseenAtExam == null) {
+    // The exam is past the simulated range: extrapolate at the last day's pace.
+    unseenAtExam = Math.max(0, stillUnseen - lastNewPerDay * daysBetween(lastKey, lastNewKey))
   }
 
-  return { perDay: Math.round(shown / days), allSeenBy, unseen: queue.length }
+  return {
+    perDay: Math.round(shown / days),
+    itemsPerDay: Math.round(rated / days),
+    newPerDay: Math.round(totalNew / days),
+    allSeenBy,
+    unseen: queue.length,
+    unseenAtExam,
+    caughtUpBy,
+    behindAtEnd,
+  }
 }
 
 /**

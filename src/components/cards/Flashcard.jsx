@@ -3,7 +3,7 @@ import { useStudyStore } from '../../store/studyStore'
 import { useProgressStore, CARD_STATE } from '../../store/progressStore'
 import { useAuthStore } from '../../store/authStore'
 import { useCoachStatus } from '../../hooks/useCoach'
-import { previewDays, formatInterval, isProblem, MAX_SESSION_MISSES } from '../../utils/coach/schedule'
+import { previewDays, formatInterval, isProblem } from '../../utils/coach/schedule'
 import { Button } from '../ui/Button'
 import { Badge } from '../ui/Badge'
 import { Icon } from '../ui/Icon'
@@ -690,7 +690,7 @@ function CardBack({ card, onFlip, cardState, onRate, previews }) {
 
 // Main Flashcard
 export function Flashcard({ card }) {
-  const { isFlipped, flip, rate, repeatMissed, missCounts } = useStudyStore()
+  const { isFlipped, flip, rate, willRetry } = useStudyStore()
   const cardState = useProgressStore(s => s.progress[card.id] ?? CARD_STATE.UNSEEN)
   const getMemory = useProgressStore(s => s.getMemory)
   useProgressStore(s => s.memory[card.id]) // re-render when this card's memory changes
@@ -704,9 +704,8 @@ export function Flashcard({ card }) {
   if (flashcardsOn && isAuthenticated) {
     const mem = getMemory(card.id)
     const days = previewDays(card.id, mem, ctx)
-    const willRepeat = repeatMissed && (missCounts[card.id] ?? 0) + 1 < MAX_SESSION_MISSES
     previews = {
-      [CARD_STATE.MISSED]:  willRepeat ? 'again soon' : formatInterval(days[CARD_STATE.MISSED]),
+      [CARD_STATE.MISSED]:  willRetry(card.id) ? 'again later' : formatInterval(days[CARD_STATE.MISSED]),
       [CARD_STATE.PARTIAL]: formatInterval(days[CARD_STATE.PARTIAL]),
       [CARD_STATE.GOT_IT]:  formatInterval(days[CARD_STATE.GOT_IT]),
     }
