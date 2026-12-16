@@ -5,6 +5,7 @@ import { useProgressStore, localDateKey } from '../store/progressStore'
 import { useDifferentialSprintProgressStore } from '../store/differentialSprintProgressStore'
 import { useCheatSheetViewStore } from '../store/cheatSheetViewStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
+import { useCoachStore } from '../store/coachStore'
 import { getAllAccessibleCards } from '../data/index'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { Navbar } from '../components/layout/Navbar'
@@ -47,6 +48,13 @@ function behindSentence(plan, estimate) {
   return `${base}; at this pace you'll catch up by ${catchUpDay(estimate.caughtUpBy)}.`
 }
 
+// Placeholder row while the coach settings or the progress behind
+// today's list are still loading.
+function loadingAction(kind) {
+  const label = kind === 'sprint' ? 'Differential Sprint' : 'flashcards'
+  return { title: `Today's ${label}`, subtitle: 'Loading your progress…', cta: 'Start →', onClick: () => {} }
+}
+
 // Today's Plan row for one half of the Study Coach. Past the daily
 // limit (or with nothing due) it offers "Keep going" batches:
 // overdue reviews and/or new items (see keepGoingOptions).
@@ -55,9 +63,7 @@ function coachAction({ plan, synced, kind, estimate, onStart, onCatchUp, onLearn
   const noun = isSprint ? 'question' : 'card'
   const label = isSprint ? 'Differential Sprint' : 'flashcards'
   const Label = isSprint ? 'Differential Sprint' : 'Flashcards'
-  if (!synced) {
-    return { title: `Today's ${label}`, subtitle: 'Loading your progress…', cta: 'Start →', onClick: () => {} }
-  }
+  if (!synced) return loadingAction(kind)
   if (plan.queue.length > 0) {
     // One count for the day: what's left out of today's total. The total
     // is the daily limit unless there isn't that much to do.
@@ -358,6 +364,7 @@ export function DashboardPage() {
     meta: dsMeta,
   } = useDifferentialSprintProgressStore()
   const { loadForUser: loadCheatSheetViews, getLastViewed } = useCheatSheetViewStore()
+  const loadCoach = useCoachStore(s => s.loadForUser)
 
   // Study Coach (Premium). Hooks stay above the early returns below.
   const coach = useCoachStatus()
@@ -376,6 +383,9 @@ export function DashboardPage() {
     if (user?.id) {
       loadDsProgress(user.id)
       loadCheatSheetViews(user.id)
+      // App.jsx's auth listener normally loads the coach already; this is
+      // a safety net so today's plan can never wait on it forever.
+      if (useCoachStore.getState().userId !== user.id) loadCoach(user.id)
     }
   }, [user?.id])
 
@@ -428,6 +438,9 @@ export function DashboardPage() {
   // ── Study Coach ──
   const { settings: coachSettings, flashcardsOn, sprintOn, ctx: coachCtx } = coach
   const coachReady = coach.hasAccess && coach.isLoaded && !coach.loadError
+  // Premium user whose coach settings haven't arrived yet: we can't tell
+  // yet whether today's rows are the coach's list or the generic ones.
+  const coachPending = coach.hasAccess && !coach.isLoaded
   const coachOff = !coachSettings.flashcards && !coachSettings.sprint
   const showWelcome = coachReady && coachOff && !coachSettings.welcomeDone
   const showSecondAsk = coachReady && coachOff && coachSettings.welcomeDone && !coachSettings.secondAskDone
@@ -438,7 +451,7 @@ export function DashboardPage() {
   const goFlashcards = (cards, opts) => { startCoachFlashcards(cards, opts); navigate('/study') }
   const goSprint = (questions, opts) => { startCoachSprint(questions, opts); navigate('/differential-sprint') }
 
-  const planFlashcardsAction = flashcardsOn
+  const planFlashcardsAction = coachPending ? loadingAction('flashcards') : flashcardsOn
     ? coachAction({
       plan: flashcardPlan, synced: cardsSynced, kind: 'flashcards', estimate: flashcardCatchUp,
       onStart: () => goFlashcards(flashcardPlan.queue),
@@ -446,7 +459,7 @@ export function DashboardPage() {
       onLearnNew: (cards) => goFlashcards(cards, { label: 'Study Coach: new cards' }),
     })
     : flashcardsAction
-  const planSprintAction = sprintOn
+  const planSprintAction = coachPending ? loadingAction('sprint') : sprintOn
     ? coachAction({
       plan: sprintPlan, synced: dsSynced, kind: 'sprint', estimate: sprintCatchUp,
       onStart: () => goSprint(sprintPlan.queue),

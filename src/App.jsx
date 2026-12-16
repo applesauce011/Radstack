@@ -191,6 +191,15 @@ export default function App() {
         const { loadAccess: loadMsqbAccess, clear: clearMsqbAccess } = useMedStudentAccessStore.getState()
         const user = session?.user ?? null
 
+        // Everything a genuine new session loads, once per page load.
+        const startSession = () => {
+          loadForUser(user.id)
+          loadCoach(user.id)
+          loadSubscription(user.id)
+          loadMsqbAccess(user.id)
+          recordVisit(user.id)
+        }
+
         // ── Signed out ──────────────────────────────────────────
         if (event === 'SIGNED_OUT') {
           _resolveLoading(null)
@@ -220,11 +229,7 @@ export default function App() {
 
           if (!alreadyAuthenticated) {
             // Genuine new session — kick off data loads in background.
-            loadForUser(user.id)
-            loadCoach(user.id)
-            loadSubscription(user.id)
-            loadMsqbAccess(user.id)
-            recordVisit(user.id)
+            startSession()
             if (event === 'SIGNED_IN') maybeSendWelcomeEmail(session.access_token)
           } else {
             // Re-fire (tab focus / token edge case) — only sync if stale.
@@ -236,7 +241,18 @@ export default function App() {
 
         // ── Token silently refreshed (~1 h access token TTL) ────
         if (event === 'TOKEN_REFRESHED') {
+          const { isAuthenticated: alreadyAuthenticated } = useAuthStore.getState()
           _resolveLoading(user)
+          // Opening the app after the 1 h access token has expired (e.g.
+          // the first visit of the day): Supabase refreshes the token while
+          // starting up and sends TOKEN_REFRESHED *before* INITIAL_SESSION.
+          // By the time INITIAL_SESSION arrives we already look signed in
+          // and it skips the loads, so start the session here. Without this
+          // the coach settings never loaded until a page refresh.
+          if (user && !alreadyAuthenticated) {
+            startSession()
+            return
+          }
           const { isSynced } = useProgressStore.getState()
           if (user && !isSynced) {
             loadForUser(user.id)
