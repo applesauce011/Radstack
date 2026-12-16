@@ -2195,7 +2195,8 @@ export const mskSubsections = [
           { label: 'Check', value: 'Scapholunate ligament' },
           ],
           findings: [
-            'Named for old crank-start engines that kicked back into drivers\' wrists.',
+            'Named for crank-start engines that kicked back into drivers\' wrists.',
+            'The same force often tears the scapholunate ligament, so look for a widened SL gap.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/chauffeur-fracture',
         },
@@ -2216,6 +2217,7 @@ export const mskSubsections = [
           },
           findings: [
             'Both are intra-articular fractures of the 1st metacarpal base.',
+            'In Bennett, a ligament holds the small fragment while the APL tendon pulls the shaft away.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/rolando-fracture',
         },
@@ -2292,6 +2294,10 @@ export const mskSubsections = [
           { label: 'Fracture', value: 'March fracture (metatarsal stress fracture)' },
           { label: 'Usual bone', value: '2nd metatarsal shaft, then the 3rd' },
           ],
+          findings: [
+            'The 2nd metatarsal is the longest and is locked in at its base, so it takes the most load.',
+            'Early films are often normal; MRI shows it sooner.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/march-fracture',
         },
       },
@@ -2339,6 +2345,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Direction', value: 'Posterior (about 90%)' },
           { label: 'Fracture', value: 'Posterior acetabular wall' },
+          ],
+          findings: [
+            'The knee strikes the dashboard with the hip flexed, driving the head backward.',
+            'Check the sciatic nerve, which can be stretched.',
           ],
           pearl: 'Hips go posterior, shoulders go anterior.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/posterior-dislocation-of-the-hip',
@@ -2410,6 +2420,10 @@ export const mskSubsections = [
           { label: 'Sign', value: 'Arcuate sign' },
           { label: 'Meaning', value: 'Posterolateral corner injury; a cruciate tear in about 90%, usually the PCL' },
           ],
+          findings: [
+            'The fibular styloid anchors the arcuate ligament complex, so the fragment means the posterolateral corner gave way.',
+            'A missed corner injury is a common reason cruciate grafts fail.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/arcuate-sign-knee',
         },
       },
@@ -2456,6 +2470,9 @@ export const mskSubsections = [
           questionType: 'define',
           parts: [
           { label: 'Managed as', value: 'An open fracture (antibiotics)' },
+          ],
+          findings: [
+            'The nail bed sits right on the bone, so a tear opens the fracture to the outside and risks osteomyelitis.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/distal-phalanx-fracture',
         },
@@ -2512,6 +2529,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Reason', value: 'The fracture edges resorb over 1 to 2 weeks, so the line gets more lucent and easier to see' },
           ],
+          findings: [
+            'Classic examples are the scaphoid and the femoral neck.',
+            'If the answer can\'t wait, MRI shows the fracture right away.',
+          ],
         },
       },
       {
@@ -2526,7 +2547,8 @@ export const mskSubsections = [
           { label: 'Slowest', value: 'Tibia, about 10 weeks' },
           ],
           findings: [
-            'Most other bones heal in 6 to 8 weeks.',
+            'Most bones take 6 to 8 weeks.',
+            'The tibia is slow because much of it has a thin soft-tissue cover and a poor blood supply.',
           ],
         },
       },
@@ -2543,7 +2565,8 @@ export const mskSubsections = [
             { label: 'Lateral femoral neck' },
           ],
           findings: [
-            'Risk factors: smoking, NSAIDs, steroids, vitamin D deficiency, gastric bypass.',
+            'Scaphoid: poor blood supply. Anterior tibia and lateral femoral neck: tension side, so the gap is pulled open.',
+            'Smoking, NSAIDs, steroids and low vitamin D add risk.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/fracture-non-union-1',
         },
@@ -2558,6 +2581,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Injury', value: 'Volar plate avulsion fracture' },
           ],
+          findings: [
+            'The volar plate is the thick ligament on the palm side of the PIP joint that stops it bending backward.',
+            'Check the lateral view for dorsal subluxation.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/volar-plate-avulsion-injury',
         },
       },
@@ -2571,6 +2598,10 @@ export const mskSubsections = [
           parts: [
           { label: 'At risk', value: 'Popliteal artery' },
           { label: 'Next', value: 'CT angiography' },
+          ],
+          findings: [
+            'The popliteal artery is tethered above and below the knee, so it tears or clots when the joint dislocates.',
+            'Many dislocations reduce before imaging, so normal films don\'t rule it out.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/knee-dislocation',
         },
@@ -2939,7 +2970,7 @@ export const mskSubsections = [
           ],
           },
           findings: [
-            'Both cause asymmetric sacroiliitis.',
+            'Both are seronegative, with fluffy periostitis and asymmetric sacroiliitis, so location is the main clue: hands for psoriatic, feet for reactive.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/reactive-arthritis',
         },
@@ -2958,6 +2989,10 @@ export const mskSubsections = [
             { label: 'Other clues', values: ['Osteophytes, middle-aged woman', 'Periostitis, sausage digit'] },
           ],
           },
+          findings: [
+            'Erosive OA erodes the center of the joint while osteophytes build the edges, giving gull wings.',
+            'Psoriatic erodes the margins first and adds fluffy new bone.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/erosive-osteoarthritis',
         },
       },
@@ -3419,7 +3454,7 @@ export const mskSubsections = [
             { label: 'Lymphoma', clarifier: '' },
             { label: 'Fibrosarcoma', clarifier: '' },
           ],
-          pearl: 'An osteoid osteoma nidus can mimic a sequestrum.',
+          pearl: 'Infection is the classic cause, but EG and lymphoma can make one too. An osteoid osteoma nidus can mimic a sequestrum.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/bony-sequestrum',
         },
       },
@@ -3435,6 +3470,7 @@ export const mskSubsections = [
             { label: 'Telangiectatic osteosarcoma', clarifier: 'thick nodular enhancing tissue' },
             { label: 'Giant cell tumor', clarifier: 'often with secondary ABC change' },
           ],
+          pearl: 'Fluid-fluid levels are just blood settling in cysts, so they aren\'t specific. Thick, nodular enhancing tissue around the cysts suggests telangiectatic osteosarcoma.',
         },
       },
       {
@@ -3467,7 +3503,7 @@ export const mskSubsections = [
             { label: 'Lymphoma / Leukemia', clarifier: '' },
             { label: 'Trauma / TB', clarifier: '' },
           ],
-          pearl: 'Mnemonic MELT.',
+          pearl: 'Mnemonic MELT. In a child, EG is the answer; in an adult, think mets or myeloma first.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/vertebra-plana',
         },
       },
@@ -3483,7 +3519,8 @@ export const mskSubsections = [
           { label: 'Can arise within', value: 'Another lesion (GCT, osteoblastoma, chondroblastoma, fibrous dysplasia)' },
           ],
           findings: [
-            'Sites in order: tibia, spine (posterior elements), femur, humerus.',
+            'About a third arise within another lesion, so look for a solid, enhancing part.',
+            'Common sites: tibia, spine (posterior elements), femur.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/aneurysmal-bone-cyst',
         },
@@ -3523,6 +3560,7 @@ export const mskSubsections = [
           ],
           },
           findings: [
+            'Both are bubbly lesions of the anterior tibial cortex, so age is the main clue.',
             'Imaging can\'t reliably tell them apart.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/osteofibrous-dysplasia-2',
@@ -3559,6 +3597,10 @@ export const mskSubsections = [
             { label: 'Cortical desmoid' },
             { label: 'Synovial herniation pit' },
           ],
+          findings: [
+            'Healing tissue looks busy and immature under the microscope and can be mistaken for sarcoma.',
+            'Location and history usually make the diagnosis.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/leave-alone-lesions-skeletal',
         },
       },
@@ -3589,6 +3631,10 @@ export const mskSubsections = [
           { label: 'Test', value: 'Bone scan' },
           { label: 'Bone island', value: 'Little or no uptake (a met is usually hot)' },
           ],
+          findings: [
+            'A bone island is quiet compact bone, so it shows little turnover.',
+            'Spiky, brush-like edges on CT also favor a bone island.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/bone-island',
         },
       },
@@ -3602,6 +3648,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Exclude', value: 'Hemorrhagic sarcoma, classically undifferentiated pleomorphic sarcoma (old name MFH)' },
           { label: 'How', value: 'Contrast MRI for enhancing nodules; follow it until it resolves' },
+          ],
+          findings: [
+            'Sarcomas can bleed and hide inside a hematoma.',
+            'A true hematoma shrinks over weeks; an enhancing nodule or a mass that doesn\'t shrink needs a biopsy.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/undifferentiated-pleomorphic-sarcoma-1',
         },
@@ -3629,6 +3679,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Name', value: 'Trevor disease (dysplasia epiphysealis hemimelica)' },
           ],
+          findings: [
+            'Think of it as an osteochondroma growing off an epiphysis, usually the medial side, in a young child.',
+            'It grows toward the joint and can deform it.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/dysplasia-epiphysealis-hemimelica-1',
         },
       },
@@ -3647,6 +3701,10 @@ export const mskSubsections = [
             { label: 'Clue', values: ['Painful, cold sensitive', 'Painless'] },
           ],
           },
+          findings: [
+            'Glomus is a tiny vascular tumor, so it is T2 bright and can scallop the bone under the nail.',
+            'GCT of tendon sheath is a local form of PVNS, dark from hemosiderin.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/glomangioma',
         },
       },
@@ -4121,6 +4179,10 @@ export const mskSubsections = [
             { label: 'Lateral patellar dislocation', values: ['Medial patella + anterolateral femoral condyle'] },
           ],
           },
+          findings: [
+            'A bruise marks where bone struck bone, or where the blow landed, so the pattern replays the injury.',
+            'The pivot shift pattern is the most common.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/bone-bruise-1',
         },
       },
@@ -4134,6 +4196,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Type', value: 'Inferior dislocation (luxatio erecta)' },
           { label: 'Injured', value: 'A nerve, usually the axillary' },
+          ],
+          findings: [
+            'Forced overhead, the humeral head levers out below the glenoid.',
+            'The axillary nerve runs just beneath the joint, so it gets stretched.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/inferior-shoulder-dislocation',
         },
@@ -4152,7 +4218,8 @@ export const mskSubsections = [
             { label: 'Bennett lesion', clarifier: 'curved calcification at the posteroinferior glenoid in throwers' },
           ],
           findings: [
-            'The reverse Hill-Sachs (trough) is the humeral-side partner.',
+            'Posterior instability comes from seizures, electric shock or repeated pushing loads (linemen, bench press).',
+            'The reverse Hill-Sachs (trough sign) is the humeral-side partner.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/reverse-bankart-lesion-1',
         },
@@ -4168,7 +4235,8 @@ export const mskSubsections = [
           { label: 'Lesion', value: 'GLAD (glenolabral articular disruption)' },
           ],
           findings: [
-            'The mildest anterior labral lesion. No instability.',
+            'Unlike a Bankart, the shoulder stays stable.',
+            'The cartilage defect is what matters, since it can lead to early arthritis.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/glenolabral-articular-disruption-lesion',
         },
@@ -4188,6 +4256,10 @@ export const mskSubsections = [
             { label: 'Buford complex', values: ['Absent anterosuperior labrum + thick, cordlike middle GH ligament'] },
           ],
           },
+          findings: [
+            'All three sit between 11 and 3 o\'clock.',
+            'A labral detachment below 3 o\'clock is a real tear, not a variant.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/buford-complex',
         },
       },
@@ -4276,6 +4348,10 @@ export const mskSubsections = [
             { label: 'How common', values: ['More common', 'Less common'] },
           ],
           },
+          findings: [
+            'Both are overuse tendon degeneration, not true inflammation.',
+            'MRI shows a thick, T2-bright tendon; in tennis elbow, check the lateral collateral ligament underneath.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/lateral-epicondylitis',
         },
       },
@@ -4289,6 +4365,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Diagnosis', value: 'Little Leaguer elbow' },
           { label: 'Force', value: 'Repeated valgus stress' },
+          ],
+          findings: [
+            'Throwing pulls the inner elbow apart.',
+            'In a child the growth plate is weaker than the ligament, so the apophysis gives way instead of the UCL.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/little-leaguers-elbow',
         },
@@ -4344,6 +4424,10 @@ export const mskSubsections = [
             { label: 'Intra-articular', values: ['Labral tear or loose body'] },
           ],
           },
+          findings: [
+            'External snapping is felt on the side of the hip; internal snapping is felt in the groin.',
+            'Dynamic ultrasound can show the tendon jump as the hip moves.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/snapping-hip-syndrome',
         },
       },
@@ -4373,7 +4457,8 @@ export const mskSubsections = [
           { label: 'Diagnosis', value: 'Plantaris rupture ("tennis leg")' },
           ],
           findings: [
-            'About 10% of people have no plantaris.',
+            'The Achilles is intact, so plantarflexion still works.',
+            'A medial gastrocnemius tear gives the same "tennis leg" picture and is actually more common.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/tennis-leg',
         },
@@ -4454,6 +4539,10 @@ export const mskSubsections = [
           { label: 'Diagnosis', value: 'Os trigonum syndrome (posterior impingement)' },
           { label: 'Tendon', value: 'Flexor hallucis longus' },
           ],
+          findings: [
+            'Pointing the foot pinches the os trigonum between the tibia and calcaneus.',
+            'The FHL tendon runs right beside it, so it gets inflamed too.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/posterior-ankle-impingement-syndrome',
         },
       },
@@ -4467,6 +4556,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Artifact', value: 'Anisotropy' },
           { label: 'Fix', value: 'Tilt (heel-toe) the probe until the beam is perpendicular' },
+          ],
+          findings: [
+            'Tendon fibers reflect sound like a mirror, so they look bright only when the beam hits them at 90°.',
+            'A real tear stays dark however you tilt.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/anisotropy',
         },
@@ -4483,6 +4576,9 @@ export const mskSubsections = [
             { label: 'Type I', clarifier: 'flat' },
             { label: 'Type II', clarifier: 'curved' },
             { label: 'Type III', clarifier: 'hooked' },
+          ],
+          findings: [
+            'The downward hook narrows the space under the acromion and pinches the supraspinatus tendon.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/bigliani-classification-of-acromial-types',
         },
@@ -4501,6 +4597,10 @@ export const mskSubsections = [
             { label: 'Clue', values: ['Weekend athlete', 'Very high cholesterol'] },
           ],
           },
+          findings: [
+            'Xanthomas are cholesterol deposits (familial hypercholesterolemia), so both sides thicken with no injury.',
+            'One painful, swollen side after sport is a tear.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/achilles-tendon-xanthoma',
         },
       },
@@ -4777,7 +4877,8 @@ export const mskSubsections = [
           ],
           },
           findings: [
-            'Transient osteoporosis is self-limited and resolves in months.',
+            'The line is the key: AVN has a focal subchondral line and can collapse.',
+            'Transient osteoporosis has only diffuse edema and settles on its own in months.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/transient-osteoporosis-of-the-hip-1',
         },
@@ -4792,6 +4893,9 @@ export const mskSubsections = [
           parts: [
           { label: 'Really', value: 'A subchondral insufficiency fracture, not true osteonecrosis' },
           { label: 'Linked to', value: 'Medial meniscal tears (especially root tears) and meniscal surgery' },
+          ],
+          findings: [
+            'A root tear lets the meniscus slide out, so the condyle takes extra load and the weakened subchondral bone cracks.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/subchondral-insufficiency-fracture-of-the-knee',
         },
@@ -4817,6 +4921,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Conversion', value: 'Epiphyses first, then distal to proximal (hands and feet before the axial skeleton); in a long bone, diaphysis before metaphysis' },
           { label: 'Reconversion', value: 'The exact reverse, starting in the axial skeleton' },
+          ],
+          findings: [
+            'Red marrow retreats toward the trunk with age, so the hands, feet and epiphyses turn yellow first.',
+            'When demand rises (anemia, for example), it comes back in reverse.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/bone-marrow-reconversion',
         },
@@ -5165,6 +5273,10 @@ export const mskSubsections = [
             { label: 'Classic patient', values: ['New mother lifting a baby', 'Rower'] },
           ],
           },
+          findings: [
+            'Intersection syndrome is friction where the 1st compartment tendons cross over the 2nd, a few centimeters above the wrist.',
+            'De Quervain is right at the radial styloid.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/de-quervain-tenosynovitis',
         },
       },
@@ -5220,6 +5332,10 @@ export const mskSubsections = [
             { label: 'Example', values: ['Pure perilunate dislocation', 'Trans-scaphoid perilunate dislocation'] },
           ],
           },
+          findings: [
+            'The greater arc runs through the bones around the lunate (scaphoid, capitate, hamate, triquetrum); the lesser arc only through the ligaments.',
+            'Trans-scaphoid is the most common pattern.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/perilunate-dislocation',
         },
       },
@@ -5236,6 +5352,10 @@ export const mskSubsections = [
             { label: 'Linked to', values: ['Ulnar impaction: lunate cysts, TFCC tear', 'Kienböck disease (lunate AVN)'] },
           ],
           },
+          findings: [
+            'A long ulna jams into the lunate and TFCC.',
+            'A short ulna leaves the radius to carry more load through the lunate, which is thought to raise AVN risk.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/ulnar-variance',
         },
       },
@@ -5249,6 +5369,9 @@ export const mskSubsections = [
           parts: [
           { label: 'Anterior column', value: 'Iliopectineal line' },
           { label: 'Posterior column', value: 'Ilioischial line' },
+          ],
+          findings: [
+            'Iliopectineal heads forward to the pubis (front column); ilioischial runs down to the ischium (back column).',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/iliopectineal-line',
         },
@@ -5265,6 +5388,10 @@ export const mskSubsections = [
             { label: 'Particle disease', clarifier: 'osteolysis from polyethylene wear debris' },
             { label: 'Stress shielding', clarifier: 'proximal femoral bone loss around a stiff stem' },
             { label: 'Heterotopic ossification' },
+          ],
+          findings: [
+            'Compare with old films: a lucency that is growing matters more than one that is merely present.',
+            'Particle disease makes bubbly lytic areas that can look like a tumor.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/total-hip-arthroplasty',
         },
@@ -5309,6 +5436,10 @@ export const mskSubsections = [
           questionType: 'define',
           parts: [
           { label: 'Diagnosis', value: 'Cyclops lesion (focal arthrofibrosis)' },
+          ],
+          findings: [
+            'A ball of scar in front of the graft blocks the knee from fully straightening.',
+            'It looks like an eye at arthroscopy, hence the name.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/cyclops-lesion-knee',
         },
@@ -5360,6 +5491,10 @@ export const mskSubsections = [
           { label: 'Concern', value: 'Synovial sarcoma' },
           { label: 'Next step', value: 'MRI with contrast' },
           ],
+          findings: [
+            'A real Baker cyst always comes from the joint between the medial gastrocnemius and semimembranosus.',
+            'A "cyst" anywhere else isn\'t one, and synovial sarcoma can look cystic.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/synovial-sarcoma',
         },
       },
@@ -5374,6 +5509,10 @@ export const mskSubsections = [
           { label: 'Location', value: 'Lateral side of the medial femoral condyle' },
           { label: 'Unstable', value: 'Fluid-bright T2 line (or cysts) undercutting the fragment' },
           ],
+          findings: [
+            'Fluid under the fragment means it is separating and may come loose.',
+            'Unstable lesions usually need surgery.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/osteochondritis-dissecans',
         },
       },
@@ -5387,6 +5526,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Location', value: 'Anterosuperior' },
           { label: 'Hint', value: 'Paralabral cyst' },
+          ],
+          findings: [
+            'The anterosuperior labrum takes the most load and is the part hit in FAI.',
+            'A paralabral cyst forms when joint fluid leaks out through a tear, like a meniscal cyst.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/acetabular-labral-tear-1',
         },
@@ -5539,6 +5682,10 @@ export const mskSubsections = [
             { label: 'Thoracic vertebral endplates', values: ['Scheuermann (3 wedged levels, kyphosis over 40°)'] },
           ],
           },
+          findings: [
+            'Most are traction injuries where a tendon pulls on a growth center in an active child.',
+            'A dense, fragmented calcaneal apophysis is often normal, so call Sever disease only with heel pain.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/osteochondrosis',
         },
       },
@@ -5708,7 +5855,8 @@ export const mskSubsections = [
           { label: 'Masses', value: 'Extramedullary hematopoiesis' },
           ],
           findings: [
-            'Marrow expansion can fill in the maxillary sinuses.',
+            'Severe anemia makes the marrow expand and make blood outside the bones, forming the paraspinal masses.',
+            'Expanded marrow can also fill in the maxillary sinuses.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/thalassaemia-1',
         },
@@ -5723,6 +5871,10 @@ export const mskSubsections = [
           parts: [
           { label: 'Diagnosis', value: 'Diabetic myonecrosis (muscle infarction)' },
           { label: 'Biopsy', value: 'No; it slows recovery and has a high complication rate' },
+          ],
+          findings: [
+            'Small-vessel disease starves the muscle, usually in the thigh.',
+            'It mimics infection or tumor on MRI, but the history is the clue and it heals with rest.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/diabetic-myonecrosis',
         },

@@ -805,7 +805,8 @@ export const chestSubsections = [
           ],
           },
           findings: [
-            'Honeycombing should make you think UIP.',
+            'The lung around the cysts decides it: normal around paraseptal emphysema, scarred around honeycombing.',
+            'Honeycombing means end-stage fibrosis, so think UIP.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/paraseptal-emphysema',
         },
@@ -870,6 +871,10 @@ export const chestSubsections = [
           { label: 'Tumor', value: 'Squamous papilloma' },
           { label: 'One vs many', value: 'One = smoker; many = HPV (papillomatosis)' },
           ],
+          findings: [
+            'HPV papillomas can spread down into the lungs as nodules that cavitate.',
+            'They carry a small risk of turning into squamous cell carcinoma.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/recurrent-respiratory-papillomatosis',
         },
       },
@@ -919,6 +924,10 @@ export const chestSubsections = [
           questionType: 'define',
           parts: [
           { label: 'Type', value: 'Panlobular, lower lobe predominant (like alpha-1 antitrypsin deficiency)' },
+          ],
+          findings: [
+            'Basal panlobular emphysema usually means alpha-1 antitrypsin deficiency; in someone who injects pills, think Ritalin lung.',
+            'Tablet fillers can also cause talcosis.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/methylphenidate-lung-1',
         },
@@ -1338,6 +1347,10 @@ export const chestSubsections = [
             { label: 'Talcosis (injected pills in IV drug users)', values: ['High-density micronodules, PMF-like masses'] },
           ],
           },
+          findings: [
+            'The job or drug history is the clue: berylliosis looks just like sarcoid.',
+            'Silo gas causes edema within hours and can later cause bronchiolitis obliterans.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/chronic-beryllium-lung-disease-1',
         },
       },
@@ -1353,7 +1366,8 @@ export const chestSubsections = [
           { label: 'Opacities', value: 'Alveolar hemorrhage' },
           ],
           findings: [
-            'Repeated bleeds can lead to fibrosis and hemosiderosis.',
+            'One antibody attacks the basement membrane in both the lung and the kidney, hence bleeding plus renal failure.',
+            'Repeated bleeds can lead to fibrosis.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/goodpasture-syndrome',
         },
@@ -1469,7 +1483,8 @@ export const chestSubsections = [
           { label: 'Look for', value: 'Tuberous sclerosis (check the kidneys for angiomyolipomas)' },
           ],
           findings: [
-            'LAM is estrogen dependent. The effusion is a chylothorax.',
+            'LAM is estrogen dependent, so it targets women of childbearing age.',
+            'Abnormal smooth muscle blocks the lymphatics, which causes the milky chylous effusion.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/lymphangioleiomyomatosis-1',
         },
@@ -1484,6 +1499,10 @@ export const chestSubsections = [
           terms: [
             { label: 'Langerhans cell histiocytosis' },
             { label: 'Hypersensitivity pneumonitis' },
+          ],
+          findings: [
+            'Both favor the upper and mid lungs.',
+            'LCH: nodules and odd-shaped cysts in smokers. HP: centrilobular ground glass and air trapping.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-langerhans-cell-histiocytosis',
         },
@@ -1747,6 +1766,9 @@ export const chestSubsections = [
             { label: 'Late (over 90 days)', values: ['Bronchiolitis obliterans (chronic GVHD), organizing pneumonia'] },
           ],
           },
+          findings: [
+            'The timeline follows immune recovery: no neutrophils first (fungus), weak T cells next (PCP, CMV), then graft-vs-host disease.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/haematopoietic-stem-cell-transplantation',
         },
       },
@@ -1764,6 +1786,10 @@ export const chestSubsections = [
             { label: 'CD4 under 200', values: ['Primary type: adenopathy, consolidation, miliary spread; cavities uncommon'] },
           ],
           },
+          findings: [
+            'Cavities need a working immune response to form.',
+            'With a low CD4 count, TB looks like primary TB, and the chest film can even be normal.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/tuberculosis-pulmonary-manifestations-1',
         },
       },
@@ -1777,6 +1803,9 @@ export const chestSubsections = [
           parts: [
           { label: 'Diagnosis', value: 'Immune reconstitution inflammatory syndrome (IRIS)' },
           { label: 'Treatment', value: 'Steroids' },
+          ],
+          findings: [
+            'The recovering immune system suddenly attacks TB that was already there, so nodes and opacities get worse even though treatment is working.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/immune-reconstitution-inflammatory-syndrome',
         },
@@ -1795,6 +1824,10 @@ export const chestSubsections = [
             { label: 'Ranke complex', values: ['Ghon lesion + calcified hilar node (healed primary TB)'] },
           ],
           },
+          findings: [
+            'Primary TB seeds a lung focus and its draining hilar node.',
+            'When both heal and calcify, the pair is the Ranke complex.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/ranke-complex-tuberculosis',
         },
       },
@@ -1808,6 +1841,10 @@ export const chestSubsections = [
           parts: [
           { label: 'Name', value: 'Empyema necessitans' },
           { label: 'Organisms', value: 'TB (most common); Actinomyces' },
+          ],
+          findings: [
+            'Both organisms ignore tissue planes and push straight through the chest wall.',
+            'Look for a pleural collection connected to one outside the ribs.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/empyema-necessitans',
         },
@@ -1838,6 +1875,10 @@ export const chestSubsections = [
           { label: 'Organism', value: 'Inhalational anthrax (Bacillus anthracis)' },
           { label: 'Widening', value: 'Hemorrhagic (high-density) mediastinal lymph nodes' },
           ],
+          findings: [
+            'Inhaled spores are carried to the mediastinal nodes, where the toxin causes bleeding and swelling.',
+            'The lungs can look nearly clear early on.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/anthrax',
         },
       },
@@ -1852,7 +1893,8 @@ export const chestSubsections = [
           { label: 'Organisms', value: 'Staph aureus; Pneumocystis (PCP)' },
           ],
           findings: [
-            'A lung laceration from trauma can look the same.',
+            'Pneumatoceles form when inflamed small airways trap air like a check valve.',
+            'Most go away over weeks to months; a traumatic laceration can look the same.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/pneumatocele-1',
         },
@@ -1867,6 +1909,10 @@ export const chestSubsections = [
           parts: [
           { label: 'Cause', value: 'Healed varicella pneumonia' },
           { label: 'Others', value: 'Healed histoplasmosis; healed TB' },
+          ],
+          findings: [
+            'These infections seed both lungs with tiny granulomas that later calcify.',
+            'Varicella is the one to name when the stem mentions adult chickenpox pneumonia.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/varicella-pneumonia',
         },
@@ -1887,6 +1933,10 @@ export const chestSubsections = [
             { label: 'Mineral oil', values: ['Lipoid pneumonia (fat-density consolidation)'] },
           ],
           },
+          findings: [
+            'What is aspirated decides the result: acid burns the lung, bacteria infect it.',
+            'Lying down, it goes to the posterior upper and superior lower lobes; upright, the lower lobes.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/aspiration-pneumonia',
         },
       },
@@ -2096,6 +2146,10 @@ export const chestSubsections = [
             { label: 'Others', values: ['Other fungi, hemorrhagic mets, adenocarcinoma, GPA', 'TB, infarct, invasive fungi, GPA'] },
           ],
           },
+          findings: [
+            'The halo is bleeding around a fungal nodule that has invaded vessels.',
+            'In a neutropenic patient, a halo means invasive aspergillosis until proven otherwise.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/atoll-sign-lungs',
         },
       },
@@ -2107,7 +2161,7 @@ export const chestSubsections = [
         back: {
           questionType: 'threshold',
           rule: { pre: 'Over', value: '3 cm', post: '= mass' },
-          pearl: 'Under 3 cm is a nodule.',
+          pearl: 'Under 3 cm is a nodule. 3 cm is also the T1/T2 cutoff in lung cancer staging.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/pulmonary-nodule-1',
         },
       },
@@ -2124,6 +2178,10 @@ export const chestSubsections = [
             { label: 'Immunocompromised' },
             { label: 'Lung cancer screening CT (use Lung-RADS)' },
           ],
+          findings: [
+            'Fleischner is for incidental nodules in adults.',
+            'These groups have a different baseline risk (much lower under 35, higher with cancer or weak immunity), so they need their own plan.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/fleischner-society-pulmonary-nodule-recommendations-1',
         },
       },
@@ -2136,6 +2194,10 @@ export const chestSubsections = [
           questionType: 'define',
           parts: [
           { label: 'Method', value: 'Average of the long and short axes, in the same plane, on thin slices (1.5 mm or less)' },
+          ],
+          findings: [
+            'Averaging two diameters evens out odd shapes so scans can be compared fairly.',
+            'Round to the nearest millimeter.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/fleischner-society-pulmonary-nodule-recommendations-1',
         },
@@ -2340,6 +2402,10 @@ export const chestSubsections = [
           { label: 'Landmark', value: 'Lower edge of the clavicles (top of the manubrium in the midline)' },
           { label: 'Why it matters', value: 'N3 makes it stage IIIB, usually unresectable' },
           ],
+          findings: [
+            'Station 1 nodes are N3 on either side; a node just below the line is usually N2.',
+            'That line can decide surgery vs chemoradiation.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/thoracic-lymph-node-stations',
         },
       },
@@ -2352,6 +2418,10 @@ export const chestSubsections = [
           questionType: 'define',
           parts: [
           { label: 'Measure', value: 'The solid part only, not the ground glass' },
+          ],
+          findings: [
+            'The ground glass part is mostly lepidic (non-invasive) growth.',
+            'Only the solid part reflects invasion, which drives prognosis.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/lung-cancer-staging-iaslc-8th-edition',
         },
@@ -2401,6 +2471,10 @@ export const chestSubsections = [
           parts: [
           { label: 'Central', value: 'Hemoptysis' },
           { label: 'Peripheral', value: 'Pleuritic chest pain' },
+          ],
+          findings: [
+            'A central tumor grows into a large airway and bleeds into it.',
+            'A peripheral tumor reaches the pleura, which has pain fibers; lung tissue does not.',
           ],
         },
       },
@@ -2594,6 +2668,10 @@ export const chestSubsections = [
           { label: 'Diagnosis', value: 'Hepatopulmonary syndrome' },
           { label: 'Proof', value: 'Tc-99m MAA scan shows tracer in the brain' },
           ],
+          findings: [
+            'Dilated lung capillaries let blood skip the filter, so MAA reaches the brain and kidneys.',
+            'Sitting up sends more blood to the dilated vessels at the bases, so oxygen drops.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/hepatopulmonary-syndrome',
         },
       },
@@ -2607,6 +2685,10 @@ export const chestSubsections = [
           parts: [
           { label: 'Sign', value: 'The right PA crosses in front of the carina at its level (it normally crosses lower)' },
           { label: 'Suggests', value: 'An enlarged PA from pulmonary hypertension' },
+          ],
+          findings: [
+            'Like the banana-and-egg sign, it is a shape clue that a dilated PA has risen.',
+            'Simplest check: a main PA wider than the aorta is abnormal.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/carina-crossover-sign',
         },
@@ -2886,6 +2968,7 @@ export const chestSubsections = [
             { label: 'Old hemothorax', clarifier: 'usually one side' },
             { label: 'Old empyema, especially TB', clarifier: 'usually one side' },
           ],
+          pearl: 'Asbestos plaques sit on the parietal pleura, often along the diaphragm. Old blood or pus calcifies the visceral pleura and can shrink that side of the chest.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/pleural-calcification',
         },
       },
@@ -2902,6 +2985,7 @@ export const chestSubsections = [
           ],
           findings: [
             'An effusion is the most common sign.',
+            'Mets are far more common than mesothelioma, so in a patient with cancer a pleural mass is a met until proven otherwise.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/pleural-metastases',
         },
@@ -2921,6 +3005,7 @@ export const chestSubsections = [
           ],
           findings: [
             'Seen in both mesothelioma and pleural mets.',
+            'Benign thickening (old blood, pus, asbestos) is usually smooth, thinner and spares the mediastinal pleura.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/pleural-thickening',
         },
@@ -2936,6 +3021,10 @@ export const chestSubsections = [
           { label: 'Frontal', value: 'About 175 mL' },
           { label: 'Lateral', value: 'About 75 mL' },
           ],
+          findings: [
+            'Fluid pools first in the posterior costophrenic angle, which only the lateral view shows.',
+            'A decubitus view or ultrasound picks up even smaller amounts.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/pleural-effusion',
         },
       },
@@ -2949,6 +3038,10 @@ export const chestSubsections = [
           parts: [
           { label: 'Right', value: 'The peak of the "diaphragm" shifts laterally' },
           { label: 'Left', value: 'A wider gap between the stomach bubble and the lung base' },
+          ],
+          findings: [
+            'The fluid sits under the lung and mimics a raised diaphragm.',
+            'A decubitus view or ultrasound confirms it.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/subpulmonic-effusion',
         },
@@ -3035,6 +3128,10 @@ export const chestSubsections = [
           parts: [
           { label: 'Diagnosis', value: 'Thymolipoma' },
           ],
+          findings: [
+            'It is soft, so it drapes over the heart and can mimic cardiomegaly on a chest film.',
+            'It is benign; the strands are normal thymic tissue.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/thymolipoma',
         },
       },
@@ -3048,6 +3145,10 @@ export const chestSubsections = [
           parts: [
           { label: 'Name', value: 'Mediastinal lipomatosis' },
           { label: 'Causes', value: 'Steroid treatment; Cushing syndrome; obesity' },
+          ],
+          findings: [
+            'It is just extra fat: uniform, no airway compression, no workup needed.',
+            'Thick or enhancing soft tissue in the fat would suggest liposarcoma instead.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/mediastinal-lipomatosis',
         },
@@ -3202,7 +3303,8 @@ export const chestSubsections = [
           { label: 'Meaning', value: 'SVC obstruction, with collateral flow into the liver' },
           ],
           findings: [
-            'Central lines are a risk factor for SVC occlusion.',
+            'Blocked SVC blood detours through chest wall veins into the paraumbilical veins, which drain into segment 4.',
+            'Central lines are a common cause of SVC occlusion.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/focal-hepatic-hot-spot-sign',
         },
@@ -3236,6 +3338,7 @@ export const chestSubsections = [
         back: {
           questionType: 'threshold',
           rule: { pre: 'Lead tip', value: '3 mm or more', post: 'past the heart wall, into epicardial fat' },
+          pearl: 'A new pericardial effusion is a clue. The thin RV apex and RA wall are the usual perforation sites.',
         },
       },
       {
@@ -3248,6 +3351,10 @@ export const chestSubsections = [
           parts: [
           { label: 'Name', value: 'Twiddler syndrome (the patient twists the generator in its pocket)' },
           { label: 'Fracture site', value: 'Between the clavicle and the first rib' },
+          ],
+          findings: [
+            'Twisting the generator coils the leads and drags their tips out of place.',
+            'Leads break where they get crushed between the clavicle and first rib (subclavian crush).',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/cardiac-conduction-device-lead-dislodgement',
         },
@@ -3297,6 +3404,10 @@ export const chestSubsections = [
           { label: 'Definition', value: '3 or more adjacent ribs each broken in 2 places, or more than 5 adjacent rib fractures' },
           { label: 'Sign', value: 'Paradoxical chest wall motion with breathing' },
           ],
+          findings: [
+            'The broken segment is no longer tied to the rest of the chest wall, so it sinks in when the patient breathes in.',
+            'The lung contusion underneath often matters more.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/flail-chest',
         },
       },
@@ -3310,6 +3421,10 @@ export const chestSubsections = [
           parts: [
           { label: 'Signs', value: 'Flattened or inverted hemidiaphragm on that side; mediastinal shift away' },
           ],
+          findings: [
+            'Air keeps entering the pleural space and can\'t leave, pushing the mediastinum away and flattening the diaphragm.',
+            'It is a clinical diagnosis; treat before imaging if suspected.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/tension-pneumothorax',
         },
       },
@@ -3321,7 +3436,7 @@ export const chestSubsections = [
         back: {
           questionType: 'threshold',
           rule: { value: '35 to 70 HU', post: '= hemothorax' },
-          pearl: 'After trauma, pleural fluid is blood until proven otherwise.',
+          pearl: 'After trauma, pleural fluid is blood until proven otherwise. Simple effusions are near water density; a contrast blush means active bleeding.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/hemothorax-1',
         },
       },
@@ -3336,6 +3451,7 @@ export const chestSubsections = [
           { label: 'Diagnosis', value: 'Extrapleural hematoma (the parietal pleura is intact)' },
           ],
           findings: [
+            'The inward-pushed extrapleural fat proves the blood is outside the pleura, so a chest tube can\'t drain it.',
             'A biconvex shape suggests arterial bleeding that may keep growing.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/extrapleural-haematoma',
@@ -3373,7 +3489,8 @@ export const chestSubsections = [
           { label: 'Diagnosis', value: 'Fat embolism syndrome' },
           ],
           findings: [
-            'If the patient survives, it clears in 1 to 3 weeks.',
+            'Marrow fat lodges in the lungs, brain and skin, giving the triad.',
+            'The 1 to 2 day delay sets it apart from contusion, which shows within 6 hours.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/fat-embolism-syndrome',
         },
@@ -3389,6 +3506,10 @@ export const chestSubsections = [
           { label: 'Most prone', value: 'ARDS and COPD' },
           { label: 'Protected', value: 'Pulmonary fibrosis (stiff lungs don\'t overstretch)' },
           ],
+          findings: [
+            'Barotrauma needs lung that can overstretch or rupture: ARDS lung is uneven and fragile, and COPD has bullae.',
+            'Stiff fibrotic lung resists overstretching.',
+          ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/ventilator-induced-lung-injury',
         },
       },
@@ -3402,6 +3523,10 @@ export const chestSubsections = [
           parts: [
           { label: 'Diagnosis', value: 'Boerhaave syndrome (full-thickness esophageal rupture)' },
           { label: 'Site', value: 'Left posterolateral wall of the distal esophagus' },
+          ],
+          findings: [
+            'The distal left posterolateral wall is the weakest spot, so air and fluid leak into the mediastinum and left chest.',
+            'A water-soluble contrast swallow or CT confirms the leak.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/boerhaave-syndrome',
         },
@@ -3483,6 +3608,10 @@ export const chestSubsections = [
           questionType: 'define',
           parts: [
           { label: 'Answer', value: 'No, it is expected right after treatment' },
+          ],
+          findings: [
+            'Heat boils the tissue, so gas and a ground glass rim around the zone are expected early.',
+            'The treated zone can look bigger than the tumor for months before it shrinks.',
           ],
         },
       },
