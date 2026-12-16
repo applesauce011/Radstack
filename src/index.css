@@ -131,6 +131,15 @@ h1, h2, h3, h4, h5 { font-family: var(--font-display); }
   transform: rotateY(180deg);
 }
 
+/* Flashcard height: fits the window so the rating bar pinned to the
+   bottom of the card stays on screen. Taller screens get a taller card
+   (fewer answers need scrolling), capped so short answers don't float
+   in a huge empty card. Phones override this below. */
+.card-stage, .card-stage .card-inner {
+  height: clamp(420px, calc(100vh - 200px), 640px);
+  height: clamp(420px, calc(100dvh - 200px), 640px);
+}
+
 /* Button base */
 button { cursor: pointer; font-family: inherit; }
 a { text-decoration: none; color: inherit; }
@@ -214,13 +223,15 @@ a { text-decoration: none; color: inherit; }
   .study-wrap { padding: 14px 10px 0 !important; }
   .study-card-slot { margin-top: 14px !important; }
   .card-face { border-radius: 16px; }
-  .card-front-face, .card-back-face { padding: 20px 16px !important; }
+  .card-front-face { padding: 20px 16px !important; }
+  .card-back-body { padding: 20px 16px 10px !important; }
+  .card-back-footer { padding: 12px 16px 16px !important; }
   /* Differential Sprint uses the same slim card treatment mid-sprint */
   .sprint-wrap--active { padding: 14px 10px 40px !important; }
   .sprint-card { border-radius: 16px !important; padding: 20px 16px !important; }
   .card-stage, .card-stage .card-inner {
-    min-height: max(460px, calc(100vh - 200px)) !important;
-    min-height: max(460px, calc(100dvh - 200px)) !important;
+    height: max(420px, calc(100vh - 200px));
+    height: max(420px, calc(100dvh - 200px));
   }
 }
 
