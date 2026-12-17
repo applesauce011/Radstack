@@ -151,7 +151,7 @@ export const abdominalSubsections = [
         back: {
           questionType: 'compare',
           comparisonTable: {
-          columns: ['Herpes', 'CMV / HIV'],
+          columns: ['Herpes', 'CMV or HIV'],
           rows: [
             { label: 'Size/number', values: ['Small, multiple', 'Large, flat (geographic)'] },
             { label: 'Appearance', values: ['Halo of edema around each ulcer', 'No halo; CMV and HIV ulcers look alike'] },
@@ -223,7 +223,8 @@ export const abdominalSubsections = [
           { label: 'Classic barium appearance', value: 'Concentric rings, the "ringed esophagus."' },
           ],
           findings: [
-            'EoE is driven by eosinophil infiltration of the esophageal mucosa. The concentric rings, also called trachealization or a feline esophagus pattern, are characteristic on barium. Unlike GERD-related strictures, EoE involves the entire esophageal length and does not respond to PPIs. Biopsy showing more than 15 eosinophils per high-power field is diagnostic.',
+            'The rings are fixed and stay on every swallow, unlike the thin, passing folds of a feline esophagus.',
+            'Biopsy confirms it (over 15 eosinophils per high-power field).',
           ],
           pearl: 'EoE fails PPIs but responds to steroids.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/eosinophilic-oesophagitis',
@@ -241,7 +242,7 @@ export const abdominalSubsections = [
           { label: 'Dysphagia lusoria', value: 'Dysphagia from compression of the esophagus by an aberrant right subclavian artery (arteria lusoria).' },
           ],
           findings: [
-            'An aberrant right subclavian artery arises as the last branch of the aortic arch, passing posterior to the esophagus to reach the right arm. This posterior impression is visible on barium swallow as a posterior oblique filling defect at the level of the aortic arch.',
+            'An aberrant right subclavian artery arises as the last branch of the aortic arch, passing posterior to the esophagus to reach the right arm. On barium swallow it makes a posterior oblique impression on the esophagus at the level of the aortic arch.',
           ],
           pearl: 'Most patients with an aberrant right subclavian artery are asymptomatic; this is high-yield for boards.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/dysphagia-lusoria',
@@ -318,7 +319,8 @@ export const abdominalSubsections = [
           { label: 'Key imaging finding', value: 'A circumferential cervical esophageal web (anterior and posterior) in the lower cervical region.' },
           ],
           findings: [
-            'Esophageal webs are thin mucosal membranes most commonly located at the cervical esophagus near the cricopharyngeus; they differ from rings in that a posterior-only web is never seen. On barium, the web appears as an anterior shelf-like projection.',
+            'A web is a thin mucosal membrane, usually just below the cricopharyngeus.',
+            'A posterior-only indentation at that level is the cricopharyngeus muscle, not a web.',
           ],
           pearl: 'Plummer-Vinson syndrome is a risk factor for esophageal and hypopharyngeal carcinoma.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/plummer-vinson-syndrome',
@@ -342,6 +344,162 @@ export const abdominalSubsections = [
           pearl: 'Folds disappearing with swallowing is the key feature distinguishing feline esophagus from true rings.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/feline-oesophagus',
           tags: ['barium', 'esophagus', 'reflux', 'normal-variant', 'fluoroscopy'],
+        },
+      },
+      {
+        id: 'abd-gi-050',
+        front: {
+          question: 'Sliding vs paraesophageal hiatal hernia: where is the GE junction, and which is more common?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Sliding (type 1)', 'Paraesophageal (type 2)'],
+          rows: [
+            { label: 'GE junction', values: ['Above the diaphragm', 'Stays below the diaphragm; the fundus rolls up beside the esophagus'] },
+            { label: 'Frequency', values: ['About 95%', 'Uncommon'] },
+          ],
+          },
+          findings: [
+            'The position of the GE junction is the whole distinction. Paraesophageal hernias are the ones more likely to incarcerate or twist into a volvulus.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/hiatus-hernia',
+        },
+      },
+      {
+        id: 'abd-gi-051',
+        front: {
+          question: 'CT shows a water-density cyst beside the esophagus in the posterior mediastinum. Diagnosis, and where are these cysts most common in the GI tract?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Esophageal (foregut) duplication cyst' },
+          { label: 'Most common site', value: 'Ileum (the esophagus is second)' },
+          ],
+          findings: [
+            'It is benign and usually found by chance in adults. In an infant, a large one can press on the esophagus or airway.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/oesophageal-duplication-cyst',
+        },
+      },
+      {
+        id: 'abd-gi-052',
+        front: {
+          question: 'Barium swallow shows a "corkscrew" distal esophagus in a patient with chest pain. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Diffuse esophageal spasm' },
+          ],
+          findings: [
+            'Uncoordinated contractions squeeze the smooth-muscle segment at many levels at once. The study is often normal between attacks, and "nutcracker esophagus" is a manometry diagnosis, not a barium one.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/diffuse-oesophageal-spasm',
+        },
+      },
+      {
+        id: 'abd-gi-053',
+        front: {
+          question: 'A patient from Latin America has a dilated esophagus with a bird\'s beak, exactly like achalasia. What else should you name?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Chagas disease (Trypanosoma cruzi)' },
+          ],
+          findings: [
+            'The parasite destroys the nerve plexus in the esophageal wall, so the LES can\'t relax. It can also cause megacolon and a dilated cardiomyopathy.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/chagas-disease',
+        },
+      },
+      {
+        id: 'abd-gi-054',
+        front: {
+          question: 'Where do pill-induced esophageal ulcers usually form?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Location', value: 'At the level of the aortic arch; the distal esophagus' },
+          ],
+          findings: [
+            'Tablets stick where the arch narrows the esophagus or where transit slows near the GE junction. Doxycycline, NSAIDs and potassium tablets taken lying down are classic culprits.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/oesophagitis',
+        },
+      },
+      {
+        id: 'abd-gi-055',
+        front: {
+          question: 'Small, round mucosal nodules in the esophagus of a healthy elderly patient with no symptoms. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Glycogenic acanthosis' },
+          ],
+          findings: [
+            'Glycogen builds up in the lining with age and is harmless. Candida plaques look similar but come with symptoms and immune suppression or a motility disorder.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/glycogenic-acanthosis',
+        },
+      },
+      {
+        id: 'abd-gi-056',
+        front: {
+          question: 'A long, smooth esophageal stricture. Besides reflux, what are the classic causes?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Prolonged nasogastric tube' },
+            { label: 'Radiation' },
+            { label: 'Caustic (lye) ingestion' },
+          ],
+          findings: [
+            'Each injures a long segment at once rather than one spot. Lye also raises the later risk of squamous cell carcinoma.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/oesophageal-stricture',
+        },
+      },
+      {
+        id: 'abd-gi-057',
+        front: {
+          question: 'A round outpouching of the esophagus just above the diaphragm. Name, and which side is it usually on?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Epiphrenic diverticulum' },
+          { label: 'Side', value: 'Right' },
+          ],
+          findings: [
+            'It is a pulsion diverticulum, pushed out by a motility disorder such as achalasia. A paraesophageal hernia in the same spot is usually on the left.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/epiphrenic-diverticulum',
+        },
+      },
+      {
+        id: 'abd-gi-089',
+        front: {
+          question: 'Esophageal leiomyoma vs squamous papilloma: which layer does each come from, and how does each look on barium?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Leiomyoma', 'Squamous papilloma'],
+          rows: [
+            { label: 'Layer', values: ['Submucosal (in the wall)', 'Mucosal (on the surface)'] },
+            { label: 'Barium look', values: ['Smooth bulge with intact mucosa', 'Small sessile polyp'] },
+          ],
+          },
+          findings: [
+            'Leiomyoma is the most common submucosal tumor of the esophagus; papilloma is the most common benign mucosal lesion.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/oesophageal-leiomyoma',
         },
       },
     ],
@@ -396,7 +554,7 @@ export const abdominalSubsections = [
             ] },
           ],
           findings: [
-            'Gastric adenocarcinoma has a peak incidence at age 70. Two-thirds arise from the distal stomach and are more likely to cause gastric outlet obstruction. On CT, the tumor extends beyond the serosa (T3 stage) and obliterates adjacent fat planes.',
+            'Gastric adenocarcinoma has a peak incidence at age 70. Two-thirds arise from the distal stomach and are more likely to cause gastric outlet obstruction. Compared with lymphoma, it is more likely to grow through the serosa into the surrounding fat.',
           ],
           pearl: 'Gastric adenocarcinoma, unlike lymphoma, causes gastric outlet obstruction and presents as a focal distal mass.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/gastric-adenocarcinoma',
@@ -520,7 +678,8 @@ export const abdominalSubsections = [
         back: {
           questionType: 'findings',
           terms: [
-            { label: 'Antrum', clarifier: 'H. pylori gastritis, Zollinger-Ellison (jejunal ulcer is the buzzword), Crohn disease (rare in the stomach)' },
+            { label: 'Antrum', clarifier: 'H. pylori gastritis, Crohn disease (rare in the stomach)' },
+            { label: 'Duodenal bulb and jejunum', clarifier: 'Zollinger-Ellison ulcers (a jejunal ulcer is the buzzword)' },
             { label: 'Fundus', clarifier: 'Ménétrier\'s disease (spares the antrum)' },
             { label: 'Posterior fundus', clarifier: 'Gastric diverticulum' },
             { label: 'Crosses the pylorus', clarifier: 'Lymphoma' },
@@ -576,6 +735,146 @@ export const abdominalSubsections = [
           pearl: 'Treatment is splenectomy.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/splenic-vein-thrombosis',
           tags: ['ct', 'stomach', 'varices', 'pancreas', 'portal-hypertension'],
+        },
+      },
+      {
+        id: 'abd-gi-058',
+        front: {
+          question: 'Carney triad vs Carney complex: what makes up each?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Carney triad', 'Carney complex'],
+          rows: [
+            { label: 'Components', values: ['GIST; pulmonary chondroma; extra-adrenal paraganglioma', 'Cardiac and skin myxomas; spotty skin pigmentation; endocrine tumors'] },
+          ],
+          },
+          findings: [
+            'The triad is seen mostly in young women. Mixing up the two Carneys is the usual trap, so tie "triad" to GIST and "complex" to myxoma.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/carney-triad',
+        },
+      },
+      {
+        id: 'abd-gi-059',
+        front: {
+          question: 'Multiple gastric ulcers vs multiple duodenal ulcers: what should each make you think of?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Multiple gastric ulcers', value: 'Chronic aspirin or NSAID use' },
+          { label: 'Multiple duodenal or jejunal ulcers', value: 'Zollinger-Ellison syndrome (gastrinoma)' },
+          ],
+          findings: [
+            'Aspirin harms the stomach far more than the duodenum. Ordinary duodenal ulcers are single, so several, or any beyond the bulb, point to excess gastrin.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/zollinger-ellison-syndrome',
+        },
+      },
+      {
+        id: 'abd-gi-060',
+        front: {
+          question: 'The fine reticular "areae gastricae" pattern on double contrast: when does it enlarge, and what erases it?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Enlarges', value: 'Older age; H. pylori gastritis; next to an ulcer' },
+          { label: 'Erased by', value: 'Cancer; atrophic gastritis' },
+          ],
+          findings: [
+            'It is the normal surface texture of the gastric mucosa. Inflammation swells it, while anything that destroys or flattens the mucosa wipes it out.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/areae-gastricae',
+        },
+      },
+      {
+        id: 'abd-gi-061',
+        front: {
+          question: 'The antrum is narrowed and tapered into a "ram\'s horn" stomach. What are the causes?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Scarring from peptic ulcer disease' },
+            { label: 'Granulomatous disease', clarifier: 'Crohn disease, sarcoid, TB, syphilis' },
+            { label: 'Scirrhous carcinoma' },
+          ],
+          findings: [
+            'Anything that scars or infiltrates the antrum stiffens it into a cone. The stomach is the most common GI site of sarcoid.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/rams-horn-sign',
+        },
+      },
+      {
+        id: 'abd-gi-062',
+        front: {
+          question: 'CT shows a round "left adrenal mass" behind the gastric fundus. What is it often, and how do you prove it?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Gastric diverticulum (posterior fundus)' },
+          { label: 'Proof', value: 'Find the normal left adrenal separately; the "mass" may hold air or oral contrast' },
+          ],
+          findings: [
+            'This is the classic adrenal mimic. Oral contrast or a change in the patient\'s position fills the diverticulum and settles the question.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/gastric-diverticulum',
+        },
+      },
+      {
+        id: 'abd-gi-063',
+        front: {
+          question: 'Multiple small "bull\'s-eye" nodules in the stomach wall. Most likely metastatic source?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Source', value: 'Melanoma' },
+          ],
+          findings: [
+            'Mets to the stomach are rare, and melanoma is the classic one. Breast (lobular) and lung mets instead infiltrate the wall and give a linitis plastica look.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/gastric-metastases',
+        },
+      },
+      {
+        id: 'abd-gi-064',
+        front: {
+          question: 'Years after a Roux-en-Y gastric bypass, a patient regains weight. Contrast flows from the pouch into the excluded stomach. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Gastro-gastric fistula' },
+          ],
+          findings: [
+            'The staple line slowly breaks down and reconnects the pouch to the old stomach, so food skips the restriction. It is often painless.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/roux-en-y-gastric-bypass-surgery',
+        },
+      },
+      {
+        id: 'abd-gi-065',
+        front: {
+          question: 'Billroth I vs Billroth II: what is the stomach joined to, and what does that mean for complications?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Billroth I', 'Billroth II'],
+          rows: [
+            { label: 'Stomach joined to', values: ['Duodenum', 'Jejunum'] },
+            { label: 'Key risk', values: ['Less postoperative gastritis', 'Afferent loop syndrome'] },
+          ],
+          },
+          findings: [
+            'Both remove the pylorus, so both can cause dumping. Only Billroth II leaves a blind duodenal limb, which is why afferent loop syndrome follows it alone.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/billroth-ii-gastrojejunostomy',
         },
       },
     ],
@@ -793,6 +1092,156 @@ export const abdominalSubsections = [
           tags: ['ct', 'small-bowel', 'trauma', 'shock', 'emergency'],
         },
       },
+      {
+        id: 'abd-gi-066',
+        front: {
+          question: 'A small bowel series shows dilated loops with thin folds packed tightly together ("hidebound"). Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Scleroderma' },
+          ],
+          findings: [
+            'Muscle atrophy lets the loops dilate while the thin folds bunch together. Sprue also dilates bowel, but its folds are fewer and washed out (moulage sign).',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/hide-bound-sign-bowel',
+        },
+      },
+      {
+        id: 'abd-gi-067',
+        front: {
+          question: 'Target (bull\'s-eye) lesions in the small bowel: what causes a single one, and what causes many?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Single', clarifier: 'GIST, adenocarcinoma, lymphoma, ectopic pancreatic rest, melanoma met' },
+            { label: 'Multiple', clarifier: 'Melanoma mets, lymphoma' },
+          ],
+          findings: [
+            'A target is a submucosal mass with a central ulcer. Many targets mean spread through the blood or lymphatics, so think of melanoma first.',
+          ],
+        },
+      },
+      {
+        id: 'abd-gi-068',
+        front: {
+          question: 'On barium, the duodenal bulb is deformed into a clover-leaf shape. What does it mean?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Meaning', value: 'Scarring from an old, healed duodenal ulcer' },
+          ],
+          findings: [
+            'The scar pulls the wall in at the ulcer site, so the rest of the bulb bulges out around it in lobes.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/duodenal-ulcer',
+        },
+      },
+      {
+        id: 'abd-gi-069',
+        front: {
+          question: 'Jejunal diverticula: which border do they arise from, and what complication is classic?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Border', value: 'Mesenteric' },
+          { label: 'Complication', value: 'Bacterial overgrowth with malabsorption' },
+          ],
+          findings: [
+            'They form where vessels pierce the wall on the mesenteric side, the opposite of a Meckel diverticulum. Stasis in the pouches lets bacteria multiply.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/jejunoileal-diverticula',
+        },
+      },
+      {
+        id: 'abd-gi-070',
+        front: {
+          question: 'Small bowel nodules on barium: what does each pattern suggest?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Fine, sand-like nodules in the jejunum', clarifier: 'Whipple disease or MAI' },
+            { label: 'Uniform 2 to 4 mm nodules', clarifier: 'Lymphoid hyperplasia' },
+            { label: 'Larger nodules of varying size', clarifier: 'Metastases (melanoma)' },
+          ],
+          findings: [
+            'Nodule size and uniformity narrow the list fast. Whipple and MAI look the same on imaging, so the stain (PAS vs acid-fast) settles it.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/whipple-disease',
+        },
+      },
+      {
+        id: 'abd-gi-071',
+        front: {
+          question: 'Bowel injury after trauma: which CT signs are direct, and which are indirect?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Direct', clarifier: 'Oral contrast outside the bowel, active mesenteric bleeding' },
+            { label: 'Indirect', clarifier: 'Mesenteric fat stranding, fluid between bowel loops' },
+          ],
+          findings: [
+            'Direct signs prove injury; indirect signs only raise suspicion, and their absence doesn\'t exclude it. If a leak is possible, use water-soluble contrast, never barium.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/bowel-and-mesenteric-trauma',
+        },
+      },
+      {
+        id: 'abd-gi-082',
+        front: {
+          question: 'A long, thread-like filling defect in the small bowel barium column. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Ascaris (roundworm)' },
+          ],
+          findings: [
+            'The worm often swallows barium, so a thin white line runs down the middle of the defect. Ascaris can also wander into the bile ducts and cause pancreatitis.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/ascariasis',
+        },
+      },
+      {
+        id: 'abd-gi-083',
+        front: {
+          question: 'CT of a small bowel obstruction shows bubbly, stool-like contents inside a dilated small bowel loop. Name, and what does it point to?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Small bowel feces sign' },
+          { label: 'Points to', value: 'The transition point, usually just downstream' },
+          ],
+          findings: [
+            'Slow transit lets the contents thicken and mix with gas. It suggests a longer-standing obstruction and helps find the site.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/small-bowel-faeces-sign-2',
+        },
+      },
+      {
+        id: 'abd-gi-084',
+        front: {
+          question: 'A U-shaped dilated small bowel loop, with its mesenteric vessels converging on one point and a whirl. Diagnosis, and why does it matter?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Closed-loop obstruction' },
+          { label: 'Why', value: 'High risk of strangulation, so it needs surgery' },
+          ],
+          findings: [
+            'The loop is blocked at two adjacent points, usually by an adhesion or a hernia, so it can\'t decompress. Watch for poor wall enhancement and mesenteric fluid.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/closed-loop-obstruction',
+        },
+      },
     ],
   },
 
@@ -839,7 +1288,7 @@ export const abdominalSubsections = [
         back: {
           questionType: 'define',
           parts: [
-          { label: 'Cobblestoning', value: 'Raised islands of mucosa separated by linear ulcers running perpendicular to the bowel lumen; pathognomonic for Crohn disease.' },
+          { label: 'Cobblestoning', value: 'Raised islands of mucosa separated by linear ulcers running perpendicular to the bowel lumen; classic for Crohn disease.' },
           { label: 'Other Crohn buzzwords', value: [
               'Skip lesions',
               'Squaring of folds (early, obstructive lymphedema)',
@@ -870,11 +1319,11 @@ export const abdominalSubsections = [
               'Crohn\'s disease',
               'C. difficile',
             ] },
-          { label: 'Key CT findings', value: 'Gaseous colonic dilation over 6 cm (transverse colon on upright film), loss of haustra, pseudopolyps.' },
+          { label: 'Key CT findings', value: 'Colonic dilation over 6 cm, usually the transverse colon, with loss of haustra and pseudopolyps.' },
           { label: 'Critical management point', value: 'Do NOT perform barium enema, due to perforation risk.' },
           ],
           findings: [
-            'Toxic megacolon is a life-threatening complication of severe colitis where transmural inflammation paralyzes the colonic muscularis, causing massive dilation. The transverse colon dilates most prominently on upright films because gas rises.',
+            'Inflammation through the whole wall paralyzes the colon, so it balloons with gas.',
           ],
           pearl: 'Peritonitis can occur without perforation, a testable point.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/toxic-megacolon',
@@ -898,7 +1347,8 @@ export const abdominalSubsections = [
           ],
           },
           findings: [
-            'Sigmoid volvulus is the most common adult colonic volvulus; on barium, the bird\'s beak or inverted 3 sign (Frimann-Dahl\'s sign) shows 3 dense lines converging at the obstruction site. Ogilvie syndrome (pseudo-obstruction) is an important mimic to exclude, since it shows colonic dilation without a true mechanical transition point.',
+            'The coffee bean is the twisted, gas-filled loop; Frimann-Dahl\'s sign is its walls converging on the twist.',
+            'Ogilvie syndrome is the mimic: diffuse dilation with no twist.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/sigmoid-volvulus',
           tags: ['xray', 'ct', 'large-bowel', 'volvulus', 'emergency'],
@@ -1049,7 +1499,7 @@ export const abdominalSubsections = [
           findings: [
             'Typhlitis (Greek: typhlon = cecum) occurs when severely neutropenic patients cannot mount an immune response against bacteria that normally colonize the cecum. The cecum is preferentially involved because of its large surface area and relative stasis. CT findings include cecal wall thickening over 3 mm, mucosal hyperenhancement, and pericolonic fat stranding.',
           ],
-          pearl: 'Pneumatosis intestinalis indicates transmural ischemia and is a medical emergency with risk of perforation.',
+          pearl: 'In typhlitis, pneumatosis suggests the wall is dying and perforation is near.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/neutropenic-colitis',
           tags: ['ct', 'large-bowel', 'infection', 'neutropenia', 'oncology'],
         },
@@ -1092,6 +1542,265 @@ export const abdominalSubsections = [
           pearl: 'Amebiasis distinctly spares the terminal ileum, which helps distinguish it from Crohn\'s.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/gastrointestinal-tuberculosis',
           tags: ['barium', 'small-bowel', 'infection', 'tb', 'giardia'],
+        },
+      },
+      {
+        id: 'abd-biliary-005',
+        front: {
+          question: 'Which two infections cause a "coned cecum", and how do they differ?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Entamoeba histolytica', 'Tuberculosis'],
+          rows: [
+            { label: 'Location', values: ['Cecum + ascending colon; spares the terminal ileum', 'Ileocecal region + terminal ileum'] },
+            { label: 'Classic signs', values: ['Flask-shaped ulcers', 'Fleischner sign (gaping IC valve), Stierlin sign (TI narrowing)'] },
+          ],
+          },
+          findings: [
+            'The coned cecum represents fibrosis and contraction of the cecum. Amebiasis is distinctive in that it affects the cecum but spares the terminal ileum, unlike TB and Crohn\'s.',
+          ],
+          pearl: 'Amebiasis spares the terminal ileum; TB (and Crohn disease) involve it.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/caecal-tuberculosis',
+          tags: ['barium', 'large-bowel', 'infection', 'tb', 'ameba'],
+        },
+      },
+      {
+        id: 'abd-gi-072',
+        front: {
+          question: 'A patient with long-standing ulcerative colitis has an enlarged lymph node beside the colon. What should you suspect?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Suspect', value: 'Colorectal cancer' },
+          ],
+          findings: [
+            'UC doesn\'t usually enlarge nodes (Crohn disease does), and its cancer risk is higher. A big node in UC is cancer until proven otherwise.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/ulcerative-colitis',
+        },
+      },
+      {
+        id: 'abd-gi-073',
+        front: {
+          question: 'Mouth and genital ulcers, Crohn-like ulcers in the ileocecal region, and a pulmonary artery aneurysm. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Behçet disease' },
+          ],
+          findings: [
+            'It is a vasculitis of vessels of every size. In the gut it favors the ileocecal region, so it can look just like Crohn disease.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/behcet-disease-2',
+        },
+      },
+      {
+        id: 'abd-gi-074',
+        front: {
+          question: 'Ultrasound shows a cystic, tube-shaped mass at the tip of the cecum with layered internal echoes (onion skin). Diagnosis, and what can it lead to?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Appendiceal mucocele' },
+          { label: 'Risk', value: 'Rupture, causing pseudomyxoma peritonei' },
+          ],
+          findings: [
+            'A mucinous tumor fills the appendix with mucin laid down in layers. Curved calcification in its wall on CT is another clue.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/appendiceal-mucocele-2',
+        },
+      },
+      {
+        id: 'abd-gi-075',
+        front: {
+          question: 'An elderly inpatient has massive dilation of the whole colon but no transition point. Diagnosis, and the main danger?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Colonic pseudo-obstruction (Ogilvie syndrome)' },
+          { label: 'Danger', value: 'Cecal ischemia and perforation' },
+          ],
+          findings: [
+            'It is a motility failure after serious illness or surgery, not a blockage, which is why no transition point is found.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/colonic-pseudo-obstruction-1',
+        },
+      },
+      {
+        id: 'abd-gi-076',
+        front: {
+          question: 'Clusters of phleboliths around the rectum in a young adult. Diagnosis, and which syndromes go with it?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Rectal cavernous hemangioma' },
+          { label: 'Syndromes', value: 'Klippel-Trenaunay; blue rubber bleb nevus' },
+          ],
+          findings: [
+            'Phleboliths are calcified clots in slow-flowing venous channels. The lesion is rare but can bleed heavily.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/blue-rubber-bleb-naevus-syndrome-1',
+        },
+      },
+      {
+        id: 'abd-gi-077',
+        front: {
+          question: 'An immunosuppressed patient has colitis with deep colonic ulcers. Likely organism, and the main risk?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Organism', value: 'CMV' },
+          { label: 'Risk', value: 'Perforation' },
+          ],
+          findings: [
+            'CMV infects the small vessels in the wall, so the ulcers are deep and ischemic. Biopsy shows Cowdry type A inclusions.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/gastrointestinal-cytomegalovirus-infection',
+        },
+      },
+      {
+        id: 'abd-gi-078',
+        front: {
+          question: 'An elderly woman has watery diarrhea with low sodium and potassium, and a large mass in the rectum. Name the syndrome.',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Syndrome', value: 'McKittrick-Wheelock syndrome (a secreting villous adenoma)' },
+          ],
+          findings: [
+            'The villous adenoma pours out mucus rich in salt and potassium. Villous adenomas also carry the highest cancer risk of the adenoma types.',
+          ],
+        },
+      },
+      {
+        id: 'abd-gi-079',
+        front: {
+          question: 'A smooth submucosal colon mass measures fat density on CT. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Colonic lipoma' },
+          ],
+          findings: [
+            'Fat density makes the diagnosis, and it is the second most common benign colon tumor after adenoma. A large one can lead an intussusception.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/colonic-lipoma-1',
+        },
+      },
+      {
+        id: 'abd-gi-080',
+        front: {
+          question: 'Rectal cancer is almost always adenocarcinoma. If the pathology says squamous cell carcinoma, what is the likely cause?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Cause', value: 'HPV (the tumor arises from the anal canal)' },
+          ],
+          findings: [
+            'About 98% of rectal cancers are adenocarcinoma. Squamous cell cancer comes from the squamous lining of the anal canal, which HPV infects.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/anal-cancer',
+        },
+      },
+      {
+        id: 'abd-gi-081',
+        front: {
+          question: 'An older adult has polyps throughout the stomach, small bowel and colon, plus hair loss, nail changes and skin pigmentation. Syndrome?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Syndrome', value: 'Cronkhite-Canada syndrome' },
+          ],
+          findings: [
+            'Unlike the other polyposis syndromes, it isn\'t inherited and starts late in life. The skin, hair and nail changes are the giveaway.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/cronkhite-canada-syndrome-1',
+        },
+      },
+      {
+        id: 'abd-gi-085',
+        front: {
+          question: 'Cecal volvulus vs cecal bascule: what is the difference?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Cecal volvulus', 'Cecal bascule'],
+          rows: [
+            { label: 'Mechanism', values: ['The cecum twists on its mesentery', 'The cecum folds forward and up, without a twist'] },
+            { label: 'Mesenteric whirl', values: ['Present', 'Absent'] },
+          ],
+          },
+          findings: [
+            'Both put a dilated cecum in the mid abdomen. Many surgeons doubt the bascule exists and see it as a local ileus.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/caecal-bascule',
+        },
+      },
+      {
+        id: 'abd-gi-086',
+        front: {
+          question: 'A single juvenile polyp vs juvenile polyposis syndrome: how do they differ?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Sporadic juvenile polyp', 'Juvenile polyposis syndrome'],
+          rows: [
+            { label: 'Number', values: ['Usually one', 'Many'] },
+            { label: 'Cancer risk', values: ['None', 'Higher colorectal and gastric cancer risk'] },
+          ],
+          },
+          findings: [
+            '"Juvenile" names the polyp type (a hamartoma), not the patient\'s age. Many polyps mean an inherited syndrome and lifelong screening.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/juvenile-polyposis-syndrome',
+        },
+      },
+      {
+        id: 'abd-gi-087',
+        front: {
+          question: 'Ischemic colitis: which watershed areas are most often hit, and which part is usually spared?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Watershed areas', value: 'Splenic flexure; rectosigmoid junction' },
+          { label: 'Spared', value: 'The rectum' },
+          ],
+          findings: [
+            'Watershed areas sit at the edge of two arterial territories. The rectum has a dual blood supply, so rectal involvement points to another cause.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/ischaemic-colitis',
+        },
+      },
+      {
+        id: 'abd-gi-088',
+        front: {
+          question: 'An elderly bedbound patient has a large fecal mass distending the rectosigmoid, with wall thickening and stranding. Diagnosis, and the danger?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Stercoral colitis' },
+          { label: 'Danger', value: 'Pressure necrosis and perforation' },
+          ],
+          findings: [
+            'Hard stool presses on the wall and cuts off its blood supply. Free air or a wall defect next to the stool mass means perforation.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/stercoral-colitis',
         },
       },
     ],
@@ -1163,7 +1872,7 @@ export const abdominalSubsections = [
           findings: [
             'FNH is the second most common benign liver lesion, believed to be an AVM-related hamartomatous response. It contains normal hepatocytes, hence OATP uptake and Eovist enhancement on delayed phase, abnormally arranged bile ducts, and Kupffer cells, hence sulfur colloid uptake in 30-40% of cases.',
           ],
-          pearl: 'FNH is not related to OCP use, unlike hepatic adenoma; the central scar, which enhances in FNH but not in fibrolamellar HCC, is the key distinguishing feature from adenoma.',
+          pearl: 'Unlike adenoma, FNH isn\'t caused by OCPs. Its scar is T2 bright and enhances late; the fibrolamellar HCC scar is T2 dark and doesn\'t enhance.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/focal-nodular-hyperplasia',
           tags: ['mri', 'ct', 'liver', 'fnh', 'benign'],
         },
@@ -1342,7 +2051,7 @@ export const abdominalSubsections = [
           findings: [
             'Budd-Chiari results in centrilobular congestion and necrosis. The caudate lobe is massively enlarged because its own hepatic veins drain directly to the IVC, independent of the obstructed main hepatic veins. Regenerative nodules in Budd-Chiari are T1 bright, T2 dark, distinguishing them from HCC (T2 bright).',
           ],
-          pearl: 'Large (over 10 cm) and small (under 4 cm) nodules coexisting in Budd-Chiari suggest a benign process; consider the diagnosis in a pregnant woman given the hypercoagulable state.',
+          pearl: 'Many (often more than 10) small (under 4 cm) T1-bright nodules favor benign regenerative nodules over HCC. Think of Budd-Chiari in a pregnant or hypercoagulable patient.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/budd-chiari-syndrome',
           tags: ['ct', 'mri', 'us', 'liver', 'budd-chiari', 'vascular'],
         },
@@ -1520,6 +2229,351 @@ export const abdominalSubsections = [
           tags: ['us', 'liver', 'transplant', 'doppler', 'vascular'],
         },
       },
+      {
+        id: 'abd-liver-019',
+        front: {
+          question: 'Which parts of the liver have no peritoneal covering, and why does an injury there matter?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Uncovered parts', value: 'Bare area; porta hepatis; gallbladder fossa' },
+          { label: 'Why it matters', value: 'Bleeding from the bare area goes into the retroperitoneum' },
+          ],
+          findings: [
+            'The bare area lies directly on the diaphragm. A laceration there can bleed with little or no free fluid in the peritoneal cavity.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/liver',
+        },
+      },
+      {
+        id: 'abd-liver-020',
+        front: {
+          question: 'What is the most common hepatic arterial variant, and the most common biliary variant?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Arterial', clarifier: 'Replaced right hepatic artery from the SMA' },
+            { label: 'Biliary', clarifier: 'Right posterior duct draining into the left hepatic duct' },
+          ],
+          findings: [
+            'Both matter before liver surgery or transplant, because an unrecognized variant can be tied off or cut.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/variant-hepatic-arterial-anatomy',
+        },
+      },
+      {
+        id: 'abd-liver-021',
+        front: {
+          question: 'How do you recognize the late arterial phase on liver CT, and why does it matter?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Recognize it', value: 'Contrast in the hepatic artery and portal vein, but not yet in the hepatic veins' },
+          { label: 'Why', value: 'It is the key phase for HCC (arterial hyperenhancement)' },
+          ],
+          findings: [
+            'It comes about 25 to 30 seconds after injection. The portal venous phase (about 70 seconds) is where washout and hypovascular mets show best.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/late-arterial-phase',
+        },
+      },
+      {
+        id: 'abd-liver-022',
+        front: {
+          question: 'On MRI, how do regenerative nodules, dysplastic nodules and HCC differ?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Regenerative', 'Dysplastic', 'HCC'],
+          rows: [
+            { label: 'T1 / T2', values: ['Dark / dark (iron)', 'Bright / dark', 'T2 bright'] },
+            { label: 'Arterial enhancement', values: ['No', 'Usually no', 'Yes'] },
+          ],
+          },
+          findings: [
+            'As a nodule becomes cancer, it switches from portal to arterial blood and gains water. A T2-bright focus inside a T2-dark nodule ("nodule within a nodule") means HCC is starting.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/nodule-in-nodule-appearance-liver-2',
+        },
+      },
+      {
+        id: 'abd-liver-023',
+        front: {
+          question: 'Eovist vs MultiHance: how much goes into bile, and when do you image for a bile leak?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Eovist (gadoxetate)', 'MultiHance (gadobenate)'],
+          rows: [
+            { label: 'Biliary excretion', values: ['About 50%', 'About 5%'] },
+            { label: 'Bile leak imaging', values: ['At 20 minutes', 'Much later (45 minutes to 3 hours)'] },
+          ],
+          },
+          findings: [
+            'Both act like ordinary extracellular agents at first. The more of the agent that goes into bile, the sooner the ducts light up.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/gadoxetate-disodium',
+        },
+      },
+      {
+        id: 'abd-liver-024',
+        front: {
+          question: 'Multifocal, bleeding liver tumors in a worker exposed to vinyl chloride. Diagnosis, and which other exposures are linked?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Hepatic angiosarcoma' },
+          { label: 'Other exposures', value: 'Thorotrast; arsenic; radiation' },
+          ],
+          findings: [
+            'It is the most common primary sarcoma of the liver. The tumors are vascular and fragile, so the patient may present with hemoperitoneum.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/hepatic-angiosarcoma',
+        },
+      },
+      {
+        id: 'abd-liver-025',
+        front: {
+          question: 'A multiloculated cystic liver mass with septations in a middle-aged woman. Diagnosis, and can imaging exclude cancer?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Biliary cystadenoma' },
+          { label: 'Exclude cancer?', value: 'No, it can\'t be told apart from cystadenocarcinoma' },
+          ],
+          findings: [
+            'Simple cysts don\'t have septa. Since cancer can\'t be ruled out on imaging, these are usually removed.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/mucinous-cystic-neoplasm-of-the-liver-and-biliary-system',
+        },
+      },
+      {
+        id: 'abd-liver-026',
+        front: {
+          question: 'A liver mass in a patient with tuberous sclerosis. Diagnosis, and does it always contain visible fat?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Hepatic angiomyolipoma' },
+          { label: 'Fat', value: 'No, about half have none visible' },
+          ],
+          findings: [
+            'Unlike renal AML, the liver version often lacks bulk fat, so it can mimic HCC or adenoma. When fat is present, it is bright on ultrasound.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/hepatic-angiomyolipoma-1',
+        },
+      },
+      {
+        id: 'abd-liver-027',
+        front: {
+          question: 'Multiple AVMs in the liver and lungs. Syndrome, and what is the classic complication of the lung AVMs?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Syndrome', value: 'Hereditary hemorrhagic telangiectasia (Osler-Weber-Rendu)' },
+          { label: 'Lung AVM complication', value: 'Brain abscess' },
+          ],
+          findings: [
+            'Lung AVMs let clots and bacteria skip the lung\'s filter and reach the brain. In the liver, the shunting greatly enlarges the hepatic artery.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/hereditary-haemorrhagic-telangiectasia',
+        },
+      },
+      {
+        id: 'abd-liver-028',
+        front: {
+          question: 'A young woman with pelvic inflammatory disease has RUQ pain, and CT shows enhancement of the front of the liver capsule. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Fitz-Hugh-Curtis syndrome' },
+          ],
+          findings: [
+            'Gonorrhea or chlamydia spreads up the right paracolic gutter and inflames the liver capsule. Look in the pelvis for a tubo-ovarian abscess.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/fitz-hugh-curtis-syndrome',
+        },
+      },
+      {
+        id: 'abd-liver-029',
+        front: {
+          question: 'Ultrasound shows bright portal vein walls standing out against a dark, swollen liver ("starry sky"). Most likely cause?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Cause', value: 'Acute hepatitis' },
+          ],
+          findings: [
+            'Edema darkens the liver, so the normally bright walls around the portal triads stand out. The sign is not specific.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/acute-hepatitis',
+        },
+      },
+      {
+        id: 'abd-liver-030',
+        front: {
+          question: 'Budd-Chiari vs veno-occlusive disease: which veins are blocked, and what causes each?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Budd-Chiari', 'Veno-occlusive disease'],
+          rows: [
+            { label: 'Level', values: ['Main hepatic veins or IVC', 'Tiny hepatic venules; the main veins stay open'] },
+            { label: 'Classic cause', values: ['A clotting tendency (pregnancy is the board classic)', 'Chemotherapy and radiation (marrow transplant); bush tea'] },
+          ],
+          },
+          findings: [
+            'In veno-occlusive disease, Doppler shows open hepatic veins, while portal flow can be slow, reversed or to-and-fro.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/sinusoidal-obstruction-syndrome-1',
+        },
+      },
+      {
+        id: 'abd-liver-031',
+        front: {
+          question: 'A tangle of small vessels replaces the portal vein at the porta hepatis. Name, and what does it tell you?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Cavernous transformation of the portal vein' },
+          { label: 'Meaning', value: 'The portal vein has been blocked for some time' },
+          ],
+          findings: [
+            'Collateral veins grow around the clot and can refill the right and left portal branches. It marks a chronic, not a fresh, thrombosis.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/cavernous-transformation-of-the-portal-vein',
+        },
+      },
+      {
+        id: 'abd-liver-032',
+        front: {
+          question: 'A woman being treated for metastatic breast cancer develops a lumpy liver contour that looks cirrhotic. Name?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Pseudocirrhosis' },
+          ],
+          findings: [
+            'Treated liver mets shrink and scar, pulling the capsule in. Treated breast cancer is by far the most common cause, and portal hypertension can follow.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pseudocirrhosis',
+        },
+      },
+      {
+        id: 'abd-liver-033',
+        front: {
+          question: 'A cirrhotic patient has edema of the right colon wall that looks like colitis. Diagnosis, and does it go away?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Portal hypertensive colopathy' },
+          { label: 'Course', value: 'It resolves after liver transplant' },
+          ],
+          findings: [
+            'Venous congestion swells the bowel wall. It favors the right colon because the left side drains off through more collaterals (splenorenal shunt, gastric varices).',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/portal-hypertensive-gastroenterocolopathy',
+        },
+      },
+      {
+        id: 'abd-liver-034',
+        front: {
+          question: 'In cirrhosis with reversed (hepatofugal) portal flow, where does the blood in the portal vein come from?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Source', value: 'The hepatic artery, shunted into portal branches' },
+          ],
+          findings: [
+            'High resistance in the liver makes the artery open small links into the portal system. The same arterioportal shunting causes subcapsular THADs.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/hepatofugal-2',
+        },
+      },
+      {
+        id: 'abd-liver-035',
+        front: {
+          question: 'In a living donor liver transplant, which segments go to an adult and which to a child?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Adult', value: 'Right lobe (segments 5 to 8)' },
+          { label: 'Child', value: 'Left lateral segment (segments 2 and 3)' },
+          ],
+          findings: [
+            'A child needs far less liver volume. The donor\'s remaining liver regrows fast, nearly doubling within weeks.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/liver-transplantation',
+        },
+      },
+      {
+        id: 'abd-liver-036',
+        front: {
+          question: 'An AIDS patient has hypoechoic bands around the portal veins that look like dilated bile ducts. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Kaposi sarcoma' },
+          ],
+          findings: [
+            'The tumor spreads along the portal tracts. Unlike dilated ducts, the bands don\'t connect to the biliary tree.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/kaposi-sarcoma',
+        },
+      },
+      {
+        id: 'abd-liver-037',
+        front: {
+          question: 'ADPKD vs ARPKD: what happens in the liver?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['ADPKD', 'ARPKD'],
+          rows: [
+            { label: 'Liver', values: ['Multiple cysts', 'Hepatic fibrosis'] },
+          ],
+          },
+          findings: [
+            'The fibrosis of ARPKD leads to portal hypertension in childhood. ADPKD liver cysts are usually harmless but can grow very large.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/autosomal-recessive-polycystic-kidney-disease',
+        },
+      },
+      {
+        id: 'abd-liver-038',
+        front: {
+          question: 'A giant liver hemangioma with low platelets and bleeding. Name the syndrome.',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Syndrome', value: 'Kasabach-Merritt syndrome' },
+          ],
+          findings: [
+            'Platelets get trapped and used up inside the huge vascular tumor, causing a consumptive coagulopathy.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/kasabach-merritt-syndrome-1',
+        },
+      },
     ],
   },
 
@@ -1619,28 +2673,6 @@ export const abdominalSubsections = [
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/primary-biliary-cirrhosis',
           tags: ['mrcp', 'biliary', 'pbc', 'autoimmune', 'cirrhosis'],
-        },
-      },
-      {
-        id: 'abd-biliary-005',
-        front: {
-          question: 'What are the three diseases causing a "coned cecum" appearance, and how do they differ?',
-        },
-        back: {
-          questionType: 'compare',
-          comparisonTable: {
-          columns: ['Entamoeba histolytica', 'Tuberculosis'],
-          rows: [
-            { label: 'Location', values: ['Cecum + ascending colon; spares the terminal ileum', 'Ileocecal region + terminal ileum'] },
-            { label: 'Classic signs', values: ['Flask-shaped ulcers', 'Fleischner sign (gaping IC valve), Stierlin sign (TI narrowing)'] },
-          ],
-          },
-          findings: [
-            'The coned cecum represents fibrosis and contraction of the cecum. Amebiasis is distinctive in that it affects the cecum but spares the terminal ileum, unlike TB and Crohn\'s.',
-          ],
-          pearl: 'Ileocecal TB carries a risk of Oriental cholangiohepatitis-related cholangiocarcinoma in endemic regions of the East.',
-          radiopaediaUrl: 'https://radiopaedia.org/articles/caecal-tuberculosis',
-          tags: ['barium', 'large-bowel', 'infection', 'tb', 'ameba'],
         },
       },
       {
@@ -1757,6 +2789,146 @@ export const abdominalSubsections = [
           pearl: 'A cholangiocarcinoma stricture is long with shouldering, while a benign stricture is short and abrupt.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/recurrent-pyogenic-cholangitis',
           tags: ['mrcp', 'biliary', 'cholangitis', 'cholangiocarcinoma', 'infection'],
+        },
+      },
+      {
+        id: 'abd-biliary-011',
+        front: {
+          question: 'AIDS cholangiopathy vs PSC on MRCP: what sets AIDS cholangiopathy apart?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['AIDS cholangiopathy', 'PSC'],
+          rows: [
+            { label: 'Papilla', values: ['Papillary stenosis (in about 60%)', 'Normal'] },
+            { label: 'Small duct outpouchings', values: ['Absent', 'Present'] },
+          ],
+          },
+          findings: [
+            'Cryptosporidium or CMV infects the duct lining in advanced AIDS. Otherwise the beaded strictures look a lot like PSC.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/aids-cholangiopathy',
+        },
+      },
+      {
+        id: 'abd-biliary-012',
+        front: {
+          question: 'A Southeast Asian patient has dilated bile ducts packed with pigment stones, worse in the left lobe. Diagnosis, and the duct buzzword?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Recurrent pyogenic (Oriental) cholangitis' },
+          { label: 'Buzzword', value: 'Straight, rigid intrahepatic ducts' },
+          ],
+          findings: [
+            'Liver flukes and Ascaris are linked to it. The left ducts drain at a flatter angle, so stones collect there; cholangiocarcinoma risk is high.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/recurrent-pyogenic-cholangiohepatitis-1',
+        },
+      },
+      {
+        id: 'abd-biliary-013',
+        front: {
+          question: 'The CBD and pancreatic duct join well above the sphincter of Oddi. Name, and the two problems it causes?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Long common channel (pancreaticobiliary maljunction)' },
+          { label: 'Problems', value: 'Pancreatitis; type 1 choledochal cyst' },
+          ],
+          findings: [
+            'With no sphincter between them, bile and pancreatic juice reflux into each other\'s ducts. Enzymes in the bile duct are thought to damage and dilate it.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/anomalous-pancreaticobiliary-junction',
+        },
+      },
+      {
+        id: 'abd-biliary-014',
+        front: {
+          question: 'Malignant vs benign bile duct stricture on MRCP or ERCP?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Malignant', 'Benign'],
+          rows: [
+            { label: 'Length', values: ['Long', 'Short'] },
+            { label: 'Edges', values: ['Shouldered, irregular', 'Smooth'] },
+          ],
+          },
+          findings: [
+            'Benign strictures usually follow surgery, stones or pancreatitis. Shouldering means a mass is pushing into the duct.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/bile-duct-stricture',
+        },
+      },
+      {
+        id: 'abd-biliary-015',
+        front: {
+          question: 'Bile leaks after cholecystectomy, but the cystic duct stump is intact. Which small duct is the usual source?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Source', value: 'Duct of Luschka (a small accessory duct in the gallbladder bed)' },
+          ],
+          findings: [
+            'It runs in the gallbladder fossa and is easily cut during surgery. A HIDA scan or Eovist MRI shows where the bile is leaking.',
+          ],
+        },
+      },
+      {
+        id: 'abd-biliary-016',
+        front: {
+          question: 'The gallbladder fossa shows a bright curved line with shadowing behind it. What are the three causes, and what shadow does each make?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Gallbladder full of stones', clarifier: 'clean shadow' },
+            { label: 'Porcelain gallbladder', clarifier: 'variable shadow' },
+            { label: 'Emphysematous cholecystitis', clarifier: 'dirty shadow (gas)' },
+          ],
+          findings: [
+            'Stones and calcium absorb sound and leave a clean shadow; gas scatters it and leaves a dirty one. Emphysematous cholecystitis is the emergency of the three.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/wall-echo-shadow-sign-ultrasound',
+        },
+      },
+      {
+        id: 'abd-biliary-017',
+        front: {
+          question: 'On ultrasound, which two findings together best support acute cholecystitis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Findings', value: 'Gallstones; a sonographic Murphy sign' },
+          ],
+          findings: [
+            'The pair has a high positive predictive value. Wall thickening over 3 mm and fluid around the gallbladder support it but are nonspecific (heart failure and hepatitis cause them too).',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/acute-cholecystitis',
+        },
+      },
+      {
+        id: 'abd-biliary-018',
+        front: {
+          question: 'Acute cholecystitis with strands of membrane floating in the gallbladder and an uneven wall. Diagnosis, and why may the Murphy sign be missing?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Gangrenous cholecystitis' },
+          { label: 'Missing Murphy sign', value: 'The dead wall has lost its nerves' },
+          ],
+          findings: [
+            'It needs urgent surgery because it can perforate. Missing wall enhancement on CT is another clue.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/gangrenous-cholecystitis',
         },
       },
     ],
@@ -1968,7 +3140,7 @@ export const abdominalSubsections = [
           findings: [
             'Pseudoaneurysms develop when pancreatic enzymes erode through the wall of adjacent arteries, appearing as enhancing foci within pseudocysts or peripancreatic collections; rupture causes massive hemorrhage, and active bleeding appears as high-attenuation material on CT. Splenic vein thrombosis from pancreatitis causes left-sided portal hypertension with isolated gastric varices.',
           ],
-          pearl: 'Gas within a pancreatic fluid collection indicates infection in only 20% of cases, so its absence does not exclude infection.',
+          pearl: 'Only about 20% of infected collections contain gas, so no gas doesn\'t rule out infection.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/acute-pancreatitis',
           tags: ['ct', 'pancreas', 'pancreatitis', 'vascular', 'pseudoaneurysm'],
         },
@@ -1995,6 +3167,293 @@ export const abdominalSubsections = [
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/paraduodenal-pancreatitis',
           tags: ['ct', 'mri', 'pancreas', 'pancreatitis', 'groove'],
+        },
+      },
+      {
+        id: 'abd-pancreas-011',
+        front: {
+          question: 'What is the most common pancreatic finding in adults with cystic fibrosis, and what is "lipomatous pseudohypertrophy"?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Most common', value: 'Complete fatty replacement of the pancreas' },
+          { label: 'Lipomatous pseudohypertrophy', value: 'An enlarged pancreas made of fat' },
+          ],
+          findings: [
+            'Thick secretions plug the ducts, and the gland is replaced by fat or, less often, fibrosis. Small 1 to 3 mm cysts are also common.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/lipomatous-pseudohypertrophy-of-the-pancreas',
+        },
+      },
+      {
+        id: 'abd-pancreas-012',
+        front: {
+          question: 'A child has pancreatic insufficiency, short stature with metaphyseal changes, and eczema, but a normal sweat test. Syndrome?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Syndrome', value: 'Shwachman-Diamond syndrome' },
+          ],
+          findings: [
+            'It is the second most common cause of pancreatic insufficiency in children, after CF. The pancreas is replaced by fat, just as in CF.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/shwachman-diamond-syndrome',
+        },
+      },
+      {
+        id: 'abd-pancreas-013',
+        front: {
+          question: 'There is no pancreatic tissue in the body and tail. How do you tell dorsal agenesis from fatty replacement, and what goes with agenesis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Key difference', value: 'Agenesis has no duct there; fatty replacement keeps its duct' },
+          { label: 'Associations', value: 'Diabetes; polysplenia' },
+          ],
+          findings: [
+            'Most beta cells sit in the body and tail, so losing them causes diabetes. In fatty replacement the gland is still there, just made of fat.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/dorsal-pancreatic-agenesis',
+        },
+      },
+      {
+        id: 'abd-pancreas-014',
+        front: {
+          question: 'After blunt trauma to the pancreas, what single finding decides on surgery, and what is the next test if it\'s unclear?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Deciding finding', value: 'Injury to the main pancreatic duct' },
+          { label: 'Next test', value: 'MRCP or ERCP' },
+          ],
+          findings: [
+            'The pancreas gets crushed against the spine. A laceration shows as a low-density line through the gland; fluid around it alone is nonspecific.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pancreatic-trauma-1',
+        },
+      },
+      {
+        id: 'abd-pancreas-015',
+        front: {
+          question: 'Traumatic pancreatitis in a child too young to ride a bike. What must you consider?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Consider', value: 'Non-accidental trauma' },
+          ],
+          findings: [
+            'A blow to the upper abdomen crushes the pancreas or duodenum against the spine. Without a clear story, such as a handlebar injury or a crash, think of abuse.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/suspected-physical-abuse-1',
+        },
+      },
+      {
+        id: 'abd-pancreas-016',
+        front: {
+          question: 'In severe acute pancreatitis, when does infection of the necrosis usually set in?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Timing', value: 'After the first 2 weeks (weeks 3 to 4)' },
+          ],
+          findings: [
+            'The first two weeks are a sterile inflammatory phase. After that, gut bacteria can reach the dead tissue, and infected necrosis drives the mortality.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/necrotising-pancreatitis',
+        },
+      },
+      {
+        id: 'abd-pancreas-017',
+        front: {
+          question: 'On ultrasound, how bright is the normal pancreas compared with the liver, and what changes in acute pancreatitis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Normal', value: 'Brighter than the liver' },
+          { label: 'Acute pancreatitis', value: 'Darker than the liver' },
+          ],
+          findings: [
+            'Edema makes the inflamed gland darker. A pancreas darker than the liver, the reverse of normal, is a quick clue.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/acute-pancreatitis',
+        },
+      },
+      {
+        id: 'abd-pancreas-018',
+        front: {
+          question: 'Which abdominal organ is normally brightest on T1, and what does losing that brightness suggest?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Brightest', value: 'Pancreas' },
+          { label: 'Losing it', value: 'Early chronic pancreatitis' },
+          ],
+          findings: [
+            'Protein-rich enzymes in the gland shorten T1. Fibrosis replaces them, so the signal drops before duct changes or calcifications appear.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/chronic-pancreatitis-2',
+        },
+      },
+      {
+        id: 'abd-pancreas-019',
+        front: {
+          question: 'Side-branch vs main-duct IPMN: how do they look, and how worried should you be?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Side-branch', 'Main-duct'],
+          rows: [
+            { label: 'Look', values: ['Small cyst connected to the duct, often in the head or uncinate', 'Diffuse dilation of the main duct'] },
+            { label: 'Cancer risk', values: ['Low (under 3 cm is usually benign)', 'High (resection considered)'] },
+          ],
+          },
+          findings: [
+            'Worrisome features are a main duct over 10 mm, an enhancing nodule or a solid part. Main-duct IPMN can mimic chronic pancreatitis, with atrophy and calcifications.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/intraductal-papillary-mucinous-neoplasm',
+        },
+      },
+      {
+        id: 'abd-pancreas-020',
+        front: {
+          question: 'What is the most common cystic lesion of the pancreas?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Answer', value: 'Pseudocyst' },
+          ],
+          findings: [
+            'Ask about prior pancreatitis first. True epithelial cysts are rare and go with VHL, polycystic kidney disease and cystic fibrosis.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pancreatic-pseudocyst-1',
+        },
+      },
+      {
+        id: 'abd-pancreas-021',
+        front: {
+          question: 'A large pancreatic mass with calcifications and liver mets, but no hormone symptoms. Likely tumor?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Tumor', value: 'Non-functioning pancreatic neuroendocrine tumor' },
+          ],
+          findings: [
+            'With no syndrome to flag it early, it is found large and is usually malignant. Its bright arterial enhancement helps separate it from adenocarcinoma.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pancreatic-neuroendocrine-tumours-2',
+        },
+      },
+      {
+        id: 'abd-pancreas-022',
+        front: {
+          question: 'A small enhancing mass in the pancreatic tail matches the spleen on every sequence. Diagnosis, and how do you prove it?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Intrapancreatic accessory spleen' },
+          { label: 'Proof', value: 'Tc-99m heat-damaged red cell scan (or sulfur colloid)' },
+          ],
+          findings: [
+            'Tiger striping on the arterial phase, just like the spleen, is the giveaway. Otherwise it is easily mistaken for a neuroendocrine tumor.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/intrapancreatic-accessory-spleen',
+        },
+      },
+      {
+        id: 'abd-pancreas-023',
+        front: {
+          question: 'On a barium study, which duodenal signs point to a mass in the pancreatic head?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Widened duodenal sweep' },
+            { label: 'Frostberg reverse-3 sign' },
+          ],
+          findings: [
+            'The enlarged head pushes the C-loop outward and indents its inner wall above and below the papilla, which stays fixed in the middle of the "3".',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/frostberg-inverted-3-sign',
+        },
+      },
+      {
+        id: 'abd-pancreas-024',
+        front: {
+          question: 'What makes a tumor "periampullary", and how does its outlook compare with pancreatic adenocarcinoma?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Definition', value: 'It arises within 2 cm of the major papilla' },
+          { label: 'Outlook', value: 'Better than pancreatic adenocarcinoma' },
+          ],
+          findings: [
+            'It blocks the bile duct early, so it is found while small and can be treated with a Whipple. Gardner syndrome raises the risk of ampullary cancer.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/periampullary-tumours',
+        },
+      },
+      {
+        id: 'abd-pancreas-025',
+        front: {
+          question: 'What are the two most common complications after a Whipple procedure?',
+        },
+        back: {
+          questionType: 'findings',
+          terms: [
+            { label: 'Delayed gastric emptying' },
+            { label: 'Pancreatic fistula', clarifier: 'a leak from the pancreatic anastomosis' },
+          ],
+          findings: [
+            'Both are diagnosed clinically: a prolonged need for an NG tube, or amylase-rich output from the drain. Wound infection comes third.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/whipple-procedure',
+        },
+      },
+      {
+        id: 'abd-pancreas-026',
+        front: {
+          question: 'Pancreas transplant: what are the top two causes of graft failure, and why is the resistive index unhelpful?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Causes', value: 'Acute rejection; donor splenic vein thrombosis (usually within 6 weeks)' },
+          { label: 'RI unhelpful', value: 'The pancreas has no capsule' },
+          ],
+          findings: [
+            'Venous clots start in the tied-off vessel stumps. A graft that keeps shrinking over months means chronic rejection.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/pancreas-transplant',
+        },
+      },
+      {
+        id: 'abd-pancreas-027',
+        front: {
+          question: 'Recurrent pancreatitis since childhood, with large stones in a dilated pancreatic duct. Likely cause, and the long-term risk?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Cause', value: 'Hereditary pancreatitis (SPINK1 or PRSS1 gene)' },
+          { label: 'Risk', value: 'Pancreatic adenocarcinoma' },
+          ],
+          findings: [
+            'The gene defects let trypsin switch on inside the pancreas. Tropical pancreatitis, linked to malnutrition, looks the same.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/hereditary-pancreatitis',
         },
       },
     ],
@@ -2121,6 +3580,153 @@ export const abdominalSubsections = [
           pearl: 'Salmonella is the classic cause of splenic abscess in immunocompetent sickle cell patients.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/splenic-histoplasmosis',
           tags: ['ct', 'us', 'spleen', 'infection', 'calcification'],
+        },
+      },
+      {
+        id: 'abd-spleen-007',
+        front: {
+          question: 'A wedge-shaped, peripheral low-density defect in the spleen. Diagnosis, and why does the spleen infarct so easily?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Splenic infarct' },
+          { label: 'Why', value: 'Splenic artery branches are end arteries with few collaterals' },
+          ],
+          findings: [
+            'Sickle cell disease is the classic board answer. In practice, emboli from the heart and clotting disorders are common causes.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/splenic-infarction',
+        },
+      },
+      {
+        id: 'abd-spleen-008',
+        front: {
+          question: 'ITP comes back months after a splenectomy. What should you look for?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Look for', value: 'An enlarged accessory spleen (splenule)' },
+          ],
+          findings: [
+            'Splenules are common and grow once the main spleen is gone, restarting platelet destruction. A sulfur colloid or heat-damaged red cell scan confirms it.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/splenunculus-1',
+        },
+      },
+      {
+        id: 'abd-spleen-009',
+        front: {
+          question: 'The spleen sits in the lower abdomen on a long pedicle. Name, and the main risk?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Wandering spleen' },
+          { label: 'Risk', value: 'Torsion and infarction' },
+          ],
+          findings: [
+            'Lax or missing ligaments let it move, and it goes with malrotation. Repeated partial twisting can cause splenomegaly or gastric varices.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/wandering-spleen',
+        },
+      },
+      {
+        id: 'abd-spleen-010',
+        front: {
+          question: 'Rank the cystic lesions of the spleen from most to least common.',
+        },
+        back: {
+          questionType: 'differential',
+          ranked: [
+            { label: 'Post-traumatic pseudocyst', clarifier: 'no epithelial lining' },
+            { label: 'Epidermoid cyst', clarifier: 'a true cyst with a lining' },
+            { label: 'Hydatid cyst', clarifier: 'daughter cysts' },
+          ],
+          pearl: 'Pseudocysts follow trauma, infarct or infection and can have calcified walls. Epidermoid cysts are congenital and are often about 10 cm when found.',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/splenic-cyst',
+        },
+      },
+      {
+        id: 'abd-spleen-011',
+        front: {
+          question: 'Multiple blood-filled spaces in the liver and spleen of a man taking anabolic steroids. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Peliosis' },
+          ],
+          findings: [
+            'Also seen with OCPs, AIDS, renal transplant and Hodgkin lymphoma. The spleen is almost never involved without the liver, and the spaces can rupture.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/splenic-peliosis',
+        },
+      },
+      {
+        id: 'abd-spleen-012',
+        front: {
+          question: 'Apart from lymphoma, what is the most common primary malignancy of the spleen, and its key complication?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Tumor', value: 'Angiosarcoma' },
+          { label: 'Complication', value: 'Spontaneous rupture (about 30%)' },
+          ],
+          findings: [
+            'It is an aggressive, poorly enhancing mass in an enlarged spleen, linked to Thorotrast. Lymphoma remains the most common splenic malignancy overall.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/splenic-angiosarcoma-1',
+        },
+      },
+      {
+        id: 'abd-spleen-013',
+        front: {
+          question: 'Splenomegaly with many small (1 to 2 cm) low-density splenic nodules, and hilar lymph nodes on the chest film. Likely diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Sarcoidosis' },
+          ],
+          findings: [
+            'Granulomas cluster into nodules that enhance poorly. Lymphoma can look the same, so the chest findings and the history help.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/splenic-sarcoidosis',
+        },
+      },
+      {
+        id: 'abd-spleen-014',
+        front: {
+          question: 'Which primary tumor most often metastasizes to the spleen?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Tumor', value: 'Melanoma' },
+          ],
+          findings: [
+            'Splenic mets are uncommon overall; breast and lung are the other usual sources. Apart from lymphoma, most splenic masses are benign.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/splenic-metastases',
+        },
+      },
+      {
+        id: 'abd-spleen-015',
+        front: {
+          question: 'Multiple small splenic nodules, dark on T1 and T2, in a patient with hypersplenism. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Littoral cell angioma' },
+          ],
+          findings: [
+            'A rare vascular tumor of the cells lining the splenic sinuses. Hemosiderin makes the nodules dark, and low blood counts are nearly always present.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/littoral-cell-angioma-of-the-spleen',
         },
       },
     ],
@@ -2274,6 +3880,127 @@ export const abdominalSubsections = [
           tags: ['ct', 'peritoneum', 'mesothelioma', 'asbestos', 'rare'],
         },
       },
+      {
+        id: 'abd-peritoneum-008',
+        front: {
+          question: 'Superior vs inferior lumbar hernia: names, and which is more common?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['Superior', 'Inferior'],
+          rows: [
+            { label: 'Eponym', values: ['Grynfeltt-Lesshaft', 'Petit'] },
+            { label: 'Frequency', values: ['More common', 'Less common'] },
+          ],
+          },
+          findings: [
+            'Both push through weak triangles in the back of the abdominal wall. They are congenital or follow flank surgery, and otherwise behave alike.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/lumbar-hernia',
+        },
+      },
+      {
+        id: 'abd-peritoneum-009',
+        front: {
+          question: 'A thin elderly woman has a small bowel obstruction and pain down the inner thigh. Which hernia, and what is the sign called?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Hernia', value: 'Obturator hernia' },
+          { label: 'Sign', value: 'Howship-Romberg (the hernia presses on the obturator nerve)' },
+          ],
+          findings: [
+            'On CT, look for bowel between the pectineus and obturator externus muscles. Anything that raises abdominal pressure, such as chronic cough or ascites, adds risk.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/obturator-hernia',
+        },
+      },
+      {
+        id: 'abd-peritoneum-010',
+        front: {
+          question: 'The omentum is replaced by a thick sheet of tumor that pushes bowel away from the front abdominal wall. Name, and the usual cause?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Name', value: 'Omental cake' },
+          { label: 'Cause', value: 'Peritoneal carcinomatosis (ovary, stomach, colon, pancreas)' },
+          ],
+          findings: [
+            'Tumor implants on the omentum fuse into one mass, lying between the bowel and the abdominal wall.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/omental-cake',
+        },
+      },
+      {
+        id: 'abd-peritoneum-011',
+        front: {
+          question: 'Barium spills into the peritoneal cavity. What happens right away, and what happens later?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Early', value: 'Intense peritonitis with a large fluid shift; risk of hypovolemic shock (give IV fluids)' },
+          { label: 'Late', value: 'Granulomas and adhesions, causing bowel obstruction' },
+          ],
+          findings: [
+            'White cells attack the barium and set off a huge inflammatory reaction. That is why water-soluble contrast is used whenever a leak is possible.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/barium-peritonitis',
+        },
+      },
+      {
+        id: 'abd-peritoneum-012',
+        front: {
+          question: 'Barium enters the veins during an enema. What is the danger, and who is at risk?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Danger', value: 'Barium pulmonary embolism (fatal in about half)' },
+          { label: 'At risk', value: 'Patients with an inflamed bowel wall, as in IBD or diverticulitis' },
+          ],
+          findings: [
+            'Damaged mucosa lets barium into the venous system, which carries it to the lungs. It is very rare but often deadly.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/barium-intravasation',
+        },
+      },
+      {
+        id: 'abd-peritoneum-013',
+        front: {
+          question: 'After colectomy, a patient with FAP develops a soft-tissue mass in the mesentery near the surgical site. Diagnosis?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Desmoid tumor (aggressive fibromatosis)' },
+          ],
+          findings: [
+            'It invades locally but doesn\'t metastasize. In FAP, desmoids are a leading cause of death once the colon is out.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/mesenteric-desmoid-tumor-1',
+        },
+      },
+      {
+        id: 'abd-peritoneum-014',
+        front: {
+          question: 'Hazy, dense fat around the SMA branches, with a thin rim of normal fat hugging the vessels. Diagnosis, and what does the rim tell you?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Diagnosis', value: 'Sclerosing mesenteritis ("misty mesentery")' },
+          { label: 'Fat ring sign', value: 'It favors this benign process over lymphoma' },
+          ],
+          findings: [
+            'Lymphoma tends to wipe out the fat around the vessels, while sclerosing mesenteritis spares it. Small nodes and a thin capsule around the area are also typical.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/sclerosing-mesenteritis-1',
+        },
+      },
     ],
   },
 
@@ -2310,7 +4037,7 @@ export const abdominalSubsections = [
       {
         id: 'abd-vasculature-002',
         front: {
-          question: 'What is mesenteric ischemia: acute vs. chronic, and how does CT differentiate arterial from venous causes?',
+          question: 'Mesenteric ischemia on CT: how do you tell an arterial cause from a venous one?',
         },
         back: {
           questionType: 'compare',
@@ -2337,7 +4064,7 @@ export const abdominalSubsections = [
         back: {
           questionType: 'define',
           parts: [
-          { label: 'RPF', value: 'Fibrous tissue encasing the retroperitoneal structures, classically the distal aorta and IVC; causes medial deviation and encasement (not obstruction) of the ureters.' },
+          { label: 'RPF', value: 'Fibrous tissue encasing the retroperitoneal structures, classically the distal aorta and IVC; pulls the ureters medially and often obstructs them (hydronephrosis).' },
           { label: 'Classic imaging features', value: 'A periaortic soft tissue mass that enhances on delayed phase.' },
           ],
           findings: [
@@ -2393,7 +4120,7 @@ export const abdominalSubsections = [
           parts: [
           { label: 'Resistive index (RI)', value: '(Peak systolic velocity minus end diastolic velocity) divided by peak systolic velocity.' },
           { label: 'Normal hepatic artery RI', value: '0.5 to 0.7.' },
-          { label: 'What it indicates', value: 'Low RI (under 0.5) reflects low resistance, as in early post-transplant thrombosis or stenosis where the liver is starved for blood. High RI (over 0.7) reflects high resistance, as in transplant rejection or intrinsic renal disease.' },
+          { label: 'What it indicates', value: 'Low (under 0.5): downstream of a stenosis, where the starved liver opens its arterioles (tardus parvus). High (over 0.7): upstream of a stenosis, where flow meets resistance.' },
           ],
           findings: [
             'The RI reflects downstream vascular resistance. In the hepatic transplant setting, an RI under 0.5 with a tardus-parvus waveform suggests proximal stenosis, an indirect sign.',
@@ -2418,7 +4145,7 @@ export const abdominalSubsections = [
           findings: [
             'Portal flow is normally antegrade, toward the liver, with gentle respiratory variation. Pulsatile flow reflects right heart pressure changes transmitted through the hepatic veins into the portal system. Reversed (hepatofugal) portal flow indicates severe portal hypertension with decompression through portosystemic collaterals.',
           ],
-          pearl: 'Slow flow (under 15 cm/s) is the most common cause of portal hypertension found on Doppler, and absent flow suggests thrombosis or tumor invasion.',
+          pearl: 'Portal hypertension is the most common cause of slow portal flow (under 15 cm/s). Absent flow suggests thrombosis or tumor invasion.',
           radiopaediaUrl: 'https://radiopaedia.org/articles/portal-vein-doppler-1',
           tags: ['us', 'doppler', 'liver', 'portal-vein', 'portal-hypertension'],
         },
@@ -2431,15 +4158,52 @@ export const abdominalSubsections = [
         back: {
           questionType: 'findings',
           terms: [
-            { label: 'More pulsatile', clarifier: 'tricuspid regurgitation (D wave deeper than S wave)' },
-            { label: 'Less pulsatile', clarifier: 'right-sided CHF (S wave deeper than D wave), cirrhosis (fibrosis compresses hepatic veins)' },
+            { label: 'More pulsatile', clarifier: 'tricuspid regurgitation, right heart failure' },
+            { label: 'Less pulsatile', clarifier: 'cirrhosis (fibrosis squeezes the hepatic veins)' },
             { label: 'Absent pulsatility', clarifier: 'Budd-Chiari syndrome (any cause of hepatic venous outflow obstruction)' },
           ],
           findings: [
-            'Normal hepatic vein flow is triphasic, with antegrade S (systolic) and D (diastolic) waves and a retrograde A wave from atrial contraction. Increased right atrial pressure from tricuspid regurgitation amplifies the S/D waves and particularly the retrograde A wave. In cirrhosis, fibrous compression of hepatic venules dampens pulsatility.',
+            'Right heart pressure travels straight back into the hepatic veins and exaggerates each swing.',
+            'In TR the D wave becomes deeper than S; in right heart failure S stays deeper.',
           ],
           radiopaediaUrl: 'https://radiopaedia.org/articles/normal-hepatic-vein-doppler',
           tags: ['us', 'doppler', 'liver', 'hepatic-vein', 'budd-chiari'],
+        },
+      },
+      {
+        id: 'abd-doppler-004',
+        front: {
+          question: 'What do "tardus" and "parvus" each mean in a Doppler waveform?',
+        },
+        back: {
+          questionType: 'define',
+          parts: [
+          { label: 'Tardus', value: 'Slow systolic upstroke (long acceleration time)' },
+          { label: 'Parvus', value: 'Low, rounded systolic peak' },
+          ],
+          findings: [
+            'Together they mean the blood has passed through a tight narrowing upstream, such as a hepatic artery stenosis after transplant.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/tardus-parvus',
+        },
+      },
+      {
+        id: 'abd-doppler-005',
+        front: {
+          question: 'Doppler signs of arterial stenosis: what do you see at the narrowing, and what downstream?',
+        },
+        back: {
+          questionType: 'compare',
+          comparisonTable: {
+          columns: ['At the stenosis', 'Downstream'],
+          rows: [
+            { label: 'Findings', values: ['High peak systolic velocity; spectral broadening just past it', 'Tardus parvus waveform; low RI (under 0.5)'] },
+          ],
+          },
+          findings: [
+            'Upstream of the narrowing, the RI rises above 0.7 because flow meets resistance. Downstream, the starved organ opens its vessels, so the RI falls.',
+          ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/tardus-parvus',
         },
       },
     ],
@@ -2504,7 +4268,7 @@ export const abdominalSubsections = [
           parts: [
           { label: 'Mickey Mouse sign', value: 'At the porta hepatis, the portal vein forms the large central circle (Mickey\'s head).' },
           { label: 'Right ear', value: 'The common bile duct, positioned anterolateral.' },
-          { label: 'Left ear', value: 'The hepatic artery, positioned anteromedial, between the portal vein and CBD.' },
+          { label: 'Left ear', value: 'The hepatic artery, anteromedial to the portal vein.' },
           ],
           findings: [
             'The portal triad (portal vein, hepatic artery, bile duct) is identified in the porta hepatis within the hepatoduodenal ligament. On transverse US, the portal vein is the largest structure at about 1 cm, with the CBD and hepatic artery as the two smaller round structures positioned anterior to it.',
