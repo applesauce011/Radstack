@@ -232,7 +232,7 @@ export const guSubsections = [
         questionType: 'findings',
         terms: [
           { label: 'Adrenal calcification causes', clarifier: 'Prior hemorrhage, granulomatous disease (TB, histoplasmosis), Wolman disease' },
-          { label: 'Addison disease causes', clarifier: 'Autoimmune destruction (most common worldwide), TB, metastases, adrenal hemorrhage' },
+          { label: 'Addison disease causes', clarifier: 'Autoimmune destruction (most common in developed countries), TB (most common worldwide), metastases, adrenal hemorrhage' },
         ],
         findings: [
           'TB is the classic infectious cause of adrenal calcification',
@@ -241,6 +241,110 @@ export const guSubsections = [
         ],
         radiopaediaUrl: 'https://radiopaedia.org/articles/addison-disease',
         tags: ['CT', 'XR', 'adrenal', 'calcification', 'Addison', 'insufficiency'],
+      },
+    },
+    {
+      id: 'gu-retroperitoneum-011',
+      front: {
+        question: 'Which part of the pancreas and which part of the rectum are not retroperitoneal?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Pancreas', value: 'The tail' },
+          { label: 'Rectum', value: 'The lower third' },
+        ],
+        findings: [
+          'The rest of the pancreas, most of the duodenum, the ascending and descending colon and the upper two-thirds of the rectum are retroperitoneal. These two exceptions are the classic trick.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/retroperitoneum',
+      },
+    },
+    {
+      id: 'gu-retroperitoneum-012',
+      front: {
+        question: 'What is the most common retroperitoneal malignancy overall?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Answer', value: 'Lymphoma' },
+        ],
+        findings: [
+          'About 75% of primary retroperitoneal tumors are malignant, and liposarcoma is the most common primary one. Lymphoma still leads overall because nodal disease is so common.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/primary-retroperitoneal-neoplasms',
+      },
+    },
+    {
+      id: 'gu-retroperitoneum-013',
+      front: {
+        question: 'Bulky retroperitoneal nodes: how does non-Hodgkin lymphoma spread compared with Hodgkin?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Non-Hodgkin', 'Hodgkin'],
+          rows: [
+            { label: 'Pattern', values: ['Large nodes that skip groups; often in the mesentery', 'Para-aortic nodes early, spreading to the next group in order'] },
+          ],
+        },
+        findings: [
+          'Hodgkin moves from one node chain to the next; non-Hodgkin jumps around. After treatment, FDG PET separates live tumor from scar.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/hodgkin-lymphoma',
+      },
+    },
+    {
+      id: 'gu-retroperitoneum-014',
+      front: {
+        question: 'A soft-tissue mantle surrounds the aorta. How do you tell lymphoma from retroperitoneal fibrosis?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Lymphoma', 'Retroperitoneal fibrosis'],
+          rows: [
+            { label: 'Aorta', values: ['Lifted forward off the spine', 'Stays in place'] },
+            { label: 'Ureters', values: ['Pushed aside', 'Pulled medially and obstructed'] },
+          ],
+        },
+        findings: [
+          'Lymphoma also often extends above the renal arteries, which RPF rarely does. Erdheim-Chester disease is the zebra third choice, with symmetric sclerosis of the leg metaphyses.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/retroperitoneal-fibrosis-1',
+      },
+    },
+    {
+      id: 'gu-retroperitoneum-015',
+      front: {
+        question: 'Rank the causes of spontaneous retroperitoneal hemorrhage, from most to least common.',
+      },
+      back: {
+        questionType: 'differential',
+        ranked: [
+          { label: 'Over-anticoagulation', clarifier: '' },
+          { label: 'Ruptured or leaking aortic aneurysm', clarifier: '' },
+          { label: 'Bleeding renal tumor: RCC or AML', clarifier: '' },
+        ],
+        pearl: 'Check the clotting numbers first. A large AML or RCC bleeding around the kidney is called Wunderlich syndrome.',
+        radiopaediaUrl: 'https://radiopaedia.org/articles/retroperitoneal-haemorrhage',
+      },
+    },
+    {
+      id: 'gu-retroperitoneum-016',
+      front: {
+        question: 'Lobulated soft-tissue masses along the spine in a patient with thalassemia. Diagnosis?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Diagnosis', value: 'Extramedullary hematopoiesis' },
+        ],
+        findings: [
+          'When the marrow can\'t keep up, blood-forming tissue grows outside it, often beside the spine. The look is nonspecific, so the history of anemia makes the call.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/extramedullary-haematopoiesis',
       },
     },
   ]},
@@ -337,7 +441,7 @@ export const guSubsections = [
           { label: 'How it differs from RCC', value: 'Imaging cannot reliably differentiate oncocytoma from RCC' },
         ],
         findings: [
-          'The segmental enhancement inversion sign ("flip-flop") is early hypoenhancement of the central scar with relative late hyperenhancement compared to the tumor',
+          'Segmental enhancement inversion: one part of the tumor is brighter early and darker late, while the other part does the opposite',
           'On PET, oncocytoma is typically HOTTER than renal parenchyma (the opposite of RCC, which is typically cold)',
         ],
         pearl: 'Despite these features, most oncocytomas still undergo biopsy or resection since imaging cannot exclude RCC.',
@@ -497,7 +601,7 @@ export const guSubsections = [
             { label: 'Cortical', values: [['Acute cortical necrosis', 'Chronic glomerulonephritis', 'Alport syndrome', 'Hyperoxaluria']] },
           ],
         },
-        pearl: 'Medullary nephrocalcinosis mnemonic "DRHIP": Distal RTA, RTA, Hyperparathyroidism, Infection (TB), Papillary necrosis/medullary sponge kidney.',
+        pearl: 'Hyperparathyroidism and medullary sponge kidney each get called the most common medullary cause. Distal RTA and hyperparathyroidism calcify more densely than medullary sponge kidney.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/nephrocalcinosis',
         tags: ['CT', 'ultrasound', 'XR', 'kidney', 'nephrocalcinosis', 'calcification'],
       },
@@ -661,7 +765,7 @@ export const guSubsections = [
             { label: 'Complication', values: ['Ureterocele and obstruction', 'Vesicoureteral reflux'] },
           ],
         },
-        pearl: 'Mnemonic: "upper obstructs, lower refluxes." The upper pole ureter crosses the lower pole ureter before its ectopic insertion, producing the cobra head sign on imaging.',
+        pearl: 'Mnemonic: "upper obstructs, lower refluxes." A dilated, obstructed upper pole pushes the lower pole calyces down and out (drooping lily sign).',
         radiopaediaUrl: 'https://radiopaedia.org/articles/weigert-meyer-rule',
         tags: ['CT', 'ultrasound', 'kidney', 'duplication', 'Weigert-Meyer', 'congenital'],
       },
@@ -679,7 +783,7 @@ export const guSubsections = [
         comparisonTable: {
           columns: ['Differential'],
           rows: [
-            { label: 'Unilateral', values: [['Acute ureteral obstruction', 'Acute pyelonephritis', 'Renal infarct', 'Renal vein thrombosis']] },
+            { label: 'Unilateral', values: [['Acute ureteral obstruction', 'Acute pyelonephritis', 'Renal contusion', 'Renal vein thrombosis']] },
             { label: 'Bilateral', values: [['Pyelonephritis', 'ATN', 'Hypotension', 'ARPKD']] },
           ],
         },
@@ -723,7 +827,7 @@ export const guSubsections = [
           'A congenital condition associated with Ehlers-Danlos syndrome, Caroli disease, and Beckwith-Wiedemann syndrome',
           'The ectatic tubules cause stasis and recurrent nephrolithiasis',
         ],
-        pearl: 'Often unilateral (asymmetric) nephrocalcinosis: a testable association with Beckwith-Wiedemann syndrome.',
+        pearl: 'Think of it when medullary nephrocalcinosis is one-sided or uneven and fainter than usual. Beckwith-Wiedemann is the most testable association.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/medullary-sponge-kidney',
         tags: ['CT', 'IVP', 'kidney', 'medullary-sponge-kidney', 'nephrocalcinosis', 'congenital'],
       },
@@ -833,7 +937,7 @@ export const guSubsections = [
     {
       id: 'gu-renal-extra-006',
       front: {
-        question: 'What renal anomalies are associated with unilateral renal agenesis in females versus males?',
+        question: 'What genital anomalies are associated with unilateral renal agenesis in females versus males?',
       },
       back: {
         questionType: 'compare',
@@ -883,7 +987,7 @@ export const guSubsections = [
         terms: [
           { label: 'Stage I', clarifier: '7 cm or less, confined to kidney' },
           { label: 'Stage II', clarifier: 'More than 7 cm, confined to kidney' },
-          { label: 'Stage III', clarifier: "Invades Gerota's fascia, perinephric tissue, renal vein, or IVC below the diaphragm" },
+          { label: 'Stage III', clarifier: "Outside the kidney but still inside Gerota's fascia: perinephric fat, renal vein or IVC (below or above the diaphragm)" },
           { label: 'Stage IV', clarifier: "Beyond Gerota's fascia, ipsilateral adrenal, or distant metastases" },
         ],
         findings: [
@@ -942,7 +1046,7 @@ export const guSubsections = [
         questionType: 'findings',
         answer: 'On T2-weighted MRI, most cysts are T2 hyperintense; a T2 hypointense renal lesion narrows the differential significantly, since clear cell RCC (the most common RCC subtype) is T2 hyperintense.',
         terms: [
-          { label: 'Lipid-poor AML', clarifier: 'T2 dark from smooth muscle content, also T1 bright on some sequences' },
+          { label: 'Lipid-poor AML', clarifier: 'T2 dark from its smooth muscle content' },
           { label: 'Papillary RCC', clarifier: 'T2 dark, hypovascular/hypoenhancing from dense cellularity and hemosiderin' },
           { label: 'Hemorrhagic cyst', clarifier: 'T2 dark, T1 bright, no enhancement (benign)' },
         ],
@@ -962,7 +1066,7 @@ export const guSubsections = [
           { label: 'Smoking', clarifier: 'An acquired risk factor for RCC' },
           { label: 'Long-term dialysis (>3 years)/acquired cystic kidney disease', clarifier: 'RCC risk rises with dialysis duration' },
           { label: 'Family history of RCC', clarifier: 'An acquired/non-syndromic risk factor' },
-          { label: 'Native kidney in a renal transplant recipient', clarifier: 'About 6x the general population’s risk of RCC, typically the papillary subtype' },
+          { label: 'Renal transplant recipient', clarifier: 'Most RCCs (about 90%) arise in the native kidneys; the graft itself carries about 6 times normal risk, usually papillary' },
         ],
         pearl: 'A new solid mass in a transplant recipient’s native (or transplanted) kidney should raise suspicion for de novo RCC, not just rejection or PTLD.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/renal-cell-carcinoma-1',
@@ -1041,6 +1145,217 @@ export const guSubsections = [
         pearl: 'The renal medulla is hypoxic, hyperosmolar, and acidic — exactly the conditions that make red cells sickle. That is why sickle cell trait causes disease specifically in the medulla (medullary carcinoma, and papillary necrosis), and why it presents in young patients. For chromophobe: BHD is the "hybrid tumor" syndrome, producing chromophobe RCC, oncocytomas, and hybrid oncocytic/chromophobe tumors together — pair the rarest major RCC subtype with the rarest-named syndrome.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/renal-cell-carcinoma-1',
         tags: ['CT', 'MRI', 'kidney', 'RCC', 'subtype', 'syndrome', 'sickle-cell', 'Birt-Hogg-Dube', 'mnemonic'],
+      },
+    },
+    {
+      id: 'gu-renal-025',
+      front: {
+        question: 'On ultrasound, how bright is a normal kidney compared with the liver, and what does a brighter kidney mean?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Normal', value: 'Equal to or slightly darker than the liver' },
+          { label: 'Brighter than the liver', value: 'Medical renal disease' },
+        ],
+        findings: [
+          'Chronic damage of almost any kind raises renal echogenicity. A liver far brighter than the kidney points the other way, to fatty liver.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/increased-renal-echogenicity',
+      },
+    },
+    {
+      id: 'gu-renal-026',
+      front: {
+        question: 'Fetal lobulation vs renal scarring: where do the surface notches sit?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Fetal lobulation', 'Scarring'],
+          rows: [
+            { label: 'Notch location', values: ['Between the pyramids', 'Directly over a pyramid'] },
+          ],
+        },
+        findings: [
+          'Fetal lobulation is a harmless leftover of the fetal lobes. A scar pulls the cortex in over a damaged papilla, often with a blunted calyx beneath.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/persistent-fetal-lobulation-of-the-kidneys',
+      },
+    },
+    {
+      id: 'gu-renal-027',
+      front: {
+        question: 'A renal "mass" sits between two pyramids and enhances exactly like cortex on every phase. Diagnosis?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Diagnosis', value: 'Hypertrophied column of Bertin' },
+        ],
+        findings: [
+          'It is normal cortex, so it matches the cortex on every phase; it is most often shown on ultrasound. A dromedary hump is the similar left-sided bulge shaped by the spleen.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/hypertrophied-column-of-bertin',
+      },
+    },
+    {
+      id: 'gu-renal-028',
+      front: {
+        question: 'Which CT phase best shows tumor in the renal vein, and which best detects a small renal mass?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Renal vein invasion', value: 'Corticomedullary phase (25 to 40 seconds)' },
+          { label: 'Small mass detection', value: 'Nephrographic phase (about 80 to 100 seconds)' },
+        ],
+        findings: [
+          'In the corticomedullary phase the medulla is still dark, so small central tumors can hide. Once cortex and medulla enhance evenly, masses stand out.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/ct-renal-mass-protocol-1',
+      },
+    },
+    {
+      id: 'gu-renal-029',
+      front: {
+        question: 'What is pseudoenhancement of a renal cyst, and which cysts does it affect?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'What it is', value: 'A false rise in a cyst\'s HU after contrast, caused by the bright kidney around it' },
+          { label: 'Most affected', value: 'Small cysts (under about 1.5 cm) inside the kidney' },
+        ],
+        findings: [
+          'A rise under 10 HU counts as noise, not enhancement. Larger cysts are rarely affected, because most of the cyst sits away from the bright cortex.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/pseudoenhancement',
+      },
+    },
+    {
+      id: 'gu-renal-030',
+      front: {
+        question: 'A homogeneous renal lesion measures over 70 HU on a noncontrast CT. What is it?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Answer', value: 'A benign hemorrhagic or protein-rich cyst' },
+        ],
+        findings: [
+          'A homogeneous lesion this dense without contrast is benign about 99.9% of the time. Solid tumors rarely get this dense before contrast.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/hyperdense-renal-cyst',
+      },
+    },
+    {
+      id: 'gu-renal-031',
+      front: {
+        question: 'Parapelvic vs peripelvic cyst: where does each come from, and what can it mimic?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Parapelvic', 'Peripelvic'],
+          rows: [
+            { label: 'Origin', values: ['The renal parenchyma, bulging into the sinus', 'The renal sinus itself'] },
+            { label: 'Look', values: ['Usually single; can press on the collecting system', 'Often multiple; mimics hydronephrosis'] },
+          ],
+        },
+        findings: [
+          'The excretory phase settles it: contrast fills a dilated collecting system but never enters a sinus cyst.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-sinus-cyst',
+      },
+    },
+    {
+      id: 'gu-renal-032',
+      front: {
+        question: 'A renal abscess complicates pyelonephritis. Above what size is it usually drained?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Size', value: 'Over 3 cm' },
+        ],
+        findings: [
+          'Smaller abscesses usually resolve with antibiotics alone. On CT, an abscess is a low-density collection with an enhancing rim and no central enhancement.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-abscess',
+      },
+    },
+    {
+      id: 'gu-renal-033',
+      front: {
+        question: 'Delayed vs persistent nephrogram: how many kidneys, and what causes each?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Delayed nephrogram', 'Persistent nephrogram'],
+          rows: [
+            { label: 'Sides', values: ['Usually one', 'Both'] },
+            { label: 'Causes', values: ['Obstruction (stone) or compression (Page kidney)', 'Hypotension or shock; ATN'] },
+          ],
+        },
+        findings: [
+          'A delayed kidney is slow to light up because something presses on it. A persistent nephrogram stays dense for hours, so the image\'s time stamp is the clue.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/persistent-nephrogram',
+      },
+    },
+    {
+      id: 'gu-renal-034',
+      front: {
+        question: 'Renal trauma: what is the difference between a fractured and a shattered kidney?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Fractured', 'Shattered'],
+          rows: [
+            { label: 'Meaning', values: ['A laceration through the full thickness, joining two cortical surfaces', 'Three or more fragments'] },
+          ],
+        },
+        findings: [
+          'A shattered kidney is the most severe fracture, AAST grade V. In any renal trauma, delayed images check for a urine leak.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/aast-kidney-injury-scale',
+      },
+    },
+    {
+      id: 'gu-renal-035',
+      front: {
+        question: 'Renal trauma CT: which vessel does each perfusion pattern point to?',
+      },
+      back: {
+        questionType: 'findings',
+        terms: [
+          { label: 'Wedge-shaped defect', clarifier: 'Segmental artery injury' },
+          { label: 'Whole kidney not enhancing', clarifier: 'Main renal artery injury (devascularized kidney)' },
+          { label: 'Persistent nephrogram', clarifier: 'Renal vein injury or thrombosis' },
+        ],
+        findings: [
+          'The pattern tells you which vessel is hurt before you trace it. A kidney that doesn\'t enhance at all needs urgent attention.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-trauma-1',
+      },
+    },
+    {
+      id: 'gu-renal-036',
+      front: {
+        question: 'After severe shock or a postpartum bleed, a thin rim of calcium forms in the renal cortex. Diagnosis?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Diagnosis', value: 'Cortical nephrocalcinosis from acute cortical necrosis' },
+        ],
+        findings: [
+          'Early on, the dead cortex is a dark rim that doesn\'t enhance; calcium settles later. Disseminated PCP in AIDS is the mimic, with punctate cortical calcifications.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/cortical-nephrocalcinosis',
       },
     },
   ]},
@@ -1179,11 +1494,11 @@ export const guSubsections = [
             { label: 'Retroperitoneal fibrosis', values: ['Medial, with "waisting"'] },
             { label: 'Retroperitoneal adenopathy / aortic aneurysm', values: ['Lateral'] },
             { label: 'Psoas hypertrophy', values: ['Lateral (proximal ureter)'] },
-            { label: 'Pelvic lipomatosis', values: ['Lateral (distal ureter), with a pear-shaped bladder'] },
+            { label: 'Pelvic lipomatosis', values: ['Medial (distal ureters), with a pear-shaped bladder'] },
             { label: 'Retrocaval ureter', values: ['Right side: lateral-to-medial course'] },
           ],
         },
-        pearl: 'A classic "this vs that" board distinction: RPF pulls ureters medially by encasement, while adenopathy/lipomatosis push them laterally by mass effect.',
+        pearl: 'A classic "this vs that": RPF, pelvic lipomatosis and a retrocaval ureter draw the ureters medially, while nodes and aneurysms push them laterally.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/retroperitoneal-fibrosis',
         tags: ['CT', 'ureter', 'deviation', 'retroperitoneal-fibrosis', 'IVP'],
       },
@@ -1228,6 +1543,149 @@ export const guSubsections = [
         tags: ['CT', 'IVP', 'ureter', 'ureteritis-cystica', 'filling-defect', 'infection'],
       },
     },
+    {
+      id: 'gu-stones-010',
+      front: {
+        question: 'Which ureteral stones usually pass on their own, and which usually don\'t?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Usually pass', value: '5 mm or smaller' },
+          { label: 'Usually don\'t', value: '1 cm or larger' },
+        ],
+        findings: [
+          'Between these sizes, the odds of passing fall as the stone gets bigger. Size is the main factor in deciding whether to intervene.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/ureteric-calculi',
+      },
+    },
+    {
+      id: 'gu-stones-011',
+      front: {
+        question: 'Why does it matter if a stone is uric acid, and what CT clues suggest it?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Why', value: 'It can be dissolved by making the urine alkaline (potassium citrate), so no procedure is needed' },
+          { label: 'CT clues', value: 'Low density (under about 500 HU); little HU change on dual-energy CT' },
+        ],
+        findings: [
+          'Uric acid stones form in acidic urine, which is common in obesity and diabetes. Calcium stones can\'t be dissolved by changing the pH.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/urolithiasis',
+      },
+    },
+    {
+      id: 'gu-stones-012',
+      front: {
+        question: 'Struvite stones: what causes them, and what shape do they often form?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Cause', value: 'Urinary infection with urease-making bacteria such as Proteus' },
+          { label: 'Shape', value: 'Staghorn calculus' },
+        ],
+        findings: [
+          'Urease makes the urine alkaline, which lets struvite form. They are more common in women, and a staghorn stone is the usual set-up for XGP.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/staghorn-calculus-kidney',
+      },
+    },
+    {
+      id: 'gu-stones-013',
+      front: {
+        question: 'The ureteral wall itself is calcified. Which two infections cause this?',
+      },
+      back: {
+        questionType: 'findings',
+        terms: [
+          { label: 'Tuberculosis' },
+          { label: 'Schistosomiasis' },
+        ],
+        findings: [
+          'Both inflame the wall for years until it scars and calcifies. Schistosomiasis also calcifies the bladder; TB also causes multiple strictures.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/ureteral-calcification',
+      },
+    },
+    {
+      id: 'gu-stones-014',
+      front: {
+        question: 'Malakoplakia vs leukoplakia of the urinary tract: which is premalignant?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Malakoplakia', 'Leukoplakia'],
+          rows: [
+            { label: 'Premalignant?', values: ['No; it improves with antibiotics', 'Yes; it leads to squamous cell carcinoma'] },
+            { label: 'Cause', values: ['Chronic E. coli infection, often in immunocompromised women', 'Squamous metaplasia from chronic irritation (stones, infection)'] },
+          ],
+        },
+        findings: [
+          'Both favor the bladder over the ureter and form plaques or filling defects. Michaelis-Gutmann bodies on biopsy mean malakoplakia.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/leukoplakia-of-the-urinary-tract-1',
+      },
+    },
+    {
+      id: 'gu-stones-015',
+      front: {
+        question: 'A patient with hemophilia has a thick renal pelvis wall that looks like TCC. What else should you think of, and how do you prove it?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Diagnosis', value: 'Subepithelial hematoma of the renal pelvis' },
+          { label: 'Proof', value: 'Dense on the noncontrast scan, with no enhancement after contrast' },
+        ],
+        findings: [
+          'Long-term anticoagulation is the other classic setting. Comparing the scans before and after contrast separates blood from tumor.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/spontaneous-suburothelial-haemorrhage',
+      },
+    },
+    {
+      id: 'gu-stones-016',
+      front: {
+        question: 'A filling defect in the renal pelvis: what three things should you consider first?',
+      },
+      back: {
+        questionType: 'findings',
+        terms: [
+          { label: 'Clot' },
+          { label: 'Stone' },
+          { label: 'Cancer (TCC)' },
+        ],
+        findings: [
+          'These cover nearly every case. A noncontrast scan finds the stone, and a clot changes or clears on follow-up while cancer stays.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/urothelial-carcinoma-renal-pelvis',
+      },
+    },
+    {
+      id: 'gu-stones-017',
+      front: {
+        question: 'Fibroepithelial polyp vs TCC of the upper urinary tract: how do they differ?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Fibroepithelial polyp', 'TCC'],
+          rows: [
+            { label: 'Patient', values: ['Younger (30s to 40s)', 'Older (60s to 70s)'] },
+            { label: 'Look', values: ['Smooth, long and mobile', 'Irregular and fixed'] },
+          ],
+        },
+        findings: [
+          'The polyp is benign and favors the renal pelvis or proximal ureter. Imaging can\'t safely exclude cancer, so it is usually diagnosed only after removal.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/solitary-filling-defect-in-ureters-mnemonic',
+      },
+    },
   ]},
 
   { id: 'gu-bladder', label: 'Bladder & Urethra', cards: [
@@ -1240,12 +1698,12 @@ export const guSubsections = [
         questionType: 'define',
         parts: [
           { label: 'Most common bladder malignancy', value: 'Transitional cell (urothelial) carcinoma (about 90%)' },
-          { label: 'Assessing muscle invasion on MRI', value: 'Tumor signal invading through the hypointense muscularis propria indicates muscle-invasive disease (stage IIb or higher)' },
+          { label: 'Assessing muscle invasion on MRI', value: 'Tumor signal invading through the hypointense muscularis propria indicates muscle-invasive disease (T2 or higher)' },
         ],
         findings: [
           'Non-muscle-invasive disease (70% of cases) is typically resected endoscopically',
           'Restricted diffusion (low ADC) helps characterize the solid tumor "cap"',
-          'Delayed CT urography is the most sensitive modality for bladder tumor detection',
+          'On CT urography, the delayed (excretory) phase shows bladder tumors best; cystoscopy remains the reference test',
         ],
         pearl: 'Painless hematuria in an older male with risk factors (smoking, aromatic amines) warrants cystoscopy plus CT urography. Interrupted muscularis propria on MRI requires radical cystectomy.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/transitional-cell-carcinoma-of-the-bladder',
@@ -1337,7 +1795,7 @@ export const guSubsections = [
           columns: ['Finding'],
           rows: [
             { label: 'Gonococcal', values: ['Long, irregular stricture in the distal bulbous urethra'] },
-            { label: 'Straddle injury', values: ['Short, focal stricture in the bulbous urethra (penoscrotal junction level)'] },
+            { label: 'Straddle injury', values: ['Short, focal stricture in the bulbous urethra, where it is crushed against the pubic bone'] },
             { label: 'Iatrogenic (Foley catheter)', values: ['Stricture in the penile urethra at the penoscrotal junction'] },
           ],
         },
@@ -1467,6 +1925,223 @@ export const guSubsections = [
         pearl: 'Heavy bladder wall calcification in a patient from Africa or the Middle East suggests Schistosoma hematobium.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/schistosomiasis',
         tags: ['CT', 'XR', 'bladder', 'schistosomiasis', 'calcification', 'SCC'],
+      },
+    },
+    {
+      id: 'gu-bladder-010',
+      front: {
+        question: 'What is the most common benign bladder tumor, and how does it look?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Tumor', value: 'Leiomyoma' },
+          { label: 'Look', value: 'A smooth, solid, uniform mass in the wall, like a fibroid' },
+        ],
+        findings: [
+          'It is usually found by chance in young or middle-aged adults, most often at the trigone. Symptoms, if any, are hesitancy or dribbling.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/leiomyoma-of-the-urinary-bladder',
+      },
+    },
+    {
+      id: 'gu-bladder-011',
+      front: {
+        question: 'The whole bladder wall is smoothly and evenly thickened. Is cancer likely?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Answer', value: 'Usually not; think cystitis or chronic outlet obstruction (a big prostate)' },
+        ],
+        findings: [
+          'Bladder cancer is focal: a nodule or uneven thickening in a well-distended bladder. Only call cancer if a lump sits on top of the diffuse thickening.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/urinary-bladder-wall-thickening-1',
+      },
+    },
+    {
+      id: 'gu-bladder-012',
+      front: {
+        question: 'Why does cancer in a bladder diverticulum reach the surrounding fat early?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Answer', value: 'The diverticulum wall has little or no muscle' },
+        ],
+        findings: [
+          'Urine stagnates in a diverticulum, which raises the cancer risk. With no muscle layer to cross, tumor reaches the perivesical fat sooner.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/urinary-bladder-diverticulum',
+      },
+    },
+    {
+      id: 'gu-bladder-013',
+      front: {
+        question: 'Squamous cell carcinoma vs adenocarcinoma of the bladder: what are the classic associations?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Squamous cell carcinoma', 'Adenocarcinoma'],
+          rows: [
+            { label: 'Associations', values: ['Schistosomiasis; long-term suprapubic catheter; chronic infection or stones', 'Urachal remnant (midline dome); bladder exstrophy'] },
+          ],
+        },
+        findings: [
+          'Squamous, schistosomiasis and suprapubic catheter all start with S. Adenocarcinoma is the midline dome mass, often calcified.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/squamous-cell-carcinoma-urinary-bladder',
+      },
+    },
+    {
+      id: 'gu-bladder-014',
+      front: {
+        question: 'After pelvic trauma, the serum creatinine soars but the kidneys look normal. What happened?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Answer', value: 'Intraperitoneal bladder rupture (pseudo-azotemia)' },
+        ],
+        findings: [
+          'Urine leaks into the peritoneal cavity, and the peritoneum absorbs its creatinine. The kidneys are fine, and the number falls once the bladder is repaired.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/urinary-bladder-trauma',
+      },
+    },
+    {
+      id: 'gu-bladder-015',
+      front: {
+        question: 'On a cystogram, the bladder bulges into both inguinal canals through wide necks. Name?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Name', value: 'Bladder ears' },
+        ],
+        findings: [
+          'This is a common, temporary bulge, mostly in infants, not a true diverticulum. Smooth walls and wide necks tell them apart; some come with an inguinal hernia.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/bladder-ears',
+      },
+    },
+    {
+      id: 'gu-bladder-016',
+      front: {
+        question: 'After cystectomy with an ileal conduit, what is the most common early complication, and which ureter strictures more often later?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Early', value: 'Adynamic ileus (about 25%)' },
+          { label: 'Later stricture', value: 'The left ureter' },
+        ],
+        findings: [
+          'The left ureter must pass under the sigmoid mesentery to reach the conduit, and that angle narrows it. Early urine leaks usually come from the ureter-to-bowel joint.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/ileal-conduit',
+      },
+    },
+    {
+      id: 'gu-bladder-017',
+      front: {
+        question: 'Male urethra: which parts are anterior and which are posterior, and which study fills each?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Anterior', value: 'Penile and bulbar urethra; fills on a retrograde urethrogram' },
+          { label: 'Posterior', value: 'Membranous and prostatic urethra; fills on a voiding urethrogram' },
+        ],
+        findings: [
+          'Straddle injuries hit the anterior urethra; pelvic fractures hit the posterior. The membranous urethra runs through the urogenital diaphragm.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/male-urethra',
+      },
+    },
+    {
+      id: 'gu-bladder-018',
+      front: {
+        question: 'Where is the verumontanum, and what opens at its center?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Location', value: 'Back wall of the prostatic urethra' },
+          { label: 'Center', value: 'The prostatic utricle (a Müllerian remnant)' },
+        ],
+        findings: [
+          'The ejaculatory ducts open on either side of the utricle. It marks the prostatic urethra on a voiding study.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/verumontanum',
+      },
+    },
+    {
+      id: 'gu-bladder-019',
+      front: {
+        question: 'A retrograde urethrogram shows many small filling defects in the anterior urethra. Diagnosis, and why avoid instruments?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Diagnosis', value: 'Condyloma acuminatum (HPV warts)' },
+          { label: 'Avoid instruments', value: 'They can push the warts further up the urethra' },
+        ],
+        findings: [
+          'The warts usually start at the meatus and creep inward. A retrograde study is generally avoided for that reason.',
+        ],
+      },
+    },
+    {
+      id: 'gu-bladder-020',
+      front: {
+        question: 'Male urethral cancer: what is the usual type, and what is the exception?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Usual type', value: 'Squamous cell carcinoma (about 80%)' },
+          { label: 'Exception', value: 'The prostatic urethra, where most are urothelial (TCC)' },
+        ],
+        findings: [
+          'The tumor type follows the lining: squamous distally, urothelium in the prostatic part. Cancer in a urethral diverticulum is usually adenocarcinoma.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/primary-urethral-cancer',
+      },
+    },
+    {
+      id: 'gu-bladder-021',
+      front: {
+        question: 'What usually causes a urethral diverticulum in a man?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Cause', value: 'A long-term Foley catheter' },
+        ],
+        findings: [
+          'Women get them far more often, from repeated infection of the periurethral glands. In men, chronic catheter pressure is the classic cause.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/urethral-diverticulum',
+      },
+    },
+    {
+      id: 'gu-bladder-022',
+      front: {
+        question: 'Hutch diverticulum: where does it sit, and what does it cause?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Location', value: 'At the ureteral orifice (ureterovesical junction)' },
+          { label: 'Causes', value: 'Reflux into that ureter' },
+        ],
+        findings: [
+          'It isn\'t linked to posterior urethral valves or neurogenic bladder. A diverticulum at the dome or front of the bladder is more likely urachal.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/hutch-diverticulum',
       },
     },
   ]},
@@ -1834,7 +2509,7 @@ export const guSubsections = [
         comparisonTable: {
           columns: ['Association'],
           rows: [
-            { label: 'Leydig cell tumor', values: ['Gynecomastia and precocious puberty from estrogen secretion'] },
+            { label: 'Leydig cell tumor', values: ['Gynecomastia in men (estrogen); precocious puberty in boys (testosterone)'] },
             { label: 'Sertoli cell tumor', values: [['Peutz-Jeghers syndrome', 'Klinefelter syndrome', 'Carney complex (large cell calcifying type)']] },
           ],
         },
@@ -1892,7 +2567,7 @@ export const guSubsections = [
         questionType: 'define',
         parts: [
           { label: 'Testicular lymphoma', value: 'Almost always non-Hodgkin B-cell lymphoma; the testis can "hide" tumor behind the blood-testis barrier' },
-          { label: 'Increased-risk population', value: 'Immunosuppressed patients, who have a higher rate of extranodal/testicular lymphoma' },
+          { label: 'Increased-risk population', value: 'Men over 60 (the most common testicular tumor at that age, often bilateral); also immunosuppressed patients' },
         ],
         findings: [
           'Normal homogeneous echogenic testicular parenchyma is replaced focally or diffusely by hypoechoic, vascular lymphomatous tissue',
@@ -1995,6 +2670,22 @@ export const guSubsections = [
         pearl: 'Think of associated renal anomalies whenever obstructive infertility is on the differential, since the vas deferens and kidney share embryologic origin (Zinner syndrome).',
         radiopaediaUrl: 'https://radiopaedia.org/articles/male-infertility',
         tags: ['ultrasound', 'MRI', 'infertility', 'vas-deferens', 'Zinner', 'Klinefelter', 'Kallmann'],
+      },
+    },
+    {
+      id: 'gu-male-019',
+      front: {
+        question: 'Bilateral solid-cystic masses in the epididymis. Which syndrome should you think of?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Syndrome', value: 'von Hippel-Lindau (papillary cystadenomas of the epididymis)' },
+        ],
+        findings: [
+          'Bilateral epididymal papillary cystadenomas are nearly diagnostic of VHL. Look for renal cancers, pancreatic cysts and CNS hemangioblastomas.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/papillary-cystadenoma-of-the-epididymis',
       },
     },
   ]},
@@ -2163,7 +2854,7 @@ export const guSubsections = [
           'More common on the right side, since the sigmoid colon inhibits rotation of the left adnexa',
           'A lead-point mass, especially a dermoid larger than 4 cm, predisposes to torsion',
         ],
-        pearl: 'Absent Doppler flow is the most specific finding but is insensitive: flow can be preserved even with torsion, due to the ovary\'s dual blood supply and the possibility of intermittent, periodic detorsion. The clinical differential is appendicitis when right-sided.',
+        pearl: 'Normal Doppler flow doesn\'t exclude torsion: the ovary has a dual blood supply and can twist and untwist. The clinical differential is appendicitis when right-sided.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/ovarian-torsion',
         tags: ['ultrasound', 'Doppler', 'ovary', 'torsion', 'emergency'],
       },
@@ -2706,6 +3397,182 @@ export const guSubsections = [
         tags: ['ct', 'adrenal', 'carcinoma', 'malignancy', 'large'],
       },
     },
+    {
+      id: 'abd-adrenal-006',
+      front: {
+        question: 'An adrenal nodule washes out like an adenoma but measures 150 HU on the portal venous phase. Can you call it an adenoma?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Answer', value: 'No' },
+          { label: 'Think of', value: 'A hypervascular metastasis (RCC, HCC) or a pheochromocytoma' },
+        ],
+        findings: [
+          'These tumors can wash out quickly too. Enhancement over about 120 HU on arterial or portal venous images overrides any washout result.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/adrenal-washout',
+      },
+    },
+    {
+      id: 'abd-adrenal-007',
+      front: {
+        question: 'Bilateral adrenal masses: what do small ones and large ones each suggest?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Small', value: 'Adenomas' },
+          { label: 'Large', value: 'Pheochromocytomas or metastases (lung cancer)' },
+        ],
+        findings: [
+          'Adenomas are usually under 3 cm and uniform. The bigger an adrenal mass without bulk fat, the more likely it is malignant.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/adrenal-lesions-differential',
+      },
+    },
+    {
+      id: 'abd-adrenal-008',
+      front: {
+        question: 'One adrenal mass looks like two different tissues pressed together. Diagnosis, and the next step?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Diagnosis', value: 'Collision tumor (usually an adenoma plus a second tumor)' },
+          { label: 'Next step', value: 'FDG PET or MRI' },
+        ],
+        findings: [
+          'An adenoma should be small and uniform, so a mixed mass may hide a metastasis beside it. PET and MRI can usually show the two parts.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/adrenal-collision-tumour',
+      },
+    },
+    {
+      id: 'abd-adrenal-009',
+      front: {
+        question: 'Where does each adrenal vein drain?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Right', value: 'Directly into the IVC' },
+          { label: 'Left', value: 'Into the left renal vein' },
+        ],
+        findings: [
+          'Each gland has three arteries but a single main vein. The short right vein is the hard one to catheterize during adrenal venous sampling.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/adrenal-veins-1',
+      },
+    },
+    {
+      id: 'abd-adrenal-010',
+      front: {
+        question: 'A newborn has an adrenal mass on ultrasound. How do you tell hemorrhage from neuroblastoma?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Hemorrhage', 'Neuroblastoma'],
+          rows: [
+            { label: 'Echo', values: ['Usually anechoic, with no flow', 'Usually echogenic'] },
+            { label: 'On follow-up', values: ['Shrinks', 'Doesn\'t shrink'] },
+          ],
+        },
+        findings: [
+          'Serial ultrasound is the next step, since it is cheap and needs no sedation. Hemorrhage follows a stressful birth, such as breech delivery, and favors the right side.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/adrenal-haemorrhage',
+      },
+    },
+    {
+      id: 'abd-adrenal-011',
+      front: {
+        question: 'A newborn with ambiguous genitalia has large adrenals with a wrinkled, brain-like surface. Diagnosis?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Diagnosis', value: 'Congenital adrenal hyperplasia (21-hydroxylase deficiency)' },
+        ],
+        findings: [
+          'Low cortisol drives ACTH up, which enlarges both glands; a limb thicker than 4 mm is the usual cutoff. Affected boys present with salt wasting instead.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/congenital-adrenal-hyperplasia',
+      },
+    },
+    {
+      id: 'abd-adrenal-012',
+      front: {
+        question: 'Adrenal myelolipoma: does it make hormones, and when does it bleed?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Hormones', value: 'No, though about 5 to 10% occur alongside an endocrine disorder (CAH, Cushing, Conn)' },
+          { label: 'Bleeding', value: 'When it is large (over 4 cm)' },
+        ],
+        findings: [
+          'Bulk fat makes the diagnosis, and about a quarter contain calcification. A big one can bleed into the retroperitoneum.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/adrenal-myelolipoma',
+      },
+    },
+    {
+      id: 'abd-adrenal-013',
+      front: {
+        question: 'MEN 1 vs MEN 2A vs MEN 2B: which tumors does each include?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['MEN 1', 'MEN 2A', 'MEN 2B'],
+          rows: [
+            { label: 'Tumors', values: ['Parathyroid, pituitary, pancreas (gastrinoma)', 'Medullary thyroid cancer, pheochromocytoma, parathyroid', 'Medullary thyroid cancer, pheochromocytoma, mucosal neuromas with a marfanoid build'] },
+          ],
+        },
+        findings: [
+          'Count the letters: MEN 1 has three Ps, MEN 2A has one M and two Ps, and MEN 2B has two Ms and one P. An adrenal mass in MEN 2 is a pheochromocytoma.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/multiple-endocrine-neoplasia-syndromes',
+      },
+    },
+    {
+      id: 'abd-adrenal-014',
+      front: {
+        question: 'For a suspected pheochromocytoma, which is better, MIBG or octreotide, and why?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Better', value: 'MIBG' },
+          { label: 'Why', value: 'Octreotide also collects in the kidneys, which can hide a tumor next to them' },
+        ],
+        findings: [
+          'Chromaffin cells take up MIBG as if it were norepinephrine. Ga-68 DOTATATE PET is a newer, sensitive option for paragangliomas.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/mibg',
+      },
+    },
+    {
+      id: 'abd-adrenal-015',
+      front: {
+        question: 'Cushing disease vs Cushing syndrome: what is the difference?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['Cushing disease', 'Cushing syndrome'],
+          rows: [
+            { label: 'Meaning', values: ['A pituitary adenoma making ACTH (about 75% of cortisol excess)', 'Excess cortisol from any cause: ectopic ACTH (small cell lung cancer), an adrenal adenoma, steroid use'] },
+          ],
+        },
+        findings: [
+          'Both adrenals enlarge when ACTH is high. A cortisol-making adrenal adenoma instead suppresses ACTH, so the other gland shrinks.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/cushing-syndrome',
+      },
+    },
   ]},
 
   // Moved from abdominal.js (abd-renal) — kidneys/ureters belong in GU, not Abdominal.
@@ -2726,7 +3593,8 @@ export const guSubsections = [
           { label: 'IV', clarifier: 'Clearly malignant, over 80% malignancy; surgery' },
         ],
         findings: [
-          'The Bosniak classification uses CT enhancement, defined as an attenuation increase over 15 HU, along with wall thickness, calcification, and septations. Category I shows a thin wall and water density (under 20 HU) with no enhancement. Category II shows a few thin septa, fine calcification, and high-density cysts under 3 cm. Category IIF shows multiple thin septa or thicker calcification, hyperdense, over 3 cm. Category III shows a thick or irregular wall or septa with enhancement. Category IV shows solid enhancing components.',
+          'Bosniak 2019 counts enhancement as a rise of 20 HU or more, and calcification alone no longer changes the class.',
+          'III needs a thick (4 mm or more) or irregular enhancing wall or septum; IV needs an enhancing nodule.',
         ],
         radiopaediaUrl: 'https://radiopaedia.org/articles/bosniak-classification-system-of-renal-cystic-masses',
         tags: ['ct', 'mri', 'kidney', 'bosniak', 'cyst'],
@@ -2742,8 +3610,8 @@ export const guSubsections = [
         terms: [
           { label: 'Clear cell RCC', clarifier: 'most common (80%); hypervascular, enhancing heterogeneous mass, may contain macroscopic fat' },
           { label: 'Papillary RCC', clarifier: 'hypovascular, T2 dark, homogeneous' },
-          { label: 'Chromophobe RCC', clarifier: 'spoke-wheel enhancement, large central scar (mimics FNH)' },
-          { label: 'Angiomyolipoma (AML)', clarifier: 'macroscopic fat is diagnostic' },
+          { label: 'Chromophobe RCC', clarifier: 'homogeneous, moderate enhancement; may have a central scar like oncocytoma; linked to Birt-Hogg-Dubé' },
+          { label: 'Medullary RCC', clarifier: 'infiltrative central mass in a young patient with sickle cell trait' },
         ],
         findings: [
           'RCC arises from renal tubular cells. Clear cell is the most common and most aggressive subtype, associated with VHL syndrome, and classically invades the renal vein and IVC as tumor thrombus. Papillary type is associated with hereditary papillary renal carcinoma syndrome.',
@@ -2765,9 +3633,9 @@ export const guSubsections = [
         { label: 'Treatment threshold', value: '4 cm or larger, due to risk of spontaneous hemorrhage (Wunderlich syndrome).' },
         ],
         findings: [
-          'Classic AML diagnosis requires macroscopic fat on CT. Fat-poor AMLs are challenging to diagnose, since they can mimic papillary RCC (both T2 dark, homogeneous, hypovascular); DWI and chemical shift MRI may help. Tuberous sclerosis complex also causes SEGA, cardiac rhabdomyomas, and pulmonary LAM. Sporadic AMLs are common in middle-aged women.',
+          'Classic AML diagnosis requires macroscopic fat on CT. Fat-poor AMLs are challenging to diagnose, since they can mimic papillary RCC (both T2 dark and homogeneous); DWI and chemical shift MRI may help. Tuberous sclerosis complex also causes SEGA, cardiac rhabdomyomas, and pulmonary LAM. Sporadic AMLs are common in middle-aged women.',
         ],
-        pearl: 'About 50% of AMLs in tuberous sclerosis lack macroscopic fat.',
+        pearl: 'About 30% of AMLs in tuberous sclerosis lack visible fat.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/renal-angiomyolipoma',
         tags: ['ct', 'mri', 'kidney', 'aml', 'fat'],
       },
@@ -2951,6 +3819,93 @@ export const guSubsections = [
         pearl: 'Treatment is to reduce immunosuppression, the opposite of treatment for rejection.',
         radiopaediaUrl: 'https://radiopaedia.org/articles/post-transplant-lymphoproliferative-disorder',
         tags: ['ultrasound', 'CT', 'kidney', 'transplant', 'PTLD', 'lymphoma', 'EBV'],
+      },
+    },
+    {
+      id: 'gu-transplant-006',
+      front: {
+        question: 'When does renal transplant artery thrombosis usually happen, and why?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Timing', value: 'Within hours to days of surgery (almost always in the first month)' },
+          { label: 'Cause', value: 'Technical problems: kinking, torsion or clamp injury' },
+        ],
+        findings: [
+          'Doppler shows no flow in the graft. Later on it is rare, unless severe rejection or a tight stenosis progresses to a clot.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-transplant-complications-1',
+      },
+    },
+    {
+      id: 'gu-transplant-007',
+      front: {
+        question: 'After a transplant biopsy: AV fistula vs pseudoaneurysm on Doppler, and which needs treatment?',
+      },
+      back: {
+        questionType: 'compare',
+        comparisonTable: {
+          columns: ['AV fistula', 'Pseudoaneurysm'],
+          rows: [
+            { label: 'Doppler', values: ['Fast, low-resistance feeding artery; pulsatile vein; tissue vibration artifact', 'Yin-yang swirl in a sac; to-and-fro flow in the neck'] },
+            { label: 'Treatment', values: ['Usually none', 'Often, especially if over 2 cm or growing'] },
+          ],
+        },
+        findings: [
+          'AV fistulas follow about 20% of biopsies, and most are small and harmless. A pseudoaneurysm can rupture, so a large one is usually treated.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-arteriovenous-fistula',
+      },
+    },
+    {
+      id: 'gu-transplant-008',
+      front: {
+        question: 'BK virus in a renal transplant patient raises the risk of which cancer?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Cancer', value: 'Urothelial (transitional cell) carcinoma' },
+        ],
+        findings: [
+          'The virus usually arrives with the donor kidney and reactivates under immunosuppression. It can also damage the graft and mimic rejection.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-transplant-complications-1',
+      },
+    },
+    {
+      id: 'gu-transplant-009',
+      front: {
+        question: 'True obstruction of a transplant kidney: where does it usually happen, and what causes it?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Site', value: 'Where the ureter joins the bladder (the neocystostomy)' },
+          { label: 'Causes', value: 'Edema, scarring or a kink' },
+        ],
+        findings: [
+          'Mild hydronephrosis alone is normal in a graft. Stones and clots are less common causes, even though grafts form stones more often than native kidneys.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-transplant-complications-1',
+      },
+    },
+    {
+      id: 'gu-transplant-010',
+      front: {
+        question: 'What is delayed graft function, and what predicts it best?',
+      },
+      back: {
+        questionType: 'define',
+        parts: [
+          { label: 'Definition', value: 'The graft needs dialysis in its first week' },
+          { label: 'Best predictor', value: 'Cold ischemia time (how long the kidney was on ice)' },
+        ],
+        findings: [
+          'Ischemia during harvest and storage causes ATN, the usual reason for delayed function. The longer the cold time, the worse the ATN.',
+        ],
+        radiopaediaUrl: 'https://radiopaedia.org/articles/renal-transplant-complications-1',
       },
     },
   ]},
