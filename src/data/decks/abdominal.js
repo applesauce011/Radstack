@@ -1122,6 +1122,7 @@ export const abdominalSubsections = [
           findings: [
             'A target is a submucosal mass with a central ulcer. Many targets mean spread through the blood or lymphatics, so think of melanoma first.',
           ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/target-sign-disambiguation',
         },
       },
       {
@@ -1646,7 +1647,7 @@ export const abdominalSubsections = [
           findings: [
             'Phleboliths are calcified clots in slow-flowing venous channels. The lesion is rare but can bleed heavily.',
           ],
-          radiopaediaUrl: 'https://radiopaedia.org/articles/blue-rubber-bleb-naevus-syndrome-1',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/klippel-trenaunay-syndrome-1',
         },
       },
       {
@@ -1679,6 +1680,7 @@ export const abdominalSubsections = [
           findings: [
             'The villous adenoma pours out mucus rich in salt and potassium. Villous adenomas also carry the highest cancer risk of the adenoma types.',
           ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/colorectal-villous-polyps',
         },
       },
       {
@@ -2243,7 +2245,7 @@ export const abdominalSubsections = [
           findings: [
             'The bare area lies directly on the diaphragm. A laceration there can bleed with little or no free fluid in the peritoneal cavity.',
           ],
-          radiopaediaUrl: 'https://radiopaedia.org/articles/liver',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/coronary-ligament-liver',
         },
       },
       {
@@ -2417,7 +2419,7 @@ export const abdominalSubsections = [
           findings: [
             'Edema darkens the liver, so the normally bright walls around the portal triads stand out. The sign is not specific.',
           ],
-          radiopaediaUrl: 'https://radiopaedia.org/articles/acute-hepatitis',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/starry-sky-appearance-ultrasound-1',
         },
       },
       {
@@ -2878,6 +2880,7 @@ export const abdominalSubsections = [
           findings: [
             'It runs in the gallbladder fossa and is easily cut during surgery. A HIDA scan or Eovist MRI shows where the bile is leaking.',
           ],
+          radiopaediaUrl: 'https://radiopaedia.org/articles/subvesical-bile-ducts',
         },
       },
       {
@@ -4203,7 +4206,7 @@ export const abdominalSubsections = [
           findings: [
             'Upstream of the narrowing, the RI rises above 0.7 because flow meets resistance. Downstream, the starved organ opens its vessels, so the RI falls.',
           ],
-          radiopaediaUrl: 'https://radiopaedia.org/articles/tardus-parvus',
+          radiopaediaUrl: 'https://radiopaedia.org/articles/hepatic-arterial-resistive-index',
         },
       },
     ],
