@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, Fragment } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import { SUBSPECIALTIES, ANATOMY_SECTIONS, FREE_SECTIONS, isSectionAccessible, getPremiumCardCount, getCardsBySubsection } from '../data/index'
 import { trackEvent } from '../utils/analytics'
@@ -22,11 +22,11 @@ import { Breadcrumbs } from '../components/seo/Breadcrumbs'
 import { RelatedStudyLinks } from '../components/seo/RelatedStudyLinks'
 import { SITE_ORIGIN, FLASHCARDS_PATH, flashcardsPath, subspecialtySlug, subspecialtyIdFromParam } from '../data/routes'
 import { SUBSPECIALTY_COPY } from '../data/subspecialtyCopy'
-import { pickSampleQuestions } from '../utils/sampleQuestions'
+import { getSectionTopics } from '../data/sectionTopics'
 
 // ── SubsectionRow ─────────────────────────────────────────────
 
-function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, hasAccess, hasAnatomyAccess, showSampleQuestions }) {
+function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, hasAccess, hasAnatomyAccess, showTopics }) {
   const { getStatsForCards, resetDeck } = useProgressStore()
   const [resetOpen, setResetOpen] = useState(false)
   const allCards = getCardsBySubsection(section.id)
@@ -41,12 +41,9 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
   }, [isPremiumLocked, section.id, subspecialtyId])
 
   const accessibleCards = isPremiumLocked ? [] : allCards
-  // Locked sections list a few of their questions (no answers) so visitors
-  // and search engines can see what's inside before unlocking.
-  const sampleQuestions = isPremiumLocked && showSampleQuestions ? pickSampleQuestions(allCards) : []
-  // With sample questions below it, the Unlock pill moves up beside the
-  // title so the questions can use the full width (matters on phones).
-  const pillInHeader = sampleQuestions.length > 0
+  // Locked sections name a few of the topics they cover, so visitors and
+  // search engines can see what's inside before unlocking.
+  const topics = isPremiumLocked && showTopics ? getSectionTopics(section.id) : []
   const stats = getStatsForCards(accessibleCards.length > 0 ? accessibleCards : allCards)
   const pct   = stats.total ? Math.round((stats.gotIt / stats.total) * 100) : 0
   const hasProgress = stats.gotIt > 0 || stats.partial > 0 || stats.missed > 0
@@ -76,7 +73,6 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
                 marginLeft: 'auto', fontSize: '13px', fontWeight: '700', color: subspecialtyColor,
               }}>{pct}%</span>
             )}
-            {pillInHeader && <UnlockPill style={{ marginLeft: 'auto', flexShrink: 0 }} />}
           </div>
           {!isEmpty && (
             <>
@@ -99,27 +95,22 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
                   </>
                 )}
               </div>
-              {sampleQuestions.length > 0 && (
-                <ul style={{
-                  listStyle: 'none', margin: '10px 0 0', padding: 0,
-                  display: 'flex', flexDirection: 'column', gap: '5px',
-                }}>
-                  {sampleQuestions.map(q => (
-                    <li key={q} style={{
-                      fontSize: '12.5px', lineHeight: '1.45', color: 'var(--text-secondary)',
-                      paddingLeft: '12px', position: 'relative',
-                    }}>
-                      <span aria-hidden="true" style={{ position: 'absolute', left: 0, color: 'var(--text-muted)' }}>·</span>
-                      {q}
-                    </li>
+              {topics.length > 0 && (
+                <div style={{ marginTop: '6px', fontSize: '12px', lineHeight: '1.5', color: 'var(--text-secondary)' }}>
+                  {/* Each topic stays on one line; wrapping happens between topics */}
+                  {topics.map((t, i) => (
+                    <Fragment key={t}>
+                      <span style={{ whiteSpace: 'nowrap' }}>{t}{i < topics.length - 1 ? ' ·' : ''}</span>
+                      {i < topics.length - 1 ? ' ' : ''}
+                    </Fragment>
                   ))}
-                </ul>
+                </div>
               )}
             </>
           )}
         </div>
 
-        {!pillInHeader && <div className={`section-actions${!isEmpty && !isPremiumLocked ? ' section-actions--full' : ''}`} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <div className={`section-actions${!isEmpty && !isPremiumLocked ? ' section-actions--full' : ''}`} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           {!isEmpty && !isPremiumLocked && (
             <span className="section-pct-desktop" style={{
               fontSize: '13px', fontWeight: '700',
@@ -169,7 +160,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
               Study →
             </button>
           )}
-        </div>}
+        </div>
       </div>
 
       <Modal isOpen={resetOpen} onClose={() => setResetOpen(false)} title="Reset Section Progress">
@@ -419,7 +410,7 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
               onStudy={handleStudy}
               hasAccess={hasAccess}
               hasAnatomyAccess={hasAnatomyAccess}
-              showSampleQuestions={!hasAccess}
+              showTopics={!hasAccess}
             />
           ))}
         </div>
