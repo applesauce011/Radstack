@@ -1,8 +1,9 @@
-import React, { useState, useEffect, Fragment } from 'react'
-import { useParams, Navigate } from 'react-router-dom'
+import React, { useState, useEffect, useRef, Fragment } from 'react'
+import { useParams, useNavigate, Navigate } from 'react-router-dom'
 import { SUBSPECIALTIES, ANATOMY_SECTIONS, FREE_SECTIONS, isSectionAccessible, getPremiumCardCount, getCardsBySubsection } from '../data/index'
 import { trackEvent } from '../utils/analytics'
 import { useProgressStore } from '../store/progressStore'
+import { useStudyStore, STUDY_MODE } from '../store/studyStore'
 import { useAuthStore } from '../store/authStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
 import { Navbar } from '../components/layout/Navbar'
@@ -23,10 +24,11 @@ import { RelatedStudyLinks } from '../components/seo/RelatedStudyLinks'
 import { SITE_ORIGIN, FLASHCARDS_PATH, flashcardsPath, subspecialtySlug, subspecialtyIdFromParam } from '../data/routes'
 import { SUBSPECIALTY_COPY } from '../data/subspecialtyCopy'
 import { getSectionTopics } from '../data/sectionTopics'
+import { scrollActiveTabIntoView } from '../utils/scrollActiveTab'
 
 // ── SubsectionRow ─────────────────────────────────────────────
 
-function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, hasAccess, hasAnatomyAccess, showTopics }) {
+function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, hasAccess, hasAnatomyAccess, showTopics, showProgress }) {
   const { getStatsForCards, resetDeck } = useProgressStore()
   const [resetOpen, setResetOpen] = useState(false)
   const allCards = getCardsBySubsection(section.id)
@@ -68,7 +70,9 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
             </div>
             {/* Locked sections show only the Unlock button on the right (no separate Premium badge) */}
             {/* On phones the % sits beside the title so the Study button can take a full-width row */}
-            {!isEmpty && !isPremiumLocked && (
+            {/* Progress (%, bars, got it / partial / missed) is for signed-in users only,
+                shown even at 0; signed-out visitors can't save progress. */}
+            {showProgress && !isEmpty && !isPremiumLocked && (
               <span className="section-pct-mobile" style={{
                 marginLeft: 'auto', fontSize: '13px', fontWeight: '700', color: subspecialtyColor,
               }}>{pct}%</span>
@@ -76,17 +80,19 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
           </div>
           {!isEmpty && (
             <>
-              <TriProgressBar
-                gotIt={isPremiumLocked ? 0 : stats.gotIt}
-                partial={isPremiumLocked ? 0 : stats.partial}
-                missed={isPremiumLocked ? 0 : stats.missed}
-                total={allCards.length}
-              />
-              <div style={{ display: 'flex', gap: '10px', marginTop: '6px', fontSize: '11px' }}>
+              {showProgress && (
+                <TriProgressBar
+                  gotIt={isPremiumLocked ? 0 : stats.gotIt}
+                  partial={isPremiumLocked ? 0 : stats.partial}
+                  missed={isPremiumLocked ? 0 : stats.missed}
+                  total={allCards.length}
+                />
+              )}
+              <div style={{ display: 'flex', gap: '10px', marginTop: showProgress ? '6px' : 0, fontSize: '11px' }}>
                 <span style={{ color: 'var(--text-muted)' }}>
                   {isPremiumLocked ? `${allCards.length} cards` : `${accessibleCards.length} cards`}
                 </span>
-                {!isPremiumLocked && (
+                {showProgress && !isPremiumLocked && (
                   <>
                     <span title="Got it" style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt}</span>
                     <span title="Partial" style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="half-circle" />{stats.partial}</span>
@@ -111,7 +117,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
         </div>
 
         <div className={`section-actions${!isEmpty && !isPremiumLocked ? ' section-actions--full' : ''}`} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          {!isEmpty && !isPremiumLocked && (
+          {showProgress && !isEmpty && !isPremiumLocked && (
             <span className="section-pct-desktop" style={{
               fontSize: '13px', fontWeight: '700',
               color: subspecialtyColor, minWidth: '36px', textAlign: 'right',
@@ -181,6 +187,7 @@ function SubspecialtyTab({ sub, isActive }) {
   return (
     <LinkButton
       to={flashcardsPath(sub.id)}
+      aria-current={isActive ? 'page' : undefined}
       style={{
         padding: '8px 16px', borderRadius: 'var(--radius-md)',
         border: `1px solid ${isActive ? sub.color + '50' : 'var(--border-subtle)'}`,
@@ -213,6 +220,9 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
   const { isAuthenticated } = useAuthStore()
   const { hasAccess, hasAnatomyAccess } = useSubscriptionStore()
   const { getStatsForCards, resetDeck } = useProgressStore()
+  const { startSession } = useStudyStore()
+  const navigate = useNavigate()
+  const tabsRef = useRef(null)
 
   const activeSub = SUBSPECIALTIES.find(s => s.id === subspecialtyId) || SUBSPECIALTIES[0]
   const copy = SUBSPECIALTY_COPY[activeSub.id] || { name: activeSub.label, intro: '' }
@@ -257,9 +267,23 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
   const hasPremiumLocked = !hasAccess && !hasAnatomyAccess &&
     visibleSubsections.some(s => !FREE_SECTIONS.has(s.id) && !ANATOMY_SECTIONS.has(s.id))
 
+  // On phones the tab row is wider than the screen: bring the current
+  // subspecialty's tab into view so visitors can see where they are.
+  useEffect(() => {
+    scrollActiveTabIntoView(tabsRef.current)
+  }, [activeSub.id])
+
   const handleStudy = (cards, source) => {
+    const fullSource = { ...source, subspecialtyId: activeSub.id }
+    // Signed-out visitors have no progress, so the study options (missed,
+    // partial, unseen, card count) have nothing to offer: go straight in.
+    if (!isAuthenticated) {
+      startSession({ cards, mode: STUDY_MODE.ALL, shuffle: true, source: fullSource })
+      navigate('/study')
+      return
+    }
     setModalCards(cards)
-    setModalSource({ ...source, subspecialtyId: activeSub.id })
+    setModalSource(fullSource)
     setModalOpen(true)
   }
 
@@ -281,7 +305,7 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
         ]} />
 
         {/* Subspecialty tabs */}
-        <div style={{ overflowX: 'auto', paddingBottom: '4px', marginBottom: '32px' }}>
+        <div ref={tabsRef} style={{ overflowX: 'auto', paddingBottom: '4px', marginBottom: '32px' }}>
           <div style={{ display: 'flex', gap: '8px', width: 'max-content' }}>
             {SUBSPECIALTIES.map(sub => (
               <SubspecialtyTab
@@ -308,27 +332,26 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
                 {copy.name} Flashcards
               </h1>
             </div>
-            {hasAccess ? (
-              <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: '0 0 10px' }}>
-                High-yield {copy.name} flashcards for the ABR Core Exam and Royal College (FRCPC) boards.
-              </p>
-            ) : (
-              <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.6', margin: '0 0 10px', maxWidth: '640px' }}>
-                {copy.intro} Most cards come with a high-yield pearl and a Radiopaedia link, for the ABR Core Exam and Royal College (FRCPC) boards.
-              </p>
-            )}
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: '0 0 10px' }}>
+              High-yield {copy.name} flashcards for the ABR Core Exam and Royal College (FRCPC) boards.
+            </p>
             <div style={{ display: 'flex', gap: '12px', fontSize: '13px', flexWrap: 'wrap' }}>
               <span style={{ color: 'var(--text-muted)' }}>
-                {accessibleCards.length} card{accessibleCards.length !== 1 ? 's' : ''}
+                {accessibleCards.length}{hasPremiumLocked ? ' free' : ''} card{accessibleCards.length !== 1 ? 's' : ''}
                 {hasPremiumLocked && (
                   <span style={{ color: 'var(--text-muted)', opacity: 0.6 }}>
                     {' '}· {visibleCards.length} total
                   </span>
                 )}
               </span>
-              <span style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt} got it</span>
-              <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="half-circle" />{stats.partial} partial</span>
-              <span style={{ color: 'var(--accent-rose)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="x" />{stats.missed} missed</span>
+              {/* Progress is for signed-in users only (shown even at 0) */}
+              {isAuthenticated && (
+                <>
+                  <span style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt} got it</span>
+                  <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="half-circle" />{stats.partial} partial</span>
+                  <span style={{ color: 'var(--accent-rose)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="x" />{stats.missed} missed</span>
+                </>
+              )}
             </div>
           </div>
 
@@ -366,16 +389,20 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
                   cursor: 'pointer', fontFamily: 'var(--font-display)',
                 }}
               >
-                Study All {accessibleCards.length} Cards →
+                {hasPremiumLocked
+                  ? `Study ${accessibleCards.length} Free Card${accessibleCards.length !== 1 ? 's' : ''} →`
+                  : `Study All ${accessibleCards.length} Cards →`}
               </button>
             )}
           </div>
         </div>
 
-        {/* Whole subspecialty progress bar */}
-        <div style={{ marginBottom: '24px' }}>
-          <TriProgressBar gotIt={stats.gotIt} partial={stats.partial} missed={stats.missed} total={accessibleCards.length || visibleCards.length} />
-        </div>
+        {/* Whole subspecialty progress bar (signed-in users only) */}
+        {isAuthenticated && (
+          <div style={{ marginBottom: '24px' }}>
+            <TriProgressBar gotIt={stats.gotIt} partial={stats.partial} missed={stats.missed} total={accessibleCards.length || visibleCards.length} />
+          </div>
+        )}
 
         {/* Combined premium / sign-in prompt */}
         {hasPremiumLocked && (
@@ -411,6 +438,7 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
               hasAccess={hasAccess}
               hasAnatomyAccess={hasAnatomyAccess}
               showTopics={!hasAccess}
+              showProgress={isAuthenticated}
             />
           ))}
         </div>
@@ -423,6 +451,22 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
             subspecialtyLabel={copy.name}
             color={activeSub.color}
           />
+        )}
+
+        {/* The longer summary sits below the sections so the Study button and
+            section list come first on phones. It's still on the page for search. */}
+        {!hasAccess && copy.intro && (
+          <section style={{ marginTop: '40px' }}>
+            <h2 style={{
+              fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: '800',
+              color: 'var(--text-primary)', letterSpacing: '-0.02em', marginBottom: '8px',
+            }}>
+              About these {copy.name} flashcards
+            </h2>
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.6', margin: 0, maxWidth: '680px' }}>
+              {copy.intro} Most cards come with a high-yield pearl and a Radiopaedia link.
+            </p>
+          </section>
         )}
 
         <RelatedStudyLinks subspecialtyId={activeSub.id} current="flashcards" />

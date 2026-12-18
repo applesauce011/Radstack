@@ -27,7 +27,7 @@ const headingStyle = {
 const textStyle = { fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.6' }
 const inlineLink = { color: 'var(--accent-cyan)', textDecoration: 'none', fontWeight: '600' }
 
-const TOPIC_PREVIEW_COUNT = 8
+const TOPIC_PREVIEW_COUNT = 4
 
 function SheetCard({ sheet, summary }) {
   const name = SUBSPECIALTY_COPY[sheet.id]?.name || sheet.label

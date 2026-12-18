@@ -13,6 +13,9 @@ import { LinkButton } from '../components/ui/LinkButton'
 import { Icon } from '../components/ui/Icon'
 import { usePageMeta } from '../hooks/usePageMeta'
 
+// How many section names each subspecialty card lists (kept short for phones).
+const SECTION_PREVIEW_COUNT = 4
+
 // ============================================================
 // /flashcards — the flashcards hub
 //
@@ -66,8 +69,8 @@ function SubspecialtyCard({ sub, progressPct }) {
         {free && <> · <span style={{ color: 'var(--accent-emerald)' }}>Free: {free.label}</span></>}
       </div>
       <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: 0 }}>
-        {sections.slice(0, 6).map(s => s.label).join(' · ')}
-        {sections.length > 6 ? ' · and more' : ''}
+        {sections.slice(0, SECTION_PREVIEW_COUNT).map(s => s.label).join(' · ')}
+        {sections.length > SECTION_PREVIEW_COUNT ? ' · and more' : ''}
       </p>
     </LinkButton>
   )

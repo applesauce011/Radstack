@@ -15,6 +15,7 @@ import { UnlockPill } from '../components/paywall/UnlockPill'
 import { Breadcrumbs } from '../components/seo/Breadcrumbs'
 import { RelatedStudyLinks } from '../components/seo/RelatedStudyLinks'
 import { LinkButton } from '../components/ui/LinkButton'
+import { scrollActiveTabIntoView } from '../utils/scrollActiveTab'
 import '../styles/cheatSheetTheme.css'
 import '../styles/cheatSheetIcons.css'
 import { iconizeSheetData, iconizeSheetChrome, prepareSheetContainer, STAR_TOGGLE_LABEL } from '../utils/sheetIcons'
@@ -58,10 +59,10 @@ function SheetTab({ sheet, isActive, isSoon, isLocked }) {
     </>
   )
   if (isSoon) {
-    return <button type="button" disabled style={tabStyle(sheet, isActive, true)}>{content}</button>
+    return <button type="button" disabled aria-current={isActive ? 'page' : undefined} style={tabStyle(sheet, isActive, true)}>{content}</button>
   }
   return (
-    <LinkButton to={cheatSheetPath(sheet.id)} style={tabStyle(sheet, isActive, false)}>
+    <LinkButton to={cheatSheetPath(sheet.id)} aria-current={isActive ? 'page' : undefined} style={tabStyle(sheet, isActive, false)}>
       {content}
     </LinkButton>
   )
@@ -290,6 +291,12 @@ function CheatSheetPage({ sheetId }) {
   })
 
   const containerRef = useRef(null)
+  const tabsRef = useRef(null)
+
+  // On phones the tab row is wider than the screen: bring this sheet's tab into view.
+  useEffect(() => {
+    scrollActiveTabIntoView(tabsRef.current)
+  }, [activeSheet.id])
   const [renderState, setRenderState] = useState('idle') // idle | loading | ready | error
   const [lockedSections, setLockedSections] = useState([])
 
@@ -382,7 +389,7 @@ function CheatSheetPage({ sheetId }) {
 
         <SheetSearchBar hasAccess={hasAccess} onNavigate={handleSearchNavigate} />
 
-        <div style={{ overflowX: 'auto', paddingBottom: '4px', marginBottom: '24px' }}>
+        <div ref={tabsRef} style={{ overflowX: 'auto', paddingBottom: '4px', marginBottom: '24px' }}>
           <div style={{ display: 'flex', gap: '8px', width: 'max-content' }}>
             {CHEAT_SHEETS.map(sheet => (
               <SheetTab

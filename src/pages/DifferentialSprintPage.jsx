@@ -15,6 +15,7 @@ import { PreviewBar } from '../components/paywall/PreviewBar'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { SprintSetupControls } from '../components/differentialSprint/SprintSetupControls'
+import { UnlockPill } from '../components/paywall/UnlockPill'
 import { SprintProgressHeader } from '../components/differentialSprint/SprintProgressHeader'
 import { QuestionCard } from '../components/differentialSprint/QuestionCard'
 import { AnswerRevealPanel } from '../components/differentialSprint/AnswerRevealPanel'
@@ -92,7 +93,6 @@ function SprintLanding() {
   const { isAuthenticated } = useAuthStore()
   const { sprintOn } = useCoachStatus()
   const plan = useSprintPlan()
-  const countCap = hasAccess ? null : FREE_PREVIEW_LIMIT
   const [error, setError] = useState('')
   // The coach pool: today's list, or once that's done, the next "Keep
   // going" batch (overdue questions first when behind, else new ones).
@@ -178,19 +178,37 @@ function SprintLanding() {
           <PreviewBar
             theme="purple"
             headline={`${FREE_PREVIEW_LIMIT} free questions.`}
-            description="Subscribe for unlimited sprints across every subspecialty, custom setups and per-specialty stats."
+            description="Subscribe for unlimited sprints across every subspecialty, with per-subspecialty stats."
             showSignIn={!isAuthenticated}
             style={{ marginBottom: '16px' }}
           />
-          <Button variant="primary" fullWidth onClick={handleStart} style={{ marginBottom: '24px' }}>
+          <Button variant="primary" fullWidth onClick={handleStart} style={{ marginBottom: '12px' }}>
             Start Sprint
           </Button>
+          {/* The full setup (subspecialties, question pool, length, order) is
+              Premium. Free users see one quiet line about it instead of a
+              form full of locked controls. */}
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: '12px',
+            padding: '12px 16px', background: 'var(--bg-elevated)',
+            border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)',
+          }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '2px' }}>
+                Custom sprints
+              </div>
+              <div style={{ fontSize: '12px', lineHeight: '1.45', color: 'var(--text-secondary)' }}>
+                Pick subspecialties, replay missed questions and set the length.
+              </div>
+            </div>
+            <UnlockPill style={{ flexShrink: 0 }} />
+          </div>
         </>
       )}
 
-      <SprintSetupControls
-        allQuestions={hasAccess ? DIFFERENTIAL_SPRINT_QUESTION_BANK : FREE_PREVIEW_QUESTIONS}
-        progress={hasAccess ? progress : {}}
+      {hasAccess && <SprintSetupControls
+        allQuestions={DIFFERENTIAL_SPRINT_QUESTION_BANK}
+        progress={progress}
         selectedSubspecialties={selectedSubspecialties}
         onToggleSubspecialty={toggleSubspecialty}
         onSelectAllSubspecialties={() => setSelectedSubspecialties([])}
@@ -200,10 +218,8 @@ function SprintLanding() {
         onSetCount={setCount}
         randomOrder={randomOrder}
         onSetRandomOrder={setRandomOrder}
-        countCap={countCap}
-        locked={!hasAccess}
-        coachDueCount={hasAccess && sprintOn ? coachList.length : null}
-      />
+        coachDueCount={sprintOn ? coachList.length : null}
+      />}
 
       {error && (
         <div style={{
