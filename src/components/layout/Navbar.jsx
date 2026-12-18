@@ -3,8 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '../../store/authStore'
 import { storeAuthTrack } from '../../utils/medStudentCheckout'
 import { LinkButton } from '../ui/LinkButton'
-import { SUBSPECIALTY_CONFIG } from '../../data/config'
-import { CHEAT_SHEETS } from '../../data/cheatSheets'
+import { FLASHCARDS_PATH, CHEAT_SHEETS_PATH, DIFFERENTIALS_PATH } from '../../data/routes'
 
 function isPathActive(pathname, target) {
   return pathname === target || pathname.startsWith(target + '/')
@@ -61,11 +60,6 @@ function AudienceLink({ isMedStudent, destination, onSelect, destinationAccent, 
     </a>
   )
 }
-
-// /decks and /cheat-sheets only redirect in the browser, so a crawler that
-// follows them gets an empty page. Link straight to where they end up.
-const DECKS_PATH = `/decks/${SUBSPECIALTY_CONFIG[0].id}`
-const CHEAT_SHEETS_PATH = `/cheat-sheets/${CHEAT_SHEETS[0].id}`
 
 export function Navbar() {
   const { user, isAuthenticated, logout } = useAuthStore()
@@ -162,15 +156,9 @@ export function Navbar() {
           </>
         ) : (
           <>
-            <TopNavLink label="Decks" to={DECKS_PATH} active={isActive('/decks')} onClick={closeMenus} />
-            <TopNavLink label="Cheat Sheets" to={CHEAT_SHEETS_PATH} active={isActive('/cheat-sheets')} onClick={closeMenus} />
-            <TopNavLink
-              label="Differential Sprint"
-              to="/differential-sprint"
-              active={isActive('/differential-sprint')}
-              onClick={closeMenus}
-            />
-            <TopNavLink label="Procedures" to="/procedures" active={isActive('/procedures')} onClick={closeMenus} />
+            <TopNavLink label="Flashcards" to={FLASHCARDS_PATH} active={isActive(FLASHCARDS_PATH)} onClick={closeMenus} />
+            <TopNavLink label="Cheat Sheets" to={CHEAT_SHEETS_PATH} active={isActive(CHEAT_SHEETS_PATH)} onClick={closeMenus} />
+            <TopNavLink label="Differentials" to={DIFFERENTIALS_PATH} active={isActive(DIFFERENTIALS_PATH)} onClick={closeMenus} />
             <TopNavLink label="Pricing" to="/pricing" active={isActive('/pricing')} onClick={closeMenus} />
           </>
         )}
@@ -334,17 +322,14 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <button type="button" onClick={() => go('/decks')} style={mobileMenuItemStyle}>
-                  Decks
+                <button type="button" onClick={() => go(FLASHCARDS_PATH)} style={mobileMenuItemStyle}>
+                  Flashcards
                 </button>
-                <button type="button" onClick={() => go('/cheat-sheets')} style={mobileMenuItemStyle}>
+                <button type="button" onClick={() => go(CHEAT_SHEETS_PATH)} style={mobileMenuItemStyle}>
                   Cheat Sheets
                 </button>
-                <button type="button" onClick={() => go('/differential-sprint')} style={mobileMenuItemStyle}>
-                  Differential Sprint
-                </button>
-                <button type="button" onClick={() => go('/procedures')} style={mobileMenuItemStyle}>
-                  Procedures
+                <button type="button" onClick={() => go(DIFFERENTIALS_PATH)} style={mobileMenuItemStyle}>
+                  Differentials
                 </button>
                 <button type="button" onClick={() => go('/pricing')} style={mobileMenuItemStyle}>
                   Pricing

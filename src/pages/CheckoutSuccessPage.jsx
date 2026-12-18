@@ -92,7 +92,7 @@ export function CheckoutSuccessPage() {
               You're in!
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '15px', marginBottom: '8px' }}>
-              Full access to all RadiologyStack decks is now unlocked.
+              Full access to all RadiologyStack flashcards is now unlocked.
             </p>
             <p style={{ color: 'var(--text-muted)', fontSize: '13px' }}>
               Redirecting to your dashboard…

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
-import { SUBSPECIALTIES, ANATOMY_SECTIONS, FREE_SECTIONS, isSectionAccessible, getPremiumCardCount, getCardsBySubspecialty, getCardsBySubsection } from '../data/index'
+import { useParams, Navigate } from 'react-router-dom'
+import { SUBSPECIALTIES, ANATOMY_SECTIONS, FREE_SECTIONS, isSectionAccessible, getPremiumCardCount, getCardsBySubsection } from '../data/index'
 import { trackEvent } from '../utils/analytics'
 import { useProgressStore } from '../store/progressStore'
 import { useAuthStore } from '../store/authStore'
@@ -17,10 +17,16 @@ import { PreviewBar } from '../components/paywall/PreviewBar'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { Icon } from '../components/ui/Icon'
+import { UnlockPill } from '../components/paywall/UnlockPill'
+import { Breadcrumbs } from '../components/seo/Breadcrumbs'
+import { RelatedStudyLinks } from '../components/seo/RelatedStudyLinks'
+import { SITE_ORIGIN, FLASHCARDS_PATH, flashcardsPath, subspecialtySlug, subspecialtyIdFromParam } from '../data/routes'
+import { SUBSPECIALTY_COPY } from '../data/subspecialtyCopy'
+import { pickSampleQuestions } from '../utils/sampleQuestions'
 
 // ── SubsectionRow ─────────────────────────────────────────────
 
-function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, hasAccess, hasAnatomyAccess, navigate }) {
+function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, hasAccess, hasAnatomyAccess, showSampleQuestions }) {
   const { getStatsForCards, resetDeck } = useProgressStore()
   const [resetOpen, setResetOpen] = useState(false)
   const allCards = getCardsBySubsection(section.id)
@@ -35,6 +41,12 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
   }, [isPremiumLocked, section.id, subspecialtyId])
 
   const accessibleCards = isPremiumLocked ? [] : allCards
+  // Locked sections list a few of their questions (no answers) so visitors
+  // and search engines can see what's inside before unlocking.
+  const sampleQuestions = isPremiumLocked && showSampleQuestions ? pickSampleQuestions(allCards) : []
+  // With sample questions below it, the Unlock pill moves up beside the
+  // title so the questions can use the full width (matters on phones).
+  const pillInHeader = sampleQuestions.length > 0
   const stats = getStatsForCards(accessibleCards.length > 0 ? accessibleCards : allCards)
   const pct   = stats.total ? Math.round((stats.gotIt / stats.total) * 100) : 0
   const hasProgress = stats.gotIt > 0 || stats.partial > 0 || stats.missed > 0
@@ -64,6 +76,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
                 marginLeft: 'auto', fontSize: '13px', fontWeight: '700', color: subspecialtyColor,
               }}>{pct}%</span>
             )}
+            {pillInHeader && <UnlockPill style={{ marginLeft: 'auto', flexShrink: 0 }} />}
           </div>
           {!isEmpty && (
             <>
@@ -86,11 +99,27 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
                   </>
                 )}
               </div>
+              {sampleQuestions.length > 0 && (
+                <ul style={{
+                  listStyle: 'none', margin: '10px 0 0', padding: 0,
+                  display: 'flex', flexDirection: 'column', gap: '5px',
+                }}>
+                  {sampleQuestions.map(q => (
+                    <li key={q} style={{
+                      fontSize: '12.5px', lineHeight: '1.45', color: 'var(--text-secondary)',
+                      paddingLeft: '12px', position: 'relative',
+                    }}>
+                      <span aria-hidden="true" style={{ position: 'absolute', left: 0, color: 'var(--text-muted)' }}>·</span>
+                      {q}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </>
           )}
         </div>
 
-        <div className={`section-actions${!isEmpty && !isPremiumLocked ? ' section-actions--full' : ''}`} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        {!pillInHeader && <div className={`section-actions${!isEmpty && !isPremiumLocked ? ' section-actions--full' : ''}`} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           {!isEmpty && !isPremiumLocked && (
             <span className="section-pct-desktop" style={{
               fontSize: '13px', fontWeight: '700',
@@ -124,18 +153,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
               Coming Soon
             </span>
           ) : isPremiumLocked ? (
-            <button
-              onClick={() => navigate('/pricing')}
-              style={{
-                fontSize: '12px', fontWeight: '600', letterSpacing: '0.04em',
-                color: 'var(--accent-cyan)',
-                background: 'rgba(34,211,238,0.08)', border: '1px solid rgba(34,211,238,0.25)',
-                borderRadius: '999px', padding: '6px 14px', whiteSpace: 'nowrap',
-                cursor: 'pointer', fontFamily: 'var(--font-body)',
-              }}
-            >
-              <Icon name="lock" style={{ marginRight: '5px' }} />Unlock
-            </button>
+            <UnlockPill />
           ) : (
             <button
               onClick={handleStudyClick}
@@ -151,7 +169,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
               Study →
             </button>
           )}
-        </div>
+        </div>}
       </div>
 
       <Modal isOpen={resetOpen} onClose={() => setResetOpen(false)} title="Reset Section Progress">
@@ -171,7 +189,7 @@ function SubsectionRow({ section, subspecialtyId, subspecialtyColor, onStudy, ha
 function SubspecialtyTab({ sub, isActive }) {
   return (
     <LinkButton
-      to={`/decks/${sub.id}`}
+      to={flashcardsPath(sub.id)}
       style={{
         padding: '8px 16px', borderRadius: 'var(--radius-md)',
         border: `1px solid ${isActive ? sub.color + '50' : 'var(--border-subtle)'}`,
@@ -189,20 +207,24 @@ function SubspecialtyTab({ sub, isActive }) {
   )
 }
 
+// The URL takes the search-friendly slug (/flashcards/neuroradiology).
+// An old-style id (/flashcards/neuro) is sent to the slug, and anything
+// unknown goes to the flashcards hub.
 export function DecksPage() {
-  const { subspecialtyId } = useParams()
-  const navigate = useNavigate()
+  const { subspecialtyId: param } = useParams()
+  const id = subspecialtyIdFromParam(param)
+  if (!id) return <Navigate to={FLASHCARDS_PATH} replace />
+  if (param !== subspecialtySlug(id)) return <Navigate to={flashcardsPath(id)} replace />
+  return <SubspecialtyFlashcardsPage subspecialtyId={id} />
+}
+
+function SubspecialtyFlashcardsPage({ subspecialtyId }) {
   const { isAuthenticated } = useAuthStore()
   const { hasAccess, hasAnatomyAccess } = useSubscriptionStore()
   const { getStatsForCards, resetDeck } = useProgressStore()
 
   const activeSub = SUBSPECIALTIES.find(s => s.id === subspecialtyId) || SUBSPECIALTIES[0]
-
-  usePageMeta({
-    title: `${activeSub.label}: Core Exam & FRCPC Flashcards | RadiologyStack`,
-    description: `High-yield ${activeSub.label} flashcards for ABR Core Exam prep and Royal College (FRCPC) boards. Learn the key facts, track your progress, and try a free deck.`,
-    canonical: `https://radiologystack.com/decks/${activeSub.id}`,
-  })
+  const copy = SUBSPECIALTY_COPY[activeSub.id] || { name: activeSub.label, intro: '' }
 
   // Subsections visible to this user (anatomy sections hidden if no anatomy access)
   const visibleSubsections = activeSub.subsections.filter(
@@ -217,9 +239,21 @@ export function DecksPage() {
   // Free section used for the public sample cards (signed-out visitors only)
   const freeSection = activeSub.subsections.find(s => FREE_SECTIONS.has(s.id))
 
-  // Total cards (all, for display context on locked sections)
-  const allCards = getCardsBySubspecialty(activeSub.id)
+  // Every card this user can see listed (locked or not), for the total.
+  const visibleCards = visibleSubsections.flatMap(s => getCardsBySubsection(s.id))
   const stats = getStatsForCards(accessibleCards)
+
+  // Search titles/descriptions use the public (non-anatomy) sections only,
+  // so they read the same for every visitor.
+  const publicSections = activeSub.subsections.filter(s => !ANATOMY_SECTIONS.has(s.id) && s.cards.length > 0)
+  const publicCardCount = publicSections.reduce((n, s) => n + s.cards.length, 0)
+  const topicList = publicSections.slice(0, 3).map(s => s.label).join(', ')
+
+  usePageMeta({
+    title: `${copy.name} Flashcards for the Core Exam | RadiologyStack`,
+    description: `${publicCardCount} high-yield ${copy.name} flashcards for the ABR Core Exam and FRCPC: ${topicList} and more.${freeSection ? ` Study the ${freeSection.label} section free.` : ''}`,
+    canonical: `${SITE_ORIGIN}${flashcardsPath(activeSub.id)}`,
+  })
 
   const [modalOpen, setModalOpen] = useState(false)
   const [modalCards, setModalCards] = useState([])
@@ -247,8 +281,13 @@ export function DecksPage() {
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <Navbar />
 
-      <div style={{ maxWidth: '960px', margin: '0 auto', padding: '32px 24px' }}>
+      <div style={{ maxWidth: '960px', margin: '0 auto', padding: '24px 24px 32px' }}>
         <ExpiringSoonBanner />
+
+        <Breadcrumbs items={[
+          { name: 'Flashcards', path: FLASHCARDS_PATH },
+          { name: copy.name, path: flashcardsPath(activeSub.id) },
+        ]} />
 
         {/* Subspecialty tabs */}
         <div style={{ overflowX: 'auto', paddingBottom: '4px', marginBottom: '32px' }}>
@@ -268,25 +307,31 @@ export function DecksPage() {
           display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
           marginBottom: '24px', flexWrap: 'wrap', gap: '16px',
         }}>
-          <div>
+          <div style={{ flex: '1 1 420px', minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
               <Icon name={activeSub.icon} size={32} color={activeSub.color} />
               <h1 style={{
                 fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 4vw, 30px)',
                 fontWeight: '800', color: 'var(--text-primary)', letterSpacing: '-0.02em',
               }}>
-                {activeSub.label}
+                {copy.name} Flashcards
               </h1>
             </div>
-            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: '0 0 10px' }}>
-              High-yield {activeSub.label} flashcards for the ABR Core Exam and Royal College (FRCPC) boards.
-            </p>
-            <div style={{ display: 'flex', gap: '12px', fontSize: '13px' }}>
+            {hasAccess ? (
+              <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: '0 0 10px' }}>
+                High-yield {copy.name} flashcards for the ABR Core Exam and Royal College (FRCPC) boards.
+              </p>
+            ) : (
+              <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.6', margin: '0 0 10px', maxWidth: '640px' }}>
+                {copy.intro} Most cards come with a high-yield pearl and a Radiopaedia link, for the ABR Core Exam and Royal College (FRCPC) boards.
+              </p>
+            )}
+            <div style={{ display: 'flex', gap: '12px', fontSize: '13px', flexWrap: 'wrap' }}>
               <span style={{ color: 'var(--text-muted)' }}>
                 {accessibleCards.length} card{accessibleCards.length !== 1 ? 's' : ''}
                 {hasPremiumLocked && (
                   <span style={{ color: 'var(--text-muted)', opacity: 0.6 }}>
-                    {' '}· {allCards.length} total
+                    {' '}· {visibleCards.length} total
                   </span>
                 )}
               </span>
@@ -316,7 +361,7 @@ export function DecksPage() {
                   e.currentTarget.style.color = 'var(--text-muted)'
                 }}
               >
-                ↺ Reset Deck
+                ↺ Reset Progress
               </button>
             )}
 
@@ -336,16 +381,16 @@ export function DecksPage() {
           </div>
         </div>
 
-        {/* Whole deck progress bar */}
+        {/* Whole subspecialty progress bar */}
         <div style={{ marginBottom: '24px' }}>
-          <TriProgressBar gotIt={stats.gotIt} partial={stats.partial} missed={stats.missed} total={accessibleCards.length || allCards.length} />
+          <TriProgressBar gotIt={stats.gotIt} partial={stats.partial} missed={stats.missed} total={accessibleCards.length || visibleCards.length} />
         </div>
 
         {/* Combined premium / sign-in prompt */}
         {hasPremiumLocked && (
           <PreviewBar
             theme="blue"
-            headline="One free deck per subspecialty."
+            headline="One free section per subspecialty."
             description={`Subscribe to unlock ${getPremiumCardCount()}+ cards across all 12 subspecialties.`}
             showSignIn={!isAuthenticated}
             style={{ marginBottom: '24px' }}
@@ -357,12 +402,13 @@ export function DecksPage() {
         {isAuthenticated && !hasAccess && <CoachTeaser />}
 
         {/* Subsections */}
-        <div style={{
+        <h2 style={{
           fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em',
           textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px',
+          fontFamily: 'var(--font-body)',
         }}>
-          Sections
-        </div>
+          {copy.name} sections
+        </h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {visibleSubsections.map(section => (
             <SubsectionRow
@@ -373,7 +419,7 @@ export function DecksPage() {
               onStudy={handleStudy}
               hasAccess={hasAccess}
               hasAnatomyAccess={hasAnatomyAccess}
-              navigate={navigate}
+              showSampleQuestions={!hasAccess}
             />
           ))}
         </div>
@@ -383,10 +429,12 @@ export function DecksPage() {
             key={activeSub.id}
             cards={getCardsBySubsection(freeSection.id)}
             sectionLabel={freeSection.label}
-            subspecialtyLabel={activeSub.label}
+            subspecialtyLabel={copy.name}
             color={activeSub.color}
           />
         )}
+
+        <RelatedStudyLinks subspecialtyId={activeSub.id} current="flashcards" />
       </div>
 
       <StartStudyModal
@@ -396,7 +444,7 @@ export function DecksPage() {
         source={modalSource}
       />
 
-      <Modal isOpen={resetModalOpen} onClose={() => setResetModalOpen(false)} title="Reset Deck Progress">
+      <Modal isOpen={resetModalOpen} onClose={() => setResetModalOpen(false)} title="Reset Progress">
         <p style={{ color: 'var(--text-secondary)', fontSize: '15px', lineHeight: '1.6', marginBottom: '16px' }}>
           This will reset all cards in <strong style={{ color: 'var(--text-primary)' }}>{activeSub.label}</strong> back to <strong style={{ color: 'var(--text-primary)' }}>Unseen</strong>.
         </p>
@@ -405,7 +453,7 @@ export function DecksPage() {
         </p>
         <div style={{ display: 'flex', gap: '10px' }}>
           <Button variant="secondary" onClick={() => setResetModalOpen(false)} fullWidth>Cancel</Button>
-          <Button variant="danger" onClick={handleResetDeck} fullWidth>Reset Deck</Button>
+          <Button variant="danger" onClick={handleResetDeck} fullWidth>Reset</Button>
         </div>
       </Modal>
     </div>

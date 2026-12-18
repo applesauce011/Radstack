@@ -21,6 +21,8 @@ import { AnswerRevealPanel } from '../components/differentialSprint/AnswerReveal
 import { SprintIntro } from '../components/differentialSprint/SprintIntro'
 import { SelfRatingButtons } from '../components/differentialSprint/SelfRatingButtons'
 import { Icon } from '../components/ui/Icon'
+import { Breadcrumbs } from '../components/seo/Breadcrumbs'
+import { SITE_ORIGIN, DIFFERENTIALS_PATH } from '../data/routes'
 import { useCoachStatus, useSprintPlan } from '../hooks/useCoach'
 import { keepGoingOptions } from '../utils/coach/plan'
 import { previewDays, formatInterval, effectiveMemory, DAILY_LIMIT } from '../utils/coach/schedule'
@@ -43,6 +45,29 @@ const FREE_PREVIEW_QUESTIONS = DIFFERENTIAL_SPRINT_QUESTION_BANK.filter(
 // Worked examples shown to signed-out visitors. Only half of the free set,
 // so the free sprint still has questions they haven't seen answered.
 const SAMPLE_QUESTIONS = FREE_PREVIEW_QUESTIONS.slice(0, 2)
+
+// A mixed handful of prompts (no answers) from the paid bank, listed for
+// signed-out visitors so the page shows the range of patterns covered.
+// Taken round-robin across subspecialties so it reads as one mixed list,
+// the way a sprint does, without splitting the page by subspecialty.
+const EXAMPLE_PROMPT_COUNT = 12
+const EXAMPLE_PROMPTS = (() => {
+  const queues = DIFFERENTIAL_SPRINT_SUBSPECIALTIES.map(sub =>
+    DIFFERENTIAL_SPRINT_QUESTION_BANK.filter(q =>
+      q.subspecialties[0] === sub.id &&
+      q.questionType === 'pattern_to_differential' &&
+      !FREE_PREVIEW_QUESTION_IDS.includes(q.id) &&
+      q.prompt.length <= 110
+    )
+  )
+  const picked = []
+  for (let round = 0; picked.length < EXAMPLE_PROMPT_COUNT && queues.some(q => q.length > round); round++) {
+    for (const queue of queues) {
+      if (queue[round] && picked.length < EXAMPLE_PROMPT_COUNT) picked.push(queue[round].prompt)
+    }
+  }
+  return picked
+})()
 
 // ── Disclaimer ───────────────────────────────────────────────
 function Disclaimer() {
@@ -131,15 +156,21 @@ function SprintLanding() {
 
   return (
     <div>
+      <div style={{
+        fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase',
+        color: '#A78BFA', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px',
+      }}>
+        <Icon name="bolt" size={13} />Differential Sprint
+      </div>
       <h1 style={{
         fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 32px)',
         fontWeight: '800', color: 'var(--text-primary)', marginBottom: '6px',
         letterSpacing: '-0.02em',
       }}>
-        Differential Sprint
+        Radiology Differential Diagnosis Practice
       </h1>
-      <p style={{ color: 'var(--text-muted)', fontSize: '15px', marginBottom: '20px' }}>
-        Rapid differential diagnosis practice questions for the ABR Core Exam and Royal College (FRCPC) boards.
+      <p style={{ color: 'var(--text-muted)', fontSize: '15px', marginBottom: '20px', lineHeight: '1.5' }}>
+        Rapid differential diagnosis practice questions for the ABR Core Exam and Royal College (FRCPC) boards. Mix every subspecialty in one sprint, or pick just the ones you want.
       </p>
 
       {!hasAccess && (
@@ -193,6 +224,7 @@ function SprintLanding() {
       {!isAuthenticated && (
         <SprintIntro
           samples={SAMPLE_QUESTIONS}
+          examplePrompts={EXAMPLE_PROMPTS}
           questionCount={DIFFERENTIAL_SPRINT_QUESTION_BANK.length}
           subspecialtyCount={DIFFERENTIAL_SPRINT_SUBSPECIALTIES.length}
         />
@@ -494,9 +526,9 @@ function SprintSummary() {
 // ── Page ─────────────────────────────────────────────────────
 export function DifferentialSprintPage() {
   usePageMeta({
-    title: 'Differential Sprint: Core Exam & FRCPC Practice | RadiologyStack',
-    description: 'Radiology Core Exam practice questions for rapid differential diagnosis. Sharpen pattern recognition for the ABR Core and FRCPC boards. Free preview.',
-    canonical: 'https://radiologystack.com/differential-sprint',
+    title: 'Radiology Differential Diagnosis Practice Questions | RadiologyStack',
+    description: `${DIFFERENTIAL_SPRINT_QUESTION_BANK.length} radiology differential diagnosis practice questions for the ABR Core Exam and FRCPC. Mix subspecialties in one Differential Sprint and retry what you missed. Free preview.`,
+    canonical: `${SITE_ORIGIN}${DIFFERENTIALS_PATH}`,
   })
 
   const { user, isAuthenticated } = useAuthStore()
@@ -517,6 +549,9 @@ export function DifferentialSprintPage() {
         {/* Hidden mid-sprint (DS_PHASE.ACTIVE) — a user answering a question
             shouldn't have their flow interrupted by a renewal nudge. */}
         {phase !== DS_PHASE.ACTIVE && <ExpiringSoonBanner />}
+        {phase === DS_PHASE.SETUP && (
+          <Breadcrumbs items={[{ name: 'Differentials', path: DIFFERENTIALS_PATH }]} />
+        )}
 
         {phase === DS_PHASE.SETUP   && <SprintLanding />}
         {phase === DS_PHASE.ACTIVE  && <SprintSession />}

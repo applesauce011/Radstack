@@ -7,6 +7,7 @@ import { Flashcard } from '../components/cards/Flashcard'
 import { StudyControls } from '../components/cards/StudyControls'
 import { SessionComplete } from '../components/cards/SessionComplete'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { FLASHCARDS_PATH, flashcardsPath } from '../data/routes'
 
 export function StudyPage() {
   usePageMeta({ title: 'Study — RadiologyStack', noindex: true })
@@ -19,8 +20,8 @@ export function StudyPage() {
   const exitUrl = sessionSource?.type === 'coach'
     ? '/dashboard'
     : sessionSource
-      ? `/decks/${sessionSource.subspecialtyId || sessionSource.id}`
-      : '/decks'
+      ? flashcardsPath(sessionSource.subspecialtyId || sessionSource.id)
+      : FLASHCARDS_PATH
   const { isAuthenticated } = useAuthStore()
 
   // "We'll come back to this one tomorrow." — shown briefly.
@@ -33,7 +34,7 @@ export function StudyPage() {
   // Redirect if no session active
   useEffect(() => {
     if (cards.length === 0 && !isComplete) {
-      navigate('/decks')
+      navigate(FLASHCARDS_PATH)
     }
   }, [cards, navigate, isComplete])
 

@@ -1,39 +1,48 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams, useLocation, Navigate } from 'react-router-dom'
 import { Navbar } from '../components/layout/Navbar'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useAuthStore } from '../store/authStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
-import { CHEAT_SHEETS, isCheatSheetFree } from '../data/cheatSheets'
+import { CHEAT_SHEETS, getCheatSheet, getCheatSheetForDataId, isCheatSheetFree } from '../data/cheatSheets'
+import { SUBSPECIALTY_COPY } from '../data/subspecialtyCopy'
+import { SITE_ORIGIN, CHEAT_SHEETS_PATH, cheatSheetPath, subspecialtySlug, subspecialtyIdFromParam } from '../data/routes'
 import { useCheatSheetViewStore } from '../store/cheatSheetViewStore'
 import { loadSheetRuntime, loadSearchIndex } from '../utils/sheetLoader'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { PreviewBar } from '../components/paywall/PreviewBar'
+import { UnlockPill } from '../components/paywall/UnlockPill'
+import { Breadcrumbs } from '../components/seo/Breadcrumbs'
+import { RelatedStudyLinks } from '../components/seo/RelatedStudyLinks'
+import { LinkButton } from '../components/ui/LinkButton'
 import '../styles/cheatSheetTheme.css'
 import '../styles/cheatSheetIcons.css'
 import { iconizeSheetData, iconizeSheetChrome, prepareSheetContainer, STAR_TOGGLE_LABEL } from '../utils/sheetIcons'
 import { stripEmoji } from '../icons/icons'
 import { Icon } from '../components/ui/Icon'
 
-const DEFAULT_SHEET_ID = 'nucs'
+// A locked sheet shows this many sections in full as a free preview; the
+// rest are listed by title with an Unlock pill.
+const PREVIEW_SECTION_COUNT = 1
 
 // ── Tabs ─────────────────────────────────────────────────────
 
-function SheetTab({ sheet, isActive, isSoon, isLocked, onClick }) {
-  return (
-    <button
-      onClick={onClick}
-      style={{
-        padding: '8px 16px', borderRadius: 'var(--radius-md)',
-        border: `1px solid ${isActive ? sheet.color + '50' : 'var(--border-subtle)'}`,
-        background: isActive ? sheet.colorDim : 'transparent',
-        color: isActive ? sheet.color : (isSoon ? 'var(--text-muted)' : 'var(--text-secondary)'),
-        cursor: 'pointer', fontSize: '14px', fontWeight: isActive ? '600' : '400',
-        fontFamily: 'var(--font-body)', transition: 'all var(--transition)',
-        display: 'flex', alignItems: 'center', gap: '6px',
-        whiteSpace: 'nowrap', opacity: isSoon ? 0.6 : 1,
-      }}
-    >
+const tabStyle = (sheet, isActive, isSoon) => ({
+  padding: '8px 16px', borderRadius: 'var(--radius-md)',
+  border: `1px solid ${isActive ? sheet.color + '50' : 'var(--border-subtle)'}`,
+  background: isActive ? sheet.colorDim : 'transparent',
+  color: isActive ? sheet.color : (isSoon ? 'var(--text-muted)' : 'var(--text-secondary)'),
+  cursor: isSoon ? 'default' : 'pointer', fontSize: '14px', fontWeight: isActive ? '600' : '400',
+  fontFamily: 'var(--font-body)', transition: 'all var(--transition)',
+  display: 'flex', alignItems: 'center', gap: '6px',
+  whiteSpace: 'nowrap', opacity: isSoon ? 0.6 : 1, textDecoration: 'none',
+})
+
+// Real sheets are links (so search engines can follow them); "coming
+// soon" sheets have no page worth visiting yet, so they stay inert.
+function SheetTab({ sheet, isActive, isSoon, isLocked }) {
+  const content = (
+    <>
       <Icon name={sheet.icon} size={16} />
       <span>{sheet.label}</span>
       {isLocked && <Icon name="lock" size={12} />}
@@ -46,7 +55,51 @@ function SheetTab({ sheet, isActive, isSoon, isLocked, onClick }) {
           Soon
         </span>
       )}
-    </button>
+    </>
+  )
+  if (isSoon) {
+    return <button type="button" disabled style={tabStyle(sheet, isActive, true)}>{content}</button>
+  }
+  return (
+    <LinkButton to={cheatSheetPath(sheet.id)} style={tabStyle(sheet, isActive, false)}>
+      {content}
+    </LinkButton>
+  )
+}
+
+// ── Locked-sheet preview: what's in the rest of the sheet ─────
+
+function LockedSections({ sections, sheetName }) {
+  if (!sections.length) return null
+  return (
+    <section style={{ marginTop: '28px' }}>
+      <h2 style={{
+        fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em',
+        textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px',
+        fontFamily: 'var(--font-body)',
+      }}>
+        Rest of the {sheetName} cheat sheet
+      </h2>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        {sections.map((section, i) => (
+          <div key={i} style={{
+            padding: '16px 20px', background: 'var(--bg-elevated)',
+            border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-md)',
+            opacity: 0.85,
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)', margin: 0, fontFamily: 'var(--font-body)' }}>
+                {stripEmoji(section.title) || 'More topics'}
+              </h3>
+              <UnlockPill style={{ marginLeft: 'auto', flexShrink: 0 }} />
+            </div>
+            <p style={{ fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: 0 }}>
+              {section.cards.map(c => stripEmoji(c.title)).filter(Boolean).join(' · ')}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -67,7 +120,7 @@ function highlightedSnippet(text, query) {
 }
 
 function SearchResultRow({ entry, query, locked, onPick }) {
-  const sheet = CHEAT_SHEETS.find(s => s.id === entry.sheet)
+  const sheet = getCheatSheetForDataId(entry.sheet)
   const snippet = highlightedSnippet(stripEmoji(entry.text), query)
   return (
     <button
@@ -200,45 +253,60 @@ function jumpToCard(root, idx) {
 
 // ── Page ─────────────────────────────────────────────────────
 
+// The URL takes the search-friendly slug (/cheat-sheets/nuclear-medicine).
+// An old-style id (/cheat-sheets/nucs) is sent to the slug, keeping any
+// ?card= jump, and anything unknown goes to the cheat sheets hub.
 export function CheatSheetsPage() {
-  const { sheetId } = useParams()
+  const { sheetId: param } = useParams()
+  const { search } = useLocation()
+  const id = subspecialtyIdFromParam(param)
+  if (!id || !getCheatSheet(id)) return <Navigate to={CHEAT_SHEETS_PATH} replace />
+  if (param !== subspecialtySlug(id)) return <Navigate to={`${cheatSheetPath(id)}${search}`} replace />
+  return <CheatSheetPage sheetId={id} />
+}
+
+function CheatSheetPage({ sheetId }) {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { user, isAuthenticated, isLoading: authLoading } = useAuthStore()
   const { hasAccess, isLoaded: subLoaded } = useSubscriptionStore()
   const { loadForUser: loadCheatSheetViews, recordView } = useCheatSheetViewStore()
 
-  const activeSheet = CHEAT_SHEETS.find(s => s.id === sheetId) || CHEAT_SHEETS[0]
+  const activeSheet = getCheatSheet(sheetId) || CHEAT_SHEETS[0]
+  const sheetName = SUBSPECIALTY_COPY[activeSheet.id]?.name || activeSheet.label
   const isRealSheet = !!activeSheet.file
   const isFree = isCheatSheetFree(activeSheet.id)
   const accessReady = !authLoading && (!isAuthenticated || subLoaded)
   const locked = isRealSheet && !isFree && !hasAccess
 
   usePageMeta({
-    title: `${activeSheet.label} Cheat Sheet: RadiologyStack | Daily Review`,
-    description: `High-yield ${activeSheet.label} review sheet with quiz mode and starred-only filtering, built for daily memorization.`,
-    canonical: `https://radiologystack.com/cheat-sheets/${activeSheet.id}`,
+    title: `${sheetName} Cheat Sheet: High-Yield Core Exam Review | RadiologyStack`,
+    description: isFree
+      ? `Free ${sheetName} cheat sheet for the ABR Core Exam and FRCPC: the high-yield facts, numbers and buzzwords on one page, with quiz mode for daily review.`
+      : `${sheetName} cheat sheet for the ABR Core Exam and FRCPC: the high-yield facts, numbers and buzzwords on one page, with quiz mode for daily review. Free preview.`,
+    canonical: `${SITE_ORIGIN}${cheatSheetPath(activeSheet.id)}`,
+    // "Coming soon" sheets have nothing on them yet.
+    noindex: !isRealSheet,
   })
-
-  // Redirect to pricing once we know for sure the user lacks paid access.
-  useEffect(() => {
-    if (!accessReady) return
-    if (locked) navigate('/pricing', { replace: true })
-  }, [accessReady, locked, navigate])
 
   const containerRef = useRef(null)
   const [renderState, setRenderState] = useState('idle') // idle | loading | ready | error
+  const [lockedSections, setLockedSections] = useState([])
 
   useEffect(() => {
-    if (!isRealSheet || !accessReady || locked) return
+    if (!isRealSheet || !accessReady) return
     let cancelled = false
     setRenderState('loading')
+    setLockedSections([])
     Promise.all([loadSheetRuntime(), fetch(`/sheets/data/${activeSheet.file}`).then(r => r.json())])
       .then(([RSheet, data]) => {
         if (cancelled || !containerRef.current) return
+        // Locked: render the first section in full, list the rest by title.
+        const shown = locked ? { ...data, sections: data.sections.slice(0, PREVIEW_SECTION_COUNT) } : data
+        setLockedSections(locked ? data.sections.slice(PREVIEW_SECTION_COUNT) : [])
         containerRef.current.setAttribute('data-theme', 'dark')
         prepareSheetContainer(containerRef.current)
-        return RSheet.render(containerRef.current, iconizeSheetData(data), { diagramBase: '/sheets/diagrams/' })
+        return RSheet.render(containerRef.current, iconizeSheetData(shown), { diagramBase: '/sheets/diagrams/' })
       })
       .then(container => {
         if (cancelled || !container) return
@@ -272,35 +340,44 @@ export function CheatSheetsPage() {
   // register, since the recommendation engine uses this for spaced
   // repetition staleness ("haven't reviewed this in N days"). Switching
   // sheets or navigating away before the minute is up cancels the timer
-  // via this effect's cleanup, so there's no partial credit.
+  // via this effect's cleanup, so there's no partial credit. A locked
+  // preview never counts.
   useEffect(() => {
-    if (renderState !== 'ready' || !isAuthenticated) return
+    if (renderState !== 'ready' || !isAuthenticated || locked) return
     const sheetId = activeSheet.id
     const timer = setTimeout(() => recordView(sheetId), 60_000)
     return () => clearTimeout(timer)
-  }, [renderState, activeSheet.id, isAuthenticated, recordView])
+  }, [renderState, activeSheet.id, isAuthenticated, locked, recordView])
 
-  function handleSearchNavigate(sheet, cardIndex, isLockedResult) {
-    if (isLockedResult) {
-      navigate('/pricing')
-      return
-    }
-    navigate(`/cheat-sheets/${sheet}${cardIndex != null ? `?card=${cardIndex}` : ''}`)
+  // Search results carry the sheet JSON's own id; a locked sheet opens on
+  // its preview rather than jumping to a card that isn't shown.
+  function handleSearchNavigate(dataId, cardIndex, isLockedResult) {
+    const sheet = getCheatSheetForDataId(dataId)
+    if (!sheet) return
+    navigate(`${cheatSheetPath(sheet.id)}${!isLockedResult && cardIndex != null ? `?card=${cardIndex}` : ''}`)
   }
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
       <Navbar />
-      <div style={{ maxWidth: '1320px', margin: '0 auto', padding: '32px 24px' }}>
+      <div style={{ maxWidth: '1320px', margin: '0 auto', padding: '24px 24px 32px' }}>
         <ExpiringSoonBanner />
 
-        <div style={{ marginBottom: '8px' }}>
+        <Breadcrumbs items={[
+          { name: 'Cheat Sheets', path: CHEAT_SHEETS_PATH },
+          { name: sheetName, path: cheatSheetPath(activeSheet.id) },
+        ]} />
+
+        <div style={{ marginBottom: '16px' }}>
           <h1 style={{
-            fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: '800',
-            color: 'var(--text-primary)', letterSpacing: '-0.02em', marginBottom: '4px',
+            fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 4vw, 28px)', fontWeight: '800',
+            color: 'var(--text-primary)', letterSpacing: '-0.02em', marginBottom: '6px',
           }}>
-            Cheat Sheets
+            {sheetName} Cheat Sheet
           </h1>
+          <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: 0, maxWidth: '720px' }}>
+            The high-yield {sheetName} facts for the ABR Core Exam and FRCPC on one page. Turn on quiz mode to hide the answers for daily review.
+          </p>
         </div>
 
         <SheetSearchBar hasAccess={hasAccess} onNavigate={handleSearchNavigate} />
@@ -314,7 +391,6 @@ export function CheatSheetsPage() {
                 isActive={sheet.id === activeSheet.id}
                 isSoon={!sheet.file}
                 isLocked={!!sheet.file && !isCheatSheetFree(sheet.id) && !hasAccess}
-                onClick={() => sheet.file && navigate(`/cheat-sheets/${sheet.id}`)}
               />
             ))}
           </div>
@@ -339,7 +415,7 @@ export function CheatSheetsPage() {
           </div>
         )}
 
-        {isRealSheet && accessReady && !locked && (
+        {isRealSheet && accessReady && (
           <>
             {isFree && !hasAccess && (
               <PreviewBar
@@ -350,14 +426,28 @@ export function CheatSheetsPage() {
                 style={{ marginBottom: '20px' }}
               />
             )}
+            {locked && (
+              <PreviewBar
+                theme="blue"
+                headline="First section free."
+                description={`Subscribe to unlock the full ${activeSheet.label} sheet, every other cheat sheet, Differential Sprint and every flashcard.`}
+                showSignIn={!isAuthenticated}
+                style={{ marginBottom: '20px' }}
+              />
+            )}
             {renderState === 'error' && (
               <div style={{ padding: '40px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: '14px' }}>
                 Couldn't load this sheet. Try refreshing the page.
               </div>
             )}
             <div ref={containerRef} />
+            {locked && <LockedSections sections={lockedSections} sheetName={sheetName} />}
           </>
         )}
+
+        <div style={{ maxWidth: '960px' }}>
+          <RelatedStudyLinks subspecialtyId={activeSheet.id} current="cheat-sheet" />
+        </div>
       </div>
     </div>
   )

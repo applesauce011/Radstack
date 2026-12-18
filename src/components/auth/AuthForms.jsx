@@ -13,6 +13,7 @@ import {
 } from '../../utils/medStudentCheckout'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { Icon } from '../ui/Icon'
+import { FLASHCARDS_PATH } from '../../data/routes'
 
 // Shared by both LoginPage and RegisterPage, right after a resident
 // pendingPlan is ruled out — handles the explicit "clicked Unlock" case
@@ -339,10 +340,10 @@ export function LoginPage() {
         Or{' '}
         <button
           type="button"
-          onClick={() => navigate('/decks')}
+          onClick={() => navigate(FLASHCARDS_PATH)}
           style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '14px', fontFamily: 'inherit' }}
         >
-          browse decks without signing in
+          browse flashcards without signing in
         </button>
       </p>
     </AuthShell>

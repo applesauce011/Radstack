@@ -20,13 +20,14 @@ const STEPS = [
   ['Rate yourself.', 'Mark it Got it, Partial or Missed, then retry the ones you missed at the end.'],
 ]
 
-export function SprintIntro({ samples, questionCount, subspecialtyCount }) {
+export function SprintIntro({ samples, examplePrompts = [], questionCount, subspecialtyCount }) {
   return (
     <>
       <section style={{ marginTop: '40px' }}>
         <h2 style={headingStyle}>How Differential Sprint works</h2>
         <p style={{ ...textStyle, marginBottom: '12px' }}>
           The full bank has {questionCount} differential diagnosis questions across {subspecialtyCount} radiology subspecialties.
+          A sprint can mix all of them or stick to the subspecialties you choose.
         </p>
         <ol style={{ ...textStyle, margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
           {STEPS.map(([title, body]) => (
@@ -50,6 +51,18 @@ export function SprintIntro({ samples, questionCount, subspecialtyCount }) {
           ))}
         </div>
       </section>
+
+      {examplePrompts.length > 0 && (
+        <section style={{ marginTop: '40px' }}>
+          <h2 style={headingStyle}>More example prompts</h2>
+          <p style={{ ...textStyle, marginBottom: '12px' }}>
+            A mix from the full bank. In a sprint, each one reveals the expected differential, the must-not-miss diagnoses and the key discriminators.
+          </p>
+          <ul style={{ ...textStyle, margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            {examplePrompts.map(p => <li key={p}>{p}</li>)}
+          </ul>
+        </section>
+      )}
     </>
   )
 }

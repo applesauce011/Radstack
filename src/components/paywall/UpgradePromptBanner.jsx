@@ -20,7 +20,7 @@ export function UpgradePromptBanner({ compact = false, title, description }) {
         gap: '12px', flexWrap: 'wrap',
       }}>
         <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-          {title ?? <><Icon name="lock" style={{ marginRight: '6px' }} />Subscribe to unlock all decks</>}
+          {title ?? <><Icon name="lock" style={{ marginRight: '6px' }} />Subscribe to unlock all flashcards</>}
         </span>
         <button
           onClick={() => navigate('/pricing')}
@@ -51,7 +51,7 @@ export function UpgradePromptBanner({ compact = false, title, description }) {
           fontSize: '14px', fontWeight: '700', color: 'var(--text-primary)',
           marginBottom: '4px',
         }}>
-          {title ?? <><Icon name="lock" style={{ marginRight: '6px' }} />Subscribe to unlock this deck</>}
+          {title ?? <><Icon name="lock" style={{ marginRight: '6px' }} />Subscribe to unlock this section</>}
         </div>
         <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
           {description ?? 'Get full access to all 12 subspecialties. Plans from $49.'}

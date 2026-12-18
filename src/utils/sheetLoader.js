@@ -33,3 +33,14 @@ export function loadSearchIndex() {
   }
   return indexPromise
 }
+
+let summaryPromise = null
+
+// Titles only (sheet, section and card titles, no content), keyed by sheet
+// file name. Built by scripts/build-sheet-search-index.mjs.
+export function loadSheetSummary() {
+  if (!summaryPromise) {
+    summaryPromise = fetch('/sheets/summary.json').then(r => r.json())
+  }
+  return summaryPromise
+}

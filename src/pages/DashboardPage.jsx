@@ -7,6 +7,7 @@ import { useCheatSheetViewStore } from '../store/cheatSheetViewStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
 import { useCoachStore } from '../store/coachStore'
 import { getAllAccessibleCards } from '../data/index'
+import { FLASHCARDS_PATH, CHEAT_SHEETS_PATH, DIFFERENTIALS_PATH } from '../data/routes'
 import { ExpiringSoonBanner } from '../components/paywall/ExpiringSoonBanner'
 import { Navbar } from '../components/layout/Navbar'
 import { usePageMeta } from '../hooks/usePageMeta'
@@ -110,8 +111,8 @@ function coachAction({ plan, synced, kind, estimate, onStart, onCatchUp, onLearn
   return {
     title: `${Label}: all caught up`,
     subtitle: `Nothing due today and you've seen every ${noun}.`,
-    cta: isSprint ? 'Open Sprint' : 'Browse Decks',
-    href: isSprint ? '/differential-sprint' : '/decks',
+    cta: isSprint ? 'Open Sprint' : 'Browse Flashcards',
+    href: isSprint ? DIFFERENTIALS_PATH : FLASHCARDS_PATH,
   }
 }
 
@@ -322,9 +323,9 @@ function TodaysPlanCard({ narrative, flashcardsAction, sprintAction, cheatSheetA
 function QuickLinks() {
   const navigate = useNavigate()
   const links = [
-    { icon: 'folders', label: 'Browse Decks', href: '/decks' },
-    { icon: 'bolt', label: 'Differential Sprint', href: '/differential-sprint' },
-    { icon: 'clipboard', label: 'Cheat Sheets', href: '/cheat-sheets' },
+    { icon: 'folders', label: 'Browse Flashcards', href: FLASHCARDS_PATH },
+    { icon: 'bolt', label: 'Differential Sprint', href: DIFFERENTIALS_PATH },
+    { icon: 'clipboard', label: 'Cheat Sheets', href: CHEAT_SHEETS_PATH },
     { icon: 'chart-up', label: 'Full Stats', href: '/stats' },
   ]
   return (
@@ -449,7 +450,7 @@ export function DashboardPage() {
     && coachSettings.examDate < coachCtx.todayKey && coachSettings.examPassedHandled !== coachSettings.examDate
 
   const goFlashcards = (cards, opts) => { startCoachFlashcards(cards, opts); navigate('/study') }
-  const goSprint = (questions, opts) => { startCoachSprint(questions, opts); navigate('/differential-sprint') }
+  const goSprint = (questions, opts) => { startCoachSprint(questions, opts); navigate(DIFFERENTIALS_PATH) }
 
   const planFlashcardsAction = coachPending ? loadingAction('flashcards') : flashcardsOn
     ? coachAction({

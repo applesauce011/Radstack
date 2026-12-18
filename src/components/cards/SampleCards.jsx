@@ -7,7 +7,7 @@ import { SampleDetails } from '../ui/SampleDetails'
 // SampleCards
 //
 // Shows a few real question/answer cards from a deck's FREE section right on
-// the public deck page. Without it, every /decks/* page is nearly the same
+// the public flashcard page. Without it, every /flashcards/* page is nearly the same
 // text (tabs, counters, locked section names), which Google tends to crawl
 // and then leave out of its index.
 //
@@ -15,7 +15,7 @@ import { SampleDetails } from '../ui/SampleDetails'
 // anything given to this component is public.
 // ============================================================
 
-const SAMPLE_COUNT = 5
+const SAMPLE_COUNT = 8
 
 export function SampleCards({ cards, sectionLabel, subspecialtyLabel, color }) {
   // Image cards need the full flashcard layout, so keep to text-only ones.

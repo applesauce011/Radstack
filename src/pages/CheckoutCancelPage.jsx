@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Navbar } from '../components/layout/Navbar'
 import { clearPendingPlan } from '../utils/checkout'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { FLASHCARDS_PATH } from '../data/routes'
 
 export function CheckoutCancelPage() {
   usePageMeta({ title: 'Payment Cancelled — RadiologyStack', noindex: true })
@@ -41,7 +42,7 @@ export function CheckoutCancelPage() {
             View Plans →
           </button>
           <button
-            onClick={() => navigate('/decks')}
+            onClick={() => navigate(FLASHCARDS_PATH)}
             style={{
               padding: '12px 24px', borderRadius: 'var(--radius-md)',
               background: 'var(--bg-elevated)', border: '1px solid var(--border-default)',
@@ -49,7 +50,7 @@ export function CheckoutCancelPage() {
               cursor: 'pointer', fontFamily: 'var(--font-body)',
             }}
           >
-            Browse Free Decks
+            Browse Free Flashcards
           </button>
         </div>
       </div>

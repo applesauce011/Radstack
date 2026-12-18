@@ -170,7 +170,7 @@ export function SessionComplete({ onRestart, onExit, sectionId }) {
       ) : (
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
           <Button variant="primary" onClick={onRestart}>Restart Deck</Button>
-          <Button variant="secondary" onClick={onExit}>Back to Decks</Button>
+          <Button variant="secondary" onClick={onExit}>Back to Flashcards</Button>
         </div>
       )}
 

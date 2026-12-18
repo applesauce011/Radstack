@@ -21,6 +21,7 @@ import { SUBSPECIALTIES, getAccessibleCardsBySubspecialty } from '../data/index'
 import { DIFFERENTIAL_SPRINT_QUESTION_BANK } from '../data/differentialSprint/questionBank'
 import { DS_STATUS } from '../data/differentialSprint/types'
 import { CHEAT_SHEETS, getCheatSheet } from '../data/cheatSheets'
+import { FLASHCARDS_PATH, DIFFERENTIALS_PATH, flashcardsPath, cheatSheetPath } from '../data/routes'
 
 const DAY_MS = 86400000
 
@@ -149,7 +150,7 @@ export function computeSubspecialtyInsights({
 // ── 3. Recommendation: narrative sentence + action rows ────────
 
 const WELCOME = [
-  "Welcome! Study your first deck and this page will start tracking your progress and recommending what to focus on.",
+  "Welcome! Study your first flashcards and this page will start tracking your progress and recommending what to focus on.",
   "Nothing tracked yet — work through a few cards and your personal recommendations will show up here.",
 ]
 
@@ -347,7 +348,7 @@ export function buildFlashcardsAction(insights) {
       title: `Review ${n} ${focus.label} card${n !== 1 ? 's' : ''} you missed or half-knew`,
       subtitle: 'Flashcards · picked up where you left off',
       cta: 'Review →',
-      href: `/decks/${focus.id}`,
+      href: flashcardsPath(focus.id),
     }
   }
   if (focus.hasUnseen) {
@@ -355,14 +356,14 @@ export function buildFlashcardsAction(insights) {
       title: `Start ${focus.cardStats.unseen} new ${focus.label} card${focus.cardStats.unseen !== 1 ? 's' : ''}`,
       subtitle: 'Flashcards · fresh ground',
       cta: 'Start →',
-      href: `/decks/${focus.id}`,
+      href: flashcardsPath(focus.id),
     }
   }
   return {
-    title: 'Revisit a mastered deck to stay sharp',
+    title: 'Revisit a mastered subspecialty to stay sharp',
     subtitle: 'Flashcards · nothing new queued up',
     cta: 'Browse →',
-    href: '/decks',
+    href: FLASHCARDS_PATH,
   }
 }
 
@@ -376,7 +377,7 @@ export function buildSprintAction(insights) {
       title: 'Try Differential Sprint for the first time',
       subtitle: `Differential Sprint · ${focus.label} is a good place to start`,
       cta: 'Start →',
-      href: '/differential-sprint',
+      href: DIFFERENTIALS_PATH,
     }
   }
   if (focus.hasDsUnseen) {
@@ -384,14 +385,14 @@ export function buildSprintAction(insights) {
       title: `${focus.dsStats.unseen} ${focus.label} question${focus.dsStats.unseen !== 1 ? 's' : ''} — your weak spot`,
       subtitle: 'Differential Sprint · your weakest subspecialty',
       cta: 'Start →',
-      href: '/differential-sprint',
+      href: DIFFERENTIALS_PATH,
     }
   }
   return {
     title: 'Keep your streak going — a fresh set awaits',
     subtitle: 'Differential Sprint · fresh set available',
     cta: 'Start →',
-    href: '/differential-sprint',
+    href: DIFFERENTIALS_PATH,
   }
 }
 
@@ -415,7 +416,7 @@ export function buildCheatSheetAction(insights, getLastViewed) {
       title: `Check out the ${sheet.label} sheet`,
       subtitle: "Cheat Sheets · you haven't opened this one yet",
       cta: 'Open →',
-      href: `/cheat-sheets/${sheet.id}`,
+      href: cheatSheetPath(sheet.id),
     }
   }
   if (daysSinceView >= STALE_DAYS) {
@@ -423,13 +424,13 @@ export function buildCheatSheetAction(insights, getLastViewed) {
       title: `Refresh the ${sheet.label} sheet`,
       subtitle: `Cheat Sheets · last opened ${daysSinceView} days ago`,
       cta: 'Open →',
-      href: `/cheat-sheets/${sheet.id}`,
+      href: cheatSheetPath(sheet.id),
     }
   }
   return {
     title: `Skim the ${sheet.label} sheet`,
     subtitle: 'Cheat Sheets · 3 min, high-yield facts only',
     cta: 'Open →',
-    href: `/cheat-sheets/${sheet.id}`,
+    href: cheatSheetPath(sheet.id),
   }
 }

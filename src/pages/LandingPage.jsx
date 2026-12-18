@@ -10,6 +10,49 @@ import { startCheckout, storePendingPlan } from '../utils/checkout'
 import { trackEvent } from '../utils/analytics'
 import { Icon } from '../components/ui/Icon'
 import { LinkButton } from '../components/ui/LinkButton'
+import { FLASHCARDS_PATH, DIFFERENTIALS_PATH, flashcardsPath, cheatSheetPath } from '../data/routes'
+import { JsonLd } from '../components/seo/JsonLd'
+
+// "1,700+" rather than "1701+": rounded down so it stays true as cards
+// are added or retired.
+const CARD_COUNT_ROUNDED = `${(Math.floor(getPremiumCardCount() / 100) * 100).toLocaleString('en-US')}+`
+
+// Homepage-only structured data (it used to sit in index.html, which put
+// it on every page of the site). No rating: Google only accepts ratings
+// that come from reviews shown on the page.
+const SOFTWARE_APPLICATION_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'RadiologyStack',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web, iOS, Android',
+  url: 'https://radiologystack.com',
+  description: 'A radiology Core Exam study platform covering 12 subspecialties for the ABR Core Exam and Canadian Royal College (FRCPC) boards: high-yield flashcards, Differential Sprint differential diagnosis practice, Cheat Sheets for daily review, and a Study Coach that plans daily reviews around your exam date.',
+  featureList: [
+    `${CARD_COUNT_ROUNDED} high-yield radiology flashcards across 12 subspecialties`,
+    'Differential Sprint: rapid Core-style differential diagnosis practice',
+    'Cheat Sheets: compact daily-review sheets with quiz mode and starred-only filtering',
+    'Progress tracking and personal study stats',
+    'Study Coach: spaced-repetition daily review plan timed to your exam date',
+    'Radiopaedia links on most cards',
+    'Group access for residency programs',
+  ],
+  screenshot: 'https://radiologystack.com/og-image.png',
+  offers: PLANS.map(plan => ({
+    '@type': 'Offer',
+    name: `${plan.label} Access`,
+    price: plan.price.replace('$', '') + '.00',
+    priceCurrency: 'USD',
+    description: plan.features[0],
+  })),
+  educationalLevel: 'PostSecondary',
+  audience: {
+    '@type': 'EducationalAudience',
+    educationalRole: 'student',
+    audienceType: 'Radiology residents, medical students, diagnostic radiology fellows',
+  },
+  inLanguage: 'en',
+}
 
 function StatPill({ value, label }) {
   return (
@@ -26,7 +69,7 @@ function StatPill({ value, label }) {
 
 function SubspecialtyPill({ sub }) {
   return (
-    <LinkButton to={`/decks/${sub.id}`} style={{
+    <LinkButton to={flashcardsPath(sub.id)} style={{
       display: 'flex', alignItems: 'center', gap: '8px',
       padding: '8px 16px', borderRadius: '999px',
       background: sub.colorDim,
@@ -180,12 +223,13 @@ export function LandingPage() {
 
   usePageMeta({
     title: 'Radiology Core Exam Flashcards & Board Prep | RadiologyStack',
-    description: 'Radiology Core Exam prep for residents: 1000+ high-yield flashcards, differential diagnosis practice and cheat sheets. Built for the ABR Core and FRCPC boards.',
+    description: `Radiology Core Exam prep for residents: ${CARD_COUNT_ROUNDED} high-yield flashcards, differential diagnosis practice and cheat sheets. Built for the ABR Core and FRCPC boards.`,
     canonical: 'https://radiologystack.com/',
   })
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
+      <JsonLd data={SOFTWARE_APPLICATION_JSONLD} />
       <Navbar />
 
       {/* Hero */}
@@ -249,7 +293,7 @@ export function LandingPage() {
 
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
           <LinkButton
-            to={isAuthenticated ? '/dashboard' : '/decks/neuro'}
+            to={isAuthenticated ? '/dashboard' : FLASHCARDS_PATH}
             style={{
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               padding: '14px 32px', borderRadius: 'var(--radius-md)',
@@ -582,10 +626,10 @@ export function LandingPage() {
                 Flashcards
               </h3>
               <p style={{ fontSize: '14px', color: 'var(--text-muted)', lineHeight: '1.6', marginBottom: '20px' }}>
-                Try a free deck from every subspecialty: {getPremiumCardCount()}+ cards total once unlocked.
+                Try a free section from every subspecialty: {getPremiumCardCount()}+ cards total once unlocked.
               </p>
               <LinkButton
-                to={`/decks/${SUBSPECIALTIES[0].id}`}
+                to={FLASHCARDS_PATH}
                 style={{
                   width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
                   background: 'var(--accent-cyan)', border: 'none',
@@ -613,7 +657,7 @@ export function LandingPage() {
                 Try up to 4 Core-style differential questions across any subspecialty.
               </p>
               <LinkButton
-                to="/differential-sprint"
+                to={DIFFERENTIALS_PATH}
                 style={{
                   width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
                   background: '#8B5CF6', border: 'none',
@@ -649,7 +693,7 @@ export function LandingPage() {
                 Compact daily-review sheets with quiz mode and a <Icon name="star" color="var(--accent-amber)" />-only filter. Try Nuclear Medicine free.
               </p>
               <LinkButton
-                to="/cheat-sheets/nucs"
+                to={cheatSheetPath('nucs')}
                 style={{
                   width: '100%', padding: '12px', borderRadius: 'var(--radius-md)',
                   background: '#10B981', border: 'none',

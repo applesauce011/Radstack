@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { useAuthStore } from './store/authStore'
 import { useProgressStore } from './store/progressStore'
@@ -22,6 +22,8 @@ import { StatsPage } from './pages/StatsPage'
 import { DifferentialSprintPage } from './pages/DifferentialSprintPage'
 import { ProceduresPage } from './pages/ProceduresPage'
 import { CheatSheetsPage } from './pages/CheatSheetsPage'
+import { FlashcardsHubPage } from './pages/FlashcardsHubPage'
+import { CheatSheetsHubPage } from './pages/CheatSheetsHubPage'
 import { LoginPage, RegisterPage, ForgotPasswordPage, ResetPasswordPage } from './components/auth/AuthForms'
 import { MedStudentsLandingPage } from './pages/medstudents/MedStudentsLandingPage'
 import { LibraryIndexPage } from './pages/medstudents/LibraryIndexPage'
@@ -32,7 +34,7 @@ import { MedStudentCheatSheetsPage } from './pages/medstudents/MedStudentCheatSh
 import { MedStudentPricingPage } from './pages/medstudents/MedStudentPricingPage'
 import { MedStudentHowToReadPage } from './pages/medstudents/MedStudentHowToReadPage'
 import { RedeemPage } from './pages/RedeemPage'
-import { SUBSPECIALTIES } from './data/index'
+import { FLASHCARDS_PATH, DIFFERENTIALS_PATH, flashcardsPath, subspecialtyIdFromParam } from './data/routes'
 import { Analytics } from '@vercel/analytics/react'
 import { safeFbq } from './utils/metaPixel'
 import { Footer } from './components/layout/Footer'
@@ -98,6 +100,16 @@ function MetaPixelPageView() {
   return null
 }
 
+// ── Old URLs ──────────────────────────────────────────────────
+// /decks/* became /flashcards/* (and /differential-sprint became
+// /differentials). vercel.json sends crawlers and old links there with a
+// real 301; these only cover in-app navigation and the local dev server.
+function LegacyDeckRedirect() {
+  const { subspecialtyId } = useParams()
+  const id = subspecialtyIdFromParam(subspecialtyId)
+  return <Navigate to={id ? flashcardsPath(id) : FLASHCARDS_PATH} replace />
+}
+
 // ── Route guards ──────────────────────────────────────────────
 
 function RequireAuth({ children }) {
@@ -118,7 +130,7 @@ function RedirectIfAuth({ children }) {
 // /pricing to resubscribe. subscriptionStore.isLoaded only ever becomes true
 // for an authenticated user (loadSubscription is never called for anonymous
 // visitors), so we must gate on auth state first — otherwise an anonymous
-// visitor to an unguarded route like /decks would be stuck on AppLoader forever.
+// visitor to an unguarded route like /flashcards would be stuck on AppLoader forever.
 function RedirectIfExpired({ children }) {
   const { isAuthenticated, isLoading: authLoading } = useAuthStore()
   const { isExpired, isLoaded: subLoaded } = useSubscriptionStore()
@@ -283,8 +295,6 @@ export default function App() {
     return () => subscription.unsubscribe()
   }, [])
 
-  const defaultDeck = SUBSPECIALTIES[0]?.id ?? ''
-
   return (
     <>
     <Analytics />
@@ -298,24 +308,29 @@ export default function App() {
       <Route path="/forgot-password"  element={<ForgotPasswordPage />} />
       <Route path="/reset-password"   element={<ResetPasswordPage />} />
       <Route path="/dashboard" element={<RequireAuth><RedirectIfExpired><DashboardPage /></RedirectIfExpired></RequireAuth>} />
-      <Route path="/decks"     element={<Navigate to={`/decks/${defaultDeck}`} replace />} />
-      <Route path="/decks/:subspecialtyId" element={<RedirectIfExpired><DecksPage /></RedirectIfExpired>} />
+      <Route path="/flashcards" element={<FlashcardsHubPage />} />
+      <Route path="/flashcards/:subspecialtyId" element={<RedirectIfExpired><DecksPage /></RedirectIfExpired>} />
+      <Route path="/decks"     element={<Navigate to={FLASHCARDS_PATH} replace />} />
+      <Route path="/decks/:subspecialtyId" element={<LegacyDeckRedirect />} />
       <Route path="/study"     element={<RedirectIfExpired><StudyPage /></RedirectIfExpired>} />
       {/* Locked-sheet access (only `nucs` is free) is still checked per-sheet
           inside CheatSheetsPage, since one route covers both free and locked
-          sheets. RedirectIfExpired only fires for a real lapsed subscription
-          (never for subscription == null), so an anonymous or never-subscribed
-          visitor still gets the free nucs sheet — an expired user gets no
-          free-preview fallback here, same as decks/study/differential-sprint. */}
-      <Route path="/cheat-sheets"           element={<Navigate to="/cheat-sheets/nucs" replace />} />
+          sheets: a locked sheet shows its first section as a preview.
+          RedirectIfExpired only fires for a real lapsed subscription (never
+          for subscription == null), so an anonymous or never-subscribed
+          visitor still gets the free nucs sheet and the previews — an expired
+          user gets no free-preview fallback here, same as flashcards/study/
+          differentials. */}
+      <Route path="/cheat-sheets"           element={<CheatSheetsHubPage />} />
       <Route path="/cheat-sheets/:sheetId"  element={<RedirectIfExpired><CheatSheetsPage /></RedirectIfExpired>} />
       <Route path="/pricing"   element={<PricingPage />} />
       <Route path="/settings"  element={<RequireAuth><SettingsPage /></RequireAuth>} />
       <Route path="/stats"     element={<RequireAuth><RedirectIfExpired><StatsPage /></RedirectIfExpired></RequireAuth>} />
       {/* Anonymous visitors still get a 4-question free preview (RedirectIfExpired
           only fires for a real lapsed subscription, never for subscription == null);
-          an expired user gets no free-preview fallback here, same as decks/study. */}
-      <Route path="/differential-sprint" element={<RedirectIfExpired><DifferentialSprintPage /></RedirectIfExpired>} />
+          an expired user gets no free-preview fallback here, same as flashcards/study. */}
+      <Route path={DIFFERENTIALS_PATH} element={<RedirectIfExpired><DifferentialSprintPage /></RedirectIfExpired>} />
+      <Route path="/differential-sprint" element={<Navigate to={DIFFERENTIALS_PATH} replace />} />
       <Route path="/procedures" element={<RedirectIfExpired><ProceduresPage /></RedirectIfExpired>} />
       <Route path="/checkout/success" element={<RequireAuth><CheckoutSuccessPage /></RequireAuth>} />
       <Route path="/checkout/cancel"  element={<CheckoutCancelPage />} />

@@ -3,7 +3,7 @@
 // ============================================================
 // Shared by the Dashboard rows, the problem-card drill and
 // "Keep going". Callers navigate afterwards (/study or
-// /differential-sprint).
+// /differentials).
 // ============================================================
 
 import { useStudyStore, STUDY_MODE } from '../../store/studyStore'

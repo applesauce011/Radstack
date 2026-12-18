@@ -11,8 +11,9 @@ import { useEffect } from 'react'
 // away from a med-student page never leaves stale structured data behind for
 // the next page that mounts.
 //
-// Med-student-only usage today — index.html's own site-wide JSON-LD (resident
-// WebSite/Organization/SoftwareApplication/FAQPage) is never touched by this.
+// Used for page-specific data (breadcrumbs, articles, the homepage's
+// SoftwareApplication). index.html's own site-wide JSON-LD (WebSite and
+// Organization) is never touched by this.
 // ============================================================
 
 let _counter = 0

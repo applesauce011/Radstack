@@ -63,7 +63,7 @@ export function PricingPage() {
 
   usePageMeta({
     title: 'Radiology Core Exam Prep Pricing | RadiologyStack',
-    description: 'Radiology Core Exam and FRCPC board prep from $49. Every flashcard deck, unlimited Differential Sprint and all Cheat Sheets. One-time payment, no subscription.',
+    description: 'Radiology Core Exam and FRCPC board prep from $49. Every flashcard, unlimited Differential Sprint and all Cheat Sheets. One-time payment, no subscription.',
     canonical: 'https://radiologystack.com/pricing',
   })
 
@@ -201,7 +201,7 @@ export function PricingPage() {
           fontSize: '13px', color: 'var(--text-muted)',
           marginBottom: '32px', textAlign: 'center',
         }}>
-          Not ready? Try a <strong style={{ color: 'var(--text-secondary)' }}>free deck from every subspecialty</strong>,{' '}
+          Not ready? Try a <strong style={{ color: 'var(--text-secondary)' }}>free section from every subspecialty</strong>,{' '}
           <strong style={{ color: 'var(--text-secondary)' }}>4 free Differential Sprint questions</strong>, and the{' '}
           <strong style={{ color: 'var(--text-secondary)' }}>Nuclear Medicine Cheat Sheet</strong>, no account required.
         </div>

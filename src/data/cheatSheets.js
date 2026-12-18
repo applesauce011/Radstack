@@ -31,6 +31,12 @@ export function getCheatSheet(id) {
   return CHEAT_SHEETS.find(s => s.id === id)
 }
 
+// The sheet JSON's own `id` (used in search-index.json) isn't always the
+// subspecialty id (the IR sheet is "ir-vascular"), so match on either.
+export function getCheatSheetForDataId(dataId) {
+  return CHEAT_SHEETS.find(s => s.id === dataId || s.file === `${dataId}.json`)
+}
+
 export function isCheatSheetFree(id) {
   return CHEAT_SHEET_FREE_IDS.has(id)
 }
