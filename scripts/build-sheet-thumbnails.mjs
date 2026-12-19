@@ -1,15 +1,15 @@
 // ============================================================
 // Preview images for the /cheat-sheets hub.
 //
-// Each cheat sheet tile on the hub shows a slice of that sheet's first
-// diagram (or, if the free part of a sheet has no diagram, its first
-// card). The diagrams are SVGs styled by the sheet page's dark theme, so
-// rather than point an <img> at the raw SVG (which would fall back to
-// light colors), this script screenshots them as a visitor sees them.
+// Each cheat sheet tile on the hub shows the top of one text topic from
+// the sheet's free preview: its title and first color-coded lines, with no
+// diagram. That's the first topic without a diagram if the preview has
+// one, otherwise the first topic with its diagram hidden. Screenshots of
+// the real page, so the tiles match what a visitor sees on the sheet.
 //
 // Like scripts/prerender.mjs it needs a real headless Chromium, so it is
 // run by hand, not during the Vercel build. Re-run it whenever a sheet's
-// first section changes, then commit the images:
+// first topics change, then commit the images:
 //
 //   npm run sheet-thumbs
 //   git add public/sheets/thumbs && git commit
@@ -45,7 +45,8 @@ async function main() {
   const baseUrl = previewServer.resolvedUrls.local[0].replace(/\/$/, '')
 
   const browser = await chromium.launch()
-  const page = await browser.newPage({ viewport: { width: 420, height: 900 }, deviceScaleFactor: 2 })
+  // About as wide as a hub tile on a phone, so the text isn't scaled down much.
+  const page = await browser.newPage({ viewport: { width: 360, height: 900 }, deviceScaleFactor: 2 })
 
   // Offline and deterministic, as in prerender.mjs.
   await page.route('**/*', (route) => {
@@ -59,12 +60,18 @@ async function main() {
     try {
       await page.goto(`${baseUrl}${cheatSheetPath(sheet.id)}`, { waitUntil: 'networkidle', timeout: 30000 })
       await page.waitForSelector('.rs-card', { timeout: 15000 })
-      // Diagram SVGs arrive by fetch after the cards render.
-      if (await page.$('.rs-dg')) await page.waitForSelector('.rs-dg svg', { timeout: 15000 })
       await page.waitForTimeout(300)
 
-      const el = (await page.$('.rs-dg')) || (await page.$('.rs-card'))
-      await el.scrollIntoViewIfNeeded()
+      // First topic with no diagram, else the first topic with its diagram hidden.
+      const el = await page.evaluateHandle(() => {
+        const cards = [...document.querySelectorAll('.rs-card')]
+        const card = cards.find(c => !c.querySelector('.rs-dg')) || cards[0]
+        card.querySelectorAll('.rs-dg').forEach(d => { d.style.display = 'none' })
+        return card
+      })
+      // Keep the card clear of the sheet's sticky toolbar at the top.
+      await el.evaluate(c => window.scrollTo(0, c.getBoundingClientRect().top + window.scrollY - 300))
+      await page.waitForTimeout(200)
       const box = await el.boundingBox()
       const clip = {
         x: box.x,

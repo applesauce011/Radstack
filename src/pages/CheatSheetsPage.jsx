@@ -22,9 +22,31 @@ import { iconizeSheetData, iconizeSheetChrome, prepareSheetContainer, STAR_TOGGL
 import { stripEmoji } from '../icons/icons'
 import { Icon } from '../components/ui/Icon'
 
-// A locked sheet shows this many sections in full as a free preview; the
-// rest are listed by title with an Unlock pill.
-const PREVIEW_SECTION_COUNT = 1
+// A locked sheet shows its first few topics (cards) in full as a free
+// preview; everything after them is listed by title with an Unlock pill.
+const PREVIEW_CARD_COUNT = 3
+
+// Split a sheet's sections into the free preview (the first `cardCount`
+// cards, keeping their section headers) and the locked rest. A section cut
+// part-way appears in both: its first cards shown, the remainder listed.
+function splitPreview(sections, cardCount) {
+  const shown = []
+  const rest = []
+  let left = cardCount
+  for (const section of sections) {
+    if (left >= section.cards.length) {
+      shown.push(section)
+      left -= section.cards.length
+    } else if (left > 0) {
+      shown.push({ ...section, cards: section.cards.slice(0, left) })
+      rest.push({ ...section, cards: section.cards.slice(left) })
+      left = 0
+    } else {
+      rest.push(section)
+    }
+  }
+  return { shown, rest }
+}
 
 // ── Tabs ─────────────────────────────────────────────────────
 
@@ -308,9 +330,10 @@ function CheatSheetPage({ sheetId }) {
     Promise.all([loadSheetRuntime(), fetch(`/sheets/data/${activeSheet.file}`).then(r => r.json())])
       .then(([RSheet, data]) => {
         if (cancelled || !containerRef.current) return
-        // Locked: render the first section in full, list the rest by title.
-        const shown = locked ? { ...data, sections: data.sections.slice(0, PREVIEW_SECTION_COUNT) } : data
-        setLockedSections(locked ? data.sections.slice(PREVIEW_SECTION_COUNT) : [])
+        // Locked: render the first few topics in full, list the rest by title.
+        const preview = locked ? splitPreview(data.sections, PREVIEW_CARD_COUNT) : null
+        const shown = preview ? { ...data, sections: preview.shown } : data
+        setLockedSections(preview ? preview.rest : [])
         containerRef.current.setAttribute('data-theme', 'dark')
         prepareSheetContainer(containerRef.current)
         return RSheet.render(containerRef.current, iconizeSheetData(shown), { diagramBase: '/sheets/diagrams/' })
@@ -436,7 +459,7 @@ function CheatSheetPage({ sheetId }) {
             {locked && (
               <PreviewBar
                 theme="blue"
-                headline="First section free."
+                headline={`First ${PREVIEW_CARD_COUNT} topics free.`}
                 description={`Subscribe to unlock the full ${activeSheet.label} sheet, every other cheat sheet, Differential Sprint and every flashcard.`}
                 showSignIn={!isAuthenticated}
                 style={{ marginBottom: '20px' }}

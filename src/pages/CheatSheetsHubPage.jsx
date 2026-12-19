@@ -17,8 +17,8 @@ import { useSubscriptionStore } from '../store/subscriptionStore'
 // /cheat-sheets — the cheat sheets hub
 //
 // Lists every subspecialty sheet, linking to each sheet page. Each tile
-// shows a slice of the sheet's first diagram (public/sheets/thumbs/, made
-// by scripts/build-sheet-thumbnails.mjs); its alt text names the first
+// shows the top of one text topic from the sheet (public/sheets/thumbs/,
+// made by scripts/build-sheet-thumbnails.mjs); its alt text names the first
 // topics (card titles from public/sheets/summary.json), and the topic list
 // is shown instead if the image can't load. Sheets that aren't written
 // yet are shown as "coming soon" without a link.
@@ -33,8 +33,8 @@ const inlineLink = { color: 'var(--accent-cyan)', textDecoration: 'none', fontWe
 
 const TOPIC_PREVIEW_COUNT = 4
 // Preview images are 2:1 (see ASPECT in scripts/build-sheet-thumbnails.mjs).
-const THUMB_WIDTH = 652
-const THUMB_HEIGHT = 326
+const THUMB_WIDTH = 576
+const THUMB_HEIGHT = 288
 const thumbPath = id => `/sheets/thumbs/${id}.jpg`
 
 function SheetCard({ sheet, summary, showAccessLabel }) {
@@ -78,20 +78,28 @@ function SheetCard({ sheet, summary, showAccessLabel }) {
         )}
       </div>
       {!thumbFailed ? (
-        <img
-          src={thumbPath(sheet.id)}
-          width={THUMB_WIDTH}
-          height={THUMB_HEIGHT}
-          loading="lazy"
-          decoding="async"
-          alt={`${name} cheat sheet preview${topicPreview ? `: ${topicPreview}` : ''}`}
-          onError={() => setThumbFailed(true)}
-          style={{
-            display: 'block', width: '100%', height: 'auto', aspectRatio: `${THUMB_WIDTH} / ${THUMB_HEIGHT}`,
-            objectFit: 'cover', objectPosition: 'top', borderRadius: '10px',
-            border: '1px solid var(--border-subtle)', background: 'var(--bg-elevated)',
-          }}
-        />
+        <div style={{ position: 'relative' }}>
+          <img
+            src={thumbPath(sheet.id)}
+            width={THUMB_WIDTH}
+            height={THUMB_HEIGHT}
+            loading="lazy"
+            decoding="async"
+            alt={`${name} cheat sheet preview${topicPreview ? `: ${topicPreview}` : ''}`}
+            onError={() => setThumbFailed(true)}
+            style={{
+              display: 'block', width: '100%', height: 'auto', aspectRatio: `${THUMB_WIDTH} / ${THUMB_HEIGHT}`,
+              objectFit: 'cover', objectPosition: 'top', borderRadius: '10px',
+              border: '1px solid var(--border-subtle)', background: 'var(--bg-elevated)',
+            }}
+          />
+          {/* The slice ends mid-line: fade it out instead of a hard cut. */}
+          <div aria-hidden="true" style={{
+            position: 'absolute', left: 0, right: 0, bottom: 0, height: '45%',
+            borderRadius: '0 0 10px 10px', pointerEvents: 'none',
+            background: 'linear-gradient(to bottom, transparent, var(--bg-card))',
+          }} />
+        </div>
       ) : cardTitles.length > 0 && (
         <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: 0 }}>
           {cardTitles.slice(0, TOPIC_PREVIEW_COUNT).join(' · ')}

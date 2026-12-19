@@ -315,7 +315,7 @@ export default function App() {
       <Route path="/study"     element={<RedirectIfExpired><StudyPage /></RedirectIfExpired>} />
       {/* Locked-sheet access (only `nucs` is free) is still checked per-sheet
           inside CheatSheetsPage, since one route covers both free and locked
-          sheets: a locked sheet shows its first section as a preview.
+          sheets: a locked sheet shows its first few topics as a preview.
           RedirectIfExpired only fires for a real lapsed subscription (never
           for subscription == null), so an anonymous or never-subscribed
           visitor still gets the free nucs sheet and the previews — an expired
