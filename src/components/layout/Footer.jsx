@@ -2,52 +2,54 @@ import React from 'react'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { LAST_UPDATED, SUBSPECIALTY_CONFIG } from '../../data/config'
 import { CHEAT_SHEETS } from '../../data/cheatSheets'
-import { SUBSPECIALTY_COPY } from '../../data/subspecialtyCopy'
+import { subspecialtyShortName } from '../../data/subspecialtyCopy'
 import { FLASHCARDS_PATH, CHEAT_SHEETS_PATH, DIFFERENTIALS_PATH, flashcardsPath, cheatSheetPath } from '../../data/routes'
 import { LinkButton } from '../ui/LinkButton'
 
 // Links to every public study page, on every resident page. Besides
 // helping visitors, this is the clearest signal Google gets about which
 // pages matter most on the site (and which to show under a search result).
-const linkStyle = { fontSize: '12px', color: 'var(--text-muted)', textDecoration: 'none', lineHeight: '1.9' }
-const headLinkStyle = { ...linkStyle, color: 'var(--text-secondary)', fontWeight: '600', display: 'block', marginBottom: '4px' }
+// Kept as compact rows ("Flashcards  Neuroradiology · Chest · …") so the
+// footer stays short on phones.
+const linkStyle = { fontSize: '12px', color: 'var(--text-muted)', textDecoration: 'none' }
+const headLinkStyle = { ...linkStyle, color: 'var(--text-secondary)', fontWeight: '600', marginRight: '8px' }
 
-function FooterColumn({ title, to, links }) {
+function FooterRow({ title, to, links }) {
   return (
-    <div style={{ minWidth: '140px', flex: '1 1 140px' }}>
+    <div style={{ fontSize: '12px', lineHeight: '1.9', color: 'var(--text-muted)' }}>
       {to
         ? <Link to={to} style={headLinkStyle}>{title}</Link>
         : <span style={headLinkStyle}>{title}</span>}
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-        {links.map(l => (
-          <li key={l.to}><Link to={l.to} style={linkStyle}>{l.label}</Link></li>
-        ))}
-      </ul>
+      {links.map((l, i) => (
+        <React.Fragment key={l.to}>
+          {i > 0 && ' · '}
+          <Link to={l.to} style={linkStyle}>{l.label}</Link>
+        </React.Fragment>
+      ))}
     </div>
   )
 }
 
 function StudyLinks() {
-  const name = (id, fallback) => SUBSPECIALTY_COPY[id]?.name || fallback
   return (
     <nav aria-label="Study pages" style={{
-      display: 'flex', flexWrap: 'wrap', gap: '24px',
-      paddingBottom: '20px', marginBottom: '20px', borderBottom: '1px solid var(--border-subtle)',
+      display: 'flex', flexDirection: 'column', gap: '4px',
+      paddingBottom: '16px', marginBottom: '20px', borderBottom: '1px solid var(--border-subtle)',
     }}>
-      <FooterColumn
-        title="Radiology flashcards"
+      <FooterRow
+        title="Flashcards"
         to={FLASHCARDS_PATH}
-        links={SUBSPECIALTY_CONFIG.map(s => ({ to: flashcardsPath(s.id), label: name(s.id, s.label) }))}
+        links={SUBSPECIALTY_CONFIG.map(s => ({ to: flashcardsPath(s.id), label: subspecialtyShortName(s.id, s.label) }))}
       />
-      <FooterColumn
+      <FooterRow
         title="Cheat sheets"
         to={CHEAT_SHEETS_PATH}
-        links={CHEAT_SHEETS.filter(s => s.file).map(s => ({ to: cheatSheetPath(s.id), label: name(s.id, s.label) }))}
+        links={CHEAT_SHEETS.filter(s => s.file).map(s => ({ to: cheatSheetPath(s.id), label: subspecialtyShortName(s.id, s.label) }))}
       />
-      <FooterColumn
+      <FooterRow
         title="More"
         links={[
-          { to: DIFFERENTIALS_PATH, label: 'Differential diagnosis practice' },
+          { to: DIFFERENTIALS_PATH, label: 'Differentials' },
           { to: '/pricing', label: 'Pricing' },
         ]}
       />

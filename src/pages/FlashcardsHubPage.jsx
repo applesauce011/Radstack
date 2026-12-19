@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { SUBSPECIALTIES, ANATOMY_SECTIONS, FREE_SECTIONS, getPremiumCardCount, getAccessibleCardsBySubspecialty } from '../data/index'
-import { SUBSPECIALTY_COPY } from '../data/subspecialtyCopy'
+import { SUBSPECIALTIES, ANATOMY_SECTIONS, getPremiumCardCount, getAccessibleCardsBySubspecialty } from '../data/index'
+import { subspecialtyShortName } from '../data/subspecialtyCopy'
 import { SITE_ORIGIN, FLASHCARDS_PATH, CHEAT_SHEETS_PATH, DIFFERENTIALS_PATH, flashcardsPath } from '../data/routes'
 import { useAuthStore } from '../store/authStore'
 import { useSubscriptionStore } from '../store/subscriptionStore'
@@ -13,14 +13,11 @@ import { LinkButton } from '../components/ui/LinkButton'
 import { Icon } from '../components/ui/Icon'
 import { usePageMeta } from '../hooks/usePageMeta'
 
-// How many section names each subspecialty card lists (kept short for phones).
-const SECTION_PREVIEW_COUNT = 4
-
 // ============================================================
 // /flashcards — the flashcards hub
 //
-// One page that lists every subspecialty with its card count, topics and
-// free section, linking to each subspecialty page. It's the page meant to
+// One page that lists every subspecialty as an icon tile with its card
+// count, linking to each subspecialty page. It's the page meant to
 // rank for "radiology flashcards"; the subspecialty pages target
 // "<subspecialty> flashcards".
 // ============================================================
@@ -36,42 +33,76 @@ function publicSections(sub) {
   return sub.subsections.filter(s => !ANATOMY_SECTIONS.has(s.id) && s.cards.length > 0)
 }
 
-function SubspecialtyCard({ sub, progressPct }) {
-  const copy = SUBSPECIALTY_COPY[sub.id] || { name: sub.label }
-  const sections = publicSections(sub)
-  const cardCount = sections.reduce((n, s) => n + s.cards.length, 0)
-  const free = sections.find(s => FREE_SECTIONS.has(s.id))
+// Ring around a subspecialty icon for signed-in users: green got it,
+// orange partial, red missed, the same colours as the section bars.
+// With no ratings yet it is just the empty grey track.
+const RING_R = 23
+const RING_C = 2 * Math.PI * RING_R
+
+function ProgressRing({ stats }) {
+  const parts = [
+    [stats.gotIt, 'var(--accent-emerald)'],
+    [stats.partial, 'var(--accent-amber)'],
+    [stats.missed, 'var(--accent-rose)'],
+  ]
+  let offset = 0
+  return (
+    <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"
+      style={{ position: 'absolute', inset: '-4px', transform: 'rotate(-90deg)' }}>
+      <circle cx="26" cy="26" r={RING_R} fill="none" strokeWidth="3" style={{ stroke: 'rgba(255,255,255,0.08)' }} />
+      {parts.map(([n, color]) => {
+        if (!n || !stats.total) return null
+        const len = (n / stats.total) * RING_C
+        const seg = (
+          <circle key={color} cx="26" cy="26" r={RING_R} fill="none" strokeWidth="3"
+            strokeDasharray={`${len} ${RING_C - len}`} strokeDashoffset={-offset}
+            style={{ stroke: color }} />
+        )
+        offset += len
+        return seg
+      })}
+    </svg>
+  )
+}
+
+function SubspecialtyCard({ sub, stats }) {
+  const cardCount = publicSections(sub).reduce((n, s) => n + s.cards.length, 0)
+  const pct = stats?.total ? Math.round((stats.gotIt / stats.total) * 100) : 0
 
   return (
     <LinkButton
       to={flashcardsPath(sub.id)}
       style={{
-        textAlign: 'left', textDecoration: 'none', display: 'block',
-        padding: '18px 20px', borderRadius: 'var(--radius-lg)',
+        textAlign: 'left', textDecoration: 'none',
+        display: 'flex', flexDirection: 'column', gap: '10px',
+        padding: '16px 14px', borderRadius: 'var(--radius-lg)',
         background: 'var(--bg-card)', border: '1px solid var(--border-subtle)',
         fontFamily: 'var(--font-body)', height: '100%',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-        <Icon name={sub.icon} size={22} color={sub.color} />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div
+          title={stats ? `${stats.gotIt} got it · ${stats.partial} partial · ${stats.missed} missed` : undefined}
+          style={{
+            position: 'relative', width: '44px', height: '44px', borderRadius: '50%',
+            display: 'grid', placeItems: 'center', background: sub.colorDim, flexShrink: 0,
+          }}
+        >
+          <Icon name={sub.icon} size={24} color={sub.color} />
+          {stats && <ProgressRing stats={stats} />}
+        </div>
+        {/* Signed-in users always see their %, even at 0 */}
+        {stats && <span style={{ fontSize: '13px', fontWeight: '700', color: sub.color }}>{pct}%</span>}
+      </div>
+      <div>
         <h2 style={{
-          fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: '800',
-          color: 'var(--text-primary)', letterSpacing: '-0.01em', margin: 0,
+          fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: '600',
+          color: 'var(--text-primary)', margin: '0 0 2px', lineHeight: '1.3',
         }}>
-          {copy.name} flashcards
+          {subspecialtyShortName(sub.id, sub.label)}
         </h2>
-        {progressPct != null && (
-          <span style={{ marginLeft: 'auto', fontSize: '12px', fontWeight: '700', color: sub.color }}>{progressPct}%</span>
-        )}
+        <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{cardCount} cards</div>
       </div>
-      <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginBottom: '8px' }}>
-        {cardCount} cards · {sections.length} sections
-        {free && <> · <span style={{ color: 'var(--accent-emerald)' }}>Free: {free.label}</span></>}
-      </div>
-      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: 0 }}>
-        {sections.slice(0, SECTION_PREVIEW_COUNT).map(s => s.label).join(' · ')}
-        {sections.length > SECTION_PREVIEW_COUNT ? ' · and more' : ''}
-      </p>
     </LinkButton>
   )
 }
@@ -88,13 +119,10 @@ export function FlashcardsHubPage() {
     canonical: `${SITE_ORIGIN}${FLASHCARDS_PATH}`,
   })
 
-  // Signed-in users get a quick "% got it" per subspecialty.
-  const progressFor = (sub) => {
+  // Signed-in users see their progress on every tile (even at 0).
+  const statsFor = (sub) => {
     if (!isAuthenticated) return null
-    const cards = getAccessibleCardsBySubspecialty(sub.id, hasAccess, hasAnatomyAccess)
-    const stats = getStatsForCards(cards)
-    if (!stats.total || (stats.gotIt + stats.partial + stats.missed) === 0) return null
-    return Math.round((stats.gotIt / stats.total) * 100)
+    return getStatsForCards(getAccessibleCardsBySubspecialty(sub.id, hasAccess, hasAnatomyAccess))
   }
 
   return (
@@ -110,23 +138,33 @@ export function FlashcardsHubPage() {
         }}>
           Radiology Flashcards for the Core Exam
         </h1>
-        <p style={{ ...textStyle, fontSize: '15px', maxWidth: '680px', marginBottom: '28px' }}>
+        <p style={{ ...textStyle, fontSize: '15px', maxWidth: '680px', marginBottom: '16px' }}>
           {total}+ high-yield radiology flashcards across 12 subspecialties, written for the ABR Core Exam
-          and the Royal College (FRCPC) exam. Every subspecialty has a free section you can study right now,
-          no account needed.
+          and the Royal College (FRCPC) exam.
         </p>
 
+        {!hasAccess && (
+          <div style={{
+            display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '16px',
+            fontSize: '12.5px', color: 'var(--accent-emerald)',
+            background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.25)',
+            borderRadius: '999px', padding: '5px 12px',
+          }}>
+            ● Free section in every subspecialty{!isAuthenticated ? ', no sign-up' : ''}
+          </div>
+        )}
+
         <div style={{
-          display: 'grid', gap: '12px', marginBottom: '44px',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+          display: 'grid', gap: '10px', marginBottom: '44px',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
         }}>
           {SUBSPECIALTIES.map(sub => (
-            <SubspecialtyCard key={sub.id} sub={sub} progressPct={progressFor(sub)} />
+            <SubspecialtyCard key={sub.id} sub={sub} stats={statsFor(sub)} />
           ))}
         </div>
 
         <section style={{ marginBottom: '36px', maxWidth: '720px' }}>
-          <h2 style={headingStyle}>How the flashcards work</h2>
+          <h2 style={headingStyle}>How it works</h2>
           <ul style={{ ...textStyle, margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <li>Each card asks one exam-style question. Flip it for the answer and, on most cards, a short explanation and a high-yield pearl.</li>
             <li>Rate every card Missed, Partial or Got it, so you can see what you know in each section.</li>

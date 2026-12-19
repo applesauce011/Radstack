@@ -15,9 +15,12 @@ import { usePageMeta } from '../hooks/usePageMeta'
 // ============================================================
 // /cheat-sheets — the cheat sheets hub
 //
-// Lists every subspecialty sheet with the topics it covers (card titles
-// from public/sheets/summary.json), linking to each sheet page. Sheets
-// that aren't written yet are shown as "coming soon" without a link.
+// Lists every subspecialty sheet, linking to each sheet page. Each tile
+// shows a slice of the sheet's first diagram (public/sheets/thumbs/, made
+// by scripts/build-sheet-thumbnails.mjs); its alt text names the first
+// topics (card titles from public/sheets/summary.json), and the topic list
+// is shown instead if the image can't load. Sheets that aren't written
+// yet are shown as "coming soon" without a link.
 // ============================================================
 
 const headingStyle = {
@@ -28,6 +31,10 @@ const textStyle = { fontSize: '14px', color: 'var(--text-secondary)', lineHeight
 const inlineLink = { color: 'var(--accent-cyan)', textDecoration: 'none', fontWeight: '600' }
 
 const TOPIC_PREVIEW_COUNT = 4
+// Preview images are 2:1 (see ASPECT in scripts/build-sheet-thumbnails.mjs).
+const THUMB_WIDTH = 652
+const THUMB_HEIGHT = 326
+const thumbPath = id => `/sheets/thumbs/${id}.jpg`
 
 function SheetCard({ sheet, summary }) {
   const name = SUBSPECIALTY_COPY[sheet.id]?.name || sheet.label
@@ -35,6 +42,8 @@ function SheetCard({ sheet, summary }) {
     ? summary.sections.flatMap(s => s.cards).map(stripEmoji).filter(Boolean)
     : []
   const free = isCheatSheetFree(sheet.id)
+  const [thumbFailed, setThumbFailed] = useState(false)
+  const topicPreview = cardTitles.slice(0, TOPIC_PREVIEW_COUNT).join(', ')
 
   return (
     <LinkButton
@@ -52,7 +61,7 @@ function SheetCard({ sheet, summary }) {
           fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: '800',
           color: 'var(--text-primary)', letterSpacing: '-0.01em', margin: 0,
         }}>
-          {name} cheat sheet
+          {name}
         </h2>
       </div>
       <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginBottom: '8px' }}>
@@ -61,7 +70,22 @@ function SheetCard({ sheet, summary }) {
           {free ? 'Free' : 'Free preview'}
         </span>
       </div>
-      {cardTitles.length > 0 && (
+      {!thumbFailed ? (
+        <img
+          src={thumbPath(sheet.id)}
+          width={THUMB_WIDTH}
+          height={THUMB_HEIGHT}
+          loading="lazy"
+          decoding="async"
+          alt={`${name} cheat sheet preview${topicPreview ? `: ${topicPreview}` : ''}`}
+          onError={() => setThumbFailed(true)}
+          style={{
+            display: 'block', width: '100%', height: 'auto', aspectRatio: `${THUMB_WIDTH} / ${THUMB_HEIGHT}`,
+            objectFit: 'cover', objectPosition: 'top', borderRadius: '10px',
+            border: '1px solid var(--border-subtle)', background: 'var(--bg-elevated)',
+          }}
+        />
+      ) : cardTitles.length > 0 && (
         <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: 0 }}>
           {cardTitles.slice(0, TOPIC_PREVIEW_COUNT).join(' · ')}
           {cardTitles.length > TOPIC_PREVIEW_COUNT ? ' · and more' : ''}
@@ -146,7 +170,7 @@ export function CheatSheetsHubPage() {
         )}
 
         <section style={{ marginBottom: '36px', maxWidth: '720px' }}>
-          <h2 style={headingStyle}>How to use the cheat sheets</h2>
+          <h2 style={headingStyle}>How to use them</h2>
           <ul style={{ ...textStyle, margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <li>Read a sheet in a few minutes: buzzwords, numbers and next steps are color-coded so they stand out.</li>
             <li>Turn on quiz mode to hide the answers, then tap each one to check yourself.</li>

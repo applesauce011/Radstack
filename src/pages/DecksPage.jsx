@@ -10,7 +10,8 @@ import { Navbar } from '../components/layout/Navbar'
 import { TriProgressBar } from '../components/ui/ProgressBar'
 import { CoachTeaser } from '../components/coach/CoachTeaser'
 import { StartStudyModal } from '../components/cards/StartStudyModal'
-import { SampleCards } from '../components/cards/SampleCards'
+import { SampleCards, sampleCardsFrom } from '../components/cards/SampleCards'
+import { TryOneCard } from '../components/cards/TryOneCard'
 import { Modal } from '../components/ui/Modal'
 import { Button } from '../components/ui/Button'
 import { LinkButton } from '../components/ui/LinkButton'
@@ -239,6 +240,9 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
 
   // Free section used for the public sample cards (signed-out visitors only)
   const freeSection = activeSub.subsections.find(s => FREE_SECTIONS.has(s.id))
+  const freeCards = freeSection ? getCardsBySubsection(freeSection.id) : []
+  // Signed-out visitors get one real free card at the top instead of an intro line.
+  const topCard = !isAuthenticated ? sampleCardsFrom(freeCards)[0] : null
 
   // Every card this user can see listed (locked or not), for the total.
   const visibleCards = visibleSubsections.flatMap(s => getCardsBySubsection(s.id))
@@ -332,27 +336,33 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
                 {copy.name} Flashcards
               </h1>
             </div>
-            <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: '0 0 10px' }}>
-              High-yield {copy.name} flashcards for the ABR Core Exam and Royal College (FRCPC) boards.
-            </p>
-            <div style={{ display: 'flex', gap: '12px', fontSize: '13px', flexWrap: 'wrap' }}>
-              <span style={{ color: 'var(--text-muted)' }}>
-                {accessibleCards.length}{hasPremiumLocked ? ' free' : ''} card{accessibleCards.length !== 1 ? 's' : ''}
-                {hasPremiumLocked && (
-                  <span style={{ color: 'var(--text-muted)', opacity: 0.6 }}>
-                    {' '}· {visibleCards.length} total
+            {topCard ? (
+              <TryOneCard key={topCard.id} card={topCard} freeCount={accessibleCards.length} />
+            ) : (
+              <>
+                <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: '0 0 10px' }}>
+                  High-yield cards for the ABR Core Exam and Royal College (FRCPC) boards.
+                </p>
+                <div style={{ display: 'flex', gap: '12px', fontSize: '13px', flexWrap: 'wrap' }}>
+                  <span style={{ color: 'var(--text-muted)' }}>
+                    {accessibleCards.length}{hasPremiumLocked ? ' free' : ''} card{accessibleCards.length !== 1 ? 's' : ''}
+                    {hasPremiumLocked && (
+                      <span style={{ color: 'var(--text-muted)', opacity: 0.6 }}>
+                        {' '}· {visibleCards.length} total
+                      </span>
+                    )}
                   </span>
-                )}
-              </span>
-              {/* Progress is for signed-in users only (shown even at 0) */}
-              {isAuthenticated && (
-                <>
-                  <span style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt} got it</span>
-                  <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="half-circle" />{stats.partial} partial</span>
-                  <span style={{ color: 'var(--accent-rose)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="x" />{stats.missed} missed</span>
-                </>
-              )}
-            </div>
+                  {/* Progress is for signed-in users only (shown even at 0) */}
+                  {isAuthenticated && (
+                    <>
+                      <span style={{ color: 'var(--accent-emerald)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="check" />{stats.gotIt} got it</span>
+                      <span style={{ color: 'var(--accent-amber)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="half-circle" />{stats.partial} partial</span>
+                      <span style={{ color: 'var(--accent-rose)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}><Icon name="x" />{stats.missed} missed</span>
+                    </>
+                  )}
+                </div>
+              </>
+            )}
           </div>
 
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexShrink: 0 }}>
@@ -446,10 +456,10 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
         {!isAuthenticated && freeSection && (
           <SampleCards
             key={activeSub.id}
-            cards={getCardsBySubsection(freeSection.id)}
+            cards={freeCards}
             sectionLabel={freeSection.label}
-            subspecialtyLabel={copy.name}
             color={activeSub.color}
+            skip={topCard ? 1 : 0}
           />
         )}
 
@@ -461,10 +471,10 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
               fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: '800',
               color: 'var(--text-primary)', letterSpacing: '-0.02em', marginBottom: '8px',
             }}>
-              About these {copy.name} flashcards
+              About
             </h2>
             <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.6', margin: 0, maxWidth: '680px' }}>
-              {copy.intro} Most cards come with a high-yield pearl and a Radiopaedia link.
+              {copy.intro} Written for the ABR Core Exam and the Royal College (FRCPC) exam; most cards come with a high-yield pearl and a Radiopaedia link.
             </p>
           </section>
         )}
