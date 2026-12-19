@@ -1,11 +1,50 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { AnswerContent } from './AnswerRevealPanel'
-import { SampleDetails } from '../ui/SampleDetails'
+import { TryOneCard } from '../cards/TryOneCard'
 
-// Public explainer + worked examples under the Sprint setup form. Without it
-// the page is just a form, with almost nothing for Google to index.
+// Public content for signed-out visitors on /differentials:
+//  - SprintExamples: worked examples as a tap-to-flip card near the top.
+//  - SprintIntro: how it works + example prompts, under the setup.
+// Without them the page is just a form, with almost nothing for Google
+// to index.
 //
 // `samples` must come from the free preview set: answers end up in the HTML.
+
+export function SprintExamples({ samples }) {
+  const [active, setActive] = useState(0)
+  if (!samples.length) return null
+  return (
+    <div style={{ maxWidth: '640px', margin: '4px 0 16px' }}>
+      {/* Every example stays in the HTML; only the active one is shown. */}
+      {samples.map((q, i) => (
+        <div key={q.id} style={{ display: i === active ? 'block' : 'none' }}>
+          <TryOneCard
+            question={q.prompt}
+            counter={samples.length > 1 ? `Example ${i + 1} of ${samples.length}` : null}
+            answerLabel="Differential"
+            frontHint="Tap to see the differential"
+            style={{ margin: 0 }}
+          >
+            <AnswerContent question={q} />
+          </TryOneCard>
+        </div>
+      ))}
+      {samples.length > 1 && (
+        <button
+          type="button"
+          onClick={() => setActive(i => (i + 1) % samples.length)}
+          style={{
+            display: 'block', marginLeft: 'auto', marginTop: '6px', padding: '6px 2px',
+            background: 'none', border: 'none', cursor: 'pointer',
+            fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: '600', color: '#A78BFA',
+          }}
+        >
+          Next example →
+        </button>
+      )}
+    </div>
+  )
+}
 
 const headingStyle = {
   fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: '800',
@@ -20,7 +59,7 @@ const STEPS = [
   ['Rate yourself.', 'Mark it Got it, Partial or Missed, then retry the ones you missed at the end.'],
 ]
 
-export function SprintIntro({ samples, examplePrompts = [], questionCount, subspecialtyCount }) {
+export function SprintIntro({ examplePrompts = [], questionCount, subspecialtyCount }) {
   return (
     <>
       <section style={{ marginTop: '40px' }}>
@@ -38,25 +77,11 @@ export function SprintIntro({ samples, examplePrompts = [], questionCount, subsp
         </ol>
       </section>
 
-      <section style={{ marginTop: '40px' }}>
-        <h2 style={headingStyle}>Sample differential diagnosis questions</h2>
-        <p style={{ ...textStyle, marginBottom: '16px' }}>
-          Two worked examples from the free preview. The other free questions are waiting in the sprint.
-        </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          {samples.map((q, i) => (
-            <SampleDetails key={q.id} question={q.prompt} color="#8B5CF6" defaultOpen={i === 0}>
-              <AnswerContent question={q} />
-            </SampleDetails>
-          ))}
-        </div>
-      </section>
-
       {examplePrompts.length > 0 && (
         <section style={{ marginTop: '40px' }}>
-          <h2 style={headingStyle}>More example prompts</h2>
+          <h2 style={headingStyle}>More differential diagnosis questions</h2>
           <p style={{ ...textStyle, marginBottom: '12px' }}>
-            A mix from the full bank. In a sprint, each one reveals the expected differential, the must-not-miss diagnoses and the key discriminators.
+            A mix from the full bank.
           </p>
           <ul style={{ ...textStyle, margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
             {examplePrompts.map(p => <li key={p}>{p}</li>)}

@@ -11,6 +11,7 @@ import { Breadcrumbs } from '../components/seo/Breadcrumbs'
 import { LinkButton } from '../components/ui/LinkButton'
 import { Icon } from '../components/ui/Icon'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { useSubscriptionStore } from '../store/subscriptionStore'
 
 // ============================================================
 // /cheat-sheets — the cheat sheets hub
@@ -36,7 +37,7 @@ const THUMB_WIDTH = 652
 const THUMB_HEIGHT = 326
 const thumbPath = id => `/sheets/thumbs/${id}.jpg`
 
-function SheetCard({ sheet, summary }) {
+function SheetCard({ sheet, summary, showAccessLabel }) {
   const name = SUBSPECIALTY_COPY[sheet.id]?.name || sheet.label
   const cardTitles = summary
     ? summary.sections.flatMap(s => s.cards).map(stripEmoji).filter(Boolean)
@@ -65,10 +66,16 @@ function SheetCard({ sheet, summary }) {
         </h2>
       </div>
       <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginBottom: '8px' }}>
-        {cardTitles.length > 0 && <>{cardTitles.length} topics · </>}
-        <span style={{ color: free ? 'var(--accent-emerald)' : 'var(--text-muted)' }}>
-          {free ? 'Free' : 'Free preview'}
-        </span>
+        {cardTitles.length > 0 && <>{cardTitles.length} topics</>}
+        {/* Subscribers already have every sheet: no Free / Free preview label */}
+        {showAccessLabel && (
+          <>
+            {cardTitles.length > 0 && ' · '}
+            <span style={{ color: free ? 'var(--accent-emerald)' : 'var(--text-muted)' }}>
+              {free ? 'Free' : 'Free preview'}
+            </span>
+          </>
+        )}
       </div>
       {!thumbFailed ? (
         <img
@@ -114,6 +121,7 @@ function ComingSoonCard({ sheet }) {
 
 export function CheatSheetsHubPage() {
   const [summary, setSummary] = useState(null)
+  const { hasAccess } = useSubscriptionStore()
 
   useEffect(() => {
     let cancelled = false
@@ -147,8 +155,8 @@ export function CheatSheetsHubPage() {
         </h1>
         <p style={{ ...textStyle, fontSize: '15px', maxWidth: '680px', marginBottom: '28px' }}>
           One-page, high-yield review sheets for the ABR Core Exam and the Royal College (FRCPC) exam:
-          the facts, numbers and buzzwords for each subspecialty in one place. The Nuclear Medicine sheet
-          is free, and every other sheet has a free preview.
+          the facts, numbers and buzzwords for each subspecialty in one place.
+          {!hasAccess && ' The Nuclear Medicine sheet is free, and every other sheet has a free preview.'}
         </p>
 
         <div style={{
@@ -156,7 +164,7 @@ export function CheatSheetsHubPage() {
           gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
         }}>
           {available.map(sheet => (
-            <SheetCard key={sheet.id} sheet={sheet} summary={summary?.[sheet.file]} />
+            <SheetCard key={sheet.id} sheet={sheet} summary={summary?.[sheet.file]} showAccessLabel={!hasAccess} />
           ))}
         </div>
 

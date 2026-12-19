@@ -19,7 +19,7 @@ import { UnlockPill } from '../components/paywall/UnlockPill'
 import { SprintProgressHeader } from '../components/differentialSprint/SprintProgressHeader'
 import { QuestionCard } from '../components/differentialSprint/QuestionCard'
 import { AnswerRevealPanel } from '../components/differentialSprint/AnswerRevealPanel'
-import { SprintIntro } from '../components/differentialSprint/SprintIntro'
+import { SprintIntro, SprintExamples } from '../components/differentialSprint/SprintIntro'
 import { SelfRatingButtons } from '../components/differentialSprint/SelfRatingButtons'
 import { Icon } from '../components/ui/Icon'
 import { Breadcrumbs } from '../components/seo/Breadcrumbs'
@@ -43,8 +43,9 @@ const FREE_PREVIEW_LIMIT = FREE_PREVIEW_QUESTION_IDS.length
 const FREE_PREVIEW_QUESTIONS = DIFFERENTIAL_SPRINT_QUESTION_BANK.filter(
   q => FREE_PREVIEW_QUESTION_IDS.includes(q.id)
 )
-// Worked examples shown to signed-out visitors. Only half of the free set,
-// so the free sprint still has questions they haven't seen answered.
+// Worked examples shown to signed-out visitors (tap-to-flip card under the
+// heading). Only half of the free set, so the free sprint still has
+// questions they haven't seen answered.
 const SAMPLE_QUESTIONS = FREE_PREVIEW_QUESTIONS.slice(0, 2)
 
 // A mixed handful of prompts (no answers) from the paid bank, listed for
@@ -169,22 +170,26 @@ function SprintLanding() {
       }}>
         Radiology Differential Diagnosis Practice
       </h1>
-      <p style={{ color: 'var(--text-muted)', fontSize: '15px', marginBottom: '20px', lineHeight: '1.5' }}>
-        Rapid differential diagnosis practice questions for the ABR Core Exam and Royal College (FRCPC) boards. Mix every subspecialty in one sprint, or pick just the ones you want.
+      <p style={{ color: 'var(--text-muted)', fontSize: '15px', marginBottom: '16px', lineHeight: '1.5' }}>
+        Rapid differential diagnosis practice questions for the ABR Core Exam and Royal College (FRCPC) boards.
+        {hasAccess && ' Mix every subspecialty in one sprint, or pick just the ones you want.'}
       </p>
+
+      {/* Signed-out visitors try a worked example first (shows, not tells). */}
+      {!isAuthenticated && <SprintExamples samples={SAMPLE_QUESTIONS} />}
 
       {!hasAccess && (
         <>
+          <Button variant="primary" fullWidth onClick={handleStart} style={{ marginBottom: '12px' }}>
+            Start Free Sprint
+          </Button>
           <PreviewBar
             theme="purple"
             headline={`${FREE_PREVIEW_LIMIT} free questions.`}
             description="Subscribe for unlimited sprints across every subspecialty, with per-subspecialty stats."
             showSignIn={!isAuthenticated}
-            style={{ marginBottom: '16px' }}
+            style={{ marginBottom: '12px' }}
           />
-          <Button variant="primary" fullWidth onClick={handleStart} style={{ marginBottom: '12px' }}>
-            Start Sprint
-          </Button>
           {/* The full setup (subspecialties, question pool, length, order) is
               Premium. Free users see one quiet line about it instead of a
               form full of locked controls. */}
@@ -239,7 +244,6 @@ function SprintLanding() {
 
       {!isAuthenticated && (
         <SprintIntro
-          samples={SAMPLE_QUESTIONS}
           examplePrompts={EXAMPLE_PROMPTS}
           questionCount={DIFFERENTIAL_SPRINT_QUESTION_BANK.length}
           subspecialtyCount={DIFFERENTIAL_SPRINT_SUBSPECIALTIES.length}

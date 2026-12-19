@@ -10,7 +10,7 @@ import { Navbar } from '../components/layout/Navbar'
 import { TriProgressBar } from '../components/ui/ProgressBar'
 import { CoachTeaser } from '../components/coach/CoachTeaser'
 import { StartStudyModal } from '../components/cards/StartStudyModal'
-import { SampleCards, sampleCardsFrom } from '../components/cards/SampleCards'
+import { SampleCards, CardAnswer, sampleCardsFrom } from '../components/cards/SampleCards'
 import { TryOneCard } from '../components/cards/TryOneCard'
 import { Modal } from '../components/ui/Modal'
 import { Button } from '../components/ui/Button'
@@ -337,7 +337,9 @@ function SubspecialtyFlashcardsPage({ subspecialtyId }) {
               </h1>
             </div>
             {topCard ? (
-              <TryOneCard key={topCard.id} card={topCard} freeCount={accessibleCards.length} />
+              <TryOneCard key={topCard.id} question={topCard.front.question} counter={`1 / ${accessibleCards.length} free`}>
+                <CardAnswer card={topCard} />
+              </TryOneCard>
             ) : (
               <>
                 <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.5', margin: '0 0 10px' }}>
